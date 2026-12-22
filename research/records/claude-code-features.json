@@ -1,0 +1,916 @@
+{
+  "id": "claude-code-features",
+  "title": "Claude Code の公式機能（CLAUDE.md・サブエージェント・スキル・フック・設定）",
+  "purpose": "プロジェクト単位の AI 作業基盤を、実在する機能だけで設計するため",
+  "status": "active",
+  "researched_on": "2026-12-21",
+  "updated": "2026-12-21",
+  "author": "agent:general-purpose(Phase 1 調査)",
+  "tags": [
+    "claude-code",
+    "agents",
+    "skills",
+    "hooks"
+  ],
+  "summary": "CLAUDE.md・サブエージェント・スキル・フック・設定は公式ドキュメントで実在を確認した。サブエージェントとスキルは作成・編集後に再起動なしで反映される（ただし、起動時に .claude/ がなかったセッションでは反映されなかった: F55）。プラグインのスキルもサブエージェントに事前読み込みできる（F56）。フックは settings の変更をファイル監視で反映するが、Edit/Write の tool_input.file_path は未確認。claude -p はサブスクリプションの claude setup-token（CLAUDE_CODE_OAUTH_TOKEN）でも動くが、--bare では OAuth を読まない。Agent teams は実験的機能で既定オフ。",
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "standard",
+      "statement": "CLAUDE.md はプロジェクトルートまたは .claude/CLAUDE.md に置く。作業ディレクトリと上位ディレクトリの CLAUDE.md / CLAUDE.local.md は起動時に読み込まれ、サブディレクトリのものは Claude がそのディレクトリのファイルを読む・書く・編集した時点で遅延読み込みされる。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "How Claude remembers your project > Choose where CLAUDE.md files load / How CLAUDE.md files load",
+          "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch. Files in subdirectories load on demand.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "ルートの CLAUDE.md と .claude/CLAUDE.md の両方が対象であることは本文の表で確認。"
+    },
+    {
+      "id": "F02",
+      "kind": "standard",
+      "statement": "読み込み順は上位ディレクトリから作業ディレクトリへ。同一ディレクトリ内では CLAUDE.local.md が CLAUDE.md の後に付加される。ファイルは上書きではなく連結される。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "How CLAUDE.md files load",
+          "quote": "All discovered files are concatenated into context rather than overriding each other. Across the directory tree, content is ordered from the highest directory down to your working directory",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F03",
+      "kind": "standard",
+      "statement": "CLAUDE.local.md はプロジェクトルートに置く個人用ファイルで、.gitignore に入れることが推奨されている。管理ポリシー用 CLAUDE.md（/etc/claude-code/CLAUDE.md など）も存在する。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "Where CLAUDE.md files live（表）",
+          "quote": "Local instructions | ./CLAUDE.local.md | Personal project-specific preferences; add to .gitignore",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F04",
+      "kind": "standard",
+      "statement": "CLAUDE.md からは @path 構文で別ファイルを取り込める。相対パスは取り込み元ファイル基準で解決され、取り込みは再帰的に最大4ホップ。コードスパンやフェンス付きコードブロック内の @ は取り込まれない。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "Import additional files",
+          "quote": "Imported files can recursively import other files, with a maximum depth of four hops.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "取り込みは CLAUDE.md の文脈コストを減らさない（取り込み先も一緒に読み込まれる）と明記されている。"
+    },
+    {
+      "id": "F05",
+      "kind": "standard",
+      "statement": "プロジェクトの .claude/rules/ 配下の *.md は再帰的に検出される。paths フロントマター（YAML の paths: グロブ配列）を付けたルールは、Claude が一致するファイルを扱うときだけ読み込まれる。paths の無いルールは起動時に .claude/CLAUDE.md と同じ優先度で読み込まれる。paths 以外のフロントマター項目は無視される。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "Organize rules with .claude/rules/ / Path-specific rules",
+          "quote": "Rules without paths frontmatter are loaded at launch with the same priority as .claude/CLAUDE.md.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-memory",
+          "locator": "Path-specific rules（フロントマター表）",
+          "quote": "paths is the only field Claude Code reads from a rule; any other field is ignored without an error.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "sed -i など shell 経由の変更では paths ルールは読み込まれないと明記されている。"
+    },
+    {
+      "id": "F06",
+      "kind": "standard",
+      "statement": "CLAUDE.md の推奨サイズは1ファイルあたり200行未満。長いものは文脈コストが増えて遵守率が下がるため、特定部分にだけ関係する指示はパス限定ルールかスキルへ移すよう推奨されている。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "Write effective instructions / Size",
+          "quote": "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F07",
+      "kind": "standard",
+      "statement": "CLAUDE.md は強制ではなく文脈として扱われる。ブロックしたい操作は PreToolUse フックや managed settings の permissions.deny で行うよう明記されている。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "CLAUDE.md vs auto memory",
+          "quote": "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration. To block an action regardless of what Claude decides, use a PreToolUse hook instead.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F08",
+      "kind": "standard",
+      "statement": "CLAUDE.md の変更がセッション途中で反映されるかについて、公式ドキュメントで明確な記述を確認できなかった。サブディレクトリの CLAUDE.md は読み込み時に読まれる仕組みのため、途中での追加は読み込みトリガー次第と推測されるが未確認。",
+      "evidence": [],
+      "confidence": "unverified",
+      "note": "設計上は『編集後は新規セッションで確実に反映される』を前提にするのが安全。"
+    },
+    {
+      "id": "F09",
+      "kind": "standard",
+      "statement": "サブエージェントはデフォルトで親の CLAUDE.md 階層を初期文脈として受け取る。ただし組み込みの Explore・Plan・web-fetch は読み込まない。frontmatter の omitClaudeMd: true でカスタムサブエージェントの読み込みを省略できる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "CLAUDE.md inheritance",
+          "quote": "Set omitClaudeMd: true in a custom subagent's frontmatter to skip them for that subagent.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F10",
+      "kind": "standard",
+      "statement": "サブエージェント定義は .claude/agents/<name>.md に置く。優先順位は managed settings > --agents フラグ > .claude/agents/ > ~/.claude/agents/ > プラグインの agents/。同名の場合は優先度の高い方が使われる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "File location and priority",
+          "quote": "When multiple subagents share the same name, Claude Code uses the one from the higher-priority location.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F11",
+      "kind": "standard",
+      "statement": "サブエージェントのフロントマターの実在フィールドは次のとおり。name・description（必須）、tools、disallowedTools、model（sonnet/opus/haiku/fable/フルID/inherit）、permissionMode、maxTurns、autoCompactWindow、skills、mcpServers、hooks、memory（user/project/local）、background、omitClaudeMd、effort（low〜max）、isolation（worktree）、color、initialPrompt、experimental。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Frontmatter fields",
+          "quote": "Only name and description are required.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "permissionMode・mcpServers・hooks はプラグイン由来のサブエージェントでは無視される。"
+    },
+    {
+      "id": "F12",
+      "kind": "standard",
+      "statement": "サブエージェントのモデル決定順は、呼び出し時の model パラメータ、定義の model、環境変数 CLAUDE_CODE_SUBAGENT_MODEL、親会話のモデル。定義で model を省略すると親と同じモデルになる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Model selection",
+          "quote": "The first source that sets a model wins: the per-invocation model parameter, then the definition's model field, then CLAUDE_CODE_SUBAGENT_MODEL, then the main conversation's model.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F13",
+      "kind": "standard",
+      "statement": "サブエージェントは既定で別のサブエージェントを起動できる（親から最大3層）。CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH で変更でき、1 にすると入れ子を禁止できる。Agent ツールを tools から外すか disallowedTools に入れれば特定のサブエージェントの起動を止められる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Can subagents spawn subagents?",
+          "quote": "By default, a subagent can spawn subagents of its own, up to three layers below the main conversation.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F14",
+      "kind": "standard",
+      "statement": "skills フロントマターは起動時にそのスキルの全文をサブエージェントの文脈へ事前注入する（先頭32件まで）。これは『事前読み込み』を制御するだけで、サブエージェントが他のスキルを使えなくなるわけではない。プラグインのスキルを skills に列挙できるかは公式ドキュメントに記載がなく未確認。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Preloading skills",
+          "quote": "This field controls which skills are preloaded, not which skills the subagent can access",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "プラグインスキルの列挙可否は未確認。事前読み込みの対象はプロジェクト・ユーザースキルを前提に扱うのが安全。 プラグインのスキルを列挙できることは F56 で実験により確認した。"
+    },
+    {
+      "id": "F15",
+      "kind": "standard",
+      "statement": "サブエージェントはデフォルトで Skill ツールを使える。使わせないには tools から Skill を外すか disallowedTools に入れる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Skill tool access",
+          "quote": "To prevent a subagent from invoking skills entirely, omit Skill from the tools list or add it to disallowedTools.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F16",
+      "kind": "standard",
+      "statement": "サブエージェントの定義ファイルを作成・編集すると数秒で検出され、次の委譲から再起動なしで使われる。ただし --add-dir で追加したディレクトリ内の .claude/agents/ は再起動が必要。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Definitions created mid-session",
+          "quote": "Claude Code detects the change within a few seconds and the next delegation uses the updated definition, with no restart needed.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F17",
+      "kind": "standard",
+      "statement": "メイン Claude は description フィールドとタスク内容に基づいてサブエージェントへ自動委譲する。description に『use proactively』などを書くと委譲されやすくなる。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "Automatic delegation",
+          "quote": "Claude automatically delegates tasks based on the task description in your request, the description field in subagent configurations, and current context.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F18",
+      "kind": "standard",
+      "statement": "CLI フラグ --agents <json-or-file> で、そのセッションのみ有効なサブエージェントを定義できる（ディスクには保存されない）。--agent <name> で、メインのセッション自体をそのサブエージェントの権限・モデルで動かせる。/agents コマンドは v2.1.198 以降、作成ガイダンスを表示するだけで、.claude/agents/ の直接編集を案内する。",
+      "evidence": [
+        {
+          "source": "cc-docs-sub-agents",
+          "locator": "--agents and --agent flags / /agents command",
+          "quote": "CLI-defined subagents are passed as JSON when launching Claude Code. They exist only for that session and aren't saved to disk.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-cli-help",
+          "locator": "claude --help",
+          "quote": "--agents <json-or-file>  JSON object defining custom agents",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "claude agents はサブエージェント定義の管理ではなく、バックグラウンドセッションの管理コマンド（ローカル help: Manage background agents）。混同しないこと。"
+    },
+    {
+      "id": "F19",
+      "kind": "standard",
+      "statement": "スキルは .claude/skills/<name>/SKILL.md に置く（個人は ~/.claude/skills/、プラグインは <plugin>/skills/）。.claude/commands/ は旧形式だが引き続き動く。新規は skills 推奨で、補助ファイルを同じディレクトリに置ける。SKILL.md は500行以内が推奨。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "SKILL.md location / Supporting files",
+          "quote": "Keep SKILL.md under 500 lines. Move detailed reference material to separate files.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-skills",
+          "locator": "Relationship to .claude/commands",
+          "quote": "Custom commands have been merged into skills. Your existing .claude/commands/ files keep working.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F20",
+      "kind": "standard",
+      "statement": "スキルの実在フロントマターは name、description、when_to_use、argument-hint、disable-model-invocation、user-invocable、allowed-tools、model、effort、context（fork のみ）、agent、hooks、paths、shell、arguments（名前付き引数）。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "Frontmatter reference",
+          "quote": "disable-model-invocation: Set to true to prevent Claude from automatically loading this skill.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F21",
+      "kind": "standard",
+      "statement": "文字列置換は $ARGUMENTS（全引数）、$N / $ARGUMENTS[N]、名前付き引数 $name、${CLAUDE_SESSION_ID}、${CLAUDE_SKILL_DIR}。!`command` 形式はスキル内容が Claude に渡る前にシェルコマンドを実行し、その出力に置き換える。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "String substitutions / Inject dynamic context",
+          "quote": "The !`<command>` syntax runs shell commands before the skill content is sent to Claude.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F22",
+      "kind": "standard",
+      "statement": "スキルの description と when_to_use の合計は、スキル一覧では1,536文字で切り詰められる。スキルのコンテンツは自動圧縮後も最初の5,000トークンを保持し、再添付分は合計25,000トークンの予算を共有する。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "Frontmatter reference / Skill content lifecycle",
+          "quote": "the combined description and when_to_use text is truncated at 1,536 characters in the skill listing to reduce context usage.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F23",
+      "kind": "standard",
+      "statement": "スキルディレクトリはファイル監視されており、セッション中に追加・編集・削除したスキルは反映される。反映されない場合は /reload-skills を実行する。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "Edit a skill during a session",
+          "quote": "When you add, edit, or remove a skill under ~/.claude/skills/, the project .claude/skills/, or a .claude/skills/ inside an --add-dir directory, Claude Code picks up the change within the current session.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-commands",
+          "locator": "/reload-skills",
+          "quote": "Re-scan skill and command directories so skills added or changed on disk during the session become available without restarting.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F24",
+      "kind": "standard",
+      "statement": "プラグインのスキルは /<plugin名>:<スキル名> の名前空間で呼び出す。プロジェクトスキルは /<スキル名>。",
+      "evidence": [
+        {
+          "source": "cc-docs-skills",
+          "locator": "How a skill gets its command name",
+          "quote": "Plugin skills are namespaced as /plugin-name:skill-name.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F25",
+      "kind": "standard",
+      "statement": "フックのイベントは公式表に次の名前がある: SessionStart, Setup, UserPromptSubmit, UserPromptExpansion, PreSkillShellCommand, PreToolUse, PermissionRequest, PermissionDenied, PostToolUse, PostToolUseFailure, PostToolBatch, Notification, MessageDisplay, SubagentStart, SubagentStop, TaskCreated, TaskCompleted, Stop, StopFailure, Interrupt, TeammateIdle, InstructionsLoaded, ConfigChange, CwdChanged, DirectoryAdded, FileChanged, WorktreeCreate, WorktreeRemove, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, Elicitation, ElicitationResult, SessionEnd。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "Hook lifecycle events table",
+          "quote": "| PreToolUse | Before a tool call executes. Can block it |",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "表は本文から取得。全件の正確性は取得時点の表に依存する。"
+    },
+    {
+      "id": "F26",
+      "kind": "standard",
+      "statement": "フックの種類は command、http、mcp_tool、prompt、agent の5種。agent 型は実験的とされる。既定のタイムアウトは command/http/mcp_tool が600秒、prompt が30秒、agent が60秒。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "Hook types / Timeout",
+          "quote": "By default, a command, http, or mcp_tool hook can run for 600 seconds, a prompt hook for 30, and an agent hook for 60.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F27",
+      "kind": "standard",
+      "statement": "フックは settings の hooks キーで定義する。3段の入れ子（イベント → matcher グループ → hooks 配列）。matcher はツール名で絞り込み、英数字と _ - スペース , | だけなら完全一致またはリスト、それ以外の文字を含むと正規表現扱い。MCP ツールは mcp__server__.* の形式で指定する。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "Configuration / Matcher",
+          "quote": "To match every tool from a server, append .* to the server prefix. The .* is required",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F28",
+      "kind": "standard",
+      "statement": "フックの共通入力 JSON には session_id、transcript_path、cwd、hook_event_name があり、agent_id（フックが発火したサブエージェント／チームメイトの ID）と agent_type（サブエージェント内、または --agent 使用時に存在）も含まれる。tool_name、tool_input、tool_use_id はイベント依存。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "Common input fields",
+          "quote": "agent_id | Unique identifier for the subagent or in-process teammate the hook fires in.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F29",
+      "kind": "standard",
+      "statement": "Edit/Write 系ツールの tool_input に file_path が入ることは、フックのドキュメント抜粋（例 ${tool_input.file_path}）では示唆されるが、Edit/Write イベントの入力スキーマ全文は取得できず未確認。",
+      "evidence": [],
+      "confidence": "unverified",
+      "note": "実装前に /hooks で確認するか、公式フックガイドの PostToolUse 節を直接確認すること。"
+    },
+    {
+      "id": "F30",
+      "kind": "standard",
+      "statement": "終了コードの意味はイベントごとに異なる。終了コード0は成功（JSON 出力を解釈）。終了コード2は『ブロックエラー』で、PreToolUse はツール呼び出しをブロックする。Stop・SubagentStop・UserPromptSubmit・TeammateIdle・TaskCreated・TaskCompleted なども阻止できる。PostToolUse・PostToolUseFailure は stderr を Claude に見せるだけでブロックは不可（ツールは既に実行済み）。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "Exit code 2 behavior per event",
+          "quote": "PostToolUse | No | Shows stderr to Claude; the tool already ran",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F31",
+      "kind": "standard",
+      "statement": "JSON 出力フィールドには continue、systemMessage、decision/reason（一部イベント）、additionalContext、hookSpecificOutput（hookEventName 必須）がある。PreToolUse では hookSpecificOutput.permissionDecision（例: deny）と permissionDecisionReason でブロックを指定する。continue だけでは PreToolUse はブロックされない。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "JSON output",
+          "quote": "It doesn't block a PreToolUse tool call, so to do that, also return permissionDecision: \"deny\".",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "updatedInput・permissionDecision の全仕様は本文が途中で切れたため未確認。"
+    },
+    {
+      "id": "F32",
+      "kind": "standard",
+      "statement": "${CLAUDE_PROJECT_DIR} はセッションを開始したディレクトリ（--worktree 指定時は worktree）を指す。フックスクリプトからは同名の環境変数としても読める。",
+      "evidence": [
+        {
+          "source": "cc-docs-hooks",
+          "locator": "CLAUDE_PROJECT_DIR",
+          "quote": "${CLAUDE_PROJECT_DIR}: the directory the session started in, which is the worktree when you start with the --worktree flag.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F33",
+      "kind": "standard",
+      "statement": "フックは settings の変更をファイル監視で反映する（ConfigChange フックも発火する）。スキル・サブエージェントの frontmatter でもフックを定義できる。/hooks で設定を読み取り専用で確認できる。変更のたびに /hooks での承認が必要かどうかは未確認。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "When edits take effect",
+          "quote": "Claude Code watches your settings files and reloads them when they change, so it applies most edits to the running session without a restart, including edits to permissions, hooks, and credential helpers",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-hooks",
+          "locator": "In addition to settings files and plugins, hooks can be defined directly in skills and subagents using frontmatter",
+          "quote": "hooks can be defined directly in [skills] and [subagents] using frontmatter",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "承認要否は未確認。"
+    },
+    {
+      "id": "F34",
+      "kind": "standard",
+      "statement": "設定ファイルは4つ。ユーザー ~/.claude/settings.json、プロジェクト共有 .claude/settings.json（コミット対象）、プロジェクトローカル .claude/settings.local.json（Claude が自動で git 除外に入れる。手で作った場合は自分で .gitignore へ）、managed。優先順位は managed > コマンドライン（--settings）> local > project > user。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "Settings files and who they affect / Settings precedence",
+          "quote": "Settings precedence, highest first: managed settings, command line, project local, shared project, user.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F35",
+      "kind": "standard",
+      "statement": "配列キー（permissions.allow など）は複数のファイル間で上書きされず結合される。ただし project/local の permissions.allow は、チームメンバーがフォルダを信頼するまで適用されない。deny と ask は即時に適用される。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "Lists merge instead of overriding / A committed key doesn't reach teammates",
+          "quote": "permissions.allow rules, permissions.additionalDirectories, extraKnownMarketplaces, and most env values apply only after each teammate trusts the folder. deny and ask rules apply right away.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F36",
+      "kind": "standard",
+      "statement": "permissions の許可・拒否ルールの書式は Tool または Tool(content)。例: \"Bash(npm run lint)\"、\"Bash(npm run test *)\"（空白の後の * はワイルドカード）、\"Read(./.env)\"。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "Edit a settings file (example)",
+          "quote": "\"Bash(npm run test *)\", \"deny\": [\"Read(./.env)\", \"Read(./.env.*)\"]",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F37",
+      "kind": "standard",
+      "statement": "設定ファイルの変更（permissions・hooks など）は実行中のセッションに再起動なしで反映される。ただし model など一部のキーは起動時にのみ読まれる。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "When edits take effect",
+          "quote": "Claude Code watches your settings files and reloads them when they change",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F38",
+      "kind": "standard",
+      "statement": "enabledPlugins はスコープごとに設定でき、プロジェクトの .claude/settings.json に書くとリポジトリを使う全員が有効化の対象になる（コミットするとプラグインそのものは配布されず、各メンバーが claude plugin install <name>@<marketplace> --scope project を実行する必要がある）。同じプラグインが複数スコープにある場合は local > project > user の順で上書きされる。",
+      "evidence": [
+        {
+          "source": "cc-docs-plugins-install",
+          "locator": "Choose an install scope",
+          "quote": "Committing that entry turns the plugin on for your collaborators but doesn't download it to their machines.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-plugins-install",
+          "locator": "Choose an install scope",
+          "quote": "When the same plugin is set at several scopes, the local setting overrides the project setting, and the project setting overrides the user setting.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "user と project の両方に同じプラグインがある場合、どちらも有効で重複するかは未確認（上書き規則のみ確認）。"
+    },
+    {
+      "id": "F39",
+      "kind": "standard",
+      "statement": "extraKnownMarketplaces（マーケットプレイス宣言）は、メンバーがフォルダを信頼するまで適用されず、その間はプラグインを取得できない。",
+      "evidence": [
+        {
+          "source": "cc-docs-settings",
+          "locator": "A committed key doesn't reach teammates",
+          "quote": "extraKnownMarketplaces ... apply only after each teammate trusts the folder. Until then they still see prompts and don't get plugins from a marketplace the file declares.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F40",
+      "kind": "standard",
+      "statement": "claude -p（print モード）は非対話実行。主要フラグ: --output-format（text/json/stream-json）、--verbose、--allowedTools、--permission-mode（acceptEdits/auto/bypassPermissions/manual/dontAsk/plan）、--model、--agents（JSON またはファイルパス）、--include-hook-events（stream-json のみ）、--setting-sources、--max-budget-usd、--json-schema、--bare。",
+      "evidence": [
+        {
+          "source": "cc-cli-help",
+          "locator": "claude --help (v2.1.352)",
+          "quote": "--output-format <format>  Output format (only works with --print): \"text\" (default), \"json\" (single result), or \"stream-json\" (realtime streaming)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F41",
+      "kind": "standard",
+      "statement": "--max-turns は GitHub Actions の claude_args の例には登場するが、ローカル CLI v2.1.352 の --help には存在せず、-p ドキュメントにも列挙されていない。実在は未確認。ターン上限は --max-budget-usd などで代替を検討する必要がある。",
+      "evidence": [
+        {
+          "source": "cc-cli-help",
+          "locator": "claude --help (v2.1.352) grep max-turns",
+          "quote": "（該当行なし）",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-github-actions",
+          "locator": "Pass CLI arguments",
+          "quote": "--max-turns: limit the number of conversation turns",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "ドキュメント間でも扱いが一致しない。設計では使わない。"
+    },
+    {
+      "id": "F42",
+      "kind": "standard",
+      "statement": "-p で stream-json を使う場合、公式の例はすべて --verbose と組み合わせている。--verbose が必須かどうかは明記されていないため未確認（組み合わせて使うのが公式例）。",
+      "evidence": [
+        {
+          "source": "cc-docs-headless",
+          "locator": "Stream responses",
+          "quote": "Use --output-format stream-json with --verbose and --include-partial-messages to receive tokens as they're generated.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "F43",
+      "kind": "standard",
+      "statement": "stream-json の出力では、サブエージェント・フォーク済みスキルのメッセージに parent_tool_use_id が付き、どの実行に属するか判別できる。system/init イベントには読み込まれたプラグイン（plugins）と MCP サーバー（mcp_servers）が含まれる。これにより、サブエージェントやスキルが実際に呼ばれたかをヘッドレス実行のログで検証できる。",
+      "evidence": [
+        {
+          "source": "cc-docs-headless",
+          "locator": "Follow subagent messages / Read session metadata",
+          "quote": "Messages from subagents and from skills that run in a subagent appear in the stream as assistant and user messages. Their parent_tool_use_id field says which run each one belongs to.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "スキルの Skill ツール呼び出しは tool_use ブロックとして stream-json に現れる。検証は tool_use の name（Skill / Agent）で判定できる見込み。"
+    },
+    {
+      "id": "F44",
+      "kind": "standard",
+      "statement": "-p では /plugin は使えず、プラグイン管理は shell の claude plugin コマンドで行う。既に入っているプラグインは -p でも読み込まれる。ユーザー定義のスキル・コマンドは /skill-name で呼べる。",
+      "evidence": [
+        {
+          "source": "cc-docs-plugins-install",
+          "locator": "JetBrains, non-interactive runs, and the Agent SDK",
+          "quote": "claude -p: /plugin doesn't run, and Claude replies /plugin isn't available in this environment. Plugins you already installed do load.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-headless",
+          "locator": "Add Claude to a build script / NOTE",
+          "quote": "User-invoked skills and custom commands work. To run one, start the prompt with /skill-name.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F45",
+      "kind": "standard",
+      "statement": "claude -p は既定で --bare ではないため、プロジェクトの .claude/settings.json のフックと .mcp.json の MCP サーバーを信頼確認なしで実行する。--bare では hooks・auto memory・CLAUDE.md の自動発見・スキルの一部が止まる（ドキュメント記載）。",
+      "evidence": [
+        {
+          "source": "cc-docs-headless",
+          "locator": "Start faster with bare mode",
+          "quote": "If you omit --bare, claude -p runs the hooks in a project's .claude/settings.json and connects the MCP servers in its .mcp.json, even in a folder you've never trusted.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "信頼されていない作業ディレクトリでの実行に注意。"
+    },
+    {
+      "id": "F46",
+      "kind": "standard",
+      "statement": "claude -p の認証: ANTHROPIC_API_KEY が設定されていると -p では常にそれが使われる（優先順位2〜3番目）。API キーを設定しなければ、/login による Pro/Max/Ultra/Team/Enterprise のサブスクリプション OAuth が既定の認証（優先順位7）。--bare は claude.ai ログインや CLAUDE_CODE_OAUTH_TOKEN を読まず、ANTHROPIC_API_KEY か apiKeyHelper が必要。",
+      "evidence": [
+        {
+          "source": "cc-docs-authentication",
+          "locator": "Authentication precedence",
+          "quote": "In non-interactive mode (-p), the key is always used when present.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-headless",
+          "locator": "Start faster with bare mode",
+          "quote": "Set ANTHROPIC_API_KEY before running it, because bare mode doesn't use your subscription login:",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "サブスクリプションだけで -p を非 bare で実行できることは優先順位表から読める（直接の例文は未確認）。ANTHROPIC_API_KEY が環境に残っていると従量課金になる点に注意。"
+    },
+    {
+      "id": "F47",
+      "kind": "standard",
+      "statement": "サブスクリプションの長期トークンは claude setup-token で生成する（1年有効）。CLAUDE_CODE_OAUTH_TOKEN に設定すると CI やスクリプトで使える。Pro・Max・Ultra・Team・Enterprise が必要。claude.ai コネクタや Remote Control は使えない。ローカルに設定した MCP サーバーは動く。",
+      "evidence": [
+        {
+          "source": "cc-docs-authentication",
+          "locator": "Generate a long-lived token",
+          "quote": "generate a one-year OAuth token with claude setup-token",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F48",
+      "kind": "standard",
+      "statement": "GitHub Actions（anthropics/claude-code-action@v1）はサブスクリプションの CLAUDE_CODE_OAUTH_TOKEN（claude setup-token で生成）で動く。入力名は claude_code_oauth_token。API キーは anthropic_api_key。OAuth トークンを使うと実行は従量課金ではなくサブスクリプションの利用になると記載されている。",
+      "evidence": [
+        {
+          "source": "cc-docs-github-actions",
+          "locator": "Manage costs / Set up (Manual setup, step 2)",
+          "quote": "If you authenticate with an OAuth token, runs use your Claude subscription instead of API billing.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-github-actions",
+          "locator": "Manual setup, step 2",
+          "quote": "CLAUDE_CODE_OAUTH_TOKEN: an OAuth token that authenticates with your Claude subscription, available on Pro, Max, Ultra, Team, and Enterprise plans.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "GitHub Actions 実行は GitHub Actions の分数も消費する。組織共有のトークンは API キー推奨と記載。"
+    },
+    {
+      "id": "F49",
+      "kind": "standard",
+      "statement": "エージェントチーム（複数の Claude Code セッションの協調）は実験的機能で既定オフ。CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 で有効化する。非対話の -p や Agent SDK では teammate は起動されない。トークン消費はサブエージェントより大きい。",
+      "evidence": [
+        {
+          "source": "cc-docs-agent-teams",
+          "locator": "Enable agent teams",
+          "quote": "Agent teams are experimental and disabled by default.",
+          "access": "direct"
+        },
+        {
+          "source": "cc-docs-agent-teams",
+          "locator": "Enable agent teams",
+          "quote": "In non-interactive mode with the -p flag, including Agent SDK sessions, Claude doesn't spawn teammates",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "有効化すると、名前付きサブエージェントがチームメイトとして起動されることがある。"
+    },
+    {
+      "id": "F50",
+      "kind": "standard",
+      "statement": "出力スタイル（output styles）は現存する。組み込み: Default、Proactive、Concise、Explanatory、Learning。カスタムは ~/.claude/output-styles または .claude/output-styles に Markdown で置く。設定キーは outputStyle。スキルや CLAUDE.md とは別機能で、指示として従われるが強制ではない。",
+      "evidence": [
+        {
+          "source": "cc-docs-output-styles",
+          "locator": "Output styles / Change your output style",
+          "quote": "Claude Code includes four built-in styles besides its default, and you can write your own.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F51",
+      "kind": "standard",
+      "statement": "チェックポイント（/rewind、/undo、Esc 2回）は、Claude の file 編集ツールによる変更を各プロンプトごとに追跡し、最新100件を保持する。Bash による変更は、既に Claude が編集したファイル以外は追跡されない。サブエージェントの編集は通常は巻き戻されない（フォーク済みのフォアグラウンドスキルを除く）。Git の代わりにはならない。",
+      "evidence": [
+        {
+          "source": "cc-docs-checkpointing",
+          "locator": "Limitations / Bash command changes not tracked",
+          "quote": "A file that only Bash commands changed isn't tracked and stays as it is. To revert it, use version control, such as Git.",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F52",
+      "kind": "standard",
+      "statement": "コマンド一覧の確認: /agents（作成の案内）、/memory（CLAUDE.md の編集と auto memory の切替）、/hooks（フックの読み取り専用表示）、/context（文脈使用量）、/plugin、/skills、/reload-skills、/doctor（prompt-audit を含む）、/init、/config、/status、/rewind は実在。",
+      "evidence": [
+        {
+          "source": "cc-docs-commands",
+          "locator": "Commands table",
+          "quote": "| /memory | Edit CLAUDE.md files, enable or disable auto memory, and view auto memory entries |",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F53",
+      "kind": "standard",
+      "statement": "auto memory は Claude が自分で書くメモで、MEMORY.md の先頭200行または25KBまでがセッションに読み込まれる。CLAUDE.md（人が書く指示）とは別物。サブエージェントも独自の auto memory を持てる（memory フロントマター）。",
+      "evidence": [
+        {
+          "source": "cc-docs-memory",
+          "locator": "CLAUDE.md vs auto memory（表）",
+          "quote": "Sessions with auto memory on, up to the first 200 lines or 25KB of MEMORY.md",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "auto memory の保存先と無効化設定の詳細は未取得。"
+    },
+    {
+      "id": "F54",
+      "kind": "standard",
+      "statement": "サブエージェントの作成直後の動作検証（新規 .claude/agents ファイルがセッション中に使えること）、Skill ツールを使うサブエージェントの実動作、フックの Edit/Write 入力、--max-turns の実在は、本調査では公式文書だけでは確定できなかった。",
+      "evidence": [],
+      "confidence": "unverified",
+      "note": "実環境での動作確認（claude -p --output-format stream-json で tool_use を検査）が必要。"
+    },
+    {
+      "id": "F55",
+      "kind": "standard",
+      "statement": "セッションの開始時に .claude/ ディレクトリがなかった場合、そのセッションの途中で作った .claude/agents/ のサブエージェントと .claude/skills/ のスキルは、そのセッションでは使えなかった（Agent ツールが「Agent type not found」を返し、スキル一覧にも出なかった）。同じ定義は、新しく起動したプロセス（claude -p）では読み込まれた。",
+      "evidence": [
+        {
+          "source": "exp-claude-code-20261221",
+          "locator": "verification.html#exp-mid-session",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "F16・F23 の『作成・編集後に再起動なしで反映される』は、監視対象のディレクトリが起動時にあった場合に限ると解釈できる。公式ドキュメントにこの条件の記述は確認していない。"
+    },
+    {
+      "id": "F56",
+      "kind": "standard",
+      "statement": "サブエージェント定義の skills にプラグインのスキル（natural-japanese:natural-japanese）を書くと、起動時にその本文がサブエージェントの文脈に読み込まれた。プロジェクトのスキルも同時に読み込まれた。",
+      "evidence": [
+        {
+          "source": "exp-claude-code-20261221",
+          "locator": "verification.html#exp-preload",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "F14 の未確認の点（プラグインのスキルを列挙できるか）を実験で確かめた。サブエージェントが本文の見出しを原文どおりに答えたことで確認した。"
+    },
+    {
+      "id": "F57",
+      "kind": "standard",
+      "statement": "セッションの途中で作った .claude/rules/ のパス限定ルールは、そのセッションでも、paths に一致するファイルを編集したときに文脈に読み込まれた。",
+      "evidence": [
+        {
+          "source": "exp-claude-code-20261221",
+          "locator": "verification.html#exp-rules",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "F55 のサブエージェント・スキルとは異なる結果になった。"
+    },
+    {
+      "id": "F58",
+      "kind": "standard",
+      "statement": "claude -p で --allowedTools に Bash のパターンを指定した場合、cd で始まり for ループを含む複合コマンドは、許可に一致せず拒否された（result の permission_denials に記録された）。サブエージェントは Read・Grep などに切り替えて作業を続けた。",
+      "evidence": [
+        {
+          "source": "exp-claude-code-20261221",
+          "locator": "verification.html#exp-permissions",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    }
+  ],
+  "decisions": [],
+  "open_questions": [
+    "PreToolUse / PostToolUse の Edit・Write の tool_input スキーマ（file_path の有無）の全文確認",
+    "PreToolUse の updatedInput と permissionDecision の詳細仕様（本文が途中で切れた）",
+    "フック変更時に /hooks での承認が必要か",
+    "CLAUDE.md の変更がセッション途中で反映されるか",
+    "サブエージェントの skills フィールドにプラグインスキルを列挙できるか",
+    "--max-turns の実在（ローカル CLI help に無い）",
+    "-p で --verbose が必須かどうか",
+    "user スコープと project スコープに同じプラグインがある場合、重複読み込みになるかどうか（上書き規則のみ確認）",
+    "auto memory の保存先と無効化設定",
+    "/hooks 画面での承認要件・ConfigChange の詳細"
+  ],
+  "related_pages": [],
+  "revalidate_when": [
+    "Claude Code のメジャー／マイナーバージョンが上がったとき（特に v2.1.352 より新しいとき）",
+    "claude plugin eval 等の新機能の追加や公式ドキュメントの大幅な改訂があったとき",
+    "GitHub Actions の claude_args の仕様が変わったとき（--max-turns の扱い）",
+    "認証方式（setup-token、API キー優先順位、-p の課金経路）の変更があったとき",
+    "agent teams が実験的扱いを外れたとき"
+  ],
+  "next_review": "2027-12-21"
+}

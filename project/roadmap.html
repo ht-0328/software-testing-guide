@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ロードマップ | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">計画</p>
+<h1>ロードマップ</h1>
+<p class="article-lead">依頼の15章にある6つの Phase について、扱う範囲、終わったと言える状態、次に行う作業をまとめる。後回しにした個別の作業は <a href="index.html#backlog">課題一覧</a>（<code>project/backlog.json</code>）にある。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ul>
+<li>2026-12-21 に Phase 1（設計）と Phase 2（AI の作業基盤）を行った。動かして確かめた結果と未確認の事項は <a href="verification.html">動作確認の結果</a> にある</li>
+<li>2026-12-22 に方向性を見直し、方針・基準・情報設計・エージェント・スキル・検証ケースを直した（<a href="direction-review.html">方向性の見直し</a>）。代表記事3本を新しい方針で作り、3観点のレビューと修正まで行った。3本とも状態はレビュー中（review）である</li>
+<li>2026-12-23 に、購入した書籍の利用条件を調べ直して公開利用を保留にし（<a href="decisions.html#d030">D-030</a>）、代表記事3本を、公開されている情報源を根拠に改善した（<a href="decisions.html#d031">D-031</a>）。差分のレビューと再レビューに合格し、Chrome での表示（PC の幅とスマートフォンの幅）も確かめた。3本とも状態はレビュー中のままである</li>
+<li>同じ日に、ユーザーが代表記事3本を見て、方向はいったんこれでよいと判断した（<a href="decisions.html#d032">D-032</a>）。次は、Phase 3（サイト基盤）の一覧のページと表示確認の自動化、Phase 4 の残り（代表記事の実機での表示の確認と公開、labels のレビュー、P2 の記事）に進む。トップページと labels は、代表記事に合わせて 2026-12-22 に書き直した</li>
+<li>同じ日に、ユーザーが PR の代表記事を読み、読みやすさ、図解、具体例の負担、書籍の管理について改善を求めた。記事を測り、予備知識のない読者役に読ませて妥当性を確かめたうえで、3本を直し、読む負担の基準・レビューの方法・機械の検査・図の部品を足した（<a href="decisions.html#d034">D-034</a>）。参考資料の区分は、仕組みで守るようにした（<a href="decisions.html#d033">D-033</a>）。今後の記事は、この基準と方法で作る</li>
+</ul>
+
+<h2 id="phases">Phase の一覧</h2>
+<table>
+<thead><tr><th>Phase</th><th>扱う範囲</th><th>終わったと言える状態</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>1 設計</td><td>方針、要求の整理、一次情報の調査、依頼文の検証、サイト構成案、コンテンツ一覧、ロードマップ</td><td>管理資料がそろい、区分・分類・コンテンツ一覧が JSON にまとまっている</td><td>今回実施</td></tr>
+<tr><td>2 AI の作業基盤</td><td>サブエージェント、スキル、フック、検査スクリプト、検証ケース、natural-japanese の組み込み、小さな題材での試行</td><td>短い指示から記事の作成・レビュー・修正までが通り、検証ケースの結果が記録されている</td><td>今回実施</td></tr>
+<tr><td>3 サイト基盤</td><td>部品、デザイン、ナビゲーション、検索、Mermaid、GitHub Pages、自動検証</td><td>5つの探し方がすべて画面で使え、表示とアクセシビリティの確認が CI で動く</td><td>一部は先に作った</td></tr>
+<tr><td>4 代表コンテンツ</td><td>P1 の5本（代表記事3本、トップページ、labels）と、作りながら見つかった仕組みの改善</td><td>ユーザーが代表記事で方向性を確かめ、P1 がすべて公開（published）になり、レビュー記録が残っている</td><td>着手（代表記事3本を作成した）</td></tr>
+<tr><td>5 拡充</td><td>P2 の39本、P3 の32本</td><td>コンテンツ一覧の記事がそろい、導線から行き止まりなく読める</td><td>未着手</td></tr>
+<tr><td>6 品質確認と公開準備</td><td>全記事の横断レビュー、情報の鮮度の確認、公開前の確認</td><td>publish-check の項目をすべて満たす</td><td>未着手</td></tr>
+</tbody>
+</table>
+<p>Phase 3 の仕組みのうち、記事のレイアウト、CSS、JavaScript、サイト内検索、Mermaid の読み込み、GitHub Pages への公開のワークフロー、検査スクリプトは、試行の記事を表示するために Phase 2 で先に作った。</p>
+
+<h2 id="phase3">Phase 3 で行う作業</h2>
+<table>
+<thead><tr><th>課題</th><th>作業</th><th>優先度</th></tr></thead>
+<tbody>
+<tr><td>B-001</td><td>困りごと・作業工程・成果物の一覧のページを、taxonomy と記事の page-meta からビルドで生成する</td><td>高</td></tr>
+<tr><td>B-002</td><td>ブラウザでの表示確認とアクセシビリティの検査を、GitHub Actions で自動化する（手元の Chrome で確かめる仕組みは 2026-12-23 に作った）</td><td>中</td></tr>
+<tr><td>B-020</td><td>代表記事3本を、実機での表示を確かめたあとに published にする（方向性の判断と、Chrome での表示の確認は 2026-12-23 に済んだ）</td><td>高</td></tr>
+<tr><td>B-003、B-004</td><td>CSS・JavaScript の静的検査と、Mermaid の構文検査</td><td>中</td></tr>
+<tr><td>B-006</td><td><code>content-plan.json</code> の id・区分・分類が、記事と <code>site/data/</code> に合っているかの検査</td><td>中</td></tr>
+<tr><td>B-018</td><td>公開資料で使用例を確認できた現場の呼び方（「結合テスト」「総合テスト」など）を <code>terms.json</code> に載せ、「」の外で使ったら警告する</td><td>中</td></tr>
+<tr><td>B-009、B-010</td><td>Mermaid 13 系への更新と、日本語の lint を CI で動かすかの判断</td><td>低</td></tr>
+</tbody>
+</table>
+
+<h2 id="phase4">Phase 4 で行う作業</h2>
+<p>P1 は、代表記事3本（integration-testing、what-to-test、boundary-value-analysis）と、トップページ・labels の見直しである。代表記事は 2026-12-22 に作り、レビューと修正まで行った。2026-12-23 には、公開されている情報源を根拠に改善し、差分のレビューと再レビューまで行った。トップページと labels も同じ日に新しい方針で書き直したが、labels はレビューしておらず、下書き（draft）のままである。ユーザーが代表記事で方向性を確かめたあとに、labels をレビューする。P2 を作る順序の考え方は <a href="content-plan.html#stages">コンテンツ一覧</a> にある。</p>
+<p>具体例の仕様（<code>examples/isp-billing/spec.json</code>）は、2026-12-21 に v1.0.0 として作り直し、代表シナリオ SC-01 の日付とサンプルデータ、業務イベントと成果物の ID の付け方も入れた（<a href="decisions.html#d019">D-019</a>）。残っているのは、業務シナリオ一覧・テスト条件一覧などの成果物の ID で、scenario-organization の記事で整理の仕方を決めてから test-expert が足す（課題 B-016）。</p>
+<p>「機能結合試験」の範囲は、2026-12-21 にユーザーに確認した。結合試験と機能結合試験の記事は、内部の機能間の連携と、現行システムを含む外部システムとの連携の両方を扱う（<a href="decisions.html#d018">D-018</a>）。あわせて、条件を変えられる具体例の部品（B-005）と、JSTQB 日本語版の用語集の確認（B-008）を進める。</p>
+
+<h3 id="research-questions">記事を書く前に調べる問い</h3>
+<p>情報設計の検討で、test-expert が次の問いを挙げた。それぞれ、「使う記事」の列にある記事を書く前に researcher に調べてもらう（課題 B-017）。調べる前に <code>python3 scripts/research.py search</code> で既存の記録を探す。</p>
+<table>
+<thead><tr><th>問い</th><th>使う記事</th></tr></thead>
+<tbody>
+<tr><td>「障害」「障害試験」「運用試験」は、日本の現場と公的資料でどの意味で使われているか</td><td>error-defect-failure、non-functional-testing、acceptance-testing</td></tr>
+<tr><td>同時実行・排他制御・冪等性・再実行のテスト観点を説明した、信頼性 A・B の資料はあるか</td><td>concurrency-and-rerun</td></tr>
+<tr><td>テスト対象を分解する切り口について、VSTeP・NGT などの一次資料に何が書かれているか</td><td>decomposition-axes</td></tr>
+<tr><td>ISTQB 用語集での test oracle の定義</td><td>expected-result-basis</td></tr>
+<tr><td>移行案件で、現行システムの動作と比べるテストを扱った資料はあるか</td><td>as-is-behavior-as-oracle</td></tr>
+<tr><td>JUnit 5 と、コード例で使うフレームワークのテスト機能の公式ドキュメント</td><td>integration-testing（コード例を使う場合）</td></tr>
+<tr><td>CTAL-TA v4.0 §3.1.2 の組み合わせテストの内容</td><td>combinatorial-testing</td></tr>
+<tr><td>テストデータの準備・復旧・個人情報の扱いと、テスト環境の準備について書かれた資料</td><td>test-data-stages、test-environment</td></tr>
+<tr><td>他チームへの作業依頼の記載項目に使える資料が、DS-120 Step.3-3 D の合意事項のほかにあるか</td><td>other-team-requests</td></tr>
+<tr><td>CT-GenAI 日本語版の評価メトリクス（§2.3.1）と、AI エージェントを扱う製品の公式ドキュメント</td><td>ai- で始まる記事</td></tr>
+<tr><td>JIS X 25010 の現行版と、日本語の特性名</td><td>quality-and-qa</td></tr>
+</tbody>
+</table>
+<p>どれも P2・P3 の記事に関係する問いで、その記事を書く前に調べればよい。代表記事3本に要る事実は、2026-12-22 に調査記録へ足した（integration-test-levels-and-scope、istqb-jstqb-foundation、test-idea-heuristics）。同時実行・冪等性・再実行の問いは、test-idea-heuristics の F12 で一部を調べ、信頼性 A・B の資料は見つからなかった。</p>
+
+<h2 id="phase5-6">Phase 5 と Phase 6</h2>
+<p>Phase 5 では P2、P3 の順に記事を作る。P2 の中で作る順序は、Phase 4 の終わりに見直す。Phase 6 では、全記事の横断レビュー（ページ間の整合性、用語、リンク）、調査記録の鮮度の確認（<code>python3 scripts/research.py stale</code>）、公開前の確認（publish-check スキル）を行う。</p>
+
+<h2 id="each-phase">Phase の終わりに行うこと</h2>
+<ul>
+<li><code>python3 scripts/check.py all</code> と <code>python3 scripts/build.py</code> を通す</li>
+<li>仕組みを変えた Phase では、検証ケース（<code>tests/agents/cases.json</code>）を実行し、結果を <a href="verification.html">動作確認の結果</a> に記録する</li>
+<li>このロードマップと課題一覧を更新し、ユーザーに結果と次の Phase を報告する</li>
+</ul>
+
+<p>最終更新日: 2026-12-23</p>
+</article></main>
+</body>
+</html>

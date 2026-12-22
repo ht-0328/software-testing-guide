@@ -1,0 +1,159 @@
+{
+  "page": "boundary-value-analysis",
+  "round": 1,
+  "date": "2026-12-21",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様では、経過15日の日にほかの条件（合計額など）を満たしていなかった契約も、あとで条件を満たしたときに予告されない。日々の運用で起きる例を先に書き、「普段は表に出ません」をやめる。BT-08 が動かなかった例を残すなら「BT-08 が実行されなかった日に経過15日だった契約」と書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "シラバスの定義では、パーティションの反対側の端（RULE-20 なら経過1日）も境界値で、カバレッジの式にも数える。境界値の説明にそのことを一言添え、反対側の端をテストしないときは、シラバスの式で計ったカバレッジが100%にならないことと、理由を一覧に書くことを補う。パーセンテージの計算は示さない（構成案の判断4）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03, practice:P-01, orchestrator:O-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "合計額の境界の前後の値は、通常の料金計算から作れないことがある（RULE-08 では、1件の請求で1,000円ちょうどにならない）。仕様の閾値は変えず、境界値分析の教材として扱う。表7の合計額の2行は、期限超過の請求の請求額をテストデータとして設定することを前提に書く（構成案の判断5）。本文では、請求額を設定したテストデータで BT-08 を実行する方法と、判定のロジックを単独で確かめる方法を示し、どちらもできなければ、テストしない境界として理由と残るリスクを一覧に書くことを書く。P-01 の「請求を2件にして合計を合わせる」案は採らない。この仕様で3,300円未満になる請求は開通月の請求だけで、同じ契約のほかの請求は3,300円以上になるため、合計を1,000円前後にできない（RULE-03〜RULE-05、RULE-08）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表8のドメインテストの例が割合の計算の説明になっていて、境界がどこか分からない。RULE-20 の「経過日数15日以上かつ合計額1,000円以上」を複数の値の条件を組み合わせた例にするか、RULE-04 の開通日とその月の日数の関係を境界として書く。どちらにするかは writer が選ぶ",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "4月に開通した契約なら日割り（RULE-04）で請求額が変わり、TC-03・TC-04 の期待結果も変わりうる。請求額5,500円の前提に、開通が4月より前で日割りがないことを足す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "執筆基準は、仕様の数値を本文に書くときは data-spec で囲むとしている（standards/writing.html#examples）。囲まないと、仕様を変えたときに検査で食い違いを見つけられない。手間も小さいので nit でも直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "出典と記述の区分の表示は、このサイトの基本ルール（記述の区分を書き分ける）に関わる。囲みの見出しに ISO/IEC/IEEE 29119-4 を加えるか、その段落を囲みの外に出す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「境界ごとに決める」はこのサイトの提案で、プロジェクトで決めることの囲みに入れると、必須の手順のように読める。区分の誤りなので nit でも直す。囲みは「2値か3値かを決め、テスト計画などに書く」とし、「境界ごとに」は提案の囲みで述べる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02, orchestrator:O-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "本文は、境界を誤る可能性と影響で決めると書いているのに、表2に誤る可能性の行がない。表2に、境界を誤る可能性の行（計算や支払期限日の繰り下げで決まる境界、「〜になったら」のように等しいかどうかで実装されやすい書き方）を足す。構成案の表2の行の案にある「1件ごとに他チームの作業や日程の調整が要るか（As-Is のテスト環境で停止の完了まで確かめる場合）」の行も、記事に入っていないので足す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-03, orchestrator:O-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表7の RULE-21 の経過10日の1件を、TBL-09 に登録される内容と IF-09 で送られる内容まで書いた完全な例にする。項目は仕様の TBL-09 と IF-09 から取る。依頼の時点ではサービスの状態は利用中のままで、As-Is から完了の結果を受け取ったときに利用停止中になることも書く（RULE-21、構成案の執筆の注意）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "執筆基準は、料金系が合うテーマでは架空の ISP 料金システムの仕様だけを使うとしている（standards/writing.html#examples）。境界値分析は料金系が合うテーマである。手順2の表3とチェックリストの問いは、業務に依存しない形で書いてあり、別の業務にも当てはめられる",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "IF-07（印刷データ）と IF-08（メール送信）の初出に短い説明を添える。ID が架空の仕様の識別子であることは、具体例の囲みで1回書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-06, readability:R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表1の判定日が、数え方の説明より先に出る。表1の列見出しか表題に、支払期限日を0日として暦日で数えた日付であることを書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-07",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "節の冒頭で「別の月の例」と位置づけていて、表6との関係は読める",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "見出しの「手順2:」「手順3:」を外して「数え方を確かめる」「境界値を決める」にし、本文からの参照は節の名前で書く。「（手順5）」も節の名前か「適用の手順の5番目」にする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "1つの箇条書きに、テストデータの作り方と注意が詰まっている。技術レビューはこの項目の意味に指摘を出していない。意味（RULE-11・RULE-17 の条件）を変えずに、作り方と注意の2項目に分ける。分けると意味が変わるなら、分けずに理由を返す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「プロダクトリスク分析」の初出に短い説明を添える。説明は istqb-jstqb-foundation F33（プロダクトリスクは品質特性に関するリスク）に合わせる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "結論の2つ目の項目に、件数の規則と例が詰まっている。2件と4件の違いと例の日数に絞る。条件を落とすと件数の主張が強くなるので、「条件によって」のように条件があることは残す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "記述の区分のバッジは、基準（standards/sources.html）が求める表示である",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

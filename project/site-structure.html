@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サイト構成案 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">設計</p>
+<h1>サイト構成案</h1>
+<p class="article-lead">「ソフトウェアテスト実践ガイド」の区分、5つの探し方、URL、ビルドから公開までの流れをまとめる。サイトを作るときの規則は <a href="../standards/site.html">サイト開発の基準</a>、記事の一覧は <a href="content-plan.html">コンテンツ一覧</a> にある。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ul>
+<li>記事は11の区分のどれか1つに属する。サイドバーと前後のページへのリンクは、区分の順に並ぶ</li>
+<li>記事は読者の問い1つに答え、題名も問いの形にする</li>
+<li>困りごと・作業工程・成果物・具体例からも記事を探せるようにする。これらは区分にせず、記事の page-meta に付ける分類で作る</li>
+<li>公開される URL は、<code>docs/</code> の中の置き場所と同じになる。記事どうしのリンクはページ id で書き、ビルドが相対パスに直す</li>
+</ul>
+<p>区分と分類の経緯は、判断記録の <a href="decisions.html#d008">D-008</a> と、2026-12-22 に区分を切り直した <a href="decisions.html#d025">D-025</a> にある。</p>
+
+<h2 id="sections">区分</h2>
+<p>区分は、読者の関心のまとまり（知りたいことや困る場面のまとまり）で切る。講座の章立てやシラバスの順序はなぞらない。基礎知識、試験工程、組み立て方、進め方、判断、技法の6つを中心にし、AI の活用、共通の具体例、用語と参考資料、このサイトについてを加える。具体例は一続きで読むものなので、区分を1つ置く。区分の正本は <code>site/data/sections.json</code> で、記事の page-meta の <code>section</code> はここの id を使う。</p>
+<div class="json-view" data-src="../site/data/sections.json" data-path="sections" data-columns="order:順,id:ID,title:区分,description:扱うこと"></div>
+
+<h2 id="navigation">5つの探し方</h2>
+<p>依頼の12章にある5つの導線を、区分と分類の組み合わせで作る。分類の正本は <code>site/data/taxonomy.json</code> で、記事の page-meta の <code>problems</code>・<code>activities</code>・<code>artifacts</code>・<code>examples</code> にここの id を書く。</p>
+<table>
+<thead><tr><th>探し方</th><th>読者の状況</th><th>仕組み</th><th>いまの状態</th></tr></thead>
+<tbody>
+<tr><td>テーマから</td><td>あるテーマについて知りたい。関係する記事をまとめて読みたい</td><td>区分（11）。サイドバー、前後のページへのリンク</td><td>動いている</td></tr>
+<tr><td>困りごとから</td><td>目の前の問題から読み始めたい</td><td>分類 <code>problems</code>（27）</td><td>分類だけある。一覧のページは Phase 3 でビルドが生成する（課題 B-001）</td></tr>
+<tr><td>作業工程から</td><td>いまの作業に要る記事を探したい</td><td>分類 <code>activities</code>（19）。ISTQB の7つのテスト活動（<code>activity_groups</code>）でまとめる</td><td>同上</td></tr>
+<tr><td>成果物から</td><td>作る文書の要否と書き方を知りたい</td><td>分類 <code>artifacts</code>（18）。成果物ごとの記事は作らず、作業の進め方の記事と具体例の記入例につなぐ</td><td>同上</td></tr>
+<tr><td>具体例から</td><td>実際の進め方を例で追いたい</td><td>区分「架空の ISP 料金システム」と、分類 <code>examples</code></td><td>区分は動いている。分類の一覧は Phase 3</td></tr>
+</tbody>
+</table>
+<p>このほかに、サイト内検索（<code>docs/search.html</code>）がある。ビルドが記事のタイトル・説明・見出し・本文から検索用のデータを作り、ブラウザの中で検索する。</p>
+<p>困りごとの一覧では、入口の記事がまだない困りごとも「準備中」として出す。読者が、自分の困りごとがこのサイトで扱われるかを確かめられるようにするためである。</p>
+<p>トップページは、困ったときの入口（よくある困りごとから記事へ）と、テーマ別の入口（区分ごとの代表的な問い）を中心にする。「体系的に学ぶ」のように、順に読ませる入口は置かない。</p>
+
+<h3 id="problems">困りごと</h3>
+<div class="json-view" data-src="../site/data/taxonomy.json" data-path="problems" data-columns="id:ID,label:困りごと"></div>
+
+<h3 id="activities">作業工程</h3>
+<p>作業工程の <code>group</code> は、テスト計画・テスト分析などの7つの活動（<code>activity_groups</code>）の id である。</p>
+<div class="json-view" data-src="../site/data/taxonomy.json" data-path="activities" data-columns="group:活動,id:ID,label:作業工程"></div>
+
+<h3 id="artifacts">成果物</h3>
+<div class="json-view" data-src="../site/data/taxonomy.json" data-path="artifacts" data-columns="id:ID,label:成果物"></div>
+
+<h2 id="page-types">ページの種類</h2>
+<p>page-meta の <code>type</code> で、ページの種類を決める。記事の種類は concept・technique・howto・artifact・problem・example・reference・guide の8つで、サイト内の分類と検索に使う。記事の構成は type では決めず、テーマごとに決める（<a href="../standards/writing.html#by-theme">執筆基準</a>）。記事でないページには、トップページの home と、検索のような機能のページの utility を使う。この2つには前後のページへのリンクを付けない。</p>
+
+<h2 id="urls">URL とリンク</h2>
+<table>
+<thead><tr><th>置き場所</th><th>公開される URL</th></tr></thead>
+<tbody>
+<tr><td><code>docs/index.html</code></td><td>https://ht-0328.github.io/software-testing-guide/</td></tr>
+<tr><td><code>docs/techniques/boundary-value-analysis.html</code></td><td>https://ht-0328.github.io/software-testing-guide/techniques/boundary-value-analysis.html</td></tr>
+</tbody>
+</table>
+<p>ファイル名は記事の id と同じにし、フォルダーは区分の id にする。GitHub Pages ではサブパスの下で公開されるので、出力するリンクはすべて相対パスにする。記事の中で別の記事にリンクするときは <code>href="page:記事id"</code> と書く。ビルドがこれを相対パスに直し、id が見つからなければエラーにする。</p>
+
+<h2 id="build">ビルドと公開の流れ</h2>
+<pre class="mermaid">
+flowchart LR
+  A["docs/ の記事<br>page-meta と本文"] --> B["check.py all<br>検査"]
+  B --> C["build.py<br>レイアウトで包む"]
+  C --> D["_site/"]
+  D --> E["GitHub Actions<br>site.yml"]
+  E --> F["GitHub Pages"]
+</pre>
+<p>記事は page-meta と本文だけを持つ HTML の断片である。<code>scripts/build.py</code> が <code>site/layouts/page.html</code> で包み、サイドバー・目次・参考資料・関連ページ・前後のページ・記事の状態の表示・検索用のデータを付けて <code>_site/</code> に出力する。参考資料は page-meta の <code>sources</code> を <code>research/sources.json</code> と照らし合わせて作る。</p>
+<p>GitHub Actions のワークフロー（<code>.github/workflows/site.yml</code>）は、すべてのプッシュとプルリクエストで検査とビルドを実行する。main ブランチへのプッシュのときだけ、<code>_site/</code> を GitHub Pages に公開する。</p>
+
+<h2 id="open">決まっていないこと</h2>
+<ul>
+<li>困りごと・作業工程・成果物の一覧のページを生成する仕組み（課題 B-001）</li>
+<li>ブラウザでの表示確認の自動化（課題 B-002）</li>
+<li>条件を変えられる具体例の部品（課題 B-005）</li>
+</ul>
+<p>どれも Phase 3（サイト基盤）で扱う。課題の一覧は <a href="index.html#backlog">課題一覧</a> にある。</p>
+
+<p>最終更新日: 2026-12-22</p>
+</article></main>
+<script src="assets/viewer.js"></script>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });
+</script>
+</body>
+</html>

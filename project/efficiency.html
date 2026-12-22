@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作業効率の分析と改善案 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">AI の作業基盤</p>
+<h1>作業効率の分析と改善案</h1>
+<p class="article-lead">試行の記事（境界値分析、規模 M）1本にかかった約60分と参考費用 $22 を、実行ログから担当ごとに分けて調べた。時間の8割は直列に並んだ構成案・執筆・技術レビュー・修正の流れにかかり、使用量の93%は opus の担当が占めた。無駄の主な原因は、許可されていない形のコマンドの失敗、同じファイルの読み直し、一次資料の取り直しである。改善案は品質を保つことを条件にし、必要なレビューは減らさない。</p>
+</header>
+
+<h2 id="method">測り方</h2>
+<ul>
+<li>対象は、2026-12-21 に <code>claude -p</code> で統括から実行した試行のログ（stream-json）である。結果の要約は <a href="verification.html">動作確認の結果</a> にある</li>
+<li>担当ごとの時間は、サブエージェントの開始と終了の通知の時刻から求めた</li>
+<li>使用量は、最後に出る result のモデルごとの合計を使った。個々の応答に付く出力トークン数は実際より小さく出るので、担当どうしの比較には入力のトークン数とターン数を使った</li>
+<li>費用は Claude Code が報告する参考の金額で、サブスクリプションでは請求額ではない</li>
+</ul>
+
+<h2 id="time">時間は直列の流れにかかった</h2>
+<p>全体の約59.7分のうち、構成案から仕上げまでの直列の流れが約49.6分を占めた。統括が段階のあいだで行った作業（結果の確認、判断、次の依頼）は約7.5分である。初回の3観点のレビューは並列に動いたので、次の表の時間を足しても全体の時間にはならない。</p>
+<table>
+<thead><tr><th>担当</th><th>作業</th><th>時間</th><th>ターン数</th><th>入力（キャッシュからの読み込みを含む）</th></tr></thead>
+<tbody>
+<tr><td>researcher（sonnet）</td><td>不足していた事実の調査</td><td>1.8分</td><td>47</td><td>224万</td></tr>
+<tr><td>test-expert（opus）</td><td>構成案</td><td>13.0分</td><td>79</td><td>704万</td></tr>
+<tr><td>writer（opus）</td><td>執筆</td><td>11.5分</td><td>88</td><td>1,225万</td></tr>
+<tr><td>tech-reviewer（opus）</td><td>技術レビュー（初回）</td><td>9.3分</td><td>117</td><td>1,041万</td></tr>
+<tr><td>readability-reviewer（sonnet）</td><td>可読性レビュー（初回）</td><td>1.7分</td><td>16</td><td>99万</td></tr>
+<tr><td>practice-reviewer（sonnet）</td><td>実務レビュー（初回）</td><td>0.9分</td><td>8</td><td>27万</td></tr>
+<tr><td>writer（opus）</td><td>指摘に沿った修正</td><td>6.5分</td><td>119</td><td>1,359万</td></tr>
+<tr><td>researcher（sonnet）</td><td>調査記録の誤りの修正</td><td>1.1分</td><td>33</td><td>137万</td></tr>
+<tr><td>tech-reviewer（opus）</td><td>技術の再レビュー（差分）</td><td>6.4分</td><td>78</td><td>657万</td></tr>
+<tr><td>practice-reviewer（sonnet）</td><td>実務の再レビュー（差分）</td><td>0.7分</td><td>10</td><td>40万</td></tr>
+<tr><td>writer（opus）</td><td>小さな修正と状態の更新</td><td>2.9分</td><td>40</td><td>283万</td></tr>
+<tr><td>統括（opus）</td><td>依頼、判断、結果の確認</td><td>約7.5分</td><td>199</td><td>2,748万</td></tr>
+</tbody>
+</table>
+
+<h2 id="usage">使用量の大半は opus の担当が占めた</h2>
+<p>参考費用 $22.00 の内訳は、opus が $20.53（93%）、sonnet が $1.39、haiku が $0.08 である。opus の入力の大半はキャッシュからの読み込み（3,382万トークン）で、出力は37万トークンだった。キャッシュからの読み込みは、ターンを重ねるたびに、それまでの会話をもう一度読むことで増える。そのため、ターン数の多い統括（199ターン）と writer の修正（119ターン）で入力が大きくなった。</p>
+
+<h2 id="analysis">観点ごとの分析</h2>
+<table>
+<thead><tr><th>観点</th><th>分かったこと</th></tr></thead>
+<tbody>
+<tr><td>不要なエージェントの起動</td><td>規模 M の手順どおりで、不要な起動はなかった。初回の可読性レビューに blocker・major がなかったので、可読性の再レビューは review-cycle の決まりどおり省いた。researcher の2回目は、技術レビューが調査記録の誤りを見つけたためで、必要な起動だった</td></tr>
+<tr><td>重複した調査</td><td>技術レビュー担当が、調査担当と同じ ISTQB・JSTQB のシラバスを取り直した（初回3回、再レビュー1回）。ただし初回の技術レビューは、この取り直しで調査記録の誤りを見つけている。独立した確認として価値があるので、初回は残す</td></tr>
+<tr><td>重複したレビュー</td><td>再レビューは差分を対象にしたが、技術の再レビューでは記事を4回読んでいた。差分の前後を確かめるために全体を読み直していた</td></tr>
+<tr><td>不要なファイルの読み込み</td><td>記事（36KB）を全担当で12回、<code>content-plan.json</code>（61KB）を5回、<code>check.py</code>（34KB）を5回、レビュー報告のスキーマを6回読んでいた。大きな JSON の一部だけを見る手段がなく、検査の内容とレビュー報告の形式を知る手段がファイルそのものしかなかったためである。構成案は42KB あり、記事とほぼ同じ大きさだった</td></tr>
+<tr><td>モデルの選択</td><td>技術レビューと構成案は、技術の正確さと記事の骨組みを決める作業なので opus が妥当である。writer の修正は119ターンと長く、opus の使用量の大きな部分を占めた</td></tr>
+<tr><td>権限の設定によるやり直し</td><td>失敗した呼び出しは約30件で、そのうち23件は許可の設定に合わないコマンドだった。内訳は <code>python3 -c</code>、<code>curl</code>、複数のパスを渡す <code>mkdir</code>、スクラッチパッドに置いたスクリプトである。ほかに、Read ツールでの PDF の表示（描画のツールがない）と、<code>pdf_text.py</code> の引数の誤りがあった</td></tr>
+<tr><td>並列にできる作業</td><td>初回の3観点のレビューは並列に動いた。直列の流れのうち、最も長いのは構成案（13.0分）と執筆（11.5分）で、調査（1.8分）を並列にしても短くなる時間は小さい</td></tr>
+<tr><td>機械的な検証で代わりにできる作業</td><td>日付の計算を <code>python3 -c</code> で試みて失敗していた。仕様の値の照合、用語、リンク、日本語の lint、レビュー報告の形式は、すでに機械で検査している</td></tr>
+</tbody>
+</table>
+
+<h2 id="done">試行のあとで実施した改善</h2>
+<ul>
+<li>日付の計算を、許可リストにある <code>python3 scripts/spec.py days</code> でできるようにした（試行の直後）</li>
+<li>PDF は WebFetch で保存したファイルを <code>uv run scripts/pdf_text.py</code> に渡して読む手順と、引数の例を research スキルに書いた。Read ツールでの PDF の表示と curl は使えないことも書いた（試行の直後）</li>
+<li>大きな JSON の一部だけを表示する <code>python3 scripts/jsonq.py</code> を作った（2026-12-21）。<code>python3 -c</code> の代わりに使える。許可リストに足す変更は自動モードの判定で止められたので、足すかどうかはユーザーが決める（下の案1）</li>
+<li>境界値分析の記事を新しい仕様で書き直したあとの技術レビューで、tech-reviewer が作業回数の上限（50）に達し、報告を書く前に止まった。記事に出てくる仕様の ID が25個、パラメータが16個あり、日付も多かったため、照合の回数が増えた。上限を80に上げ、review-technical の手順に、ID と日付をまとめて照合する書き方と、<code>data-spec</code> の値は検査に任せることを書いた（2026-12-21）。上限で止まると続きの依頼が要り、時間も使用量も余計にかかる</li>
+</ul>
+
+<h2 id="proposals">改善案</h2>
+<p>品質に影響しない案から実施し、品質に影響しうる案は検証ケースで比べてから決める。必要なレビュー（技術・可読性・実務の初回と、blocker・major を直した観点の再レビュー）は減らさない。</p>
+<table>
+<thead><tr><th>案</th><th>期待できる効果</th><th>品質への影響と対策</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>1. <code>Bash(python3 scripts/jsonq.py *)</code> を <code>.claude/settings.json</code> の許可リストに足し、CLAUDE.md のコマンド一覧に載せる</td><td><code>python3 -c</code> の失敗とやり直しの大半がなくなる。<code>content-plan.json</code> の全体の読み込みが減る</td><td>読み取り専用の道具なので影響はない</td><td>ユーザーの判断待ち</td></tr>
+<tr><td>2. 機械的な検査の一覧を品質基準の表で示し、手順書に「<code>check.py</code> を読まず、品質基準の表と <code>check.py</code> の出力で判断する」と書く</td><td><code>check.py</code>（34KB）の読み込みが減る</td><td>影響はない</td><td>提案</td></tr>
+<tr><td>3. レビュー報告の必須項目と短い例を、レビューの3つのスキルに書く</td><td>スキーマの読み込みが減る</td><td>形式は <code>check.py reviews</code> で検査されるので、誤りは機械で見つかる</td><td>提案</td></tr>
+<tr><td>4. 再レビューでは、差分と、確かめる指摘の一覧（指摘の id と修正の要約）を渡し、記事は変更した節と、その変更が影響する節だけを読むよう依頼する</td><td>技術の再レビュー（6.4分）の短縮</td><td>差分の外への影響を見落とすおそれがある。変更が影響する節の見つけ方（同じ値・同じ用語を使う節）を依頼に書く</td><td>提案</td></tr>
+<tr><td>5. 再レビューでは、差分が触れた主張の根拠だけを一次資料で確かめる。初回の技術レビューの一次資料の確認は残す</td><td>一次資料の取り直しが1回減る</td><td>初回の独立した確認は残すので影響は小さい</td><td>提案</td></tr>
+<tr><td>6. writer への修正依頼は、採用した指摘の一覧（id、場所、直す内容）にし、レビュー報告の全文を読ませない</td><td>writer の修正のターン数と読み込みが減る</td><td>指摘の意図が伝わりにくくなるおそれがある。報告のパスと指摘の id を添え、必要なときだけ原文を読めるようにする</td><td>提案</td></tr>
+<tr><td>7. 構成案に記事の本文に近い文章を書かず、見出し・結論・根拠・例の指定にとどめる。規模 M の構成案の大きさの目安を決める</td><td>構成案（13.0分）と執筆の読み込みが減る</td><td>構成案の指定が粗くなると、執筆の迷いが増えるおそれがある。読者の問い・結論・根拠・区分の指定は省かない</td><td>提案</td></tr>
+<tr><td>8. 統括は大きなファイルを自分で読まず、担当からは要点だけを受け取る</td><td>統括の入力（2,748万）が減る</td><td>影響はない</td><td>提案</td></tr>
+<tr><td>9. 小さな修正のラウンド（minor・nit だけを直す回）の writer を sonnet にする</td><td>opus の使用量の一部が減る</td><td>日本語の質と、技術の意味・条件・数値を保つ力が下がるおそれがある。同じ修正を opus と sonnet で行い、可読性レビューと <code>ja_text.py newfacts</code> で比べてから決める</td><td>検証が必要</td></tr>
+</tbody>
+</table>
+
+<h2 id="next">次に確かめること</h2>
+<p>案1〜8を入れたあと、Phase 4 の最初の記事で同じ測り方をして、時間、参考費用、失敗した呼び出しの件数、同じファイルの読み込み回数を比べる。結果は <a href="verification.html">動作確認の結果</a> に書く。案9は、その比較とは別に検証ケースを作って確かめる。</p>
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+</body>
+</html>

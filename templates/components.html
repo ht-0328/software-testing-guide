@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部品カタログ | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+<script src="../site/assets/js/main.js" defer></script>
+</head>
+<body data-page-id="components-catalog">
+<header class="site-header"><a class="site-title" href="../project/index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">テンプレート</p>
+<h1>部品カタログ</h1>
+<p class="article-lead">記事で使える部品の見本。記事ではここにある書き方だけを使い、独自のクラスや style 属性を使わない。使えるクラスの一覧は <code>site/data/components.json</code>。部品の追加・変更はサイト開発担当が行う。</p>
+</header>
+
+<h2 id="summary-box">要点の枠（summary）</h2>
+<p>任意。記事に必要なときだけ使う。置く場所や項目数は決まっていない。</p>
+<section class="summary" aria-labelledby="summary-demo">
+<h2 id="summary-demo">この記事の要点</h2>
+<ul><li>読者が持ち帰る要点を、必要な数だけ書く</li></ul>
+</section>
+<pre><code>&lt;section class="summary" aria-labelledby="summary"&gt;
+&lt;h2 id="summary"&gt;この記事の要点&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;
+&lt;/section&gt;</code></pre>
+
+<h2 id="callouts">囲み（callout）</h2>
+<p>読者が取り違えると判断を誤る箇所にだけ付ける。記事で使うのは standard / example / warning / tip。practice / decide / proposal は記事では原則として使わず、本文で書き分ける（standards/writing.html#nature）。検査は警告を出す。</p>
+<aside class="callout" data-kind="standard"><p class="callout-title">標準的な定義（ISTQB CTFL v4.0.1）</p><p>規格・シラバスによる定義の要約。</p></aside>
+<aside class="callout" data-kind="example"><p class="callout-title">架空の具体例</p><p>説明のための架空の仕様。</p></aside>
+<aside class="callout" data-kind="warning"><p class="callout-title">注意</p><p>その操作をすると何が起きるかまで書く。</p></aside>
+<aside class="callout" data-kind="tip"><p class="callout-title">補足</p><p>本筋から外れる補足。</p></aside>
+<pre><code>&lt;aside class="callout" data-kind="standard"&gt;
+&lt;p class="callout-title"&gt;標準的な定義（出典名）&lt;/p&gt;
+&lt;p&gt;… &lt;a href="#ref-情報源id"&gt;（出典 節番号）&lt;/a&gt;&lt;/p&gt;
+&lt;/aside&gt;</code></pre>
+<p>管理資料・構成案向けの data-kind（記事では原則として使わない）: practice（実務慣行）、decide（プロジェクトで決めること）、proposal（このサイトの提案）。</p>
+
+<h2 id="badges">文中のラベル（badge）</h2>
+<p>記事では使わない。管理資料・構成案で、短い区別を示すときだけ使う。検査は記事での使用に警告を出す。</p>
+<p><span class="badge" data-kind="standard">標準</span> <span class="badge" data-kind="example">架空の例</span></p>
+<pre><code>&lt;span class="badge" data-kind="standard"&gt;標準&lt;/span&gt;</code></pre>
+
+<h2 id="tables">表</h2>
+<p>記事では表を囲まずに書く。ビルドが横スクロールの枠で囲む。数値の列には num を付ける。</p>
+<table>
+<thead><tr><th>支払期限日からの経過日数</th><th class="num">日数</th><th>利用停止の予告の対象</th></tr></thead>
+<tbody><tr><td>境界の直前</td><td class="num">14</td><td>対象外</td></tr><tr><td>境界</td><td class="num">15</td><td>対象</td></tr></tbody>
+</table>
+<pre><code>&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;…&lt;/th&gt;&lt;th class="num"&gt;日数&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;…&lt;/td&gt;&lt;td class="num"&gt;14&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<h3 id="table-width">スマートフォンでの表の幅</h3>
+<p>幅640px以下では、表の列の数で扱いが決まる。書き手が選ぶのは、4〜5列の表に compact を付けるかどうかだけである。</p>
+<ul>
+<li>3列以下: 何も付けない。画面の幅に収まり、セルの中で折り返す。1列の幅は全角5字ほどが下限なので、長い文を入れるとセルの行数が増える。セルは短くする</li>
+<li>4〜5列で、セルが短い（4列は全角4字、5列は全角3字まで。半角は2倍）: <code>&lt;table class="compact"&gt;</code> を付ける。画面の幅に収めて折り返す</li>
+<li>4列以上でセルが長い、6列以上: 何も付けない。横にスクロールする。スクロールできる側の端に影が出る。セルの文は短くできないか、まず見直す</li>
+</ul>
+<p>compact を付けて幅360で読みにくいなら、付けずに横スクロールにする。次は compact の例（4列、短いセル）。</p>
+<table class="compact">
+<thead><tr><th>経過日数</th><th>14</th><th>15</th><th>16</th></tr></thead>
+<tbody><tr><th>予告</th><td>しない</td><td>する</td><td>する</td></tr><tr><th>停止依頼</th><td>しない</td><td>しない</td><td>しない</td></tr></tbody>
+</table>
+<pre><code>&lt;table class="compact"&gt;…&lt;/table&gt;</code></pre>
+
+<h2 id="steps">手順（steps）</h2>
+<ol class="steps">
+<li>1ステップに1つの作業を書く</li>
+<li>直後に、なぜその作業をするかを一言添える</li>
+</ol>
+<pre><code>&lt;ol class="steps"&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ol&gt;</code></pre>
+
+<h2 id="checklist">チェックリスト（checklist）</h2>
+<ul class="checklist">
+<li>チェック欄は JavaScript が付け、状態はブラウザに保存される</li>
+<li>読者が自分で確かめられる形で書く</li>
+</ul>
+<pre><code>&lt;ul class="checklist"&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code></pre>
+
+<h2 id="more">折りたたみ（more）</h2>
+<details class="more"><summary>詳しい補足を開く</summary><p>本筋の理解に必須ではない補足を入れる。</p></details>
+<pre><code>&lt;details class="more"&gt;&lt;summary&gt;…&lt;/summary&gt;&lt;p&gt;…&lt;/p&gt;&lt;/details&gt;</code></pre>
+
+<h2 id="sample">成果物の記入例（sample）</h2>
+<div class="sample">
+<p class="sample-title">記入例: 試験シナリオ一覧（架空のISP料金システム）</p>
+<table><thead><tr><th>シナリオID</th><th>シナリオ</th></tr></thead><tbody><tr><td>SC-01</td><td>口座振替ができなかった請求が、利用停止のあとに支払われ、利用を再開する</td></tr></tbody></table>
+</div>
+<pre><code>&lt;div class="sample"&gt;
+&lt;p class="sample-title"&gt;記入例: …&lt;/p&gt;
+…
+&lt;/div&gt;</code></pre>
+
+<h2 id="diagram">図（diagram / mermaid / diagram-text）</h2>
+<figure class="diagram">
+<pre class="mermaid">flowchart LR
+  A[支払期限日] --> B{経過日数は15日以上か}
+  B -- はい --> C[利用停止の予告の対象]
+  B -- いいえ --> D[対象外]</pre>
+<figcaption>利用停止の予告の対象判定（架空の仕様 RULE-20 の一部。金額などほかの条件は省略）</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>支払期限日からの経過日数が15日以上なら利用停止の予告の対象、15日未満なら対象外。</p></details>
+</figure>
+<pre><code>&lt;figure class="diagram"&gt;
+&lt;pre class="mermaid"&gt;flowchart LR
+  A[…] --&gt; B[…]&lt;/pre&gt;
+&lt;figcaption&gt;何の図か&lt;/figcaption&gt;
+&lt;details class="diagram-text"&gt;&lt;summary&gt;図の内容を文章で読む&lt;/summary&gt;&lt;p&gt;…&lt;/p&gt;&lt;/details&gt;
+&lt;/figure&gt;</code></pre>
+<p>このカタログではビルドを通さないため、Mermaid の図は記法のまま表示される。記事ではビルドが Mermaid を読み込む。</p>
+
+<h3 id="branch-diagram">枝分かれの図（branch-diagram）</h3>
+<p>1つの元から複数の切り口に枝が出て、それぞれの先に導いた観点（短い文）が1〜3個付く。テスト対象を細かく分ける過程、観点を導く過程に使う。切り口が1つだけ、観点が4つ以上、枝の先がさらに枝分かれする場合は、表か箇条書きにする。順序や時間の流れを見せたいときは縦の時間軸を使う。</p>
+<p>HTML と CSS だけで、幅に合わせて折り返す。幅360でも縦に並び、線で親子が分かる。リスト（<code>ul</code>）で書くので、スクリーンリーダーは元、切り口、観点の順に読む。文字がそのまま読めるため、<code>details.diagram-text</code> は要らない（付けても検査は通る）。<code>figure</code> の中に h 要素は使わない。数値は <code>&lt;span data-spec&gt;</code> を中に書ける。</p>
+<figure class="diagram">
+<div class="branch-diagram">
+<p class="branch-root">仕様書の1行: 期限を過ぎたものを対象にする</p>
+<ul>
+<li><p class="branch-label">時間</p>
+<ul><li>期限の当日と翌日で結果は変わるか</li></ul></li>
+<li><p class="branch-label">状態</p>
+<ul><li>処理済みのものは対象から外れるか</li><li>停止中の契約は対象になるか</li></ul></li>
+<li><p class="branch-label">回数</p>
+<ul><li>2回動かしても結果は同じか</li></ul></li>
+</ul>
+</div>
+<figcaption>1行の決まりから、結果を変えるものを切り口にして観点を導く（説明用の例）</figcaption>
+</figure>
+<pre><code>&lt;figure class="diagram"&gt;
+&lt;div class="branch-diagram"&gt;
+&lt;p class="branch-root"&gt;元になる1行&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p class="branch-label"&gt;切り口&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;観点（短い文）&lt;/li&gt;&lt;li&gt;観点&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p class="branch-label"&gt;切り口&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;観点&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;何の図か&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h3 id="timeline">縦の時間軸（timeline）</h3>
+<p>日付や時点が縦に並び、それぞれの時点で何が起きるか（処理がすること、状態の変化）を右に書く。日を追って動く処理、状態の変化に使う。時点の間隔は <code>timeline-gap</code> で軸の脇に書く（任意）。時点が2つ以下なら文で書く。条件による分かれ道がある流れは、Mermaid の流れ図か状態遷移図にする。</p>
+<p>書き方は <code>figure.diagram &gt; ol.timeline &gt; li</code>。1つの <code>li</code> が1つの時点で、中は <code>timeline-gap</code>（任意、最初）、<code>timeline-when</code>、<code>timeline-what</code>（複数可）の順に書く。<code>ol</code> なので、スクリーンリーダーは順番と数を伝え、間隔、時点、できごとの順に読む。<code>details.diagram-text</code> は要らない。h 要素は使わない。数値は <code>&lt;span data-spec&gt;</code> を中に書ける。</p>
+<figure class="diagram">
+<ol class="timeline">
+<li><p class="timeline-when">支払期限日（経過0日）</p><p class="timeline-what">まだ何もしない</p></li>
+<li><p class="timeline-gap">1日後</p><p class="timeline-when">経過<span data-spec="overdue.days_after_due">1</span>日以上</p><p class="timeline-what">払込票の請求を期限超過にする</p></li>
+<li><p class="timeline-gap">14日後</p><p class="timeline-when">経過<span data-spec="notice.days_after_due">15</span>日以上</p><p class="timeline-what">利用停止を予告し、予告を記録する</p><p class="timeline-what">停止予定日は予告日から<span data-spec="suspend.days_after_notice">10</span>日後</p></li>
+<li><p class="timeline-gap">予告日から<span data-spec="suspend.days_after_notice">10</span>日後</p><p class="timeline-when">予告日から<span data-spec="suspend.days_after_notice">10</span>日以上</p><p class="timeline-what">現行システムに利用停止を依頼する</p></li>
+</ol>
+<figcaption>未払い対応バッチが日を追ってすること（架空の仕様の一部。ほかの条件は省略）</figcaption>
+</figure>
+<pre><code>&lt;figure class="diagram"&gt;
+&lt;ol class="timeline"&gt;
+&lt;li&gt;&lt;p class="timeline-when"&gt;最初の時点&lt;/p&gt;&lt;p class="timeline-what"&gt;起きること&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p class="timeline-gap"&gt;10日後&lt;/p&gt;&lt;p class="timeline-when"&gt;次の時点&lt;/p&gt;
+&lt;p class="timeline-what"&gt;起きること&lt;/p&gt;&lt;p class="timeline-what"&gt;もう1つ起きること&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;figcaption&gt;何の図か&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h3 id="svg">インライン SVG の図</h3>
+<p>数直線、階段のグラフ、関係図、範囲の帯のように、位置や形に意味がある図は、記事ごとに <code>figure.diagram</code> の中へインライン SVG で描く。書き方は境界値分析の図1と同じにする。</p>
+<ul>
+<li><code>viewBox</code> の幅は360、<code>width="360"</code>。<code>role="img"</code>、<code>&lt;title id&gt;</code>、<code>aria-labelledby</code> を付ける。文字は13px以上</li>
+<li>線と塗りは <code>currentColor</code> にして、濃さ（<code>fill-opacity</code>、<code>stroke-opacity</code>）、線の種類（<code>stroke-dasharray</code>）、太さ、文字で区別する。色だけで意味を伝えない。<code>currentColor</code> は文字色に従うので、ダークモードでも読める</li>
+<li>CSS は <code>figure.diagram svg</code> を中央に置き、最大幅を枠の幅にする。SVG の中の <code>&lt;a href="#見出しid"&gt;</code> は、リンクの色と下線で表示される</li>
+<li>数値は <code>&lt;tspan data-spec="キー"&gt;値&lt;/tspan&gt;</code> と書くと、<code>span</code> と同じ照合の対象になる</li>
+<li>文字が多く折り返しが要る図は、SVG ではなく上の2つの部品にする</li>
+<li>SVG の図は、位置や形で表した関係が読み上げでは伝わりにくいので、図の内容を <code>details.diagram-text</code> で文章にも書く</li>
+</ul>
+
+<h2 id="code">コード例（code-block / code-title）</h2>
+<figure class="code-block">
+<figcaption class="code-title">SuspensionNoticeJudgeTest.java（説明用。import は省略）</figcaption>
+<pre><code>@Test
+@DisplayName("経過日数が15日なら利用停止の予告の対象になる")
+void noticeTargetAt15Days() {
+    assertTrue(judge.isNoticeTarget(15, 1000));
+}</code></pre>
+</figure>
+<pre><code>&lt;figure class="code-block"&gt;
+&lt;figcaption class="code-title"&gt;ファイル名（説明）&lt;/figcaption&gt;
+&lt;pre&gt;&lt;code&gt;…&lt;/code&gt;&lt;/pre&gt;
+&lt;/figure&gt;</code></pre>
+
+<h2 id="quote">原文の引用（quote-original）</h2>
+<blockquote class="quote-original"><p>原文の引用。文言そのものを示す必要があるときだけ使う。文章校正の対象外。</p></blockquote>
+<pre><code>&lt;blockquote class="quote-original"&gt;&lt;p&gt;…&lt;/p&gt;&lt;/blockquote&gt;</code></pre>
+
+<h2 id="bad-example">意図的に悪い文章の例（no-proofread）</h2>
+<p class="no-proofread">このツールを使用することで、作業効率を大幅に向上させることができると言えるでしょう。</p>
+<p>上の文は AI らしい言い回しの例として意図的に残している。no-proofread は文章校正の対象外になるので、使う理由を近くに書く。</p>
+<pre><code>&lt;p class="no-proofread"&gt;…&lt;/p&gt;</code></pre>
+
+<h2 id="spec-value">架空の仕様の値と識別子（data-spec / data-spec-id）</h2>
+<p>利用停止の予告は、期限超過の請求の支払期限日から<span data-spec="notice.days_after_due">15</span>日以上たった契約が対象です（金額などほかの条件は省略）。</p>
+<pre><code>&lt;span data-spec="notice.days_after_due"&gt;15&lt;/span&gt;</code></pre>
+<p>キーは <code>examples/isp-billing/spec.json</code> の parameters にあるもの。検査スクリプトが表示の値と仕様の値を照合する。SVG の中では <code>&lt;tspan data-spec="キー"&gt;値&lt;/tspan&gt;</code> と書く。</p>
+<p>識別子（BT-08 など）は、読者がその番号を使う場所以外では表示しない。表示しない代わりに、仕様との対応を <code>data-spec-id</code> 属性で残す。仕様を変えたときに、影響する記事を <code>grep</code> で探せる。値は <code>spec.json</code> にある識別子で、空白で区切って複数書ける。節か表で、その要素が初めて出るところにだけ付ける。値が仕様にないとエラーになる。</p>
+<p><span data-spec-id="BT-08">未払い対応バッチ</span>は、毎日動いて請求の期限超過を判定します。</p>
+<pre><code>&lt;span data-spec-id="BT-08"&gt;未払い対応バッチ&lt;/span&gt;
+&lt;td data-spec-id="RULE-20"&gt;利用停止の予告&lt;/td&gt;
+&lt;td data-spec-id="RULE-20 RULE-21"&gt;…&lt;/td&gt;</code></pre>
+<p>読者がその番号で指すとき（たとえば、記入例の表で識別子の列を見せる、後の節で「決まりの番号」を説明している）は、名前のあとに <code>&lt;small&gt;</code> で添える。<code>small</code> の中の識別子は、地の文の識別子の警告に入らない。</p>
+<p>未払い対応バッチ<small>BT-08</small>は、毎日動いて請求の期限超過を判定します。</p>
+<pre><code>未払い対応バッチ&lt;small&gt;BT-08&lt;/small&gt;</code></pre>
+
+<h2 id="hidden">読み上げ専用のテキスト（visually-hidden）</h2>
+<p>画面に出さず、スクリーンリーダーにだけ伝えたい補足に使う。<span class="visually-hidden">（読み上げ専用の補足）</span></p>
+<pre><code>&lt;span class="visually-hidden"&gt;…&lt;/span&gt;</code></pre>
+
+<h2 id="card-list">カード型のリンク一覧（card-list / card）</h2>
+<p>トップページや入口のページで、読む順の候補を並べるときに使う。各カードには、リンクと1文の説明を入れる。画面が広いときは2列になる。</p>
+<ul class="card-list">
+<li class="card"><a href="#card-list">結合試験では何をテストするのか</a><p>単体試験が通っても、つないで初めて分かる食い違いと、範囲を関係者と合わせる方法</p></li>
+<li class="card"><a href="#card-list">（記事のタイトル）</a><p>（その記事で分かることを1文で書く）</p></li>
+</ul>
+<pre><code>&lt;ul class="card-list"&gt;
+&lt;li class="card"&gt;&lt;a href="page:記事id"&gt;タイトル&lt;/a&gt;&lt;p&gt;1文の説明&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<h2 id="links">記事間のリンク</h2>
+<p>記事間のリンクは <code>href="page:記事id"</code>、同じ記事の節へは <code>href="#見出しid"</code>、参考資料へは <code>href="#ref-情報源id"</code> と書く。</p>
+</article></main>
+</body>
+</html>

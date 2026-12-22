@@ -1,0 +1,570 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ht-0328/software-testing-guide/research/schema.json",
+  "title": "調査記録と情報源の形式",
+  "description": "research/records/*.json（調査記録）と research/sources.json（情報源の台帳）の形式。scripts/check.py research がこの定義で検証する。項目の意味と評価基準は standards/sources.html を参照。",
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$"
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "purpose",
+        "status",
+        "researched_on",
+        "updated",
+        "author",
+        "tags",
+        "summary",
+        "findings",
+        "open_questions",
+        "related_pages",
+        "revalidate_when",
+        "next_review"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "ファイル名（拡張子なし）と同じにする"
+        },
+        "title": {
+          "type": "string",
+          "description": "調査テーマ"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "調査目的"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "needs-review",
+            "superseded"
+          ],
+          "description": "active=利用可、needs-review=再調査が必要、superseded=別の記録に置き換え済み"
+        },
+        "superseded_by": {
+          "type": "string"
+        },
+        "researched_on": {
+          "$ref": "#/$defs/date",
+          "description": "最初に調査した日"
+        },
+        "updated": {
+          "$ref": "#/$defs/date",
+          "description": "最後に内容を更新した日"
+        },
+        "author": {
+          "type": "string",
+          "description": "調査した担当（例: agent:researcher）"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "description": "結論の要約（5行以内）"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "statement",
+              "evidence",
+              "confidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^F\\d+$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "standard",
+                  "practice",
+                  "project-decision",
+                  "interpretation",
+                  "unverified"
+                ],
+                "description": "standard=規格・公式資料の定義、practice=一般的な実務慣行、project-decision=プロジェクトごとに決める事項、interpretation=調査者の解釈、unverified=未確認"
+              },
+              "statement": {
+                "type": "string",
+                "description": "確認できた事実（解釈は note に書く）"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source",
+                    "locator",
+                    "access"
+                  ],
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "description": "research/sources.json の id"
+                    },
+                    "locator": {
+                      "type": "string",
+                      "description": "章・節・ページ・見出しなどの該当箇所"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "description": "原文の引用。文言そのものが要るときだけ入れ、事実を支えるのに必要な範囲にとどめる（standards/sources.html#copyright）"
+                    },
+                    "access": {
+                      "type": "string",
+                      "enum": [
+                        "direct",
+                        "secondary"
+                      ],
+                      "description": "direct=原文を読んだ、secondary=要約・二次資料経由"
+                    }
+                  }
+                }
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "likely",
+                  "unverified"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "description": "解釈・注意点"
+              }
+            }
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "description": "調査結果を受けた判断（判断結果）",
+          "items": {
+            "type": "object",
+            "required": [
+              "decision",
+              "rationale",
+              "decided_by",
+              "date"
+            ],
+            "properties": {
+              "decision": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "decided_by": {
+                "type": "string"
+              },
+              "date": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "未確認事項"
+        },
+        "related_pages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "この記録を根拠にする記事の id"
+        },
+        "revalidate_when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "再調査が必要になる条件"
+        },
+        "next_review": {
+          "$ref": "#/$defs/date",
+          "description": "次に鮮度を確認する日"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "version",
+        "published",
+        "url",
+        "type",
+        "reliability",
+        "access",
+        "language",
+        "accessed"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "description": "資料名"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "description": "版数。不明なら unknown"
+        },
+        "published": {
+          "type": "string",
+          "description": "公開日（YYYY、YYYY-MM、YYYY-MM-DD、unknown）"
+        },
+        "url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "syllabus",
+            "glossary",
+            "official-doc",
+            "public-guideline",
+            "book",
+            "paper",
+            "article",
+            "blog",
+            "experiment"
+          ]
+        },
+        "reliability": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "A=規格・公的機関・資格団体・製品公式、B=専門書・論文・専門機関・著名実務家の一次資料、C=一般記事・ブログ（補足のみ）"
+        },
+        "access": {
+          "type": "string",
+          "enum": [
+            "full",
+            "partial",
+            "abstract-only",
+            "not-accessed"
+          ],
+          "description": "本文をどこまで確認できたか"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "ja",
+            "en",
+            "other"
+          ]
+        },
+        "accessed": {
+          "$ref": "#/$defs/date",
+          "description": "最後に確認した日"
+        },
+        "license_note": {
+          "type": "string",
+          "description": "引用・転載の条件"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "著者（書籍など、著者を参考資料に示す資料で使う）"
+        }
+      }
+    },
+    "book": {
+      "type": "object",
+      "description": "参考資料（書籍・PDF）の索引。public_use=cleared は research/books/<book-id>.json（Git に入る。公開してよい情報だけを書く）、hold は local/books/index/<book-id>.json（Git に入らない）。本文の要約・図表・入手元は書かない。",
+      "required": [
+        "id",
+        "public_use",
+        "title",
+        "authors",
+        "publisher",
+        "language",
+        "pdf_pages",
+        "chapters",
+        "indexed",
+        "updated"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "ファイル名と同じ。sources.json の id と同じ"
+        },
+        "public_use": {
+          "type": "string",
+          "enum": [
+            "cleared",
+            "hold"
+          ],
+          "description": "公開利用の区分。cleared=ライセンスや利用規約で公開するコンテンツへの利用が認められている（terms_of_use に根拠を書く）。hold=未確定、または個人利用だけ（購入した書籍の既定）。ないものは hold として扱う"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active"
+          ],
+          "description": "draft=book add が作った雛形・作りかけ。active=索引ができた"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "published": {
+          "type": "string",
+          "description": "初版第1刷の発行日（YYYY-MM-DD）"
+        },
+        "edition": {
+          "type": "string",
+          "description": "確認した原本の版と刷"
+        },
+        "isbn": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "ja",
+            "en",
+            "other"
+          ]
+        },
+        "pdf_pages": {
+          "type": "integer"
+        },
+        "page_offset": {
+          "type": "integer",
+          "description": "PDF のページ = 書籍のページ + page_offset"
+        },
+        "page_offsets": {
+          "type": "array",
+          "description": "本の途中でずれが変わるときの変換表。from（書籍のページ）以降は PDF = 書籍 + offset。あれば page_offset より優先",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "offset"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "page_note": {
+          "type": "string"
+        },
+        "terms_of_use": {
+          "type": "string",
+          "description": "奥付などで確かめた利用条件の要旨と、このプロジェクトでの扱い"
+        },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "features": {
+              "type": "string",
+              "description": "400字まで"
+            },
+            "stance": {
+              "type": "string",
+              "description": "400字まで"
+            },
+            "use_for": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cautions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "no",
+              "title",
+              "pages",
+              "read"
+            ],
+            "properties": {
+              "no": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "pages": {
+                "type": "string"
+              },
+              "pdf_pages": {
+                "type": "string"
+              },
+              "read": {
+                "type": "string",
+                "enum": [
+                  "toc",
+                  "skimmed",
+                  "read"
+                ],
+                "description": "toc=目次だけ、skimmed=見出しと要所、read=通読"
+              },
+              "themes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keywords": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_pages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "useful_when": {
+                "type": "string",
+                "description": "200字まで"
+              },
+              "sections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "no",
+                    "title",
+                    "page"
+                  ],
+                  "properties": {
+                    "no": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "page": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "indexed": {
+          "$ref": "#/$defs/date"
+        },
+        "updated": {
+          "$ref": "#/$defs/date"
+        },
+        "terms": {
+          "type": "object",
+          "description": "公開するコンテンツに使ってよいと判断した記録。統括が book clear で書く。必須の項目がそろい、status が active で、手元の原本の sha256 が source_sha256 と同じときだけ、cleared として扱う",
+          "required": [
+            "license",
+            "checked",
+            "basis",
+            "source_sha256"
+          ],
+          "properties": {
+            "license": {
+              "type": "string",
+              "description": "ライセンスや利用条件の名前"
+            },
+            "urls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "確かめたページの URL（注意点や禁止行為のページを含む）"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "確かめた資料の中のページ（URL のない資料）"
+            },
+            "checked": {
+              "type": "string",
+              "description": "確かめた日（YYYY-MM-DD）"
+            },
+            "basis": {
+              "type": "string",
+              "description": "公開するコンテンツに使ってよいと判断した根拠"
+            },
+            "source_sha256": {
+              "type": "string",
+              "description": "利用条件を確かめた原本の sha256。原本が差し替えられると食い違い、確かめ直すまで hold として扱う"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "page": "integration-testing",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01, practice:P-03",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "架空の仕様は、To-Be 開発チームの役割を、他チームのシステムや外部の事業者との連携のテストを計画することとしている。「主導する担当が決まっていないので、未定と書いて残します」は、この仕様と食い違って読める。仕様は変えず、記事を仕様に合わせる。業務の流れ全体を確かめる行には、計画を立てる担当として To-Be 開発チームを書く。環境を使う日時とファイルの用意をそろえる担当、結果をまとめる担当は仕様にないので、未定と書き、テスト計画書の課題に残す、とする。行に書く中身（計画、調整、とりまとめの担当）も、この例で示す。重大度は major のままとする（具体例が仕様と食い違うが、決まっていないのは一部だけ）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-02, readability:R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "事例の「『総合テスト』では見逃された不具合が相次ぎ」は、総合テストが見逃したとも読める。原文は、総合テストの工程で、結合テストをすり抜けた不具合が多発した、である。見逃した工程と見つかった工程を分けて書く。あわせて、事例の経緯を3文以内にまとめる。原因が推測の形で書かれていること（疑われた）は落とさない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「両側で決めるのは、相手の環境も日程も、自分たちだけでは決められないからです」が、根拠とつながっていない。架空の仕様の条件（As-Is の共用のテスト環境、外部の事業者が協力する範囲）を例にして言い直す。一般の事実のようには書かない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-04, readability:R-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「収納代行会社からのファイルの用意」は、だれが用意するのかが決まらない。仕様のファイルの名前で書き、3つの項目の長さもそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "h2 の題「工程が決まっていないときの決め方」は、下の h3 のうち3つ（抜けと重複、片方に任せる判断、分担）が、工程の決まっている現場にも関わることと合わない。h2 の題を、表で工程と分担を決めて確かめることが分かるものに変える。id は変えない。書き出しに、工程が決まっている現場でも後半は使えることを一言添える。題を文字で引いている箇所がほかにあれば合わせる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "4つの問いには、それぞれ、確かめないまま外すと何が起きるかを添える設計にしている。4つ目の後半（外した側は相手が確かめると思い、残した側は知らないままになる）は、その問いの理由であり、次の節の分担（連携ごとの担当）とは別の話である",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "3つ目の問いを「残す側の工程で見つかる時期は、外す側の工程の目的に書いた時期より遅くならないか」のように、読みやすい形にする。意味は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "連携と両側のチームを名指しするというすすめは残す（採用した改善方針）。記事はこの後も「外部との連携」という言い方を使うので、「範囲を決めるときは」と場面を絞って書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "ISTQB の分担の例を1文にまとめたら、主語と述語が離れて読みにくくなり、字数も減らなかった。2文に戻す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "2つの例が、4つの問いのどれを当てはめたものかを一言で示す。「段階定額プラン」がこの記事で初めて出るなら、仕様に沿った短い説明を添える",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-09",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "前回の判断（このサイトの提案であることを示す言い方は残す）のとおり",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "現場でいちばん言われやすい「単体試験で確認済みだから結合試験では省く」に当てはめる例がない。単体試験が何を代わりのものにしていたかを聞き、1つ目の問い（データ）と2つ目の問い（環境）で比べる、と1文で示し、結合が始まる位置の節へリンクする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「答えられない問いが残るあいだは外さず」だけだと、日程の都合で外すしかない現場では使えない。外すと決めたときは、確かめられなくなる中身と了承した人を残す、と続ける。抜けと重複を確かめる節の2つ目の確認と同じ扱いにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "この記事は、複数のチームが関わる連携を前提にしている。開発チームが1つの現場への読み替えを足すと、節の問いから離れる",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

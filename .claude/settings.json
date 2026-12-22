@@ -1,0 +1,82 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/check.py)",
+      "Bash(python3 scripts/check.py *)",
+      "Bash(python3 scripts/build.py)",
+      "Bash(python3 scripts/build.py *)",
+      "Bash(python3 scripts/research.py *)",
+      "Bash(python3 scripts/spec.py *)",
+      "Bash(python3 scripts/ja_text.py *)",
+      "Bash(uv run scripts/pdf_text.py *)",
+      "Bash(sha256sum *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(python3 -m json.tool *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/session_start.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard_local.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard_paths.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard_publish.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/post_edit.py"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "natural-japanese@natural-japanese": true
+  },
+  "extraKnownMarketplaces": {
+    "natural-japanese": {
+      "source": {
+        "source": "github",
+        "repo": "coji/natural-japanese"
+      }
+    }
+  }
+}

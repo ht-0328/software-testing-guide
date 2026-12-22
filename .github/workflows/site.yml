@@ -1,0 +1,51 @@
+# 検査とビルドを毎回行い、main ブランチのときだけ GitHub Pages に公開する。
+# Python の標準ライブラリだけで動く（scripts/check.py、scripts/build.py）。
+name: site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# GitHub の Pages 用ワークフローの雛形と同じ権限。pages と id-token は公開の手順で使う
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site-${{ github.ref }}
+  # main の公開は途中で取り消さない（GitHub の雛形と同じ考え方）
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 検査（記事・用語・調査記録・具体例・エージェント・レビュー記録）
+        run: python3 scripts/check.py all
+      - name: ビルド
+        run: python3 scripts/build.py
+      - name: Pages の設定を読み込む
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - name: 公開用の成果物をアップロード
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

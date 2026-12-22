@@ -1,0 +1,91 @@
+{
+  "page": "boundary-value-analysis",
+  "round": 4,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "ホワイトペーパー第5節で、2値の値で見つからないのは「長さ = 5」と「長さ ≠ 6」の2通りだけである。記事の書き方は「=」と「≠」で比べる実装すべてと読めた。資料の例の値つきで書き、3値で加わる値（4と7）の結果は、本文の記述ではなく表から読み取れることとして書いた。調査記録 F74 にも同じ誤りがあり、researcher が原文で確かめて直した",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "technical:T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "逆の向きに書くこと自体は誤りではない。表6の導入で、誤りの型を「条件を等号に変えた実装（仕様と同じ向きと逆の向き）」と言い直した",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "technical:T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "基準日が動く理由を、土曜日であることではなく、この例で休業日とすることにした（休業日は営業日カレンダーで決まる）",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "technical:T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "記入例の2つ目（段階定額プランの料金を2値とする項目）は、表7の「誤ったときの影響」と食い違って読めた。本文にある分け方（判定のロジックを単独で試すテストで3値、未払い対応バッチを動かすテストで2値）の記入例に替えた",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "technical:T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "記入例の「請求番号の長さ」の理由に、本番の前に1回できるテスト用のファイルの送受信で確かめるかは別に決める、と入れた。試さないという判断は変えていない",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:N-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "休業日、再請求、業務日付の説明を、使う場所の近くに分けた",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:N-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "集計の話の最初の文で、話題が日数の数え方から集計した値に移ることが分かるようにした",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:N-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "優先する理由の文を、「優先します」の直後に戻した",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:N-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "13日で見つかる誤りの段落で、表6の最後の行を指すようにした",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:N-03",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "隣接値の説明は、シラバスの定義の文の直後にある。定義の文は出典の記述なので、中に説明を入れない。レビュー担当の確信度も低い",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": [
+    "3ラウンド目の practice:P-04（日付が切り替わる時刻の扱い）は課題 B-046"
+  ]
+}

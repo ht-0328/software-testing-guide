@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品質基準 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../project/index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">基準</p>
+<h1>品質基準</h1>
+<p class="article-lead">記事の状態（下書き・レビュー中・公開）を進めてよい条件、機械的な検査、AI エージェントとスキル自体の品質の条件。</p>
+</header>
+
+<h2 id="status">記事の状態と進めてよい条件</h2>
+<table>
+<thead><tr><th>状態</th><th>意味</th><th>この状態にしてよい条件</th></tr></thead>
+<tbody>
+<tr><td><code>draft</code></td><td>下書き</td><td>page-meta があり、<code>python3 scripts/check.py content &lt;file&gt;</code> のエラーが0件</td></tr>
+<tr><td><code>review</code></td><td>レビュー中</td><td>draft の条件に加え、natural-japanese の lint を実行して指摘への対応（直した／残す理由）を記録した。根拠にした調査記録が page-meta の <code>research</code> にあり、【要確認】が残っていない</td></tr>
+<tr><td><code>published</code></td><td>公開</td><td>review の条件に加え、選んだ観点のレビューで blocker・major が0件（<code>standards/review.html</code>）。page-meta の <code>reviewed</code> に観点ごとのレビュー完了日がある。<code>python3 scripts/check.py all</code> と <code>python3 scripts/build.py</code> がエラーなく終わる。公開してよい情報だけであることを確かめた（<code>check.py public</code> と publish-check の確認項目。<code>standards/sources.html#public-info</code>）。表示を確認した。PC の幅とスマートフォンの幅で実際に表示し、はみ出しがないことだけでなく、文章の量、余白、視線の動き、図と表の読みやすさを画像で見る（<code>standards/site.html#browser-check</code>）</td></tr>
+</tbody>
+</table>
+<p>状態を戻す条件: 根拠にした調査記録が <code>needs-review</code> になった、または誤りの報告があった記事は、確認が終わるまで <code>review</code> に戻す。</p>
+
+<h2 id="machine">機械的な検査</h2>
+<table>
+<thead><tr><th>検査</th><th>コマンド</th><th>いつ</th></tr></thead>
+<tbody>
+<tr><td>記事の構造・メタデータ・リンク・部品・具体例の ID と数値。文中のラベル（<code>span.badge</code>）と、区分の囲み（<code>practice</code>・<code>decide</code>・<code>proposal</code>）の多用は警告にする。決まった節（冒頭の要点、チェックリストなど）があるかは検査しない</td><td><code>python3 scripts/check.py content</code></td><td>記事の編集のたび（フックで自動）</td></tr>
+<tr><td>用語の表記</td><td><code>python3 scripts/check.py terms</code></td><td>同上（警告のみ）</td></tr>
+<tr><td>調査記録と情報源の台帳</td><td><code>python3 scripts/check.py research</code></td><td>research/ の編集のたび（フックで自動）</td></tr>
+<tr><td>具体例の仕様</td><td><code>python3 scripts/check.py examples</code></td><td>examples/ の編集のたび（フックで自動）</td></tr>
+<tr><td>エージェント・スキルの定義</td><td><code>python3 scripts/check.py agents</code></td><td>.claude/ の編集のたび（フックで自動）</td></tr>
+<tr><td>レビュー報告の形式</td><td><code>python3 scripts/check.py reviews</code></td><td>報告の保存のたび（フックで自動）</td></tr>
+<tr><td>公開してよい内容か（メールアドレス、ローカル環境のパス、認証情報、公開しない語の一覧 <code>local/confidential-terms.txt</code> の語）</td><td><code>python3 scripts/check.py public</code></td><td>ファイルの編集のたび（フックで自動、編集したファイルだけ）。コミット・プッシュ・PR の作成とマージの前（フック <code>guard_publish.py</code> がリポジトリ全体を検査し、エラーなら止める）</td></tr>
+<tr><td>架空の仕様の業務ルールの根拠の区分（<code>basis</code> と <code>sources</code>）</td><td><code>python3 scripts/check.py examples</code></td><td>examples/ の編集のたび（フックで自動）</td></tr>
+<tr><td>日本語の文章</td><td><code>python3 scripts/ja_text.py lint &lt;file&gt;</code></td><td>執筆・修正の後、可読性レビュー</td></tr>
+<tr><td>サイトのビルド</td><td><code>python3 scripts/build.py</code></td><td>公開前、GitHub Actions</td></tr>
+</tbody>
+</table>
+<p>GitHub Actions は、プッシュとプルリクエストのたびに <code>check.py all</code> とビルドを実行する。natural-japanese の lint は判断を伴う検査なので CI のゲートにしない。</p>
+
+<h2 id="content-quality">記事の品質の見方</h2>
+<p>次の4つを分けて評価する。どれか1つが高くても、ほかの不足は埋まらない。</p>
+<ol>
+<li>技術的な正確さと根拠の妥当性（技術レビュー）</li>
+<li>日本語の自然さと分かりやすさ。読者の疑問の順に説明しているか、疑問を放置していないか、具体例から考え方が分かるかを含む。あわせて、読む負担の小ささを見る。段落に論点を詰め込んでいないか、結論がすぐ見つかるか、図や表にすべき内容が文章のままになっていないか、例の前提がその場で分かるか、画面で読みやすいかである（可読性レビュー、natural-japanese、<a href="writing.html#load">執筆基準の「読む負担を減らす」</a>）</li>
+<li>実務での使いやすさ。自分の現場に置き換えられるか、判断や行動につながるか、新しい考え方や気づきがあるかを含む（実務レビュー）</li>
+<li>サイト全体での整合（用語、定義、具体例の仕様、記事間の重複）</li>
+</ol>
+<p>記事の形がほかの記事とそろっているかは、品質の基準にしない。決まった節があることより、テーマに合った構成で読者の問いに答えていることを重く見る（<a href="writing.html#structure">執筆基準</a>）。</p>
+<p>このほかに、公開してよい情報だけであることを、記事・管理資料・調査記録・定義・テスト用のデータのすべてで確かめる（<code>standards/sources.html#public-info</code>）。機械の検査で見つからない実案件の業務仕様や社内の用語は、レビューの観点 T10・P9 と publish-check で見る。</p>
+
+<h2 id="agents">AI エージェントとスキルの品質</h2>
+<p>エージェントとスキルも品質管理の対象にする。改善の手順は <code>.claude/skills/improve-agents/SKILL.md</code>。</p>
+<ul>
+<li>各エージェントに、目的・責任範囲・入力・出力・完了条件・判断できないときの対応が書いてある</li>
+<li>同じ手順や基準を複数の定義に書いていない（基準は standards/、手順はスキル、役割はエージェント定義）</li>
+<li>検証用の入力と期待する動作（<code>tests/agents/cases.json</code>）があり、定義を変えたら関係するケースを実行し直す</li>
+<li>レビュー担当の検出力を、欠陥を仕込んだ記事（<code>tests/agents/fixtures/</code>）で確かめる。仕込んだ blocker・major を見逃したら、基準かエージェント定義を直す。仕込む欠陥には、文や事実の誤りだけでなく、説明の流れの欠陥（疑問の放置、説明のない用語、抽象的なだけの説明）と、教材のような定型の要素も入れる</li>
+<li>仕組み（雛形、検査、レビュー観点、検証ケース）が、記事の形を固定していないかを点検する。決まった節がないことを欠陥として扱う検証ケースを作らない</li>
+<li>同じ種類の指摘が複数の記事で繰り返されたら、執筆基準・スキル・検査スクリプトのどれかに反映する</li>
+<li>結果は <code>project/verification.html</code> に記録する。実行できなかった検証は、未検証であることと理由を書く</li>
+</ul>
+
+<h2 id="metrics">見ておく指標</h2>
+<table>
+<thead><tr><th>指標</th><th>見方</th></tr></thead>
+<tbody>
+<tr><td>状態ごとの記事数</td><td>下書きばかり増えていないか</td></tr>
+<tr><td>レビューの往復回数</td><td>多い記事は、構成設計か執筆の手順に問題がある可能性</td></tr>
+<tr><td>観点・重大度ごとの指摘数</td><td>同じ種類の指摘が続くなら、基準や手順に反映する</td></tr>
+<tr><td>鮮度確認が必要な調査記録の数</td><td><code>python3 scripts/research.py stale</code></td></tr>
+<tr><td>未完了の課題の数</td><td><code>project/backlog.json</code></td></tr>
+</tbody>
+</table>
+<p>指標は改善のきっかけを見つけるために使う。指標の値そのものを目標にしない。</p>
+</article></main>
+</body>
+</html>

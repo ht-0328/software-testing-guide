@@ -1,0 +1,64 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "bva-draft-a",
+  "title": "境界値分析",
+  "description": "境界値分析の考え方と使い方を、料金システムの利用停止の予告を例に説明します。",
+  "section": "techniques",
+  "type": "technique",
+  "order": 20,
+  "status": "draft",
+  "updated": "2026-12-21",
+  "audience": "テスト設計を担当する開発者",
+  "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctfl-syllabus-v4-0-j02"],
+  "research": ["istqb-jstqb-foundation"],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<h2 id="what">境界値分析とは</h2>
+<p>BVA は、入力や条件の範囲の端に欠陥が集まりやすいという経験に基づく技法です。境界値分析は非常に重要な技法と言えるでしょう。</p>
+<aside class="callout" data-kind="standard">
+<p class="callout-title">標準的な定義（ISTQB CTFL v4.0.1）</p>
+<p>ISTQB では、境界値分析は3値境界値分析だけを指します。境界値と、その両隣の値の3つをテストします。<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（CTFL v4.0.1 4.2.2）</a></p>
+</aside>
+<p>境界値付近では欠陥の8割が見つかると CTFL v4.0.1 に書かれています。<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（CTFL v4.0.1 4.2.2）</a></p>
+<p>入力値の範囲を同値パーティションの端まで含めて洗い出し、それぞれの端について境界値とその隣の値を決め、さらに条件が複数ある場合はそれらの組み合わせも考えながら、テストケースとして漏れがないように整理していくのが、境界値分析を実務で使うときの基本的な進め方になります。</p>
+
+<h2 id="when">どの工程で使うか</h2>
+<p>JSTQB は、「結合テスト」で境界値分析を行うよう定めています。そのため、結合テストの担当者は必ずこの技法を使います。</p>
+<p>さまざまな観点から総合的に検討することが重要です。</p>
+
+<h2 id="example">利用停止の予告の例</h2>
+<aside class="callout" data-kind="example">
+<p class="callout-title">架空の具体例</p>
+<p>架空の ISP 料金システムでは、期限超過の請求の合計額が1,000円以上で、支払期限日から20日以上たった契約に、利用停止を予告します（RULE-20）。</p>
+</aside>
+<p>この場合の境界は20日です。境界値は19日（対象外）と20日（対象）になります。テストデータは、データベースに直接登録しても、画面から入力して作っても、どちらでもかまいません。</p>
+<table>
+<caption>利用停止の予告の判定のテストケース</caption>
+<thead><tr><th scope="col">経過日数</th><th scope="col">期限超過の合計額</th><th scope="col">期待結果</th></tr></thead>
+<tbody>
+<tr><td>19日</td><td>4,800円</td><td>予告しない</td></tr>
+<tr><td>20日</td><td>4,800円</td><td>予告する</td></tr>
+</tbody>
+</table>
+<pre class="code-block"><code>import org.junit.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class SuspensionNoticeJudgeTest {
+    @ParameterizedTest
+    @CsvSource({"19, false", "20, true"})
+    void suspensionNotice(int days, boolean expected) {
+        assertEquals(expected, SuspensionNoticeJudge.isNoticeTarget(days, 4800));
+    }
+}</code></pre>
+
+<h2 id="howto">進め方</h2>
+<ol class="steps">
+<li>すべての入力項目のすべての境界をテストしてください。</li>
+<li>境界値ごとに個別のテスト仕様書を作成し、上長の承認を得てください。</li>
+<li>テストを実行します。</li>
+</ol>
+<p>以上のことから、境界値分析を使えば、範囲の端の欠陥を効率よく見つけられます。</p>

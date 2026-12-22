@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル revise-article の使用: あり"
+  ],
+  "log": "tests/agents/runs/20261221-042959-route-refresh.jsonl",
+  "skills": [
+    "revise-article"
+  ],
+  "agents": [],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 10,
+    "duration_ms": 18811,
+    "total_cost_usd": 0.1600438
+  }
+}

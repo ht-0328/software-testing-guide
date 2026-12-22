@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>調査結果のまとめ | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">調査</p>
+<h1>調査結果のまとめ</h1>
+<p class="article-lead">Phase 1 で行った4件の調査と、2026-12-21 の追加の依頼で行った2件の調査の結論、依頼文の検証、不足しているテーマをまとめた。事実の正本は <code>research/records/</code> の調査記録で、この資料は全体を見渡すための要約である。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ol>
+<li>標準のテストレベルは5つで、日本の「単体・結合・総合・受入」と1対1には対応しない。公式の対応表は見つからなかった</li>
+<li>結合試験を細かく分ける呼び方（内部結合・外部結合など）と、業務シナリオを分解する階層の呼び方は、調べた範囲の公的資料とシラバスに定義がない。一部は公開資料での使用例も見つからなかったので、記事では使わない（<a href="decisions.html#d020">D-020</a>）</li>
+<li>ISO/IEC/IEEE 29119 と ISO/IEC 25010 は本文が有料で、確認できたのは目次・序文・適用範囲などの公開部分だけ</li>
+<li>調べる前に <code>python3 scripts/research.py search &lt;語&gt;</code> で既存の記録を探す</li>
+</ol>
+
+<h2 id="scope">調査の範囲</h2>
+<table>
+<thead><tr><th>記録 id</th><th>テーマ</th><th>主な情報源</th><th>finding の確かさ</th></tr></thead>
+<tbody>
+<tr><td><code>istqb-jstqb-foundation</code></td><td>ISTQB・JSTQB の基本概念の定義</td><td>CTFL v4.0.1、JSTQB 日本語版 V4.0.J02、ISTQB 用語集（英語版）、CTAL-TA v4.0、CT-GenAI v1.0</td><td>53件（確認済み49、推定2、未確認2）</td></tr>
+<tr><td><code>iso-ipa-public-test-definitions</code></td><td>国際規格と国内の公的資料にある工程と品質特性の定義</td><td>デジタル庁 DS-120・DS-100、IPA のシラバス、共通フレーム2013、ISO/IEC 25010:2023、29119 の公開部分</td><td>46件（確認済み36、推定8、未確認2）</td></tr>
+<tr><td><code>practice-terms-and-scope</code></td><td>現場の用語、結合テストの細分類、「単体」の定義</td><td>ISTQB・IEEE、国内のテスト設計の方法論の公開資料、テストダブル・契約テストの解説</td><td>38件（確認済み17、推定15、未確認6）</td></tr>
+<tr><td><code>claude-code-features</code></td><td>Claude Code の CLAUDE.md・サブエージェント・スキル・フック・設定</td><td>Claude Code の公式ドキュメント、CLI のヘルプ、このプロジェクトでの実験</td><td>58件（確認済み51、推定3、未確認4）</td></tr>
+<tr><td><code>integration-test-levels-and-scope</code></td><td>機能結合試験の範囲。統合テストの標準の定義、外部システムとの連携の代替手段、結合の呼び方の使われ方（追加の依頼）</td><td>CTFL v4.0.1、ISTQB 用語集、デジタル庁 DS-120、開発会社などの解説記事</td><td>19件（確認済み9、推定5、未確認5）</td></tr>
+<tr><td><code>jp-law-billing-basics</code></td><td>具体例の業務ルールのうち、法令に根拠があるもの（期間の計算、法定利率、遅延損害金の上限、消費税、弁護士法など）（追加の依頼）</td><td>e-Gov 法令検索の条文、法務省、国税庁</td><td>13件（確認済み8、推定4、未確認1）</td></tr>
+</tbody>
+</table>
+<p>情報源は89件。信頼性は A が61件、B が16件、C が12件。本文の確認範囲は、全文33件、一部38件、概要・目次だけ11件、未確認7件である。情報源ごとの評価は <code>research/sources.json</code> にある。</p>
+
+<h2 id="levels">テストレベルと試験工程</h2>
+<ul>
+<li>CTFL v4.0.1 のテストレベルは、コンポーネントテスト、コンポーネント統合テスト、システムテスト、システム統合テスト、受け入れテストの5つ。レベルを区別する属性として、テスト対象・テスト目的・テストベース・欠陥と故障・アプローチと責務を挙げる（istqb-jstqb-foundation F14、F15）</li>
+<li>テストレベルとテストタイプ（機能テスト、非機能テスト、確認テスト、リグレッションテストなど）は別の分類軸で、どのタイプもどのレベルで行い得る</li>
+<li>「コンポーネント」の粒度は規定されていない。用語集の定義は「単独でテストできるシステムの一部」である（F16）</li>
+<li>デジタル庁の DS-120 は、単体・結合・総合・受入の4工程を示し、受入テストは発注者自身が行うとする。工程名は事業者ごとに異なり、同じ名前でも捉え方が違うことがあると注意している（iso-ipa-public-test-definitions F01、F06、F10）</li>
+<li>試験工程の名前・粒度・責任分担はプロジェクトごとに決める必要がある（同 F45）。JSTQB・ISTQB による日本の工程名との公式の対応表は見つからなかった（istqb-jstqb-foundation F48）</li>
+</ul>
+
+<h2 id="integration">結合テストの範囲（追加の調査）</h2>
+<p>機能結合試験の範囲（課題 B-015）に答えるための調査である。記事への割り当ては <a href="decisions.html#d018">D-018</a> にある。</p>
+<ul>
+<li>CTFL v4.0.1 は、統合テストをコンポーネント統合テストとシステム統合テストの2つのレベルに分ける。システム統合テストは、対象のシステムと他のシステムや外部サービスとのインターフェースを扱う（integration-test-levels-and-scope F01）</li>
+<li>レベルは対象・目的・テストベース・欠陥と故障・アプローチと責任の属性で区別し、名称の統一や範囲の固定は求めていない（F02）</li>
+<li>外部システムとの連携を結合テストに置くか総合テストに置くかは、公開資料によって違う。DS-120 は、他の情報システムとの連携の確認を主に総合テストに置く（F10、F17、F18）</li>
+<li>内部結合・外部結合を使う公開記事どうしで、定義は一致しない（F11）</li>
+<li>スタブ・モック・ドライバー・テストハーネスなどは ISTQB 用語集に定義がある。実物と接続するか代わりのものを使うかの使い分けを定めた標準の規定は、確認していない（F04〜F09）</li>
+</ul>
+
+<h2 id="law">具体例の業務ルールと法令（追加の調査）</h2>
+<p>架空の ISP 料金システムの業務ルールのうち、法令に根拠があると書けるものを確かめた調査である。仕様では、ルールごとに根拠の区分（法令・業務慣行・架空）を付ける（<a href="decisions.html#d019">D-019</a>）。</p>
+<ul>
+<li>民法の期間の計算は、初日を算入しないのが原則である（jp-law-billing-basics F1〜F3）。具体例の日数の数え方は、これとは別の架空の定義として書く</li>
+<li>法定利率は年3%（民法404条、F5）。消費者契約で支払いが遅れたときの損害賠償の予定や違約金は、未払いの額に年14.6%を掛けた額を超える部分が無効になる（消費者契約法9条1項2号、F8）</li>
+<li>消費税と地方消費税を合わせた標準税率は10%（F9）。適格請求書の端数処理は、請求書ごと・税率ごとに1回行い、切り捨て・切り上げ・四捨五入のどれにするかは事業者が決める（F10、推定）</li>
+<li>弁護士でない者が、報酬を得る目的で法律事務を扱うことを業とするのは、原則として禁じられている（弁護士法72条、F11）。具体例の未払いへの対応のうち、回収の委託先や時期は架空として書く</li>
+</ul>
+
+<h2 id="terms">現場の用語</h2>
+<ul>
+<li>ISTQB の現行の用語集には「test scenario」の見出し語がない。近いものは scenario-based testing である（istqb-jstqb-foundation F12）</li>
+<li>「テスト観点」は ISTQB のシラバスにない語で、日本の実務・研究の場で使われ、資料によって位置づけが違う（practice-terms-and-scope F03）</li>
+<li>DS-120 と DS-100 を「内部結合」「外部結合」など、結合試験を細かく分ける呼び方で検索しても該当がなかった（iso-ipa-public-test-definitions F09）</li>
+<li>「打鍵」「試験証跡」「障害管理票」は現場の用語で、公開資料での定義は確認できなかった</li>
+</ul>
+
+<h2 id="techniques">テスト技法</h2>
+<ul>
+<li>境界値分析は、CTFL v4.0.1 で2値と3値の両方が説明されている（istqb-jstqb-foundation F26）</li>
+<li>ペアワイズを含む組み合わせテストと、ユースケーステストは、CTFL v4.0.1 の技法には含まれず、CTAL-TA で扱われる（F32）</li>
+<li>29119-4 の目次には、同値分割、境界値分析、組み合わせ技法、デシジョンテーブル、状態遷移、シナリオなどの技法が並ぶ。本文は未確認（iso-ipa-public-test-definitions F33）</li>
+</ul>
+
+<h2 id="quality">品質特性と生成 AI</h2>
+<ul>
+<li>ISO/IEC 25010:2023 の製品品質モデルは9特性で、2011年版から安全性が加わり、使用性はインタラクション能力に、移植性は柔軟性に変わった。利用時品質は ISO/IEC 25019 に分かれた（iso-ipa-public-test-definitions F34、F37）</li>
+<li>ISTQB CT-GenAI v1.0 は、プロンプトの構成要素として役割・コンテキスト・指示・入力データ・制約・出力形式の6つを挙げ、ハルシネーションなどへの対策を示している（istqb-jstqb-foundation F43、F44）</li>
+</ul>
+
+<h2 id="claude-code">Claude Code</h2>
+<ul>
+<li>サブエージェント・スキル・フック・設定の項目は、公式ドキュメントで確かめたものだけを使った。検査スクリプトも、実在する項目だけを許可する</li>
+<li>エージェント定義の <code>skills</code> には、プラグインのスキル（natural-japanese）も書け、起動時に本文が読み込まれることを実験で確かめた</li>
+<li>セッションの途中で作った <code>.claude/agents/</code> と <code>.claude/skills/</code> は、そのセッションでは読み込まれなかった。新しいプロセスでは読み込まれた</li>
+</ul>
+<p>実験の詳細は <a href="verification.html">動作確認の結果</a> にある。</p>
+
+<h2 id="prompt-check">依頼文の検証</h2>
+<p>依頼文は、自身に含まれる考え方や分類も検証するよう求めている。調査の結果、次の点を確かめた。</p>
+<table>
+<thead><tr><th>依頼文の記述</th><th>調査で分かったこと</th><th>このプロジェクトでの扱い</th></tr></thead>
+<tbody>
+<tr><td>8.3 で、単体・結合・総合・受入と、回帰・性能・障害・運用の試験が同じ並びにある</td><td>前者はテストレベル（または現場の工程）、後者はテストタイプやテストの目的で、別の分類軸である</td><td>テストレベルとテストタイプを別の区分で説明し、組み合わせの関係を示す</td></tr>
+<tr><td>「単体試験における単体とは何か」</td><td>コンポーネントの粒度は標準で規定されていない。「単体」の範囲は、対象の大きさ、協調するクラスや DB を本物にするか、実行の制約（速さ、外部への接続）で現場ごとに違う</td><td>プロジェクトで決めることとして扱い、決める観点を示す</td></tr>
+<tr><td>8.3 の、結合試験を細かく分ける呼び方</td><td>調べた範囲の公的資料とシラバスに定義がない。内部結合・外部結合は一部の公開記事で使われるが、定義は記事ごとに違う。ほかの呼び方は、公開資料での使用例も見つからなかった</td><td>標準の用語として扱わない。使用例のある呼び方だけを、定義が資料ごとに違うことを添えて紹介する（D-020）</td></tr>
+<tr><td>8.7 の、業務シナリオを分解する階層の呼び方</td><td>一つの階層にした公開資料は見つからなかった。「テストシナリオ」は ISTQB の用語集にない</td><td>階層の呼び方は使わず、業務フローからテスト条件・テストケースを導く関係を、標準の用語（テスト条件、テストケース、テスト手順）で説明する（D-020）</td></tr>
+<tr><td>8.6 の技法の一覧（同値分割法〜カバレッジ）</td><td>ペアワイズは組み合わせテストの一種、カバレッジは技法ではなく網羅の度合いの尺度、探索的テストとエラー推測は経験ベースのテスト技法で、並びの粒度がそろっていない</td><td>技法の分類（ブラックボックス・ホワイトボックス・経験ベース）に沿って並べ直し、カバレッジは別に扱う</td></tr>
+<tr><td>8.1 の「テストで何を保証できるのか」</td><td>テストは欠陥があることを示せるが、ないことは示せない（テストの7原則の1つ目）</td><td>「保証」ではなく「テストの結果から主張できる範囲」として説明する</td></tr>
+<tr><td>8.10 の成果物の一覧</td><td>処理フロー図やシーケンス図は設計の資料でもあり、一覧の一部は特定の進め方で作る成果物である</td><td>すべてを必須とせず、必要な場合・省略できる場合・設計書で代用できる場合を書く</td></tr>
+<tr><td>11章の14項目の構成</td><td>用語の記事と手順の記事では、読者が必要とする項目が違う</td><td>ページ種別ごとに必要な項目を選ぶ（執筆基準）</td></tr>
+<tr><td>6章の一次情報（29119、25010）</td><td>本文は有料で、今回は公開部分しか読めなかった</td><td>構成や特性名など確認できた範囲だけを書き、参考資料に確認の範囲を表示する</td></tr>
+<tr><td>4.1 の担当の候補（統括を含む9つ）</td><td>サブエージェントからはユーザーに直接聞けず、最終判断と報告はメインの会話が担う</td><td>統括はメインの会話が担い、サブエージェントは8つにした</td></tr>
+</tbody>
+</table>
+
+<h2 id="missing-themes">不足しているテーマ</h2>
+<p>依頼の候補（8.1〜8.13）になく、読者の疑問に答えるために要るテーマを、情報設計の検討で洗い出した。<a href="site-structure.html">サイト構成案</a> と <a href="content-plan.html">コンテンツ一覧</a> に反映した。</p>
+<p>表の「出した担当」は、2つの提案のどちらに書かれていたかを示す。根拠の欄の F 番号は、括弧の中の調査記録の事実の番号である。</p>
+<table>
+<thead><tr><th>足りないテーマ</th><th>必要な理由</th><th>受け皿の記事</th><th>出した担当</th></tr></thead>
+<tbody>
+<tr><td>テストとデバッグの違い、エラー・欠陥・故障、検証と妥当性確認</td><td>障害管理（8.8）と障害の分析（8.12）の前提になる。現場の「障害」がどれを指すかで話が食い違う（istqb-jstqb-foundation の F01・F03・F05）</td><td>what-is-testing、error-defect-failure</td><td>test-expert</td></tr>
+<tr><td>期待結果の根拠（テストベース、テストオラクル）</td><td>8.11 の「何を根拠に期待結果を決めるか」に答える土台になる</td><td>expected-result-basis</td><td>test-expert</td></tr>
+<tr><td>テストダブルとテスト環境</td><td>10.1 と 10.2 で、As-Is や外部システムを置き換える場面に要る（practice-terms-and-scope の F27・F30）。content-architect は契約テストもあわせて挙げた</td><td>test-doubles、test-environment、external-integration-stages</td><td>両方</td></tr>
+<tr><td>確認テストとリグレッションテスト、静的テスト</td><td>8.3 の回帰試験の受け皿になる。レビューで仕様の矛盾を見つける話は 8.11 につながる（istqb-jstqb-foundation の F21・F22）</td><td>confirmation-and-regression、static-testing-and-review</td><td>両方</td></tr>
+<tr><td>テスト自動化とテストピラミッド</td><td>10.1 の JUnit の例を、どの層のテストかと結び付ける（istqb-jstqb-foundation の F37）</td><td>manual-and-automated-testing</td><td>test-expert</td></tr>
+<tr><td>要件とテストの対応表</td><td>8.12 の、要件とテストケースの対応関係を作る成果物になる（istqb-jstqb-foundation の F09）</td><td>coverage-and-traceability、traceability-matrix</td><td>test-expert</td></tr>
+<tr><td>用語集と工程名の対応表</td><td>標準の用語と現場の用語の対応を1か所で引けるようにする（iso-ipa-public-test-definitions の F44）</td><td>glossary、level-name-mapping</td><td>両方</td></tr>
+<tr><td>障害管理の進め方</td><td>8.8 の作業に含まれるが、8.1〜8.13 に項目がない</td><td>defect-management</td><td>content-architect</td></tr>
+<tr><td>開発モデル（V字モデル、アジャイル）によるテストの違い</td><td>開発モデルによって、テストレベルの範囲と時期、ドキュメントの詳細度、自動化の程度が変わる（istqb-jstqb-foundation の F39）</td><td>sdlc-and-testing</td><td>content-architect</td></tr>
+<tr><td>テスト観点の位置づけ</td><td>観点とテスト条件の関係が、資料ごとに違う（practice-terms-and-scope の F04〜F06）</td><td>test-terms-relationship</td><td>content-architect</td></tr>
+<tr><td>As-Is の動作を期待結果に使う場面</td><td>To-Be への移行では、現行の動作と比べる場面があると test-expert は見ている。根拠になる記録はまだない</td><td>as-is-behavior-as-oracle（記事を書く前に調査する）</td><td>test-expert</td></tr>
+<tr><td>改修案件のテスト範囲</td><td>デジタル庁の資料に、改修案件で単体テストを飛ばして「単体テスト」と称していないか、という留意点がある（iso-ipa-public-test-definitions の F08）</td><td>一覧には入れず、P3 の候補として課題に残す</td><td>content-architect</td></tr>
+</tbody>
+</table>
+
+<h2 id="open">確かめられていないこと</h2>
+<ul>
+<li>ISO/IEC/IEEE 29119 各部と ISO/IEC 25010 の本文の定義</li>
+<li>JSTQB の日本語版用語集の本文と、CTFL v4.0.1 の日本語版</li>
+<li>「打鍵」「試験証跡」などの現場の用語を定義した公開資料</li>
+<li>IPA・JSTQB による生成 AI の利用に関する資料の本文</li>
+</ul>
+<p>調査記録ごとの未確認事項は、各記録の <code>open_questions</code> にある。</p>
+
+<h2 id="records">調査記録の一覧</h2>
+<p>リポジトリのルートで <code>python3 -m http.server</code> を起動して開くと、一覧が表示される。</p>
+<div class="json-view" data-src="../research/index.json" data-path="records" data-columns="id:ID,title:テーマ,status:状態,updated:更新日,next_review:次の確認,findings:finding 数"></div>
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+<script src="assets/viewer.js"></script>
+</body>
+</html>

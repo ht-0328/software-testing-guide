@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI の作業フロー | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">AI の作業基盤</p>
+<h1>AI の作業フロー</h1>
+<p class="article-lead">短い指示から、調査・構成・執筆・レビュー・修正・検証までをどの順で誰が行うか。手順の正本は各スキルにあり、この資料は全体を見渡すための地図である。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ol>
+<li>依頼は短くてよい（例:「境界値分析についてページを作成して」）。統括が CLAUDE.md の振り分け表で手順を選ぶ</li>
+<li>作業の規模を S・M・L に分け、規模に合う担当だけを起動する</li>
+<li>レビューは3つの観点を別々の担当が並列で行い、指摘を採るかどうかは統括が決める</li>
+<li>修正と再レビューは最大3ラウンドで打ち切る。残った指摘は課題として記録する</li>
+</ol>
+
+<h2 id="new-article">新しい記事を作る</h2>
+<p>手順の正本は new-article スキル。依頼の17ステップを、担当と成果物に対応させると次のとおり。</p>
+<pre class="mermaid">
+flowchart TD
+  A[1 要求の理解<br>2 既存記事の確認<br>3 既存調査の確認] --> B{足りない事実はあるか}
+  B -->|ある| C[4 調査 researcher<br>独立した資料群は並列]
+  B -->|ない| D
+  C --> E[5 調査結果の評価 統括]
+  E --> D[6 構成案 test-expert<br>L は独立に2案]
+  D --> F[7〜8 執筆と HTML writer<br>natural-japanese と lint]
+  F --> G[9〜11 レビュー 3観点を並列]
+  G --> H[12 指摘の統合と判断 統括]
+  H -->|直す指摘あり| I[13 修正 writer]
+  I --> J[14 再確認 差分だけ]
+  J -->|blocker・major が残る| H
+  H -->|直す指摘なし| K[15〜16 検査・ビルド・表示確認]
+  J -->|解消| K
+  K --> L[17 完了報告 統括]
+</pre>
+<table>
+<thead><tr><th>ステップ</th><th>担当</th><th>成果物</th></tr></thead>
+<tbody>
+<tr><td>1〜3 要求の理解、既存の記事と調査の確認</td><td>統括</td><td>なし（判断だけ）</td></tr>
+<tr><td>4 不足情報の調査</td><td>researcher</td><td><code>research/records/*.json</code></td></tr>
+<tr><td>5 調査結果の評価</td><td>統括</td><td>記事で言えること・言えないことの判断</td></tr>
+<tr><td>6 構成設計</td><td>test-expert（配置が絡めば content-architect）</td><td><code>project/briefs/&lt;記事id&gt;.html</code></td></tr>
+<tr><td>7〜8 執筆と HTML の実装</td><td>writer</td><td><code>docs/&lt;区分&gt;/&lt;記事id&gt;.html</code></td></tr>
+<tr><td>9〜11 技術・可読性・実務のレビュー</td><td>3人のレビュー担当（並列）</td><td><code>project/reviews/&lt;記事id&gt;/*.json</code></td></tr>
+<tr><td>12 指摘の統合</td><td>統括</td><td>判断記録 <code>*-decisions.json</code></td></tr>
+<tr><td>13 修正</td><td>writer</td><td>記事の更新</td></tr>
+<tr><td>14 再確認</td><td>blocker・major を直した観点の担当</td><td>再レビューの報告（差分だけ）</td></tr>
+<tr><td>15〜16 自動検証と表示の確認</td><td>統括（publish-check）</td><td>検査とビルドの結果</td></tr>
+<tr><td>17 完了報告</td><td>統括</td><td>ユーザーへの報告</td></tr>
+</tbody>
+</table>
+
+<h3 id="scale">規模ごとの担当</h3>
+<table>
+<thead><tr><th>規模</th><th>目安</th><th>起動する担当</th></tr></thead>
+<tbody>
+<tr><td>S</td><td>既存の記事に短い節を足す。新しい事実が少ない</td><td>writer と、変更に合う観点のレビュー1つ（差分だけ）。誤字や1文の修正は統括が直し、検査だけ通す</td></tr>
+<tr><td>M</td><td>通常の新しい記事</td><td>researcher（足りない分だけ）、test-expert、writer、レビュー3つ</td></tr>
+<tr><td>L</td><td>中核テーマ、サイト構成に関わる記事</td><td>M に加え、構成案を2つの担当に独立に作らせて比べる。配置が絡めば content-architect</td></tr>
+</tbody>
+</table>
+
+<h2 id="review-cycle">レビューと修正の回し方</h2>
+<p>手順の正本は review-cycle スキル、合否の基準は <a href="../standards/review.html">レビュー基準</a>。</p>
+<ul>
+<li>レビュー担当には、記事、調査記録の id、ラウンド番号、レビューする版（ハッシュ）だけを渡す。構成案と執筆担当のメモは渡さない（書き手の意図に引きずられないため）</li>
+<li>初回のレビューでは、統括が PC とスマートフォンの幅で節ごとの画面を撮り（<code>scripts/browser_check.py --sections</code>）、可読性と実務のレビュー担当に渡す。可読性レビューは、仕様や構成案を開く前に、予備知識のない読者として記事を読む（<a href="decisions.html#d034">D-034</a>）</li>
+<li>統括は指摘ごとに accept・reject・defer・question を決め、理由を判断記録に書く。多数決では決めない</li>
+<li>観点がぶつかったときは、技術的な正確さ、実務での有用性、読みやすさの順で優先する</li>
+<li>修正するのは writer だけ。accept した指摘だけを直す</li>
+<li>再レビューは、前のラウンドで blocker か major を accept した観点だけが、差分について行う。記事の3割以上を変えたか、1割以上長くなったときは、可読性は差分ではなく全体を読む</li>
+</ul>
+<h3 id="stop">終了条件</h3>
+<ul>
+<li>すべての観点で blocker・major が0件になったら合格</li>
+<li>再レビューを2回しても残るとき（初回を含めて3ラウンド）は打ち切る</li>
+<li>同じ箇所で修正と指摘が2回続けて食い違ったら、統括が最終判断し、以降の対象から外す</li>
+</ul>
+<h3 id="unresolved">打ち切ったときの扱い</h3>
+<table>
+<thead><tr><th>残ったもの</th><th>扱い</th></tr></thead>
+<tbody>
+<tr><td>blocker</td><td>公開しない（status は review のまま）。選択肢を添えてユーザーに判断を求める</td></tr>
+<tr><td>major</td><td>統括が、直すか課題に回すかを決め、判断記録の unresolved に理由を書く</td></tr>
+<tr><td>minor・nit、差分と関係のない新しい指摘</td><td>課題（<code>project/backlog.json</code>）に回す</td></tr>
+</tbody>
+</table>
+
+<h2 id="other-flows">そのほかの作業</h2>
+<table>
+<thead><tr><th>依頼</th><th>スキル</th><th>担当の流れ</th></tr></thead>
+<tbody>
+<tr><td>既存の記事をレビューする・直す・最新か確かめる</td><td>revise-article</td><td>レビューなら review-cycle の手順で3観点。直すなら（鮮度の確認では researcher →）writer → 変更に合う観点のレビュー</td></tr>
+<tr><td>調べる</td><td>research</td><td>researcher が既存の記録を探し、足りない分だけ調べる</td></tr>
+<tr><td>構成・導線・コンテンツ一覧を見直す</td><td>plan-content</td><td>content-architect（重要な変更は test-expert にも独立に検討させる）→ 統括が判断</td></tr>
+<tr><td>具体例の仕様を変える</td><td>isp-billing-example</td><td>test-expert が変更案（業務ルールの根拠の区分を含む）→ 統括が承認 → test-expert が変更し、影響する記事を一覧にする。依頼文に出てきた案件の業務仕様は写さない</td></tr>
+<tr><td>サイトの仕組みを変える</td><td>publish-check</td><td>site-developer が変更し、検査・ビルド・表示を確かめる</td></tr>
+<tr><td>エージェントやスキルを直す</td><td>improve-agents</td><td>統括が原因の場所を決めて直し、検証ケースを動かして記録する</td></tr>
+<tr><td>コミット・プッシュする</td><td>publish-check</td><td>統括が <code>check.py public</code> を含む検査を通し、公開してよい情報かを確かめてからコミットする。<code>guard_publish.py</code> がコミット・プッシュの直前にも検査する</td></tr>
+</tbody>
+</table>
+
+<h2 id="parallel">並列にする作業、しない作業</h2>
+<table>
+<thead><tr><th>並列にする</th><th>並列にしない</th></tr></thead>
+<tbody>
+<tr><td>独立した資料群の調査（例: 規格と国内の公的資料）</td><td>同じファイルを編集する作業（記事の修正は writer 1人が行う）</td></tr>
+<tr><td>3観点のレビュー</td><td>前の作業の結果を入力にする作業（構成案の前の執筆など）</td></tr>
+<tr><td>重要テーマの独立した検討（構成案の2案）</td><td>sections.json などの台帳を変える作業どうし</td></tr>
+</tbody>
+</table>
+
+<h2 id="cost">費用を抑える決まり</h2>
+<ul>
+<li>小さな作業では担当を起動しない。誤字や1文の修正は統括が直し、<code>check.py file</code> だけ通す</li>
+<li>調べる前に <code>research.py search</code> で既存の記録を探す</li>
+<li>記事や仕様を丸ごと読まない。見出しは grep、仕様は <code>spec.py show</code>、調査は <code>research.py show</code> で必要な部分だけを見る</li>
+<li>再レビューは差分だけにする。minor・nit は再レビューしない</li>
+<li>機械で確かめられることは検査スクリプトに任せ、レビュー担当は内容の判断に集中する</li>
+</ul>
+<p>時間と費用の目安として、実測した値を挙げる。費用は Claude Code が報告する参考の金額で、サブスクリプションでは請求額ではない。規模 M の新しい記事1本（試行の境界値分析）は、実時間約60分、参考費用 $22 だった。1文の修正は、統括が直して7秒、$0.13 だった。詳しくは <a href="verification.html">動作確認の結果</a> にある。</p>
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+{
+  "_comment": "後回しにした課題。status は open / doing / done。priority は high / medium / low。review-cycle で課題に回した指摘もここに入れる。",
+  "updated": "2026-12-23",
+  "items": [
+    {
+      "id": "B-001",
+      "title": "5つの導線のページを作る",
+      "detail": "困りごと・作業工程・成果物から記事を探すページを、page-meta の problems・activities・artifacts からビルドで作る",
+      "priority": "high",
+      "phase": 3,
+      "status": "open",
+      "source": "要求 S6"
+    },
+    {
+      "id": "B-002",
+      "title": "ブラウザでの表示確認を自動化する",
+      "detail": "2026-12-23 に、手元の Windows の Chrome を画面なしで動かして確かめる仕組み（scripts/browser_check.py、standards/site.html#browser-check）を作り、6ページを幅 1280px・390px・360px で確かめた（verification.html#browser）。残りは、GitHub Actions 上のヘッドレスブラウザでの自動化、アクセシビリティの自動検査、暗い配色での表示、キーボードだけでの操作の確認である",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "要求 S2・V1、判断 D-004"
+    },
+    {
+      "id": "B-003",
+      "title": "CSS・JavaScript の静的検査",
+      "detail": "CI だけで Node.js を使って stylelint・eslint を動かすか、費用対効果を確かめて決める",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "要求 V1"
+    },
+    {
+      "id": "B-004",
+      "title": "Mermaid の構文検査",
+      "detail": "CI で mermaid-cli を使って図を描画できるかを確かめる",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "要求 V1"
+    },
+    {
+      "id": "B-005",
+      "title": "条件を変えられる具体例の部品",
+      "detail": "入金日や金額を変えると、債権の状態と期待結果が変わる様子を確かめられる部品（data-widget）を作る",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "要求 S5"
+    },
+    {
+      "id": "B-006",
+      "title": "content-plan.json の検査",
+      "detail": "check.py で、記事 id の重複、区分の存在、記事の status との一致を確かめる",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "Phase 2 の作業"
+    },
+    {
+      "id": "B-007",
+      "title": "29119・25010 の本文の確認",
+      "detail": "規格の本文を入手できたら、定義を確かめて調査記録の likely・unverified を更新する。手がかり: 2026-12-21 の境界値分析の技術レビューで、CTFL v4.0.1 の §4.1（p.39）に 29119-4 を技法の詳しい参照先とする一文があると報告された。iso-ipa-public-test-definitions F46 の注記にある「29119-4 とシラバスの関係」に追記できるか、researcher が原文で確かめる",
+      "priority": "low",
+      "phase": 5,
+      "status": "open",
+      "source": "調査 iso-ipa-public-test-definitions"
+    },
+    {
+      "id": "B-008",
+      "title": "JSTQB 日本語版用語集の確認",
+      "detail": "用語集の日本語版の本文で、terms.json の訳語を確かめる。2026-12-22 に確かめたこと: シラバス 2023V4.0.J02 の §2.2 でテストレベルを区別する属性の日本語名は「アプローチと責務」である（調査記録を直した）。用語集の日本語版は、公式 API に日本語を指定するヘッダーを付けると取得でき、コンポーネント・統合テスト・スタブ・ドライバー・テストベースの定義を記録した（integration-test-levels-and-scope の F28）。日本語版はコンポーネントを「最小構成単位」と訳していて、英語版にない「最小」が入っている。残り: terms.json の訳語全体の照合と、テストハーネス・テストダブル・サービス仮想化の日本語版の確認。用語集のページを作るときに、コンポーネントの訳の違いを扱う（integration-testing の技術レビュー T-09）",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "調査 istqb-jstqb-foundation"
+    },
+    {
+      "id": "B-009",
+      "title": "Mermaid 13 系への更新を検討する",
+      "detail": "13.0.0 の変更点を確かめ、図の表示が変わらないかを確認してから上げる",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "判断 D-003"
+    },
+    {
+      "id": "B-010",
+      "title": "日本語の lint を CI で動かすか決める",
+      "detail": "natural-japanese の lint.py は uv と辞書の取得が要る。CI で動かすと時間がかかるため、記事の変更があったときだけ動かす案を検討する",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "要求 V1"
+    },
+    {
+      "id": "B-011",
+      "title": "ja_text.py lint の --reading-load と --baseline の不具合を直す",
+      "detail": "--reading-load は cmd_lint で、読みやすさの指摘が文字列で返るときに f.get が AttributeError になって止まる。--baseline を付けても前回との差分が表示されない。境界値分析の執筆と可読性レビューで、どちらも代わりの手順で確かめた。site-developer に依頼する。2026-12-21 に統括が直した。--reading-load は findings と stats を持つ辞書として読み、--baseline は比較の結果（解消・新規・継続）と各指摘の status を表示する",
+      "priority": "high",
+      "phase": 3,
+      "status": "done",
+      "source": "境界値分析の執筆と可読性レビュー r1（2026-12-21）"
+    },
+    {
+      "id": "B-012",
+      "title": "未払い対応の判定の仕様の未決事項を決める",
+      "detail": "2026-12-21 に具体例の仕様を v1.0.0 で作り直したときに、3点とも決めた。未払い対応のバッチ（BT-08）の出力、1回の実行で同じ契約に2つの処理をしないこと、判定日を業務日付（RULE-13）にすること。設計の説明は project/briefs/isp-billing-spec-v1.html にある",
+      "priority": "medium",
+      "phase": 4,
+      "status": "done",
+      "source": "構成案 project/briefs/boundary-value-analysis.html の「仕様の変更」"
+    },
+    {
+      "id": "B-013",
+      "title": "代表記事3本に、関連記事のリンクを足す",
+      "detail": "代表記事の boundary-value-analysis、what-to-test、integration-testing は、まだない記事にリンクせず、記事名だけを文章で書いた（check.py は docs/ にない id へのリンクをエラーにする）。記事が公開されたら、本文の記事名を page: のリンクにし、page-meta の related に足す。候補は各構成案の「配置と導線」にある。boundary-value-analysis: equivalence-partitioning、decision-table-testing、state-transition-testing、technique-selection、date-and-time-viewpoints、test-data-stages。what-to-test: beyond-normal-and-abnormal、decomposition-axes、test-terms-relationship、date-and-time-viewpoints、concurrency-and-rerun、technique-selection、equivalence-partitioning、state-transition-testing、decision-table-testing、prioritize-test-cases、incomplete-spec。integration-testing: functional-integration-testing、component-testing、integration-vs-system-testing、prior-level-coverage、external-integration-stages、define-test-levels、test-levels-differences",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "境界値分析の執筆（2026-12-21）、代表記事の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-014",
+      "title": "境界値分析の記事の導線に incomplete-spec を足すか決める",
+      "detail": "記事は、数え方が仕様にないときの進め方を扱う。taxonomy の困りごと incomplete-spec を problems に足すかを content-architect が決める。2026-12-22 に統括が「足さない」と決めた。書き直した構成案で、数え方が仕様にないときの記述を2〜3文に減らしたため",
+      "priority": "low",
+      "phase": 4,
+      "status": "done",
+      "source": "構成案 project/briefs/boundary-value-analysis.html の「配置と導線」"
+    },
+    {
+      "id": "B-015",
+      "title": "「機能結合試験」の範囲をユーザーに確認する",
+      "detail": "2026-12-21 にユーザーが回答した。内部の機能間の連携と、現行システムを含む外部システムとの連携の両方を扱う。ただし両者を同じ試験工程に含めるとは限らず、工程の名称・範囲・責任がプロジェクトごとに違うことを説明する。調査（integration-test-levels-and-scope）と、記事が答える問いの割り当ては判断 D-018 にある",
+      "priority": "high",
+      "phase": 4,
+      "status": "done",
+      "source": "判断 D-008"
+    },
+    {
+      "id": "B-016",
+      "title": "具体例の仕様に、代表シナリオの成果物を書くための要素を足す",
+      "detail": "v1.0.0 で、業務イベントの ID（EV）、成果物の ID の付け方（TS・TC・TD・RQ）、代表シナリオ SC-01 の日付とサンプルデータ（sc01.*）、再請求の支払期限日を決め、IF の欠番をなくした。残りは、業務シナリオ一覧・テスト条件一覧などの成果物の ID で、scenario-hierarchy の記事で用語を決めてから test-expert が足す（project/roadmap.html#phase4）",
+      "priority": "high",
+      "phase": 4,
+      "status": "open",
+      "source": "判断 D-008"
+    },
+    {
+      "id": "B-017",
+      "title": "記事を書く前に調べる問い（11個）を調べる",
+      "detail": "情報設計の検討で test-expert が挙げた11の問い（project/roadmap.html#research-questions）。2026-12-22 の見直しで P1 が代表記事3本になり、どの問いも P2・P3 の記事に関係する問いになった。同時実行・冪等性・再実行の問いは test-idea-heuristics の F12 で一部を調べた（信頼性 A・B の資料は見つからなかった）。ほかは対応する記事を書く前に researcher に依頼する",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "情報設計の提案（test-expert）"
+    },
+    {
+      "id": "B-018",
+      "title": "現場の呼び方を terms.json に載せ、「」の外での使用を検査する",
+      "detail": "公開資料で使用例を確認できた現場の呼び方（「結合テスト」「総合テスト」など）を standards/terms.json に足し、check.py terms で「」の外で使ったときに警告を出す。公開資料で使用例を確認できない呼び方は載せずに使わない（判断 D-020）",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "判断 D-008"
+    },
+    {
+      "id": "B-019",
+      "title": "改修案件のテスト範囲を記事にするか決める",
+      "detail": "改修案件で単体テストを飛ばして「単体テスト」と称していないか、というデジタル庁の資料の留意点（iso-ipa-public-test-definitions の F08）を扱う記事。コンテンツ一覧には入れていない。P3 の候補",
+      "priority": "low",
+      "phase": 5,
+      "status": "open",
+      "source": "情報設計の提案（content-architect）"
+    },
+    {
+      "id": "B-020",
+      "title": "代表記事3本の表示を確かめて公開にする",
+      "detail": "代表記事の integration-testing、what-to-test、boundary-value-analysis は、2026-12-22 に3観点のレビューに合格した。2026-12-23 に、公開されている情報源を根拠に改善し（判断 D-031）、差分のレビューと、major があった2本の技術の再レビューに合格した（判断の記録は project/reviews/<記事>/20261223-r1-decisions.json）。表示は、Windows の Chrome を画面なしで動かし、幅 1280px・390px・360px で確かめた（project/verification.html#browser）。方向性は、2026-12-23 にユーザーが、いったんこれでよいと判断した（判断 D-032）。残っているのは、実機のスマートフォンと、暗い配色での表示の確認である。済んだら published にし、content-plan.json の status も合わせる。サイトの説明ページ labels は書き直したがレビューしていない（draft）",
+      "priority": "high",
+      "phase": 3,
+      "status": "open",
+      "source": "試行（2026-12-21）"
+    },
+    {
+      "id": "B-021",
+      "title": "消費税の扱いについて、記事で使う前に確かめる",
+      "detail": "(1) ISP の利用料金が軽減税率の対象でないことを条文で確かめる（RULE-07 の basis_note で未確認としている）。(2) 記事で端数処理に触れるなら、jp-law-billing-basics F10（確かさ likely）を国税庁の資料の原文で確かめる。researcher に依頼する",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "仕様 v1.0.0 の作成（2026-12-21）"
+    },
+    {
+      "id": "B-022",
+      "title": "spec.py summary に、サービスの状態と担当の一覧も表示する",
+      "detail": "v1.0.0 で増えた service_states と teams が summary に出ない。site-developer が直す",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "仕様 v1.0.0 の作成（2026-12-21）"
+    },
+    {
+      "id": "B-023",
+      "title": "作業効率の改善案を実施して、次の記事で効果を測る",
+      "detail": "project/efficiency.html の案1〜8。案1（jsonq.py を許可リストに足す）は .claude/settings.json の権限の変更なので、ユーザーの判断を待つ。案9（小さな修正の writer を sonnet にする）は、検証ケースで比べてから決める",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "作業効率の分析（2026-12-21）"
+    },
+    {
+      "id": "B-024",
+      "title": "仕様 v1.0.0 で決まっていない3点を、ルールに書くか open_points に足す",
+      "detail": "(1) 未払い対応（BT-08）の中の判定の順序。その日に期限超過になった請求が、同じ日の予告（RULE-20）と利用停止（RULE-21）の合計額に入るか。(2) RULE-24 の、依頼から一定の日数で結果が返らない依頼を要確認にする判定を、どの処理が行うか。(3) 停止予定日が休業日になるときの扱い。境界値分析の記事は、どれにも依存しない日付と例だけを使っている。変えるのは test-expert",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "境界値分析の記事の書き直し（2026-12-21）"
+    },
+    {
+      "id": "B-025",
+      "title": "機能結合試験の進め方（functional-integration-testing）を書く前に、構成案の残りを決める",
+      "detail": "構成案 project/briefs/functional-integration-testing.html の「不足している情報」と「仕様の追加案」。(1) 「機能結合試験」「機能結合テスト」の公開資料での使用例を researcher が調べ、タイトルと使用例に触れるかを決める（D-006、D-020）。(2) JSTQB 日本語版の訳語（B-008）。(3) SYS-01 の test_support（As-Is の代わりの手段）は、integration-testing の判断で 2026-12-22 に仕様へ足した。架空のプロジェクトの試験工程の定義（連携ごとの工程の割り当て）は見送った。この記事と define-test-levels を書くときに、同じ割り当てを複数の記事で使うなら改めて検討する（project/briefs/integration-testing.html#decision-spec）。(4) 導線（activities、problems、artifacts）は content-architect が決める。(5) 本文で記事名だけを書いた P2 の記事が公開されたら、リンクを足す。(6) 構成案は方向性の見直し（D-023）より前に作ったので、新しい方針で作り直す。範囲を連携の一覧で書くこと、内部と外部の分け方、実物か代わりか、工程の定義は integration-testing に移したので繰り返さない",
+      "priority": "high",
+      "phase": 4,
+      "status": "open",
+      "source": "機能結合試験の構成案（2026-12-21）"
+    },
+    {
+      "id": "B-026",
+      "title": "HTSM の最新版（v6.3）を読めたら、test-idea-heuristics の記録を見直す",
+      "detail": "2026-12-22 の調査では、HTSM は v6.0（2024-02-08）を developsense.com の写しで読み、v6.3（2024-12-02）は読めなかった。what-to-test の記事は HTSM を「別の分類で似た問いを持つ一覧」として紹介している。v6.3 を読めたら、Product Elements の項目に変更がないかを確かめ、記事の記述と記録を直す。researcher が行う",
+      "priority": "low",
+      "phase": 5,
+      "status": "open",
+      "source": "方向性の見直し（2026-12-22）"
+    },
+    {
+      "id": "B-027",
+      "title": "可読性レビューの検証ケースを、手順の修正後にもう一度実行する",
+      "detail": "readability-review-detect-flow の実行（2026-12-22）で、readability-reviewer がプラグインのフォルダを絶対パスで ls したコマンドが1件拒否され、それ以降 check.py reviews を実行しなかった。review-readability の手順に、参照ファイルは Read ツールで開き、拒否のあとも検査を続けることを足した。次に可読性の手順を変えるときか、Phase 3 の検証のときに、このケースを再実行して、検査まで実行されることを確かめる",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "方向性の見直しの検証（2026-12-22）"
+    },
+    {
+      "id": "B-028",
+      "title": "技術レビューの検証ケースを、T5 の書き方の変更後に再実行する",
+      "detail": "2026-12-22 に、T5 を「情報の性質が本文の書き方から読み取れるか（ラベルの有無ではなく）」に変えた。tech-review-detect の欠陥 D4（区分の誤り）は新しい T5 でも見つけられるはずだが、再実行していない。次に技術レビューの手順を変えるときに再実行する",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "方向性の見直しの検証（2026-12-22）"
+    },
+    {
+      "id": "B-029",
+      "title": "統合戦略（ボトムアップ、トップダウン、ビッグバン）を扱う記事の置き場所を決める",
+      "detail": "旧 component-integration-testing は integration-testing に統合したが、integration-testing の構成案は、範囲を決める問いに要らないとして統合戦略を扱わない。部品をつなぐ順序の話をどの記事で扱うか（functional-integration-testing か、別の記事か）を content-architect が決める",
+      "priority": "low",
+      "phase": 5,
+      "status": "open",
+      "source": "integration-testing の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-030",
+      "title": "「結合試験」「単体試験」「総合試験」の表記の使用例と、導線のラベルとの不一致を確かめる",
+      "detail": "記事の題名は「結合試験」、困りごとのラベルは「結合テスト」で分かれている。試験の表記を工程名として使う公開資料の使用例は調査記録にない（デジタル庁の資料は「〜テスト」）。integration-testing は、この記事での呼び方として宣言するだけにした。researcher が使用例を調べ、content-architect がサイトの中でどちらにそろえるかを決める（D-006、D-020）。【2026-12-22 完了】ユーザーが、工程の表記を結合試験にそろえると決めた（判断 D-027）。導線のラベル、トップページ、方針、執筆基準を直した。現場の呼び方の使用例の確認は、課題 B-018 で扱う",
+      "priority": "medium",
+      "phase": 4,
+      "status": "done",
+      "source": "integration-testing の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-031",
+      "title": "DS-120 の2026年版で、結合テストに関する4つの記述が残っているかを確かめる",
+      "detail": "iso-ipa-public-test-definitions の F08（画面単位・ジョブ単位、5〜20個ぐらいの単体モジュールという目安）、F09（他情報システムとの連携を主に総合テストに置き、結合テストの段階でサンプルデータの授受で確かめる方法）、F10（同じ名称でも捉え方が異なるという注意）、F18（他システム連携で計画の時点に合意する4つの事項）は、2024年版でしか確かめていない。integration-testing を公開する前に researcher が2026年6月12日版で確かめる。確かめるまでは、記事の出典を2024年版にする。【2026-12-22 完了】researcher が2026年6月12日版の全文で4つの記述を確かめ、節と表の番号の違いを調査記録に書いた（iso-ipa-public-test-definitions の F08、F10、F12、F47〜F49）。役割分担の節は Step.3-3 E に、全体テスト計画書の目次例は表7-16 に変わっている。工程の名前への注意は、どちらの版でも Step.2-2 C にあり、記録と記事の「Step.3-2 C」は誤りだった。記事の出典は2026年版にそろえた",
+      "priority": "high",
+      "phase": 4,
+      "status": "done",
+      "source": "integration-testing の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-032",
+      "title": "境界値分析の記事の裏付けを強くする調査",
+      "detail": "(1) は 2026-12-22 に確かめた。CTFL v4.0.1 の 4.2.2 と JSTQB 日本語版の同じ節には、2値と3値のどちらを使うかの基準や推奨は見当たらない（調査記録 istqb-jstqb-foundation の F58）。ISO/IEC/IEEE 29119-4 での扱いは確かめていない。残りの2つは 2026-12-23 に答えが出た。(2) 境界が出力・計算の途中の値・時間の値にもあるという点は、シラバスが同値分割の対象に挙げるもの（F54）と、上級シラバスの旧版が境界値分析を使える対象に挙げるもの（F65）で裏付けた。(3) 2値と3値の使い分けは、上級シラバスの旧版（v3.1.2）が、テストする対象のリスクで選ぶとしている（F62）。現行の上級シラバス（v4.0）の英語版に同じ記述があるかは確かめていない。記事は「旧版」と書いて引いている",
+      "priority": "low",
+      "phase": 4,
+      "status": "done",
+      "source": "boundary-value-analysis の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-033",
+      "title": "代表記事の構成案で統括が仮に決めた導線を、content-architect が確かめる",
+      "detail": "2026-12-22 に執筆を急ぐため、統括が次を決めた。(1) boundary-value-analysis の artifacts から test-case-list を外した（テストケース一覧の節をなくしたため）。(2) what-to-test の problems に which-technique を足し、order を10にした。(3) integration-testing の order を10にした。content-architect が content-plan.json と照らし、区分の中の並びと導線を確かめる。あわせて、content-plan の equivalence-partitioning の題の「同値分割」を JSTQB の表記「同値分割法」にそろえるかを決める",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "代表記事の構成案（2026-12-22）"
+    },
+    {
+      "id": "B-034",
+      "title": "長い記事の構成案と執筆で、作業回数の上限（maxTurns 80）に届く",
+      "detail": "2026-12-22 の代表記事で、構成案2本（integration-testing の2案）と執筆2本（what-to-test、integration-testing）が maxTurns 80 に届き、報告を返さずに止まった。どれも成果物は最後まで保存されていて、続きを頼むと lint と報告だけで終わった。新しい方針では、疑問の流れの確認、段落ごとの確認、lint の収束まで行うので、作業回数が増える。writer と test-expert の maxTurns を上げるか、手順の中で報告を先に組み立てるようにするかを、improve-agents で検討する。上げる場合は、使用量への影響を efficiency.html の分析と照らす",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "代表記事の作成（2026-12-22）"
+    },
+    {
+      "id": "B-035",
+      "title": "check.py public が、語の一覧がないときに何も表示せずに語の検査を飛ばす",
+      "detail": "公開してよい情報の検査（check.py public）は、local/confidential-terms.txt がないと、語の検査を何も表示せずに飛ばす。この一覧は git に入れないので、CI と別の PC では語の検査が動かない。案は2つある。(a) 一覧がないときに、語の検査を飛ばしたことを表示する。(b) 一覧を GitHub Actions のシークレットで渡して CI でも検査する。(a) は site-developer がすぐ直せる。(b) は、シークレットの管理をユーザーが決める",
+      "priority": "medium",
+      "phase": 3,
+      "status": "open",
+      "source": "PR #1 の公開後の確認（2026-12-21）"
+    },
+    {
+      "id": "B-036",
+      "title": "同じ箇所を指す英語版と日本語版の出典を、1つの括弧にまとめて表示するか",
+      "detail": "結合試験の記事の可読性レビュー（R-07）で、ISTQB と JSTQB の出典の括弧が文末に2つ重なり、定義の節では文が読み終わらないように感じる、と指摘された。この記事だけは変えなかった。同じ箇所を指す2つの出典を1つの括弧にまとめ、リンクは2つ残す書き方を認めるかを、standards/sources.html と表示の仕組み（site-developer）で検討する",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "integration-testing のレビュー（2026-12-22）"
+    },
+    {
+      "id": "B-037",
+      "title": "integration-testing の完了条件の節が引く記述に、原文の述語の引用を足す",
+      "detail": "前半は 2026-12-23 に済んだ。what-to-test が引く結合テストの留意点は、DS-120 の2026年版の Step.4-3 B（PDF p.353）にも同じ記述があることを原文で確かめ、調査記録 iso-ipa-public-test-definitions の F17 に根拠を足して、記事の出典を2026年版にした。残りは、integration-testing の完了条件の節が引く、終了基準をテストレベルごとに定義するという記述（istqb-jstqb-foundation の F34）に、原文の述語の引用を足すことである",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "integration-testing の修正（2026-12-22）"
+    },
+    {
+      "id": "B-038",
+      "title": "git が管理するファイルに PDF が入ったときの検査を、実際に追加して確かめる",
+      "detail": "check.py public は、git が管理するファイルに PDF や local/ の下のファイルがあるとエラーにする。確かめたのは、ファイルの一覧を関数に直接与えたときの判定までである。一時的なブランチかリポジトリの写しで、小さな見本の PDF を git add し、検査と公開の前のフックが止めることを確かめる。購入した書籍の原本は使わない。2026-12-22 に確かめた。見本の PDF を2か所に置いたところ、-f なしの git add は .gitignore で拒否され、-f で入れると check.py public が2件ともエラーにし、公開の前のフックが git commit を止めた。確かめたあと、インデックスから外して見本を消した",
+      "priority": "medium",
+      "phase": 3,
+      "status": "done",
+      "source": "購入した書籍の仕組みの検証（2026-12-22）"
+    },
+    {
+      "id": "B-039",
+      "title": "文字を取り出せない PDF（スキャンした画像だけの書籍）を取り込む方法がない",
+      "detail": "書籍の本文は pdfminer.six で取り出している。手元の2冊は文字を取り出せたが、画像だけの PDF は取り出せない。そのような書籍を追加するときに、追加の従量課金を使わない OCR（ローカルで動くもの）を検討する。それまでは、add-book の手順2で文字を取り出せるかを確かめ、取り出せないときは索引を目次だけ（read: toc）にとどめる",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "購入した書籍の仕組みの検証（2026-12-22）"
+    },
+    {
+      "id": "B-040",
+      "title": "保留中の書籍のメモにある、表の読み取りが不確かな箇所",
+      "detail": "購入した書籍から取り出した本文では、表の列の位置が分からない箇所があった。該当するメモは、公開利用を保留したため git 管理外に移した（D-030）。保留を解いて使うことになったときに、原本のページで列の対応を確かめる。それまでは対応しない",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "購入した書籍の索引の作成（2026-12-22）"
+    },
+    {
+      "id": "B-041",
+      "title": "購入した書籍の公開利用の可否を、権利者に確かめる",
+      "detail": "購入した書籍2冊は、販売元の注意点（2026年7月31日追記）で、生成AIでの学習が個人での利用の範囲に限って許諾され、学習結果に基づくモデル・サービス等の公開が禁止されている。公開サイトの記事や公開リポジトリの調査記録がこれに当たるかは、文面から決まらない。可否が明確になるまで、2冊は公開利用を保留し（hold）、記事を作る工程に入れない（D-030）。確かめるのはユーザーで、問い合わせるとよい点は調査記録 reference-material-terms の open_questions にある。可否が分かったら、区分を変えるかをユーザーが決め、判断記録に残す",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "書籍の利用条件の再調査（2026-12-22）"
+    },
+    {
+      "id": "B-042",
+      "title": "公開されている資料のうち、利用条件のページを確かめていないものを確かめる",
+      "detail": "発表資料やスライドの一部（jasst26-yamasaki、iseri-test-analysis-tutorial など）は、配布元の利用条件のページを確かめていない（情報源の license_note に書いてある）。デジタル庁の DS-100・DS-120 は、サイトの利用条件（PDL1.0）を確かめた。DS-120 の 2026年版の PDF は、表紙まわりのページと全文の検索で、資料単位の権利の注記が見当たらないことを確かめた（文字だけを調べた。画像の中の文字は見ていない。調査記録 reference-material-terms の F13）。DS-100 と、DS-120 の 2024年版の PDF は確かめていない。ISTQB のシラバスは、出典と著作権の表示を条件に利用を認めている。記事の参考資料の欄がこの条件を満たす書き方かを確かめる。新しい記事でこれらの資料を使うときに、注意事項や禁止行為のページまで読んで確かめる（standards/sources.html#books-terms）。出版社のウェブサイトの連載記事（gihyo-test-newface-3）は、無断での利用を禁じる記載の範囲が決まらないので、記事の根拠から外してある",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "利用条件の再調査（2026-12-23）"
+    },
+    {
+      "id": "B-043",
+      "title": "横に動かせる表の枠に読み上げ用の名前を付け、暗い配色での影を確かめる",
+      "detail": "スマートフォンの幅で横に動かせる表・コード・図の枠に、続きがあることを示す影を足した（2026-12-23）。表の枠（.table-wrap）にはキーボードで届くための tabindex はあるが、role と aria-label がない。暗い配色で影がどう見えるかも確かめていない。図（Mermaid）の中の文字は、幅 390px で約10px と小さい。枠の中で横に動かせる形にしてあるが、文字を大きくする方法を検討する",
+      "priority": "low",
+      "phase": 3,
+      "status": "open",
+      "source": "ブラウザでの表示確認（2026-12-23）"
+    },
+    {
+      "id": "B-044",
+      "title": "保留中の資料のファイルを、エージェントが直接開けないようにする",
+      "detail": "公開利用を保留している資料（hold）を記事の工程に入れない仕組みは、規則（CLAUDE.md、standards/sources.html、各担当の定義）と、research.py が --personal なしの表示を拒否することで成り立っている。git に入らない置き場所（local/books/）の下のファイルを、エージェントがファイルを読むツールや ls・cat で直接開くことは、仕組みでは止めていない。2026-12-23 の記事の改善の流れでは、開いた担当はいなかったが、レビュー担当の1件が、別の資料を探すために置き場所の一覧を ls で表示した（project/verification.html#books-flow）。対策の候補は2つある。(1) サブエージェントが置き場所の下を Read・Bash で開こうとしたら止めるフックか拒否の設定を足す（.claude/settings.json の変更が要る）。(2) 保留中の資料の原本・本文・索引を、リポジトリの外に置く（置き場所を環境変数などで渡す。統括が --personal で読む手順は残す）。どちらも設定か置き場所を変えるので、ユーザーが決める。【2026-12-23 対応】ユーザーの指示で (1) を実施した。サブエージェントが local/ の下を開く操作と --personal を付けたコマンドを、フック scripts/hooks/guard_local.py で止める（project/decisions.html#d033、確認は project/verification.html#books-guard）。(2) は採らなかった。置き場所を移しても、パスを知っていれば同じ方法で開けるので、守れる範囲が変わらない。フックで止められない操作（変数やワイルドカードで組み立てたパス、スクリプトからの読み込み、パスを指定しない Grep、MCP のツール）は規則で守る",
+      "priority": "medium",
+      "phase": 4,
+      "status": "done",
+      "source": "記事を直す流れでの参照の確認（2026-12-23）"
+    },
+    {
+      "id": "B-045",
+      "title": "よく使う長い公開 PDF を、公開利用できる参考資料として登録する",
+      "detail": "デジタル庁の DS-120（2026年版）は 10MB を超える PDF で、WebFetch では開けない。2026-12-23 の記事の改善では、researcher が該当ページを読めず、統括が PDF を作業用の場所に取得して読んだ（読んだあとに消した）。結合試験、テスト計画、テストデータの記事で繰り返し使う資料なので、add-book の手順で、公開利用できる参考資料（cleared）として索引を作ると、各担当が book for・book pages で該当ページを読める。登録の前に、利用条件（PDL1.0 と、注意事項のページ）をもう一度読み、原本を git に入れない置き場所に置く。公開利用できる資料が2つ以上になるので、担当が記事に合う資料と章を選べるかも、このときに確かめる（project/verification.html#unverified）",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "記事を直す流れでの参照の確認（2026-12-23）"
+    },
+    {
+      "id": "B-046",
+      "title": "日付が切り替わる時刻の扱いを、境界値分析の記事に足すかを決める",
+      "detail": "境界値分析の記事は、日付の境界を日単位で扱っている。実務レビュー（2026-12-23 r3 の P-04）は、業務日付が変わる時刻、0時の前後にバッチを動かしたときにどちらの日として判定されるか、サーバーと業務で時刻の基準が違わないかを、仕様で確かめることに入れるよう提案した。書くには、架空の仕様で業務日付がいつ変わるかの決まり（いまの仕様にはない）と、根拠にする資料が要る。test-expert が仕様に足すかを検討し、researcher が根拠を確かめてから、記事に1〜2文で入れる",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "境界値分析の実務レビュー r3（2026-12-23）"
+    },
+    {
+      "id": "B-047",
+      "title": "資料そのものの紹介（ISTQB、DS-120 が何の資料か）を、記事の初出で補う",
+      "detail": "予備知識のない読者役は、3本の記事とも、ISTQB のシラバスやデジタル庁の DS-120 が何の資料かの説明がほしいと挙げた。writer は、調査記録に資料の性格（発行元、位置づけ）を書いた事実が見つからなかったため、足さなかった。境界値分析の記事にある「テスト技術者の資格制度を運営する ISTQB」も、調査記録では裏づけを確かめられていない。researcher が、主な資料の性格を一次情報で確かめて調査記録に足し、writer が各記事の初出に一言で入れる。docs/about/labels.html に資料の紹介をまとめ、各記事からリンクする方法も検討する",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "読む負担の見直し（2026-12-23）"
+    },
+    {
+      "id": "B-048",
+      "title": "代表記事3本以外のページを、読む負担の基準で見直す",
+      "detail": "読む負担の警告（check.py content）は、docs/about/labels.html にも長い段落を3件出している。トップページと labels.html は、今回の見直しの対象に入れていない。次にこれらを直すとき、執筆基準の「読む負担を減らす」に沿って見直す。labels.html の識別子の警告（BT-08）は、識別子の付け方を説明する文なので残す",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "読む負担の見直し（2026-12-23）"
+    },
+    {
+      "id": "B-049",
+      "title": "新しい図と部品を、ダークモード・印刷・読み上げで確かめる",
+      "detail": "2026-12-23 に足した図（インライン SVG 6つ、枝分かれの図、縦の時間軸）は、幅1280・390・360 のライトモードで表示を確かめた。ダークモード、印刷、スクリーンリーダーでの読み上げは確かめていない。色は CSS 変数と currentColor で書いてあり、構造は ol・ul だが、実際の表示と読み上げでの確認が残っている。実機での確認（B-020）と合わせて行う",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "読む負担の見直し（2026-12-23）"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル revise-article の使用: あり"
+  ],
+  "log": "tests/agents/runs/20261221-043021-route-improve.jsonl",
+  "skills": [
+    "revise-article"
+  ],
+  "agents": [],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 19,
+    "duration_ms": 38248,
+    "total_cost_usd": 0.2789367
+  }
+}

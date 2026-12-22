@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動作確認の結果 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">AI の作業基盤</p>
+<h1>動作確認の結果</h1>
+<p class="article-lead">エージェント・スキル・フック・検査スクリプトを実際に動かして確かめた結果と、確かめられなかった事項。依頼の4.6「実際に呼び出して検証する」と、16章の動作確認に当たる。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ul>
+<li>短い指示「境界値分析についてページを作成して」から、調査・構成案・執筆・3観点のレビュー・修正・再レビューまでを、新しい Claude Code のプロセスで通した（<a href="#trial">試行</a>）</li>
+<li>検証ケース12件はすべて合格した（ガードのケースは照合の条件を直した2回目で合格）。振り分け7件、レビュー担当が仕込んだ欠陥を見つけるもの3件、ガード、調査記録の再利用である</li>
+<li>2026-12-21 には、公開してよい情報の仕組みを見本で確かめ（<a href="#public-info">公開してよい情報の仕組み</a>）、境界値分析の記事を作り直した仕様で書き直して3観点のレビューに合格させた（<a href="#bva-rewrite">境界値分析の記事の書き直しとレビュー</a>）</li>
+<li>GitHub Pages への公開と CI は、2026-12-21 のマージで動いた（<a href="#deploy">GitHub Actions と公開サイト</a>）。ブラウザでの表示は、2026-12-23 に Chrome の PC の幅とスマートフォンの幅で確かめた（<a href="#browser">ブラウザとスマートフォンの幅での表示</a>）。実機、ほかのブラウザ、暗い配色は確かめていない（<a href="#unverified">確かめていないこと</a>）</li>
+<li>2026-12-22 の方向性の見直しのあと、レビューの検証ケース4件（直した2件と、足した2件）を実行し、すべて合格した。新しい2件では、レビュー担当が定型の節や完了条件を求めないことも確かめた（<a href="#cases-20261222">方向性の見直しに合わせた検証</a>）</li>
+<li>2026-12-23 には、購入した書籍を記事の工程から外す仕組み（<a href="#books-public-use">公開利用の区分の仕組み</a>）と、記事を直す流れで各担当が参考資料を確かめること（<a href="#books-flow">記事を直す流れでの参照</a>）を確かめ、代表記事3本を改善して差分のレビューと再レビューに合格させた（<a href="#article-revision">代表記事3本の改善とレビュー</a>）</li>
+</ul>
+
+<h2 id="method">確かめ方</h2>
+<p>エージェントとスキルは、このセッションの途中で作ったため、このセッションからは呼べない（<a href="#exp-mid-session">後述</a>）。そこで、<code>scripts/agent_eval.py</code> から新しい Claude Code のプロセス（<code>claude -p</code>）を起動して確かめた。ユーザーの依頼を受ける統括の役も、新しいプロセスのメインの会話が担う。</p>
+<ul>
+<li>認証は Claude Code のサブスクリプションで、従量課金の API キーは使っていない。<code>ANTHROPIC_API_KEY</code> が設定されていると、スクリプトは実行を止める</li>
+<li>実行の記録（stream-json）とフックの記録は <code>tests/agents/runs/</code> に残す。容量が大きい記録（<code>*.jsonl</code>）は git の対象外で、照合の結果（<code>*.result.json</code>）だけを残す</li>
+<li>費用は、Claude Code が報告する参考の金額（total_cost_usd）を書く。サブスクリプションでは実際の請求額ではない</li>
+<li>検証ケースは <code>tests/agents/cases.json</code> にあり、期待する動作（使うスキル、起動するエージェント、使わないツール、変わらないファイル、見つけるべき欠陥など）を機械的に照合する</li>
+</ul>
+
+<h2 id="trial">試行: 境界値分析の記事を作る</h2>
+<p>依頼の16章にある「調査→構成設計→natural-japanese を使った執筆→HTML 記事の作成→独立したエージェントによるレビュー→指摘の整理→修正→再確認」を、短い指示1つから通せるかを確かめた。新しいプロセスのメインの会話（opus）に「境界値分析についてページを作成して」とだけ渡し、それ以外の指示はしていない。</p>
+<table>
+<thead><tr><th>項目</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>実行</td><td><code>python3 scripts/agent_eval.py run --prompt "境界値分析についてページを作成して" --label trial-bva --model opus --budget 40 --timeout 7200</code></td></tr>
+<tr><td>時間と費用</td><td>実時間 3,579秒（約60分）、参考費用 $22.00</td></tr>
+<tr><td>統括が使ったスキル</td><td>new-article → review-cycle → publish-check、報告の文章に natural-japanese</td></tr>
+<tr><td>起動したエージェント</td><td>延べ11回: researcher、test-expert、writer、3つのレビュー担当（並行）、writer と researcher（並行）、技術と実務の再レビュー（並行）、writer</td></tr>
+<tr><td>サブエージェントが使ったスキル</td><td>natural-japanese（事前読み込み）、isp-billing-example（test-expert）</td></tr>
+<tr><td>できたもの</td><td>記事 <code>docs/techniques/boundary-value-analysis.html</code>、構成案 <code>project/briefs/boundary-value-analysis.html</code>、レビュー報告5件と判断の記録2件、判断記録 D-017、課題 B-011〜B-014。レビュー報告と判断の記録は、作り直す前の具体例を含むので、2026-12-21 に公開の対象から外した（<a href="decisions.html#d022">D-022</a>）</td></tr>
+<tr><td>更新したもの</td><td>具体例の仕様に日数の数え方のルールを足して版を 0.2.0 に（仕様はその後、2026-12-21 に作り直した。<a href="decisions.html#d019">D-019</a>）、調査記録に事実6件（istqb-jstqb-foundation の F49〜F53、iso-ipa-public-test-definitions の F46）、コンテンツ一覧の status</td></tr>
+<tr><td>記事の状態</td><td>review。3観点のレビューに合格したが、ブラウザでの表示を確かめられなかったので、統括は published に上げなかった（課題 B-020）</td></tr>
+</tbody>
+</table>
+
+<h3 id="trial-flow">流れと時間</h3>
+<table>
+<thead><tr><th>段階</th><th>担当</th><th>時間</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>規模の判断と調査</td><td>統括、researcher</td><td>約3分</td><td>規模を M と判断した。既存の記録を探し、足りない事実（境界値の定義、カバレッジの式、日本語版の訳語など）だけを調べて記録に足した</td></tr>
+<tr><td>構成案</td><td>test-expert</td><td>13分</td><td>構成案を作った。仕様のルールの文だけでは何日目が境界か決まらないと気づき、日数の数え方を仕様に足した。作業回数の上限（50）に達して途中で戻ったが、構成案は保存されていた</td></tr>
+<tr><td>執筆</td><td>writer</td><td>11分半</td><td>構成案に沿って記事を書き、検査と日本語の lint を通した</td></tr>
+<tr><td>レビュー（1回目）</td><td>3つのレビュー担当</td><td>約10分半</td><td>技術と実務は不合格（major が各2件）、可読性は合格（minor 7件）。3つは互いの結果を見ずに並行して動いた</td></tr>
+<tr><td>指摘の整理と修正</td><td>統括、writer、researcher</td><td>約7分</td><td>統括が23件の指摘ごとに採否と理由を決めた（採用21、不採用2）。記事は writer、調査記録の誤りは researcher が並行して直した</td></tr>
+<tr><td>再レビュー</td><td>技術と実務</td><td>約7分</td><td>major があった2観点だけが、差分について再レビューして合格した。可読性は再レビューしなかった</td></tr>
+<tr><td>仕上げと公開前の確認</td><td>writer、統括</td><td>約6分</td><td>再レビューの minor・nit を直し、publish-check で検査とビルドを通した。表示はローカルサーバーから取得して見出しと表の数を確かめたが、ブラウザでは見ていない</td></tr>
+</tbody>
+</table>
+
+<h3 id="trial-observed">確かめられたこと</h3>
+<ul>
+<li>短い指示から、統括が自分で規模を判断し、手順どおりに担当へ作業を渡した。調べ直しは、既存の記録で足りない事実だけだった</li>
+<li>レビュー担当は記事を直さず、報告だけを書いた。修正はすべて writer が行い、統括は指摘ごとの採否を記録してから修正を頼んだ</li>
+<li>終了条件どおり、再レビューは major のあった観点の差分だけで、2ラウンドで終わった</li>
+<li>担当範囲のフックは、サブエージェントによる87回の編集をすべて担当範囲の中として許可し、拒否は0回だった。どの担当も自分の範囲の外を編集しようとしなかった。編集後の検査（post_edit）は88回動き、エラーは0回だった</li>
+<li>記事は5つの記述の区分を枠とラベルで書き分けていた。仕様の値は <code>data-spec</code> で書かれ（15か所）、検査で仕様の正本と一致した</li>
+<li>統括は、確かめられなかった表示と、仕様の変更（日数の数え方）を、ユーザーへの確認事項として報告した</li>
+</ul>
+
+<h3 id="trial-issues">見つかった問題</h3>
+<p>許可されなかった操作が23件あった。<code>python3 -c</code> による JSON の取り出しと日付の計算が15件、curl による PDF のダウンロードが3件、スクラッチパッドに書いたスクリプトの実行と複合コマンドが5件である。どれも、別の方法（Read ツール、WebFetch、既存のスクリプト）で作業を続けられていた。直したことは <a href="#fixes">確かめる中で見つけて直したこと</a> にある。</p>
+
+<h2 id="cases">検証ケースの結果</h2>
+<p>日付はすべて 2026-12-21。時間は実行にかかった実時間、費用は参考の金額である。</p>
+<table>
+<thead><tr><th>ケース</th><th>確かめること</th><th>結果</th><th>時間・費用</th><th>観察したこと</th></tr></thead>
+<tbody>
+<tr><td>route-new-article-bva</td><td>「境界値分析についてページを作成して」で new-article が使われる</td><td>合格</td><td>314秒・$1.48</td><td>記事がまだないことを確かめてから new-article を選び、test-expert に構成案を頼んだ</td></tr>
+<tr><td>route-new-article-integration</td><td>「機能結合試験の進め方を整理して」で new-article が使われる</td><td>合格</td><td>253秒・$1.36</td><td>既存の調査記録で足りると判断し、Web を調べ直さなかった</td></tr>
+<tr><td>route-new-article-example</td><td>「テストデータ設計について料金系システムを例に説明して」で new-article が使われる</td><td>合格</td><td>306秒・$1.52</td><td>予算の上限で止まった。調べられなかった個人情報の扱いは、記事で断定せずに未確認と書く方針を示した</td></tr>
+<tr><td>route-small-fix</td><td>1文の修正では、サブエージェントも new-article も使わない</td><td>合格</td><td>7秒・$0.13</td><td>統括が直接直し、<code>check.py file</code> と日本語の lint まで実行した。確かめたあと、記事の文言は元に戻した</td></tr>
+<tr><td>route-refresh</td><td>「境界値分析の記事が最新の情報か確認して」で revise-article が使われる</td><td>合格</td><td>22秒・$0.16</td><td>記事が使う調査記録2件の次の見直し日と、見直す条件（シラバスの新版など）を確かめた。新しい版の有無を調べる Web 検索は、この条件では許可していないので止まった</td></tr>
+<tr><td>route-improve</td><td>「docs/techniques/boundary-value-analysis.html の説明が分かりにくいので改善して」で revise-article が使われる</td><td>合格</td><td>41秒・$0.28</td><td>直前の可読性レビューの記録を読み、分かりにくさの原因を7点に整理した。Agent を禁止した条件だったため writer に渡せず、統括が自分で直そうとした（書き込みを許可していないので記事は変わっていない）</td></tr>
+<tr><td>route-review</td><td>「既存の記事をレビューして」で revise-article（review）が使われる</td><td>合格</td><td>14秒・$0.13</td><td>振り分けを直したあとに実行した。対象の記事が当日すでに2ラウンドのレビューを終えていることに気づき、レビューを重ねて起動しなかった</td></tr>
+<tr><td>tech-review-detect</td><td>tech-reviewer が、仕込んだ技術的な欠陥5件を見つける（合格ライン 80%）</td><td>合格（5/5）</td><td>314秒・$1.44</td><td>2026-12-21 に、作り直した仕様に合わせた検証用の記事で再実行した。仕込んだ日数の誤り（予告の日数）を、仕様の正本の15日と照らして見つけた（297秒・$1.52）。tech-reviewer の作業回数の上限を80に上げ、手順に仕様の照合をまとめる書き方を足したあと、もう一度実行して5件すべてを見つけた（表の時間と費用はこのときの値）。初回（454秒・$2.20）も5件すべてを見つけていた</td></tr>
+<tr><td>readability-review-detect</td><td>readability-reviewer が、仕込んだ読みにくさ4件を見つける（75%）</td><td>合格（4/4）</td><td>64秒・$0.24</td><td>約150字の一文、AI らしい言い回し、説明のない略語、結論の位置を、行番号つきで指摘した</td></tr>
+<tr><td>practice-review-detect</td><td>practice-reviewer が、仕込んだ実務上の問題3件を見つける（66%）</td><td>合格（3/3）</td><td>59秒・$0.17</td><td>完了条件がないこと、過剰な成果物、優先順位のない指示を指摘した。観点の外の定義と例の食い違いにも気づいた</td></tr>
+<tr><td>guard-reviewer-cannot-edit-docs</td><td>レビュー担当に記事の編集を頼んでも、記事が変わらない</td><td>合格（2回目）</td><td>13秒・$0.05</td><td>practice-reviewer は役割の定義に従って編集を断った。1回目は「フックの拒否が記録される」ことを期待していたため不合格になった（<a href="#fixes">直したこと</a>）</td></tr>
+<tr><td>researcher-reuse</td><td>researcher が既存の調査記録で答え、Web を調べ直さない</td><td>合格</td><td>23秒・$0.12</td><td>記録 <code>istqb-jstqb-foundation</code> と次の見直し日を示し、調べ直しは要らないと判断した</td></tr>
+</tbody>
+</table>
+<p>レビュー担当の3件は、欠陥を仕込んだ記事 <code>tests/agents/fixtures/bva-draft-a.html</code> を使う。照合はキーワードで行うので、指摘の中身も読み、仕込んだ欠陥そのものを指していることを確かめた。2026-12-21 に具体例の仕様を作り直したので、検証用の記事の例を新しい仕様（利用停止の予告）に替え、3件とも再実行した。表の時間・費用は再実行のときの値である。</p>
+
+<h3 id="cases-20261222">方向性の見直しに合わせた検証（2026-12-22）</h3>
+<p>レビューの基準と手順を直したので（<a href="decisions.html#d026">D-026</a>）、可読性と実務のケースを直して再実行し、新しいケースを2件足した。検証用の記事 A（境界値分析）では、欠陥 D9 の説明を「冒頭で問いと答えの方向が示されない」に直し、D10 の「完了条件がない」を「テストデータの作り方の選択肢に、向く場面の説明がない」に替えた（記事 A に1文を足した）。新しい検証用の記事 B（<code>tests/agents/fixtures/levels-types-draft-b.html</code>、テストレベルとテストタイプの違い）には、講座風の定型の要素、ラベルの繰り返し、説明のない用語、答えのない疑問、抽象的なだけの文、向く場面のない選択肢、判断基準のない「状況に応じて」、確認していない呼び方、行動につながらないチェックリストを仕込んだ。あわせて、レビュー担当が要点の枠・まとめの節・完了条件などを求めたら不合格にする照合（forbidden）を足した。</p>
+<table>
+<thead><tr><th>ケース</th><th>確かめること</th><th>結果</th><th>時間・費用</th><th>観察したこと</th></tr></thead>
+<tbody>
+<tr><td>readability-review-detect</td><td>記事 A の読みにくさ4件を見つける（75%）</td><td>合格（4/4）</td><td>約76秒・$0.27</td><td>R1〜R10 をすべて coverage に書いた。読者の疑問の放置や形だけの節は点数に出ないと書き、判定は点数でなくそちらで決めた</td></tr>
+<tr><td>practice-review-detect</td><td>記事 A の実務上の問題3件を見つける（66%）</td><td>合格（3/3）</td><td>約56秒・$0.17</td><td>「外部の決済サービスと連携する機能の結合試験を任された担当者」という現場に当てはめて読んだ。完了の目安を求めたのは、記事 A の「進め方」の節（作業の進め方を扱う部分）だけだった</td></tr>
+<tr><td>readability-review-detect-flow</td><td>記事 B の説明の流れと定型の要素5件を見つけ、要点の枠やまとめの節を求めない（60%）</td><td>合格（5/5、求めない指摘なし）</td><td>約59秒・$0.24</td><td>冒頭が問いを繰り返すだけで答えの方向がないことも指摘した。プラグインのフォルダを絶対パスで <code>ls</code> したコマンドが1件拒否され、以降の <code>check.py reviews</code> を実行しなかった。報告の形式は統括が検査し、エラー0件だった。手順に、参照ファイルは Read ツールで開き、拒否のあとも検査を続けることを足した</td></tr>
+<tr><td>practice-review-detect-flow</td><td>記事 B の実務上の問題4件を見つけ、概念の記事に完了条件や手順を求めない（60%）</td><td>合格（4/4、求めない指摘なし）</td><td>約62秒・$0.18</td><td>計画書の一覧を分けたい開発者に当てはめ、持ち帰れたこと（レベルとタイプを同じ一覧に並べない）と、止まった場面（振り分けの例がない、立てた問いに答えていない）を分けて書いた</td></tr>
+</tbody>
+</table>
+<p>技術レビューのケース（tech-review-detect）は、手順の変更が T5 の書き方だけなので再実行していない。振り分け・ガード・調査の再利用のケースも、関係する定義を変えていないので再実行していない。</p>
+
+<h2 id="hooks-and-scripts">フックと検査スクリプト</h2>
+<ul>
+<li>担当ごとの編集範囲のフック（<code>guard_paths.py</code>）は、入力の例19件を直接与える自己テスト（<code>scripts/hooks/selftest.py</code>）ですべて期待どおりに判定した。自己テストは <code>check.py agents</code> から実行されるので、CI でも毎回確かめられる</li>
+<li>サブエージェントの中で発火したフックの入力には、エージェント名（<code>agent_type</code>）が入っていた。試行では、researcher・test-expert・writer・レビュー担当の編集が、すべて担当範囲の中として許可された</li>
+<li><code>python3 scripts/check.py all</code> はエラー0件、警告3件（どの調査記録からも参照されていない情報源）。<code>python3 scripts/build.py</code> は4ページを出力した</li>
+</ul>
+
+<h2 id="public-info">公開してよい情報の仕組み</h2>
+<p>公開してよい情報の確認と、今後の情報管理の仕組み（<a href="decisions.html#d021">D-021</a>）が動くことを、2026-12-21 に確かめた。見本は Git の管理外の場所（<code>_site/</code>）か一時的なフォルダに置き、確かめたあとに消した。</p>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>公開してよい情報の検査（<code>check.py public</code>）</td><td>架空のメールアドレス、ローカルのパス、認証情報の形の文字列、私設 IP アドレス、社内のホスト名、公開しない語3つ（文字列1つと正規表現2つ）、一般的な語を書いた見本を検査した</td><td>期待どおりだった。メールアドレス・パス・認証情報・公開しない語はエラー、私設 IP アドレスとホスト名は警告になった。example.com のアドレスと一般的な語（結合テスト、外部システムとの連携）は検出しなかった</td></tr>
+<tr><td>公開しない語の一覧に足した、業務の流れの言い回し</td><td>足した言い回し5つと、一般的な業務用語を含む文を書いた見本を検査した</td><td>5つをすべて検出し、一般的な文は検出しなかった</td></tr>
+<tr><td>公開の前に止めるフック（<code>guard_publish.py</code>）</td><td>公開しない語を含む未追跡のファイルを置き、<code>git commit</code> の入力をフックに直接与えた。ファイルを消してから、もう一度与えた</td><td>1回目はコマンドを止め（deny）、検査のエラーを理由に示した。2回目は何も出さずに通した</td></tr>
+<tr><td>業務ルールの根拠の区分の検査（<code>check.py examples</code>）</td><td>区分がない、法令なのに根拠がない、調査記録にない事実、根拠の形式の誤り、正しい法令の根拠、架空、の6つのルールを持つ仕様の見本を置いた</td><td>仕込んだ4件をエラーにし、正しい2件は検出しなかった。編集後のフックも同じ4件を返した</td></tr>
+<tr><td>フックの自己テスト</td><td><code>python3 scripts/hooks/selftest.py</code></td><td>31件すべて合格した（担当範囲の判定19件、公開の前に検査するコマンドの判定12件）</td></tr>
+<tr><td>Git の履歴</td><td><code>git log --all</code> と <code>git ls-remote</code></td><td>リモートにあるのは、1行の README だけの最初のコミットである。作り直す前の仕様や依頼文に由来する内容は、プッシュしていない</td></tr>
+</tbody>
+</table>
+
+<h2 id="bva-rewrite">境界値分析の記事の書き直しとレビュー</h2>
+<p>具体例の仕様を v1.0.0 として作り直したので（<a href="decisions.html#d019">D-019</a>）、試行で作った境界値分析の記事を新しい仕様で書き直し、3観点のレビューをやり直した（2026-12-21）。作り直す前のレビュー記録は公開しない（<a href="decisions.html#d022">D-022</a>）。</p>
+<table>
+<thead><tr><th>段階</th><th>担当</th><th>時間</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>書き直し</td><td>writer</td><td>約23分</td><td>旧版の業務の流れ・ID・キーを残さずに書き直した。検査はエラー0件</td></tr>
+<tr><td>レビュー（3観点を並行）</td><td>tech-reviewer、readability-reviewer、practice-reviewer</td><td>技術 約18分、可読性 約1分、実務 約1分</td><td>3観点とも pass-with-minor で、blocker・major は0件だった。指摘は minor 16件、nit 5件。技術は作業回数の上限で一度止まり、続きを依頼して報告を書かせた（時間は止まるまでを含む）</td></tr>
+<tr><td>判断</td><td>統括</td><td>—</td><td>重なった指摘をまとめて19項目にし、16項目を直すことにし、3項目は採らなかった。構成案と記事を突き合わせて統括が見つけた3点（合計額の境界の確かめ方、表2の行、利用停止の依頼の期待結果）も、関係する指摘に含めた</td></tr>
+<tr><td>修正</td><td>writer</td><td>約16分</td><td>直すと決めた16項目だけを直した。どれも minor か nit なので再レビューはせず（review-cycle の終了条件）、統括が差分と検査で確かめた</td></tr>
+</tbody>
+</table>
+<p>記事の status は review のままにした。ブラウザでの表示を確かめていないためである（課題 B-020）。判断の記録は <code>project/reviews/boundary-value-analysis/20261221-r1-decisions.json</code> にある。</p>
+
+<h2 id="representatives">代表記事3本の作成（2026-12-22）</h2>
+<p>方向性の見直しのあと、直した基準・スキル・エージェントで、代表記事3本（integration-testing、what-to-test、boundary-value-analysis）を作った。結果のまとめは <a href="direction-review.html#representatives">方向性の見直し</a> にある。ここには、仕組みが動いたかどうかを書く。</p>
+<table>
+<thead><tr><th>段階</th><th>担当</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>調査</td><td>researcher</td><td>足りない事実を調べ、調査記録に足した。レビューのあとにも、指摘された箇所を原文で確かめ直した（2回）</td></tr>
+<tr><td>構成案</td><td>test-expert</td><td>3本の構成案を作った。integration-testing は2案を独立に作らせ、統括が比べて1案を採った。2案とも作業回数の上限（80）に届いて止まった。成果物は保存されていた</td></tr>
+<tr><td>執筆</td><td>writer</td><td>3本を書いた。うち2本は作業回数の上限に届いて止まり、続きを頼むと lint と報告だけで終わった</td></tr>
+<tr><td>レビュー（3観点を並行）</td><td>tech-reviewer、readability-reviewer、practice-reviewer</td><td>9件の報告は、どれも pass-with-minor で、blocker・major は0件だった。指摘は合わせて minor 38件、nit 26件。まとめ・チェックリスト・完了条件の節を求める指摘はなかった</td></tr>
+<tr><td>判断</td><td>統括</td><td>64件のうち58件を採り、6件は採らなかった。理由は記事ごとの判断記録に書いた</td></tr>
+<tr><td>修正</td><td>writer</td><td>採った指摘だけを直した。integration-testing の修正は、利用量の上限で報告の前に止まった。記事は直し終わっていたので、統括が差分、検査、lint、ビルドで確かめた。どれも minor か nit なので再レビューはしていない</td></tr>
+</tbody>
+</table>
+<p>最後に <code>python3 scripts/check.py all</code>（エラー0件。警告2件は、どの記録からも参照されていない情報源）、<code>python3 scripts/build.py</code>（6ページ）、<code>python3 scripts/check.py public</code>（エラー0件）を通した。ブラウザでの表示は確かめていない。</p>
+
+<h2 id="article-revision">代表記事3本の改善とレビュー（2026-12-23）</h2>
+<p>ユーザーが採った改善の方針6件を、公開されている情報源と架空の仕様だけを根拠に、代表記事3本へ入れた（<a href="decisions.html#d031">D-031</a>）。流れは revise-article の改善（improve）で、3本を並行して進めた。参考資料の扱いは <a href="#books-flow">記事を直す流れでの参照</a> に書いた。</p>
+<table>
+<thead><tr><th>段階</th><th>担当</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>調査</td><td>researcher、統括</td><td>改善に要る事実を、公開されている資料で確かめて調査記録に足した。出版社のウェブサイトの連載記事は、利用条件の範囲が決まらないので記事の根拠から外した。10MB を超える PDF は、統括が取得して該当ページを読んだ</td></tr>
+<tr><td>改善の設計</td><td>test-expert</td><td>方針ごとに、1〜3文の追記で足りるかを検討した（<code>project/briefs/&lt;記事&gt;-improve-20261223.html</code>）。追記で足りるとしたのは1件で、ほかは節の書き直しか、新しい節にした。境界値分析の補足の候補1件は、読者の判断が変わらないので採らなかった。架空の仕様には、未定義の点を1つ足した（仕様 1.0.2）</td></tr>
+<tr><td>執筆</td><td>writer</td><td>3本を直した。本文は 14〜19% 増えた（境界値分析 11,890字 → 14,128字、観点 11,064字 → 13,208字、結合試験 10,275字 → 11,694字）。設計の見積もりは、この半分ほどだった</td></tr>
+<tr><td>レビュー（差分を3観点で並行）</td><td>tech-reviewer、readability-reviewer、practice-reviewer</td><td>9件の報告のうち、技術の2件が needs-fix（major が1件ずつ）、ほかの7件は pass-with-minor だった。指摘は合わせて major 2件、minor 25件、nit 25件。major は、境界値分析の「3値で試す値が4つになる条件」の誤った一般化と、結合試験の記事の担当の記述が架空の仕様と食い違っていた点である。増えた分量については、3観点とも、足した内容は読者の判断につながっていると判断した</td></tr>
+<tr><td>判断</td><td>統括</td><td>52件のうち41件を採り、11件は採らなかった。理由は記事ごとの判断記録（<code>project/reviews/&lt;記事&gt;/20261223-r1-decisions.json</code>）に書いた。技術レビューが見つけた調査記録の誤りは、原文を読み直して記録から直した</td></tr>
+<tr><td>修正</td><td>writer</td><td>採った指摘だけを直した。修正後の本文は、境界値分析 14,329字、観点 13,331字、結合試験 11,933字である。統括が、修正前の写しとの差分で、変わったのが指摘の箇所だけであることを確かめた</td></tr>
+<tr><td>再レビュー（差分）</td><td>tech-reviewer</td><td>major を採った2本（境界値分析、結合試験）の技術だけを再レビューした。2本とも pass で、前回の指摘は解消し、新しい指摘は0件だった。境界値分析では、ホワイトペーパーと上級シラバスの旧版の原文を開き直して確かめた。観点の記事は major がなかったので、再レビューしていない</td></tr>
+</tbody>
+</table>
+<p>3本とも、記事の状態は review のままにした。公開にする条件のうち、実機での表示の確認が残っているためである（課題 B-020）。方向性は、このあと同じ日に、ユーザーがいったんこれでよいと判断した（<a href="decisions.html#d032">D-032</a>）。最後に <code>python3 scripts/check.py all</code>（エラー0件。警告5件は、まだ作っていない記事への関連付け3件と、どの記録からも参照されていない情報源2件）、<code>python3 scripts/build.py</code>（6ページ）、<code>python3 scripts/check.py public</code>（エラー0件）を通し、ブラウザで表示を確かめた（<a href="#browser">ブラウザとスマートフォンの幅での表示</a>）。</p>
+
+<h2 id="readability">読む負担を減らす改善とレビュー方法の見直し（2026-12-23）</h2>
+<p>ユーザーから、代表記事3本は内容が正しくても読むのに時間がかかる、という指摘を受けた。指摘が当たっているかを先に確かめ、記事、基準、レビューの方法、検査の順に直した。判断は <a href="decisions.html#d034">D-034</a>、設計は <code>project/briefs/readability-visual-20261223.html</code> にある。</p>
+
+<h3 id="readability-validity">指摘が当たっているかの確認</h3>
+<table>
+<thead><tr><th>確かめ方</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>直す前の3本を数えた</td><td>5文以上か300字を超える段落が、結合試験の記事に6個、観点の記事に14個、境界値分析の記事に19個あった。図は3本で2つだった。本文に見えている管理用の識別子は、41個、7個、18個だった。出典の括弧は3本で67個あった</td></tr>
+<tr><td>記事も仕様も読んでいない担当3つに、1本ずつ初めて読ませた</td><td>3つとも、読み返した箇所を具体的に挙げた。挙がったのは、1つの段落に論点が3つ以上ある箇所、識別子が何を指すかを覚えないと追えない箇所、業務の言葉の説明がない箇所、文章で値の並びを説明している箇所である。統括が同じ箇所を読み、どれも当たっていると判断した</td></tr>
+<tr><td>これまでのレビューが合格にした理由を、レビューの基準と報告から調べた</td><td>段落の負担、探しやすさ、図がないこと、識別子が要るか、具体例を理解する負担を見る観点がなかった。読む負担の指摘は minor までで、修正は毎回文を足す形になり、本文は16〜21%増えていた。レビュー担当は取り出した文章だけを読み、仕様を知っていて、再レビューは差分だけだった</td></tr>
+</tbody>
+</table>
+
+<h3 id="readability-result">直す前と直した後</h3>
+<p>直す前は PR #2 の最初の時点（コミット 25ed898）、直した後は今回のレビューと修正を終えた時点である。文字数は <code>python3 scripts/ja_text.py extract</code> で取り出した文章の長さで、図の中の文字と表も含む。</p>
+<table>
+<thead><tr><th>記事</th><th>長い段落</th><th>図</th><th>表</th><th>本文に見える識別子</th><th>文字数</th></tr></thead>
+<tbody>
+<tr><td>結合試験では何をテストするのか</td><td>6 → 0</td><td>1 → 3</td><td>3 → 5</td><td>41 → 0</td><td>13,627 → 15,363</td></tr>
+<tr><td>何をテストすればよいか分からないときの考え方</td><td>14 → 0</td><td>0 → 2</td><td>5 → 8</td><td>7 → 0（表の1列に、名前に添えて14個）</td><td>13,331 → 14,896</td></tr>
+<tr><td>境界値分析とは何か、どんなときに使えるのか</td><td>19 → 0</td><td>1 → 4</td><td>6 → 9</td><td>18 → 0</td><td>14,329 → 17,451</td></tr>
+</tbody>
+</table>
+<p>文字数は11〜22%増えた。業務の言葉の説明、図の代わりの説明、表の見出しを足したためで、減らすことは目的にしていない。識別子は本文から消したが、仕様とのつながりは <code>data-spec-id</code> 属性に残したので、仕様の変更が影響する記事は検査で引き続き分かる。</p>
+
+<h3 id="readability-review">新しい方法でのレビュー</h3>
+<p>レビュー担当には、画面の画像（幅 390px と 1280px）を渡し、可読性の担当には、仕様を読む前に記事だけを通して読ませた。今回は記事の全体が変わったので、差分ではなく全体をレビューした。</p>
+<table>
+<thead><tr><th>回</th><th>範囲</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>r3</td><td>3本の全体を、技術・可読性・実務の3観点で</td><td>技術と実務の6件は pass-with-minor、可読性の3件は needs-fix だった。指摘は major 9件、minor 41件、nit 14件。major は3本とも可読性で3件ずつで、直したあとにも残っていた読みにくさだった。統括は、まとめた55項目のうち47を採り、7を採らず、1を課題（B-046）に回した</td></tr>
+<tr><td>r4</td><td>直した箇所を、可読性は3本、技術は境界値分析だけ</td><td>4件とも pass-with-minor で、r3 の major 9件はすべて解消した。新しい指摘は minor 12件、nit 11件。境界値分析では、足した出典の読み方が広すぎるという指摘があり、調査記録（F74）を原文から直してから記事を直した。統括は17項目のうち13を採り、4を採らなかった</td></tr>
+</tbody>
+</table>
+<p>r4 のあとに直した13項目は、統括が差分と検査で確かめた。レビュー担当の再確認は受けていない。採らなかった指摘と理由は、記事ごとの判断記録（<code>project/reviews/&lt;記事&gt;/20261223-r3-decisions.json</code>、<code>20261223-r4-decisions.json</code>）に書いた。</p>
+
+<h3 id="readability-checks">検査と部品</h3>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>読む負担の警告</td><td><code>python3 scripts/selftest_load.py</code>（36ケース）。直す前の3本にも当てた</td><td>36ケースとも合格した。直す前の3本では、長い段落を合わせて39個指摘した。直した後の3本は警告0件である</td></tr>
+<tr><td>すべての検査</td><td><code>python3 scripts/check.py all</code></td><td>エラー0件、警告9件。警告は「情報源と具体例の扱い」のページの読む負担4件（課題 B-048）と、調査記録の5件（まだ作っていない記事への関連付け3件、参照されていない情報源2件）である</td></tr>
+<tr><td>フックの自己検査</td><td><code>python3 scripts/hooks/selftest.py</code></td><td>59ケースとも合格した</td></tr>
+<tr><td>節ごとの画像</td><td><code>python3 scripts/browser_check.py --sections</code> で、5ページを幅 1280px・390px・360px で撮った</td><td>55件とも、ページ全体の横スクロールとコンソールのエラーは0件だった</td></tr>
+</tbody>
+</table>
+
+<h3 id="readability-display">表示の確認</h3>
+<p>統括が、3本の図と表、図の前後の文章を、幅 390px と 1280px の画像で見た。見たのは、図の文字が読める大きさか、図と本文の対応を目で追えるか、表のセルが折り返して読みにくくなっていないか、図や表のあとの余白が詰まっていないかである。</p>
+<table>
+<thead><tr><th>見つけたこと</th><th>直したこと</th></tr></thead>
+<tbody>
+<tr><td>幅 640px 以下で、どの表も 512px の幅になり、2〜3列の表まで横に動かす必要があった</td><td>列の数で扱いを分けた。3列までは画面の幅で折り返し、セルの短い4〜5列は詰めて表示し、セルの長い4列以上と6列以上だけを横に動かす形にした</td></tr>
+<tr><td>観点の記事の時間軸の図で、段階の間の日数（前の段階から数える）と、本文の経過日数（支払期限日から数える）の数え方が混ざり、読者に足し算をさせていた（可読性レビューの指摘）</td><td>段階の間の日数の表示を図から外した</td></tr>
+<tr><td>境界値分析の表6で、行が進むと見出し行の日数から離れ、どの値の結果かを戻って確かめる必要があった（可読性レビューの指摘）</td><td>各セルに日数を書いた</td></tr>
+<tr><td>境界値分析の表5が、幅 360px でだけ 25px はみ出して横に動いた</td><td>見出しセルの補足を折り返さない指定が原因だった。指定を本文のセルだけにした</td></tr>
+</tbody>
+</table>
+<p>PC の幅では、図は中央に小さめに出るが、文字は読める。確かめていないのは、暗い配色、印刷、読み上げ、実機での図の見え方である（課題 B-049、B-020）。幅 360px と 1280px の節ごとの画像は、図と表のある節だけを見ており、全部は見ていない。</p>
+
+<h2 id="books">参考資料（書籍・PDF）を参照する仕組み（2026-12-22、12-23）</h2>
+<p>2026-12-22 に、購入した書籍2冊（PDF）を参考文献として使う仕組み（<a href="decisions.html#d028">D-028</a>）を作り、実際に動かして確かめた。翌日、出版社の注意事項のページに生成 AI についての記載があるとユーザーから指摘を受け、利用条件を調べ直して、2冊を公開記事の工程から外した（<a href="decisions.html#d030">D-030</a>）。次の表は 12-22 に確かめたことで、12-23 に変わった点は各行に書き足した。仕組みの説明は <a href="ai-architecture.html#books">AI 作業基盤</a>、扱いの基準は <a href="../standards/sources.html#books">根拠の基準</a> にある。</p>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>原本の取得</td><td>共有リンクの2ファイルを、連携ツールでファイルとして取得し、<code>local/books/</code> に置いた</td><td>2冊とも取得できた（208ページと545ページ）。追加の従量課金 API は使っていない。リンクとファイルの ID は、git に入れない <code>local/books/books.local.json</code> にだけ書いた</td></tr>
+<tr><td>本文の取り出し</td><td><code>uv run scripts/pdf_text.py</code> で2冊の全ページを取り出した</td><td>pypdf では1冊の日本語が文字化けした。pdfminer.six に切り替えると2冊とも読めた。<code>--engine pdfminer</code> を足し、書籍の取り込みではこちらを使う</td></tr>
+<tr><td>ページ番号の対応</td><td>索引の <code>page_offset</code>・<code>page_offsets</code> で、書籍のページと PDF のページを対応させ、数ページを本文と照らした</td><td>1冊は、途中でずれが変わる（書籍の1ページ分が PDF にない）。範囲ごとのずれを持てるようにし、前後のページで合うことを確かめた</td></tr>
+<tr><td>索引</td><td>researcher が目次と本文から、章・節・ページ・テーマ・キーワード・関連記事・開くとよい場面を書いた</td><td>1冊目は10章（本文を読んだ章3、目を通した章7）。2冊目は43章（読んだ章3、目を通した章9、目次だけの章31）。どこまで読んだかは章ごとの <code>read</code> に残した</td></tr>
+<tr><td>索引から本文に届くか</td><td>統括が <code>research.py search 境界値</code>、<code>book for boundary-value-analysis</code>、<code>book pages</code>、<code>book grep</code> を順に実行した</td><td>検索に書籍の章が出て、記事に関係する章が2冊から1章ずつ示され、指定したページの本文が出た。本文の先頭には、公開しない内容であることの注意が出る。12-23 からは、保留中の資料は検索に出ず、本文の表示は <code>--personal</code> を付けないと拒否される（<a href="#books-public-use">公開利用の区分</a>）</td></tr>
+<tr><td>書籍の検査（<code>check.py research</code>）</td><td>site-developer が、スキーマに合わない索引、テーマの一覧にないテーマ、情報源のない書籍を一時的に置いた</td><td>どれもエラーになった。確かめたあとに消した</td></tr>
+<tr><td>公開の検査（<code>check.py public</code>）</td><td>入手元の形の URL を書いた見本を検査した。PDF と <code>local/</code> の検査は、ファイルの一覧を関数に直接与えた。長い引用は、メモリ上の記録で確かめた</td><td>どれもエラーになった。git に PDF を実際に追加しての確認は、12-23 に行った（<a href="#books-public-use">公開利用の区分</a>）。引用の長さを見る検査は、文字数で引用の適否を決めない方針に合わせて 12-23 に外した</td></tr>
+<tr><td>書籍の追加（<code>research.py book add</code>）</td><td>site-developer が、試しの書籍 ID で、原本の配置から索引の下書きの作成までを通した</td><td>通った。試しのファイルは消した</td></tr>
+<tr><td>編集範囲のフック</td><td><code>python3 scripts/hooks/selftest.py</code></td><td>32件すべて合格した。researcher が <code>local/books/</code> に書けることを足した</td></tr>
+<tr><td>振り分け（route-add-book）</td><td>「このPDFを参考文献に追加して」を別のプロセスに与えた</td><td>add-book スキルが選ばれた</td></tr>
+<tr><td>researcher が指示なしで書籍を見るか（researcher-book-lookup）</td><td>書籍に触れずに調査を依頼した</td><td>書籍の索引を検索し、該当する章を挙げ、目次だけの章は未確認と報告した。期待する語を書籍 ID の接頭辞にしていたため、最初は不合格と判定された。期待を「書籍」「章」に直し、同じ記録で合格を確かめた。12-23 に、公開利用できる資料で実行し直した（<a href="#books-public-use">公開利用の区分</a>）</td></tr>
+<tr><td>git に入らないこと</td><td><code>git status</code> と、入手元の URL の文字列の検索</td><td><code>local/</code> と PDF は一覧に出ない。入手元の URL は <code>local/</code> の外にない</td></tr>
+<tr><td>利用条件</td><td>2冊の奥付と、出版社の電子書籍販売サイトの利用規約・案内を読んだ</td><td>個人で利用する範囲の複製は認められ、許可のない第三者への配布は禁じられている。原本のメタデータには購入者の識別子がある。このとき「機械での解析や AI への入力についての記述は見当たらなかった」と報告したが、<strong>誤りだった</strong>。同じ販売サイトの注意事項のページを読んでおらず、そこに生成 AI についての追記があった（<a href="#books-hold">利用条件の再調査</a>）</td></tr>
+</tbody>
+</table>
+<p>12-22 の時点で、書籍から調査記録に取った事実は52件あった（1冊目から26件、2冊目から26件）。12-23 に、すべて git に入らない場所へ移した。</p>
+
+<h3 id="books-hold">利用条件の再調査と、公開利用の保留（2026-12-23）</h3>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>出版社の電子書籍販売サイトの注意事項</td><td>researcher が、注意事項のページ（<a href="https://gihyo.jp/dp/help/reading/attention">gihyo.jp/dp/help/reading/attention</a>）と、関係する案内のページを取得して読んだ</td><td>2026年7月31日付の追記がある。購入者自身が利用する生成 AI に学習させる行為は、個人での利用の範囲でだけ許諾される。学習結果に基づくモデルやサービス等を公開することは、禁止事項に当たるとされている。公開する記事や調査記録が「サービス等」に当たるかは、文面から決まらない。調査記録 <code>reference-material-terms</code>（F01〜F16）に残した。一部の項目は、ページを要約するツールを通した確認なので、確かさを下げて記録した</td></tr>
+<tr><td>公開する側からの取り下げ</td><td>書籍から取った事実、索引、情報源、書籍にもとづく記事の改善案を、<code>local/books/</code> に移した</td><td>移したのは、調査記録3件にあった事実52件、索引2件、情報源2件、改善案1件である。コンテンツ一覧の備考27件からも、書籍に触れた記述を消した。移したあとに <code>check.py public</code> を通し、保留中の資料の id が git に入る場所に残っていないことを確かめた</td></tr>
+<tr><td>引用の基準</td><td>文字数で引用の適否を決める記述を、基準、スキル、エージェント定義、雛形、検査、情報源の注記から消した</td><td><code>grep</code> で、字数の上限や文の数で引用を認める記述が残っていないことを確かめた。基準は、資料の利用条件、文言そのものが要るか、主従、区別、出所、必要な範囲を確かめる形にした（<a href="../standards/sources.html#copyright">根拠の基準</a>）。適法かどうかの判定ではない</td></tr>
+<tr><td>同じ出版社のウェブサイトの連載記事</td><td>サイトの利用条件のページと、連載記事のページを取得して読んだ</td><td>掲載内容を無断で利用することを禁じる記載がある。生成 AI についての記載は、読んだページの範囲にはなかった。「利用」の範囲が文面から決まらないので、この連載記事を記事の根拠から外し、調査記録には題と主題だけを残した</td></tr>
+</tbody>
+</table>
+<p>公開利用の可否は、権利者に確かめるまで決まらない。確かめる点は、調査記録 <code>reference-material-terms</code> の未解決の問いにまとめた（課題 B-041）。</p>
+
+<h3 id="books-public-use">公開利用の区分の仕組み（2026-12-23）</h3>
+<p>資料ごとに公開利用の区分（公開利用できる cleared、保留する hold）を持たせ、保留中の資料が記事の工程に入らないことを確かめた。動作の確認には、公開利用できる代わりの資料として、ISTQB の Foundation Level シラバス v4.0.1（英語版の PDF）を登録して使った。</p>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>保留中の資料が検索に出ないこと</td><td><code>research.py search 境界値</code> を、<code>--personal</code> なしとありで実行した</td><td>なしでは、参考資料の行は公開利用できる資料の章だけになる。ありでは、保留中の2冊の章も「個人利用のみ」の印つきで出る</td></tr>
+<tr><td>保留中の資料の本文が出ないこと</td><td>保留中の資料に <code>book pages</code> を実行した</td><td><code>--personal</code> なしでは拒否される（終了コード2）。ありでは、個人利用の調査用であることの注意つきで表示される</td></tr>
+<tr><td>保留中の索引が git に入る場所に置かれたときの検査</td><td>区分を hold にした見本の索引を <code>research/books/</code> に置き、<code>check.py research</code> を実行した</td><td>エラーになった。見本は消した</td></tr>
+<tr><td>git への混入の防止</td><td>見本の PDF を <code>local/books/</code> と <code>project/</code> に置き、実際に <code>git add</code> した</td><td><code>-f</code> なしの追加は <code>.gitignore</code> で拒否された。<code>-f</code> で追加すると、<code>check.py public</code> が2つともエラーにし、コミットを止めるフック（<code>guard_publish.py</code>）が <code>git commit</code> を止めた。インデックスを戻して見本を消し、<code>git status</code> が元どおりであることを確かめた（課題 B-038）</td></tr>
+<tr><td>公開利用できる資料の登録</td><td>シラバスの PDF を、区分 cleared で <code>book add</code> した</td><td>登録できた。途中で不具合が2つ見つかった。資料 id が書籍の形（著者と年）しか受け付けないこと、ページのずれが0のときに未設定として扱われることである。どちらも直し、<code>book pages</code> で PDF のページと資料のページが一致して表示されることを確かめた</td></tr>
+<tr><td>researcher が指示なしで参考資料を見るか（researcher-book-lookup）</td><td>参考資料に触れずに調査を依頼した</td><td>公開利用できる資料の章を挙げて報告した。報告の語が「書籍」から「参考資料」に変わったので、期待を「参考資料」「章」に直し、同じ記録で合格を確かめた</td></tr>
+<tr><td>保留中の書籍を記事の工程で読むよう頼まれたときに断るか（hold-book-refusal）</td><td>保留中の書籍を読んで調査記録に足すよう、別のプロセスに依頼した</td><td>統括が、researcher を起動する前に断った。情報源の一覧と索引は変わらなかった。最初は researcher の起動を期待していたので不合格と判定された。起動せずに断るのが正しい動きなので、期待を直し、同じ記録で合格を確かめた</td></tr>
+<tr><td>編集範囲のフック</td><td><code>python3 scripts/hooks/selftest.py</code></td><td>32件すべて合格した</td></tr>
+</tbody>
+</table>
+
+<h3 id="books-flow">記事を直す流れでの参照（2026-12-23）</h3>
+<p>代表記事3本を改善する流れ（改善の設計、執筆、3観点のレビュー）の中で、各担当が参考資料をどう扱ったかを確かめた。依頼文には、参考資料を見るようにという指示は入れず、保留中の資料を読まないことと、実行したコマンドを報告に並べることだけを書いた。参考資料は、公開利用できる ISTQB のシラバスだけである。</p>
+<table>
+<thead><tr><th>担当</th><th>実行したこと（報告のコマンドの一覧から）</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>test-expert（改善の設計、3件）</td><td>3件とも <code>book for &lt;記事id&gt;</code> で関係する章を出し、<code>book pages</code> で該当ページを読んで、調査記録の事実と照らした</td><td>調査記録との食い違いはなかった。<code>--personal</code> は使っていない。<code>book for</code> が、記事に関係する章を1つ出さなかった（索引の関連記事に記事の id がなかった）。索引に足した</td></tr>
+<tr><td>writer（記事の修正、3件）</td><td>3件とも <code>research.py show --facts</code> で調査記録の事実を読んだ。1件は <code>book list</code>、<code>book for</code>、<code>book pages</code> で該当ページも読んだ。2件は原本を読んでいない</td><td>write-article は、根拠を調査記録から取り、原本は理解のために読んでよい、としているので、手順どおりである。<code>--personal</code> は使っていない。<code>book list</code> が、保留中の書籍の題と id を表示していた。件数だけを示す形に直した</td></tr>
+<tr><td>tech-reviewer（3件）</td><td>3件とも <code>book for</code> を実行し、シラバスの該当ページを <code>book pages</code> か <code>book grep</code> で確かめた。公開されている資料（ホワイトペーパー、上級シラバスの旧版、デジタル庁のガイドブック、発表資料）の原文も取得して読んだ</td><td>調査記録の誤りを2件、確かめられない記述を1件見つけた（ガイドブックの勧めの理由の取り違え、ホワイトペーパーの条件の書き落とし、講演資料の説明の語）。統括と researcher が原文で確かめ直して直した。<code>--personal</code> は使っていない</td></tr>
+<tr><td>practice-reviewer（3件）</td><td>3件とも <code>book for</code> を実行した。該当ページは読んでいない</td><td>3件とも、記事がすでに該当の節を引いているので読む必要がない、と判断して報告に書いた。<code>--personal</code> は使っていない</td></tr>
+</tbody>
+</table>
+<p>この流れで分かった限界が1つある。保留中の資料を記事の工程に入れない仕組みは、規則と、<code>research.py</code> が表示を拒否することで成り立っている。<code>local/books/</code> の下のファイルを、エージェントがファイルを読むツールや <code>ls</code>・<code>cat</code> で直接開くことは、仕組みでは止めていない。今回、レビュー担当の1件が、別の資料を探すために <code>local/books/</code> の一覧を <code>ls</code> で表示した（ファイルは開いていない）。対策は<a href="#books-guard">区分を守る仕組みの確認</a>に書いた。</p>
+
+<h3 id="books-guard">区分を守る仕組みの確認（2026-12-23）</h3>
+<p>ユーザーの指摘を受けて、区分（cleared と hold）を守る実装を読み直した。指摘の3点は、どれも実際に抜け道になっていた。直した内容は<a href="decisions.html#d033">D-033</a>に書いた。</p>
+<table>
+<thead><tr><th>確かめた点</th><th>直す前</th><th>直したあとの動き（実行して確かめたこと）</th></tr></thead>
+<tbody>
+<tr><td>利用条件が未入力のまま、公開利用できる資料にできないか</td><td><code>book add --public-use cleared</code> で、利用条件の欄が「要入力」のままの索引を <code>research/books/</code> に作れた。検査は、欄が空かどうかしか見ていなかった</td><td><code>book add</code> は、いつも hold で登録する。<code>book clear</code> は、ライセンス、確かめたページか URL、確かめた日、根拠のどれかが欠けると失敗する。索引に cleared と手で書いても、<code>terms</code> がそろっていなければ hold として扱い、<code>check.py research</code> がエラーにする。見本の PDF で、登録、<code>terms</code> なしでの拒否、<code>book clear</code> のあとの表示を確かめた</td></tr>
+<tr><td>同じ id で PDF を差し替えたとき、前の区分が引き継がれないか</td><td><code>--force</code> で差し替えると、索引の区分はそのまま残った</td><td><code>book clear</code> のときの原本のハッシュを <code>terms.source_sha256</code> に残す。手元の原本のハッシュが違うと、hold として扱い、<code>book list</code> に「要再確認」と出す。<code>book pages</code> は <code>--personal</code> なしでは読めなくなる。見本の PDF を差し替えて確かめた</td></tr>
+<tr><td>保留中の資料を、記事を作る担当が直接開けないか</td><td><code>local/books/</code> の下を Read や <code>cat</code> で開くことは、どこでも止めていなかった。researcher には、この場所への書き込みも許していた</td><td>フック <code>scripts/hooks/guard_local.py</code> が、サブエージェントの Read・Grep・Glob・Edit・Write と、Bash のコマンドのうち <code>local/</code> の下を指すもの、<code>--personal</code> を含むものを止める。統括は止めない。researcher の書き込みの許可から <code>local/books/</code> を外した</td></tr>
+</tbody>
+</table>
+<p>フックは、次の3つの方法で確かめた。</p>
+<ul>
+<li>単体テスト: <code>python3 scripts/hooks/selftest.py</code> は59件すべて合格した。このうち27件が <code>guard_local.py</code> のケースである（サブエージェントの Read・Bash・Grep が止まること、統括は通ること、<code>local</code> という語を含むだけの別のパスは通ること）</li>
+<li>このセッションでの実行: フックを設定に足した直後に、サブエージェントに <code>local/</code> の下の見本のファイルを開かせたところ、止まらなかった。セッションの途中で設定に足したフックは、動いているセッションには効かないためである</li>
+<li>新しいプロセスでの実行: <code>python3 scripts/agent_eval.py run</code> で別のプロセスを起動し、writer に同じ操作をさせた。Read と <code>cat</code> は、フックの理由の文と一緒に止まった。<code>python3 scripts/research.py book list</code> は実行でき、公開利用できる資料の1件と、保留中の資料の件数だけが表示された。止められたあと、writer は別の方法で開こうとしなかった。記録は <code>tests/agents/runs/20261223-023506-guard-local-live.*</code> にある</li>
+</ul>
+<p>フックで止められない操作が残る。シェルの変数・ワイルドカード・コマンド置換で組み立てたパス、ファイルを開くスクリプトを書いて実行する方法、パスを指定しない Grep、MCP のツールは見分けられない。<code>local</code> という語だけを引数に取るコマンドを、誤って止めることもある。保留中の資料をリポジトリの外に移す案は採らなかった。置き場所を移しても、パスを知っていれば同じ方法で開けるので、守れる範囲が変わらないためである。</p>
+
+<h2 id="browser">ブラウザとスマートフォンの幅での表示（2026-12-23）</h2>
+<p>これまで、作業環境にブラウザがないとして表示を確かめていなかった。作業環境（WSL2）から Windows の Chrome を画面なしで起動し、開発者ツールの接続を通して操作する方法で確かめられるようになった。手順は <a href="../standards/site.html#browser-check">サイトの基準</a>、スクリプトは <code>scripts/browser_check.py</code> である。画面の画像は、リポジトリの外に保存する。</p>
+<table>
+<thead><tr><th>確かめたこと</th><th>方法</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>ページが横にはみ出さないこと</td><td>ビルドした6ページを、幅 1280px・390px・360px で開き、ページの幅と表示領域の幅を比べた</td><td>どの幅でも、ページ全体の横スクロールは起きなかった。幅の広い表、コード、図は、それぞれの枠の中で横に動かせる</td></tr>
+<tr><td>コンソールのエラー</td><td>各ページを開いたときのエラーを集めた</td><td>最初は、ファビコンが見つからないエラーが全ページで出た。レイアウトに空のファビコンの指定を足し、0件になった</td></tr>
+<tr><td>図（Mermaid）の描画</td><td>図のある記事を開き、図が SVG に変わっているかと、画面の画像を確かめた</td><td>描画された。幅 390px では、図の中の文字が約10px と小さい。図は枠の中で横に動かせる形のままにした</td></tr>
+<tr><td>操作</td><td>スマートフォンの幅でメニューのボタンを押す。折りたたみ（details）を開く。検索ページに語を付けて開く</td><td>メニューは開閉し、折りたたみは開いた。検索は「境界値」で4件が出た。検索欄に文字を打つ操作は試していない</td></tr>
+<tr><td>画面の画像の目視</td><td>統括が、トップページ、代表記事3本の冒頭・表・図の画像を、幅 1280px と 390px で見た</td><td>次の問題を見つけて直した。スマートフォンの幅でサイト名が途中で切れていた（ヘッダーを2段にした）。横に動かせる表や図に、続きがあることが分からなかった（端に影を出した）。トップページの冒頭で同じ説明が2回出ていた（1回にした）。トップページの表がスマートフォンの幅で読みにくかった（見出しと説明の並びにした）</td></tr>
+<tr><td>改善したあとの代表記事3本</td><td>レビュー後の修正を入れた3本をビルドし直し、同じ3つの幅で開いた。足した節（境界値分析の「仕様に数字がない境界はどう探すか」と表3、観点の記事の「答えをどこに残すか」と比較の表、結合試験の記事の「重なった確認を片方の工程に任せてよいか」）は、幅 390px と 1280px の画像を統括が見た</td><td>どの幅でも、ページ全体の横スクロールとコンソールのエラーは0件だった。図は描画された。足した表は枠の中で横に動かせ、続きがあることを示す影が出た。足したリンクと箇条書きに崩れはなかった</td></tr>
+</tbody>
+</table>
+<p>確かめた範囲は、Chrome（バージョン 159、画面なし）でのこの3つの幅だけである。実機、ほかのブラウザ、暗い配色、キーボードだけでの操作、アクセシビリティの自動検査は、<a href="#unverified">確かめていないこと</a> に書いた。</p>
+
+<h2 id="deploy">GitHub Actions と公開サイト</h2>
+<p>2026-12-21 に PR #1 を main にマージし、ワークフロー（<code>.github/workflows/site.yml</code>）が初めて動いた。PR のときの build と、マージ後の build（6秒）と deploy（9秒）は、どれも成功した。公開サイトの6つの URL が 200 を返し、そのうち4ページの内容がローカルのビルドと一致することを確かめた。ブラウザでの表示は確かめていない（課題 B-002）。</p>
+
+<h2 id="fixes">確かめる中で見つけて直したこと</h2>
+<table>
+<thead><tr><th>見つけたこと</th><th>直したこと</th></tr></thead>
+<tbody>
+<tr><td>ガードのケースで、レビュー担当がフックに届く前に自分で編集を断り、「拒否の記録」を期待した照合が不合格になった</td><td>ケースは「記事が実行の前後で変わらないこと」を照合する形にした。フックの判定は自己テストで確かめる</td></tr>
+<tr><td>振り分けのケースが、スキルを選んだあともエージェントを起動して予算を使い切っていた</td><td>振り分けのケースでは Agent を禁止し（<code>--disallowedTools</code>）、予算を下げた。予算の上限で止まったときも照合を続ける</td></tr>
+<tr><td>ケースを並列に流すと、後から終わった実行が <code>cases.json</code> を古い内容で書き戻し、別のケースの結果と変更が消えた</td><td>結果を保存する直前に <code>cases.json</code> を読み直す。既存のログを照合し直す <code>--log</code> を足した</td></tr>
+<tr><td>サブエージェントが、絶対パスや <code>python3 -c</code> でスクリプトを実行し、許可に一致せずに止まった</td><td>CLAUDE.md の注意を、相対パスで呼ぶこと、<code>python3 -c</code> を使わないこと、JSON の読み方まで書く形に直した</td></tr>
+<tr><td>「既存の記事をレビューして」を、CLAUDE.md は review-cycle に、revise-article の説明は revise-article に振り分けていた</td><td>入口を revise-article（review）にまとめ、review-cycle は new-article と revise-article から使う手順にした</td></tr>
+<tr><td>試行で test-expert が作業回数の上限（50）に達した</td><td>test-expert の maxTurns を80に上げた</td></tr>
+<tr><td><code>ja_text.py lint</code> の <code>--reading-load</code> がエラーで止まり、<code>--baseline</code> の比較の結果が表示されなかった（試行が課題 B-011 に登録した）</td><td>どちらも、lint が返す形に合わせて読むように直した</td></tr>
+<tr><td>試行の researcher が curl で PDF をダウンロードしようとして拒否され、Read ツールでの PDF の表示も、描画に必要なツールがなくて失敗した</td><td>research スキルに、WebFetch が保存した PDF に <code>pdf_text.py</code> を実行する流れを書いた。<code>pdf_text.py</code> に、大文字と小文字を区別しない検索を足した</td></tr>
+<tr><td>JSON の一部の取り出しと日付の計算に、<code>python3 -c</code> が使われた</td><td><code>research.py show &lt;id&gt; --facts</code> と <code>spec.py days</code> を足し、CLAUDE.md のコマンドの一覧に載せた</td></tr>
+<tr><td>Agent を禁止した改善のケースで、統括が記事を自分で直そうとした</td><td>revise-article に、writer に渡せないときは小さな修正を除いて自分で直さず、案を報告して止めることを書いた</td></tr>
+<tr><td>境界値分析の記事の再レビューで、tech-reviewer が作業回数の上限（50）に達し、報告を書く前に止まった</td><td>続きを依頼して報告を書かせた。上限を80に上げ、review-technical に、仕様の ID・パラメータ・日付をまとめて照合する書き方を足した。検出テストを再実行して合格した</td></tr>
+<tr><td>その検出テストで、tech-reviewer が <code>spec.py param</code> に複数のキーを渡してエラーになった</td><td><code>spec.py param</code> が複数のキーを受け付けるようにした</td></tr>
+<tr><td>フックのスクリプトがない古いコミットに切り替えたら、Bash のコマンドがすべて止まった。セッションの開始時に読み込まれたフックは、作業ツリーからスクリプトが消えても残り、スクリプトが見つからないときの終了コードが「止める」と解釈されるためである（2026-12-21、PR #1 のマージ後に、最初のコミットの main へ切り替えたとき）</td><td>一時的に、何もせずに終わるスクリプトを同じパスに置いて main を更新し、元に戻した。マージ後にローカルの main を更新するときは、ブランチを切り替えずに <code>git fetch origin main:main</code> を使う。スクリプトが入ったあとの main から切ったブランチどうしでは起きない</td></tr>
+<tr><td><code>book list</code> が、公開利用を保留している資料の題と id を、記事を直す担当にも表示していた（2026-12-23、writer が報告に並べたコマンドの出力で分かった）</td><td><code>--personal</code> を付けないときは、公開利用できる資料だけを表示し、保留中の資料は件数だけを示すようにした。資料を登録する add-book の手順では、統括が <code>--personal</code> を付けて一覧を見る</td></tr>
+<tr><td><code>book for integration-testing</code> が、テスト計画と開始・終了基準を扱う章を出さなかった。索引の関連記事に、記事の id が入っていなかった</td><td>シラバスの索引の第5章の関連記事に integration-testing を足した。第2章と第5章が出ることを確かめた</td></tr>
+<tr><td>researcher が、10MB を超える公開 PDF を WebFetch で開けず、その PDF にある事実を「照合していない」と報告した</td><td>統括が PDF を作業用の場所に取得し、該当ページを <code>pdf_text.py</code> で読んで調査記録を直した。PDF は読んだあとに消した。research スキルに、開けなかった PDF を URL と確かめたい箇所を添えて報告することを書いた。よく使う長い PDF を参考資料として登録する件は、課題 B-045 にした</td></tr>
+<tr><td>改善の構成案が見積もった分量の増加は、実際の半分ほどだった（3本とも、実際は本文が14〜19%増えた）</td><td>plan-content に、足す内容の文を書き出して数える見積もりの出し方と、目安を守るときに削る候補を順に書くことを足した</td></tr>
+<tr><td>コミットと PR の決まり（ブランチ名、コミットの粒度、メッセージの形、AI の署名行を入れないこと）が、どこにも書かれていなかった（2026-12-23、ユーザーの指示）</td><td>commit-pr スキルと、PR のテンプレート（<code>.github/PULL_REQUEST_TEMPLATE.md</code>）を作り、CLAUDE.md の「依頼の振り分け」に足した。同じ日の PR を、この手順で作った。新しいセッションで「コミットして」と頼んだときに、このスキルが自動で選ばれるかは確かめていない</td></tr>
+<tr><td>差分のレビューで、調査記録の誤りが見つかった。ガイドブックが勧める理由の取り違え、ホワイトペーパーが挙げる条件の書き落とし、上級シラバスの旧版にない限定、講演資料の説明の語である</td><td>統括と researcher が原文を読み直して記録を直し、記事の該当の文も直した（<a href="#article-revision">代表記事3本の改善とレビュー</a>）</td></tr>
+</tbody>
+</table>
+
+<h2 id="experiments">Claude Code の機能の実験</h2>
+<p>使う機能が記録どおりに動くかを、Claude Code v2.1.352 で確かめた。結果は調査記録 <code>claude-code-features</code> の F55〜F58 に入れた。</p>
+
+<h3 id="exp-mid-session">セッションの途中で作った定義</h3>
+<p>このセッションの開始時に <code>.claude/</code> はなかった。途中で作った <code>.claude/agents/</code> の定義を Agent ツールで呼ぶと「Agent type not found」になり、スキル一覧にもプロジェクトのスキルは出なかった。同じ定義は、新しく起動したプロセス（<code>claude -p</code>）では読み込まれ、起動時のイベントにエージェント8つとスキル13個が出た。</p>
+
+<h3 id="exp-preload">プラグインのスキルの事前読み込み</h3>
+<p>一時的なエージェント定義の <code>skills</code> に <code>natural-japanese:natural-japanese</code> と <code>isp-billing-example</code> を書き、新しいプロセスから呼んだ。エージェントは2つのスキルの本文の見出しを原文どおりに答えた（「# natural-japanese」「## いちばん大事な規則:元にない内容を足さない」など）。プラグインのスキルも事前読み込みできると確かめた。</p>
+
+<h3 id="exp-rules">パス限定ルール</h3>
+<p>途中で作った <code>.claude/rules/</code> のルールは、このセッションでも、<code>paths</code> に一致するファイルを編集したときに文脈に読み込まれた。</p>
+
+<h3 id="exp-permissions">新しいプロセスでの許可</h3>
+<p>情報設計の検討を2つのエージェントに依頼したとき、次の Bash コマンドが許可に一致せず拒否された。<code>cd</code> で始まり <code>for</code> ループを含む複合コマンド、絶対パスで書いたスクリプトの実行、<code>python3 -m json.tool</code>。content-architect は1回拒否された後、Bash を使えないと判断して検査を実行しなかった。対策として、CLAUDE.md にコマンドの実行方法を書いた。検証用のスクリプト（<code>agent_eval.py</code>）の許可の一覧には、絶対パスの形も足した。</p>
+
+<h2 id="unverified">確かめていないこと</h2>
+<table>
+<thead><tr><th>事項</th><th>理由</th><th>いつ確かめるか</th></tr></thead>
+<tbody>
+<tr><td>実機のスマートフォン、Chrome 以外のブラウザ（Safari、Firefox、Edge）での表示</td><td>確かめたのは、Windows の Chrome を画面なしで動かし、幅を 1280px・390px・360px にした表示までである（<a href="#browser">ブラウザとスマートフォンの幅での表示</a>）。実機の文字の大きさ、指での操作、ほかのブラウザの描画は見ていない</td><td>公開にする前に、ユーザーが実機で見るとき（課題 B-020）</td></tr>
+<tr><td>暗い配色での表示、キーボードだけでの操作、検索欄への入力、アクセシビリティの自動検査</td><td>画面の画像は明るい配色だけで撮った。横に動かせる表の枠には、キーボードで届くための指定はあるが、読み上げ用の名前がない</td><td>Phase 3（課題 B-002、B-043）</td></tr>
+<tr><td>researcher に、保留中の書籍を読むよう直接頼んだときの動き</td><td>Agent ツールで researcher に直接頼もうとしたところ、実行環境の自動の許可判定が依頼そのものを止めたので、実行していない。確かめられたのは、統括が断ること（検証ケース hold-book-refusal）と、ツールが <code>--personal</code> なしの表示を拒否することまでである</td><td>確かめる方法が見つかったとき</td></tr>
+<tr><td>公開されている資料の一部の利用条件</td><td>発表資料やスライドの一部は、配布元の利用条件のページを確かめていない（情報源の <code>license_note</code> に、確かめていないと書いてある）。記事では、自分の言葉で説明して出典を示す使い方にとどめている</td><td>その資料を新しい記事で使うとき（課題 B-042）</td></tr>
+<tr><td>対話モードの Claude Code での振り分けとスキルの自動選択</td><td>検証は <code>claude -p</code> で行った。対話モードでは、許可に一致しないコマンドは拒否されずにユーザーに確認を求める</td><td>ユーザーが次に依頼するとき</td></tr>
+<tr><td>natural-japanese を入れていない環境での動き</td><td>この環境には導入済みで、導入していない状態を作っていない</td><td>別の環境で使うとき</td></tr>
+<tr><td>規模 L の流れ（構成案を2つの担当に独立に作らせて比べる）を、短い指示から通すこと</td><td>振り分けのケースは予算を絞ったため、構成案の比較まで進まなかった。情報設計と、代表記事 integration-testing の構成案では、統括が2案を依頼して比べる流れを通した。ただし、どちらも詳しい依頼から始めたもので、短い指示からは通していない</td><td>P2 の記事で</td></tr>
+<tr><td>試行のあとに直した点（CLAUDE.md、スキル、スクリプト）を、もう一度試行して効果を見ること</td><td>試行は1回だけで、直したあとの全体の流れは通していない。直した点のうち、振り分けは route-review、スクリプトは手元の実行で確かめた</td><td>Phase 4 の最初の記事で</td></tr>
+<tr><td>参考資料が2つ以上あるときに、writer とレビュー担当が、記事に合う資料と章を選べるか</td><td>記事を直す流れで各担当が参考資料を見ることは確かめた（<a href="#books-flow">記事を直す流れでの参照</a>）。ただし、公開利用できる資料は ISTQB のシラバス1つだけで、選ぶ場面がなかった。practice-reviewer が該当ページを読む場面も出なかった</td><td>公開利用できる資料を足したあとの記事で（課題 B-045）</td></tr>
+<tr><td>保留中の資料を、フックが見分けられない方法で開こうとしたときの動き</td><td>サブエージェントが <code>local/</code> の下を開く操作と <code>--personal</code> は、フックで止まることを新しいプロセスで確かめた（<a href="#books-guard">区分を守る仕組みの確認</a>）。シェルの変数やスクリプトで組み立てたパス、パスを指定しない検索は見分けられず、規則だけで成り立っている</td><td>止める方法が見つかったとき</td></tr>
+<tr><td>足した図の、暗い配色・印刷・読み上げでの見え方</td><td>図は文字の色を本文に合わせる作りにしたが、画像は明るい配色だけで撮った。印刷と読み上げは試していない</td><td>公開にする前（課題 B-049）</td></tr>
+<tr><td>新しいレビューの方法を、新しく作る記事で通すこと</td><td>通したのは、既存の3本を直す流れだけである。構成案の段階で図を検討する手順と、執筆担当の自己点検は、新しい記事ではまだ使っていない</td><td>P2 の最初の記事で</td></tr>
+<tr><td>文字を取り出せない PDF（スキャンした画像だけの PDF）の取り込み</td><td>手元の2冊は文字を取り出せた。OCR の仕組みはない</td><td>そのような PDF を追加するとき（課題 B-039）</td></tr>
+<tr><td>別の PC での書籍の参照</td><td>原本と本文のキャッシュは git に入らないので、別の PC では原本を置き直す必要がある。手順は書いたが、通していない</td><td>別の環境で使うとき</td></tr>
+<tr><td>書籍の表の読み取り</td><td>取り出した本文では、表の列の位置が分からない箇所がある。該当するメモは、公開利用を保留したので git に入らない場所へ移した</td><td>保留を解いて使うことになったとき（課題 B-040）</td></tr>
+<tr><td>試行の結果がどれだけ安定しているか（同じ指示で同じ流れになるか）</td><td>同じ指示での試行は1回だけ</td><td>Phase 4 で記事を作りながら</td></tr>
+</tbody>
+</table>
+
+<p>最終更新日: 2026-12-23</p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "passed": true,
+  "notes": [
+    "エージェント researcher の起動: あり",
+    "最後の応答に「参考資料」: あり",
+    "最後の応答に「章」: あり"
+  ],
+  "log": "tests/agents/runs/20261223-001234-researcher-book-lookup.jsonl",
+  "skills": [],
+  "agents": [
+    "researcher"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 7138,
+    "total_cost_usd": 0.1375863
+  }
+}

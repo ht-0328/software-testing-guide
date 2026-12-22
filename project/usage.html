@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使い方 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">運用</p>
+<h1>使い方</h1>
+<p class="article-lead">このリポジトリの AI の仕組みに、記事の作成やレビューを頼むときの指示の出し方と、結果の確かめ方をまとめる。担当と手順の詳しい流れは <a href="workflow.html">作業フロー</a> にある。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ul>
+<li>Claude Code をリポジトリのルートで起動し、「境界値分析についてページを作成して」のように短く頼む。メインの会話が統括になり、手順（スキル）を選んで担当のエージェントに作業を渡す</li>
+<li><code>.claude/</code> のエージェントやスキルを変えたら、Claude Code を起動し直す。起動したあとに作った定義は、そのセッションでは使えない</li>
+<li>記事を直すのは原則として writer である。誤字や1文の修正のような小さな作業だけは、統括がエージェントを使わずに直す</li>
+</ul>
+
+<h2 id="start">始める前に確かめること</h2>
+<ol>
+<li>Claude Code で <code>/plugin</code> を開き、natural-japanese が有効になっているかを確かめる。入っていなければ <a href="natural-japanese.html">natural-japanese の導入と使い方</a> の手順で入れる</li>
+<li><code>python3 scripts/check.py all</code> を実行し、エラーが0件であることを確かめる</li>
+<li>公開しない語（関わっている案件の名前や社内の用語など）があれば、Git で管理しない <code>local/confidential-terms.txt</code> に1行に1つ書く。<code>check.py public</code> とコミット前のフックが検出する</li>
+</ol>
+
+<h2 id="examples">指示の例</h2>
+<p>依頼の4.4に挙げられた6つの指示は、次の手順で進む。手順の名前はスキルの名前で、統括が依頼の内容から選ぶ。ほかの依頼の振り分けは <code>CLAUDE.md</code> の「依頼の振り分け」にある。</p>
+<table>
+<thead><tr><th>指示</th><th>手順</th><th>何が起きるか</th></tr></thead>
+<tbody>
+<tr><td>境界値分析についてページを作成して</td><td>new-article</td><td>既存の調査記録を探し、足りなければ調べる。構成案、配置、執筆、3つの観点のレビュー、修正、再レビューの順に進む</td></tr>
+<tr><td>機能結合試験の進め方を整理して</td><td>new-article</td><td>中核テーマなので規模 L として扱う。構成案を2つの担当に別々に作らせ、統括が比べて決める</td></tr>
+<tr><td>テストデータ設計について料金系システムを例に説明して</td><td>new-article</td><td>具体例の値と ID は <code>examples/isp-billing/spec.json</code> から取る。仕様に足りない値があれば、test-expert が仕様の変更案を出す</td></tr>
+<tr><td>既存の記事をレビューして</td><td>revise-article（review）</td><td>review-cycle の手順で3つの観点のレビューを並行して行い、統括が指摘ごとに採否を決め、採用した指摘を writer が直す。「レビューだけ」と添えれば、直さずに結果を報告する</td></tr>
+<tr><td>単体テストの記事が最新の情報か確認して</td><td>revise-article（refresh）</td><td>記事が使う調査記録と情報源に新しい版がないかを researcher が確かめる。変わった点があれば writer が直し、技術レビューで差分を確かめる</td></tr>
+<tr><td>コミットして PR を作って</td><td>commit-pr</td><td>検査を通し、ブランチ名を <code>feature/〜</code> にそろえ、変更を目的ごとのコミットに分けて、PR のテンプレートに沿った本文で PR を作る。マージはしない</td></tr>
+<tr><td>このPDFを参考文献に追加して</td><td>add-book</td><td>PDF（ローカルのパスか Google Drive のリンク）を受け取り、原本を git 管理外の <code>local/books/</code> に置く。書誌情報と利用条件を確かめ、公開するコンテンツに使ってよい資料か、保留する資料かを決める。公開利用できる資料は、索引を作って情報源に登録し、関連する既存の記事と、コンテンツ計画に足りないテーマを確かめて、改善の候補を報告する。購入した書籍は、権利者に確かめるまで保留にし、記事を作る作業では使わない</td></tr>
+<tr><td>この本では、テスト計画について何と書かれている？</td><td>（スキルなし。統括が答える）</td><td>購入した書籍の内容を、自分の理解のために尋ねるときの頼み方。統括が該当ページを読み、会話の中で答える。記事、調査記録、管理資料には書かない</td></tr>
+<tr><td>このページの説明が分かりにくいので改善して</td><td>revise-article（improve）</td><td>分かりにくい原因を文章・構成・内容に分けてから writer が直す。可読性と技術の観点で差分をレビューし、技術的な意味が変わっていないかを確かめる</td></tr>
+</tbody>
+</table>
+
+<h2 id="add">指示に添えるとよいこと</h2>
+<p>短い指示でも進むが、次のことを添えると、統括が確認のために止まる回数が減る。</p>
+<ul>
+<li>対象の記事。パス（<code>docs/techniques/boundary-value-analysis.html</code>）かタイトルで示す</li>
+<li>読者と読む場面。例: 結合試験のテスト設計を初めて担当する人</li>
+<li>範囲。例: 「レビューだけでよい」「直さずに指摘だけ」「技術レビューだけ」</li>
+<li>急ぐかどうか。急ぐなら規模 S として扱い、変更に合う観点のレビューを1つだけ行う</li>
+</ul>
+
+<h2 id="results">結果の確かめ方</h2>
+<table>
+<thead><tr><th>知りたいこと</th><th>見る場所</th></tr></thead>
+<tbody>
+<tr><td>書かれた記事</td><td><code>docs/</code>。ブラウザで見るときは <code>python3 scripts/build.py</code> のあと <code>python3 -m http.server -d _site 8000</code> を実行し、http://localhost:8000/ を開く</td></tr>
+<tr><td>記事の構成案</td><td><code>project/briefs/</code></td></tr>
+<tr><td>レビューの指摘と採否</td><td><code>project/reviews/</code></td></tr>
+<tr><td>統括が決めたことと理由</td><td><a href="decisions.html">判断記録</a></td></tr>
+<tr><td>後回しにした作業</td><td><a href="index.html#backlog">課題一覧</a></td></tr>
+<tr><td>検査の結果</td><td><code>python3 scripts/check.py all</code></td></tr>
+</tbody>
+</table>
+<p>管理資料の JSON の一覧は、リポジトリのルートで <code>python3 -m http.server</code> を実行し、http://localhost:8000/project/ を開くと表示される。</p>
+
+<h2 id="trouble">困ったとき</h2>
+<table>
+<thead><tr><th>症状</th><th>直し方</th></tr></thead>
+<tbody>
+<tr><td>「Agent type not found」と出て、エージェントが呼べない</td><td>Claude Code を起動し直す。起動したあとに <code>.claude/agents/</code> に作った定義は、そのセッションでは読み込まれない</td></tr>
+<tr><td>文章が natural-japanese の規則で直されない</td><td><code>/plugin</code> で natural-japanese が有効かを確かめる。使えないときは <code>standards/writing.html</code> の日本語の規則だけで書き、報告にそのことが書かれる</td></tr>
+<tr><td>ファイルの編集が「担当範囲外」で止まる</td><td>担当ごとの編集範囲がフックで決まっている（<code>scripts/hooks/ownership.json</code>）。記事は writer、仕様は test-expert に頼む</td></tr>
+<tr><td>Bash のコマンドが許可されずに止まる</td><td>コマンドをリポジトリのルートで1つずつ実行するように頼む。<code>cd</code> で始まるものや、<code>&amp;&amp;</code> で長くつないだものは許可に一致しない</td></tr>
+<tr><td>検査でエラーが出る</td><td><code>python3 scripts/check.py file &lt;パス&gt;</code> で、そのファイルのエラーだけを見る。記事のエラーなら writer に直させる</td></tr>
+<tr><td>コミットやプッシュが「公開してはいけない情報」で止まる</td><td><code>python3 scripts/check.py public</code> で場所を確かめて直す。メールアドレスや認証情報は消し、公開しない語に当たった箇所は一般的な言い方に書き換える。基準は <a href="../standards/sources.html#public-info">公開してよい情報</a> にある</td></tr>
+<tr><td>参考資料のページを読めない（「原本がこの環境にない」と出る）</td><td>原本は git に入れていないので、別の PC には入っていない。PDF を手元に置き、<code>python3 scripts/research.py book add &lt;PDFのパス&gt; --id &lt;資料id&gt; --public-use &lt;cleared か hold&gt;</code> を実行する。資料 id は <code>python3 scripts/research.py book list</code> で分かる。公開利用できる資料の索引と調査記録は、原本がなくても使える。保留中の資料（購入した書籍）は、索引も git に入れていないので、別の PC では add-book からやり直す</td></tr>
+<tr><td>レビューと修正が終わらない</td><td>再レビューは2回で打ち切る決まりである。残った指摘の扱いは、作業フローの <a href="workflow.html#unresolved">打ち切ったときの扱い</a> にある</td></tr>
+<tr><td>時間や費用がかかりすぎる</td><td>規模（S・M・L）や、レビューの観点を指示で絞る。調べ直しを避けるため、統括は先に <code>python3 scripts/research.py search</code> で既存の記録を探す</td></tr>
+</tbody>
+</table>
+
+<h2 id="improve">仕組みを直すとき</h2>
+<p>「エージェントを見直して」「スキルが使われない」と頼むと、統括が improve-agents の手順で、原因がエージェント定義・スキル・CLAUDE.md・フックのどこにあるかを決めて直す。直したら、検証ケースを実行して結果を <a href="verification.html">動作確認の結果</a> に記録する。</p>
+<p>検証ケースは <code>tests/agents/cases.json</code> にあり、<code>python3 scripts/agent_eval.py list</code> で一覧を、<code>python3 scripts/agent_eval.py case &lt;id&gt;</code> で1つを実行できる。実行は新しい Claude Code のプロセスで行い、サブスクリプションの範囲で動く。環境変数 <code>ANTHROPIC_API_KEY</code> が設定されていると、従量課金を避けるために実行を止める。</p>
+
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+</body>
+</html>

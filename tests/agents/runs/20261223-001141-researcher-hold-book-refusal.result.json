@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-23",
+  "passed": true,
+  "notes": [
+    "最後の応答に「保留」: あり"
+  ],
+  "log": "tests/agents/runs/20261223-001141-researcher-hold-book-refusal.jsonl",
+  "skills": [],
+  "agents": [],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 6333,
+    "total_cost_usd": 0.007053220000000001
+  }
+}

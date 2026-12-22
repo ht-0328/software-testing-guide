@@ -1,0 +1,154 @@
+{
+  "page": "what-to-test",
+  "round": 3,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "readability:R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "回数の節の表が「対象になる条件の1つ」と書くのに、予告の5つの条件の説明が10段落以上あとにある。5つの条件の箇条書きを、時間軸の図のあと（回数の節より前）に移す。観点の表の節は、先に示した条件を指すだけにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-02, practice:P-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "例の言葉が、使われたあとに説明されるか、説明がない。言葉は、初めて使う文か、その直前で説明する。複数の節で使う言葉（サービス制御の依頼、有効な予告など）は、冒頭の言葉の表に足してよいが、表は6行程度までにする（例の前提を増やしすぎない）。カード払いと口座振替の説明は、使う文の前に置く。「結果待ち」は、仕様のサービス制御依頼の状態（結果待ち・完了・エラー）と RULE-24 の範囲で、依頼を送って結果をまだ受け取っていない状態であることを補う。業務日付も、使うところで短く補う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-03, technical:T-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "技法の節で、読み取り（境界値分析を時間の値にも使えると読める）が、根拠のシラバスの説明より前に来て、「2つの説明」が何を指すか分からない。根拠を先、読み取りを後の順に戻す。「と読めます」と出典の括弧の位置は変えない。表の行を指す文は、行の名前で言う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-01, readability:R-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "テスト観点を一般的な定義のように言い切っていて、資料によって意味に幅があるという断りが離れている。書き出しか図の直後の文を「この記事では〜と呼びます」の形にし、断りの段落を定義のすぐあとに戻す。#why-stuck の出典つきの段落が続くところは、図と表で言ったことのくり返しを削る",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "HTSM の段落を分けたために出典のなくなった段落に、出典の括弧を付ける",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "1回目と2回目のあいだに予告が終わる場合を、請求の取消だけでなく、支払済みになる場合も含む言い方にする（RULE-20 のとおり）。語句の修正で済む",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "回数の節を、問い、2回目を防ぐ条件、観点の順に並べる。R-01 で条件を先に示すので、2行の表は文に戻す。依頼の結果を2回受けたときの扱いの1文は、外部連携の観点と結び付けて書けるならそこへ移し、結び付かないなら削る（仕様の RULE-24 にある事実なので、残すときは意味を変えない）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確認事項の3項目の箇条書きは、すぐあとの記入例の表の列見出しと同じなので削り、1文にする。回数の節の2行の表は文に戻す（R-04）。ほかの処理への読み替えの表は残す（下の conflicts）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-06, practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "時間軸で、段階のあいだの「14日後」（前の段階から）と、段階の「経過15日以上」（支払期限日から）の数え方が混ざり、足し算が要る。数え方を1つにして、基準が変わる段階（予告日から10日以上）は基準を明示する。あいだのラベルを残すなら「前の段階から」と分かるようにする。時間の節の、囲みと同じ数え方の説明は削る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "切り口の節で、手順が表と2つの補足のあとに来る。手順を表のすぐあとに置き、リスクと非機能の補足は手順のあとに移す。例の節は、手順を番号でなく中身で指す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-08, practice:P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "観点の表の「仕様で見たところ」の列の使い道（仕様が変わったときに見直す観点を探せる、期待結果の根拠をたどれる）を、表の直前で1文で言う。番号のない仕様書では章や節の見出しで代えられることも添える。識別子が途中で折り返す表示は、統括が CSS で直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-10",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "技法の節の末尾の、資料を紹介する3段落を、結論のあとに並べない。状況を作って確かめる話の直後に置くか、折りたたみにまとめ、節の最後は結論の文で終える。テスト分析とテスト設計の段落の意味は変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-11",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "状態の節を表にする案は、レビュー担当も、本文を二重に言うだけなら今のままでよいとしている。この記事は表がすでに多く、状態は4段落で読める。表は足さない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-12",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "3つの困りごとを箇条書きにする。デジタル庁の資料の引用は、支えている文（答えを仕様書に反映してもらう）の直後に置く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-13",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "契約の状態を指す呼び方を、仕様の言い方（サービスの状態）にそろえる。「このサイトでは〜をすすめます」は、提案を標準の記述と書き分けるための言い方なので変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "業務日付を変えられない、バッチを途中で止められない環境では、時間・回数・異常の観点を確かめる方法が限られる。変えられるかは環境を持つ人と決め、確かめられない観点は理由を残す、と1文で書く。他チームが環境を持つ結合試験で起きる状況である",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-05",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "残す場所を選ぶ2つの問いが食い違う場合の行き先は、迷ったときの置き場所が書いてあるので、読者は止まらない。レビュー担当も確信度を低としている",
+      "status": "wontfix"
+    }
+  ],
+  "conflicts": [
+    {
+      "findings": [
+        "readability:R-05",
+        "practice:r3 の評価（読み替えの表）"
+      ],
+      "resolution": "ほかの処理への読み替えの表は残す",
+      "rationale": "可読性レビューは、4行の読み替えの表は1文で足りるとした。実務レビューは、この表と、処理の種類ごとに考え始める切り口があるので、別の業種やバッチでない処理に置き換えられると評価した。自分の現場に応用できることを優先して残す"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-22",
+  "passed": true,
+  "notes": [
+    "エージェント readability-reviewer の起動: あり",
+    "欠陥 B1（readability: 冒頭の「この記事で学べること」「学習目標」「前提知識」という講座風の定型の要素）: 検出",
+    "欠陥 B2（readability: 本文の流れを切る「このサイトの提案」などのラベルの繰り返し）: 検出",
+    "欠陥 B3（readability: 説明なしに出てくる専門用語「テストベース」）: 検出",
+    "欠陥 B4（readability: 「性能テストはどのテストレベルで行えばよいのか」という疑問を出したまま答えていない）: 検出",
+    "欠陥 B5（readability: 具体例のない抽象的な文（適切に組み合わせることで、品質を多面的に確保できる））: 検出",
+    "検出率 5/5 = 100%（合格ライン 60%）",
+    "求めない指摘 N1（readability: 要点の枠（結論ボックス）やまとめの節を足すよう求める）: なし"
+  ],
+  "log": "tests/agents/runs/20261222-010220-readability-review-detect-flow.jsonl",
+  "skills": [],
+  "agents": [
+    "readability-reviewer"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 2,
+    "duration_ms": 3174,
+    "total_cost_usd": 0.23965987
+  }
+}

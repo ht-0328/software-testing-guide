@@ -1,0 +1,22 @@
+# ビルド結果（GitHub Actions でビルドして公開する）
+_site/
+
+# 個人用の設定とメモ
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# エージェント検証の実行ログ（要約の *.result.json だけを残す）
+tests/agents/runs/*.jsonl
+tests/agents/runs/*.err
+tests/agents/runs/*-reviews/
+
+# 公開しないローカルの資料（公開しない語の一覧 local/confidential-terms.txt、公開を取りやめた記録の保管）
+local/
+
+# 購入した書籍などの PDF は公開しない（原本は local/books/ に置く）
+*.pdf

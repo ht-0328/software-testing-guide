@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "レビュー報告と指摘の判断記録の形式",
+  "description": "project/reviews/<記事id>/ に保存する。レビュー報告は <YYYYMMDD>-<lens>-r<round>.json、統括の判断記録は <YYYYMMDD>-r<round>-decisions.json。scripts/check.py reviews が検証する。確認項目の番号（T1〜T10、R1〜R9、P1〜P9）と重大度の意味は standards/review.html。",
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "report": {
+      "type": "object",
+      "required": ["page", "file", "lens", "reviewer", "round", "date", "target_version", "scope", "verdict", "coverage", "findings", "summary"],
+      "properties": {
+        "page": { "type": "string", "description": "記事の id" },
+        "file": { "type": "string", "description": "レビューした記事のパス" },
+        "lens": { "type": "string", "enum": ["technical", "readability", "practice"] },
+        "reviewer": { "type": "string", "description": "エージェント名" },
+        "round": { "type": "integer", "description": "1 が初回。再レビューごとに増やす" },
+        "date": { "$ref": "#/$defs/date" },
+        "target_version": { "type": "string", "description": "レビューした版（sha256sum の先頭12文字など）" },
+        "scope": { "type": "string", "enum": ["full", "diff"], "description": "full=全体、diff=前回からの差分と前回の blocker/major の解消確認" },
+        "verdict": { "type": "string", "enum": ["pass", "pass-with-minor", "needs-fix"] },
+        "score": {
+          "type": "object",
+          "description": "可読性レビューの natural-japanese 診断（任意）",
+          "properties": {
+            "machine": { "type": "number" },
+            "adjusted": { "type": "number" },
+            "band": { "type": "string" },
+            "mode": { "type": "string" }
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "description": "確認した項目と結果（全項目を書く）",
+          "items": {
+            "type": "object",
+            "required": ["item", "result"],
+            "properties": {
+              "item": { "type": "string", "pattern": "^[TRP][0-9]+$" },
+              "result": { "type": "string", "enum": ["ok", "issue", "n/a"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "severity", "item", "location", "problem", "rationale", "suggestion", "confidence"],
+            "properties": {
+              "id": { "type": "string", "description": "報告内で一意（例: T-01）" },
+              "severity": { "type": "string", "enum": ["blocker", "major", "minor", "nit"] },
+              "item": { "type": "string", "pattern": "^[TRP][0-9]+$" },
+              "location": { "type": "string", "description": "見出しの id・行番号・該当する文の抜粋" },
+              "problem": { "type": "string" },
+              "rationale": { "type": "string", "description": "根拠（基準の項目、情報源と該当箇所、仕様の正本）" },
+              "suggestion": { "type": "string" },
+              "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+              "resolved": { "type": "boolean", "description": "再レビューで、前回の指摘が解消されたかを示す" },
+              "previous": { "type": "string", "description": "再レビューで確認した前回の指摘の id" }
+            }
+          }
+        },
+        "summary": { "type": "string" }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "required": ["page", "round", "date", "decided_by", "items", "next_action"],
+      "properties": {
+        "page": { "type": "string" },
+        "round": { "type": "integer" },
+        "date": { "$ref": "#/$defs/date" },
+        "decided_by": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["finding", "severity", "decision", "rationale"],
+            "properties": {
+              "finding": { "type": "string", "description": "<lens>:<指摘id>（例: technical:T-01）。重複する指摘はまとめて書いてよい" },
+              "severity": { "type": "string", "enum": ["blocker", "major", "minor", "nit"] },
+              "decision": { "type": "string", "enum": ["accept", "reject", "defer", "question"], "description": "accept=直す、reject=直さない、defer=今回は直さず課題にする、question=ユーザーか調査で確かめる" },
+              "rationale": { "type": "string" },
+              "assignee": { "type": "string" },
+              "status": { "type": "string", "enum": ["open", "fixed", "verified", "wontfix"] }
+            }
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "description": "観点どうしで指摘がぶつかったときの判断",
+          "items": {
+            "type": "object",
+            "required": ["findings", "resolution", "rationale"],
+            "properties": {
+              "findings": { "type": "array", "items": { "type": "string" } },
+              "resolution": { "type": "string" },
+              "rationale": { "type": "string" }
+            }
+          }
+        },
+        "next_action": { "type": "string", "enum": ["fix", "re-review", "done", "escalate"] },
+        "unresolved": { "type": "array", "items": { "type": "string" }, "description": "解消せずに終えた指摘と、その扱い" }
+      }
+    }
+  }
+}

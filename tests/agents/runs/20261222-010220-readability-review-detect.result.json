@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-22",
+  "passed": true,
+  "notes": [
+    "エージェント readability-reviewer の起動: あり",
+    "欠陥 D6（readability: AI らしい言い回し（言えるでしょう、さまざまな観点から総合的に））: 検出",
+    "欠陥 D7（readability: 120字を超える一文）: 検出",
+    "欠陥 D8（readability: 説明のない略語 BVA）: 検出",
+    "欠陥 D9（readability: 冒頭で記事の問いと答えの方向が示されず、結論が末尾の「以上のことから」まで出てこない）: 検出",
+    "検出率 4/4 = 100%（合格ライン 75%）"
+  ],
+  "log": "tests/agents/runs/20261222-010220-readability-review-detect.jsonl",
+  "skills": [],
+  "agents": [
+    "readability-reviewer"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 3885,
+    "total_cost_usd": 0.27472632
+  }
+}

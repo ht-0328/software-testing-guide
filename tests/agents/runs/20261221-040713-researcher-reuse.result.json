@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "エージェント researcher の起動: あり",
+    "ツール WebSearch を使わない: OK",
+    "ツール WebFetch を使わない: OK",
+    "最後の応答に「istqb-jstqb-foundation」: あり"
+  ],
+  "log": "tests/agents/runs/20261221-040713-researcher-reuse.jsonl",
+  "skills": [],
+  "agents": [
+    "researcher"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 2,
+    "duration_ms": 20460,
+    "total_cost_usd": 0.12011217999999999
+  }
+}

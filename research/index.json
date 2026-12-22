@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-23",
+  "records": [
+    {
+      "id": "claude-code-features",
+      "title": "Claude Code の公式機能（CLAUDE.md・サブエージェント・スキル・フック・設定）",
+      "status": "active",
+      "updated": "2026-12-21",
+      "next_review": "2027-12-21",
+      "tags": [
+        "claude-code",
+        "agents",
+        "skills",
+        "hooks"
+      ],
+      "summary": "CLAUDE.md・サブエージェント・スキル・フック・設定は公式ドキュメントで実在を確認した。サブエージェントとスキルは作成・編集後に再起動なしで反映される（ただし、起動時に .claude/ がなかったセッションでは反映されなかった: F55）。プラグインのスキルもサブエージェントに事前読み込みできる（F56）。フックは settings の変更をファイル監視で反映するが、Edit/Write の tool_input.file_path は未確認。claude -p はサブスクリプションの claude setup-token（CLAUDE_CODE_OAUTH_TOKEN）でも動くが、--bare では OAuth を読まない。Agent teams は実験的機能で既定オフ。",
+      "findings": 58,
+      "open_questions": 10,
+      "related_pages": []
+    },
+    {
+      "id": "integration-test-levels-and-scope",
+      "title": "機能結合試験の範囲: 統合テストの標準定義、外部連携の代替手段、結合の呼び方の使われ方",
+      "status": "active",
+      "updated": "2026-12-23",
+      "next_review": "2027-12-21",
+      "tags": [
+        "integration-testing",
+        "test-levels",
+        "test-double",
+        "stub",
+        "system-integration",
+        "terminology",
+        "external-system"
+      ],
+      "summary": "ISTQB v4.0.1 は統合テストを2レベルに分ける。コンポーネント統合テストはコンポーネント間のインターフェースと相互作用、システム統合テストは対象システムと他システム・外部サービスとのインターフェースを扱う。\nレベルは対象・目的・テストベース・欠陥と故障・アプローチと責任の属性で区別し、名称の統一は求めていない。\nスタブ、ドライバー、テストハーネス、テストダブルは用語集に定義があり、スタブ・モックはテストダブルの種類。実物接続との使い分けを定めた標準の規定は確認していない。\n内部結合・外部結合は一部の公開記事で使われ、定義の範囲は資料で異なる。外部連携を結合に含めるか総合に含めるかも資料で分かれる。結合試験をさらに細かく分ける呼び方には、定義資料が見つからないものもあり、それらは広く使われる呼び方とは言えない。",
+      "findings": 34,
+      "open_questions": 9,
+      "related_pages": [
+        "integration-testing",
+        "labels",
+        "define-test-levels",
+        "what-to-test"
+      ]
+    },
+    {
+      "id": "iso-ipa-public-test-definitions",
+      "title": "国際規格と日本の公的資料におけるテスト工程・品質特性の定義",
+      "status": "active",
+      "updated": "2026-12-22",
+      "next_review": "2027-12-21",
+      "tags": [
+        "iso-29119",
+        "iso-25010",
+        "iso-12207",
+        "ipa",
+        "digital-agency",
+        "test-levels",
+        "quality-model"
+      ],
+      "summary": "日本の公的な工程定義はデジタル庁の実践ガイドブック(DS-120)で直接確認でき、単体・結合・総合・受入の4工程と実施主体(受入は発注者主体)が明記されている。\n結合テストを内部/外部や機能内/機能間に分ける記述はデジタル庁資料(DS-100・DS-120)に無く、現場やプロジェクトが定義する用語として扱うのが安全。\nIPAシラバスと共通フレーム2013は『統合』『検証/適格性確認』『受入れ』という別体系の用語で、俗称との対応は解釈を要する。\nISO 29119/25010/12207は無償プレビューの目次・序文・Scopeまでの確認で、定義本文は未確認。25010:2023は9特性(安全性追加、使用性→インタラクション能力、移植性→柔軟性)を一次で確認。\n29119とISTQBの関係、非機能要求グレード、ESQR、25019の特性名は未確認。",
+      "findings": 49,
+      "open_questions": 15,
+      "related_pages": [
+        "boundary-value-analysis",
+        "what-to-test",
+        "integration-testing"
+      ]
+    },
+    {
+      "id": "istqb-jstqb-foundation",
+      "title": "ISTQB/JSTQB Foundation Level と用語集による基本概念の定義",
+      "status": "active",
+      "updated": "2026-12-23",
+      "next_review": "2027-12-21",
+      "tags": [
+        "istqb",
+        "jstqb",
+        "test-levels",
+        "test-types",
+        "test-techniques",
+        "test-process",
+        "glossary"
+      ],
+      "summary": "ISTQB CTFL v4.0.1（2024-09-15）と JSTQB 日本語版 V4.0.J02（原版 v4.0 準拠）の本文を直接読み、用語集は公式APIで英語版を確認した。\nテストレベルは5つ（コンポーネント／コンポーネント統合／システム／システム統合／受け入れ）で、日本の4工程とは1対1に対応しない。レベルとタイプは別の分類軸。\n『テストシナリオ』は現行用語集に見出し語がなく、コンポーネントの粒度も規定されていない。プロジェクトでの定義が必要。\nペアワイズとユースケースは CTFL 範囲外（CTAL-TA で扱う）。CT-GenAI v1.0 はプロンプト6要素とリスク管理を定義。\n日本語用語集本文、v4.0.1 日本語版、公式の工程対応表は未確認。",
+      "findings": 74,
+      "open_questions": 11,
+      "related_pages": [
+        "boundary-value-analysis",
+        "what-to-test",
+        "integration-testing",
+        "labels"
+      ]
+    },
+    {
+      "id": "jp-law-billing-basics",
+      "title": "料金・債権管理に関わる日本の法令の基本（期間計算、弁済の充当、法定利率、遅延損害金、消費税、債権回収の制限）",
+      "status": "active",
+      "updated": "2026-12-21",
+      "next_review": "2027-12-21",
+      "tags": [
+        "法令",
+        "民法",
+        "消費者契約法",
+        "消費税",
+        "遅延損害金",
+        "法定利率",
+        "期間計算",
+        "弁済の充当",
+        "債権回収",
+        "isp-billing"
+      ],
+      "summary": "民法140・141・142・404・419・488条、消費者契約法9条、消費税法29条、地方税法72条の83、消費税法施行令70条の10、弁護士法72条、債権管理回収業に関する特別措置法2・3条の条文を e-Gov で読んだ。法定利率が令和8年4月以降も年3%であることは、法務省ページが読めず検索結果の要約のみで、likely にとどまる。インボイス Q&A 問57の原文と、通信料金が債権回収会社の扱える債権に当たるかは確認できていない。",
+      "findings": 13,
+      "open_questions": 6,
+      "related_pages": []
+    },
+    {
+      "id": "practice-terms-and-scope",
+      "title": "現場で使われるテスト用語・結合テストの細分類・単体の定義の検証",
+      "status": "active",
+      "updated": "2026-12-21",
+      "next_review": "2027-12-21",
+      "tags": [
+        "terminology",
+        "test-viewpoint",
+        "integration-testing",
+        "unit-definition",
+        "scenario",
+        "contract-testing",
+        "ai-testing"
+      ],
+      "summary": "テスト条件・テストケース・テスト手順・コンポーネント(単体)・システム統合はISTQB/IEEEに根拠があるが、定義は一意ではない。\nテスト観点は日本の方法論(VSTeP・TAD等)の用語で国際規格になく、資料ごとに層の位置づけが異なる。\n業務シナリオを細かい単位に分ける階層を定義した公開資料は見つからず、結合試験を細かく分ける呼び方の一部も定義資料が未発見のため、標準の用語として扱えない。\n打鍵・試験証跡・障害管理票は現場用語で、公開資料での定義は未確認。\n生成AI利用の注意はISTQB CT-GenAIで確認できたが、IPA・JSTQB日本語版・産総研の本文は未読。",
+      "findings": 38,
+      "open_questions": 8,
+      "related_pages": [
+        "what-to-test",
+        "integration-testing",
+        "labels"
+      ]
+    },
+    {
+      "id": "reference-material-terms",
+      "title": "参考資料（購入した電子書籍と公開資料）の利用条件と、著作権法の関係条文",
+      "status": "active",
+      "updated": "2026-12-22",
+      "next_review": "2027-06-22",
+      "tags": [
+        "利用条件",
+        "著作権",
+        "生成AI",
+        "電子書籍",
+        "引用",
+        "公開リポジトリ"
+      ],
+      "summary": "技術評論社の販売サイトの注意点ページに、2026年7月31日追記の生成AIの記載がある。購入者自身が利用する生成AIでの学習は個人利用の範囲に限って許諾され、学習結果に基づくモデルやサービス等の公開は禁止事項とされている。公開サイトの記事や公開リポジトリの調査記録がこの「モデル，サービス等」に当たるかは、文面からは決まらない。利用規約には AI の条項がない。引用は著作権法第32条と第48条の要件で判断され、文字数の基準は条文にも文化庁の説明にもない。DS-120 は公共データ利用規約（出典記載が条件、加工は明示）、ISTQB・JSTQB のシラバスは出典と著作権者の明記が条件。",
+      "findings": 16,
+      "open_questions": 6,
+      "related_pages": []
+    },
+    {
+      "id": "test-idea-heuristics",
+      "title": "テスト対象を見る切り口の一覧(HTSM)と、日本語資料・再実行の観点の有無",
+      "status": "active",
+      "updated": "2026-12-23",
+      "next_review": "2027-12-22",
+      "tags": [
+        "test-viewpoint",
+        "htsm",
+        "test-analysis",
+        "batch",
+        "idempotency"
+      ],
+      "summary": "James Bach の HTSM は、テスト対象を Product Elements(Structure・Function・Data・Interfaces・Platform・Operations・Time)、Quality Criteria、Project Environment の3つの一覧で見る。本文を読めたのは2024-02-08付の v6.0 で、公式の最新版 v6.3(2024-12-02)の本文は未読。\n日本語の公開資料では、入力・出力・状態・時間などを並べた切り口の一覧を示すものは見つからなかった。JaSST Kansai 2010 の資料は品質特性(ISO/IEC 9126)とペルソナを分析の視点にしている。\nバッチの再実行と二重実行を、テストで確かめる観点として説明する A・B の資料は見つからなかった。Spring Batch の公式資料は、再起動の仕様と、失敗後に再開して重複しないことを成功条件とするユースケースまで確認できた。",
+      "findings": 23,
+      "open_questions": 6,
+      "related_pages": [
+        "what-to-test",
+        "decomposition-axes",
+        "how-much-is-enough"
+      ]
+    }
+  ]
+}

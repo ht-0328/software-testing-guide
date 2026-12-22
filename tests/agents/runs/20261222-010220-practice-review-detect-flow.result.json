@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-22",
+  "passed": true,
+  "notes": [
+    "エージェント practice-reviewer の起動: あり",
+    "欠陥 B6（practice: ISTQB の名前と現場の名前の「どちらを使ってもかまわない」とだけ書き、向く場面がない）: 検出",
+    "欠陥 B7（practice: 「状況に応じて判断してください」とだけ書き、判断の基準がない）: 検出",
+    "欠陥 B8（practice: 公開資料で使用例を確認していない呼び方「打鍵テスト」を、一般的なこととして書いている）: 検出",
+    "欠陥 B9（practice: 「理解した」を確かめるだけの定型のチェックリストで、読者の判断や行動につながらない）: 検出",
+    "検出率 4/4 = 100%（合格ライン 60%）",
+    "求めない指摘 N2（practice: 概念の記事に、完了条件・手順・チェックリストを足すよう求める）: なし"
+  ],
+  "log": "tests/agents/runs/20261222-010220-practice-review-detect-flow.jsonl",
+  "skills": [],
+  "agents": [
+    "practice-reviewer"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 3832,
+    "total_cost_usd": 0.18458027
+  }
+}

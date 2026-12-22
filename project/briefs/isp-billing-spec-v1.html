@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>設計の説明: 架空の ISP 料金システムの仕様 v1.0.0 | プロジェクト資料</title>
+<link rel="stylesheet" href="../../site/assets/css/main.css">
+</head>
+<body>
+<!--
+  共通の具体例の仕様（examples/isp-billing/spec.json）の設計の説明。作成: テスト専門家（test-expert）。
+  読む人: 統括と執筆担当（writer）。値と ID の正本は spec.json で、この資料の表は 2026-12-21 時点の写し。
+-->
+<header class="site-header"><a class="site-title" href="../index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">設計の説明</p>
+<h1>架空の ISP 料金システムの仕様 v1.0.0</h1>
+<p class="article-lead">対象: examples/isp-billing/spec.json（v1.0.0。1.0.1 と 1.0.2 で足したことは「前の版との関係」に書いた） / 作成日: 2026-12-21 / 更新日: 2026-12-23 / 作成: test-expert</p>
+</header>
+
+<p>共通の具体例の仕様を、公開情報と一般的な業務知識から設計し直した。前の版から残したのは、次の4つである。</p>
+<ul>
+<li>題材（架空の ISP の料金システム）</li>
+<li>移行期間に As-Is と To-Be が共存する設定</li>
+<li>読者を To-Be 側に置く立場</li>
+<li>spec.json の形</li>
+</ul>
+<p>業務の分け方、未払いへの対応の流れ、システム構成、連携方式、担当の分け方、代表シナリオは、新しく決めた。</p>
+<p>業務ルールは29件で、法令に基づく（law）のは消費税の税率（RULE-07）の1件である。残りの28件は架空の仕様（fictional）で、法令に関係する点は basis_note に書いた。一般的な業務慣行（practice）は、根拠になる調査記録がないので使っていない。</p>
+
+<h2 id="principles">設計の考え方</h2>
+<p>テストの考え方を説明しやすいことを優先し、次のように決めた。</p>
+<table>
+<thead><tr><th scope="col">方針</th><th scope="col">仕様での形</th></tr></thead>
+<tbody>
+<tr><td>しきい値をテストしやすくする</td><td>日数と金額のしきい値は「以上」で書き、parameters の説明にも「この日数以上で対象」と書いた。経過日数の数え方は RULE-14 にまとめ、基準日（支払期限日、予告日、停止の完了日、依頼日）はルールごとに決めた</td></tr>
+<tr><td>区分と組み合わせを作る</td><td>支払方法3つ（RULE-10）、料金プラン2つ（RULE-02）、通知の送り方2つ（RULE-25）は同値分割法に使える。入金の照合（RULE-18）と未払い対応（RULE-20〜RULE-23）はデシジョンテーブルテストに使える</td></tr>
+<tr><td>状態とイベントをはっきりさせる</td><td>請求の状態（5つ）とサービスの状態（4つ）を分け、遷移ごとにイベント（EV）とルールを書いた。サービスの状態は、To-Be が依頼した時点では変わらず、As-Is から完了の結果を受け取った時点で変わる</td></tr>
+<tr><td>連携の方式を1つにしない</td><td>システム間の連携は、API が4件、ファイルが6件、メッセージが1件である。同じ利用停止の予告でも、メールなら API、郵送ならファイルで送る</td></tr>
+<tr><td>実接続とスタブの両方を説明できる</td><td>外部システムごとに、テストで使えるもの（test_support）を変えた。決済代行会社には接続テスト用の環境があり、収納代行会社には本番前に1回の接続確認しかない</td></tr>
+<tr><td>担当の分け方を例にできる</td><td>teams に5つの担当を置いた。As-Is のテスト環境とメッセージキューは As-Is 保守チームが用意し、休業日は経理チームが決める</td></tr>
+<tr><td>法令は範囲の中で決める</td><td>law にしたのは、確かさが confirmed の事実で支えられるルールだけである。端数処理の方法、休業日の扱い、経過日数の数え方は、法令とは別に仕様で決めたことにした</td></tr>
+<tr><td>製品名を使わない</td><td>構成要素は、Web 画面、API、バッチ、データベース、メッセージキュー、ファイル受け渡し場所のような一般名で書いた</td></tr>
+</tbody>
+</table>
+<p>spec.json の既存の項目はそのまま使い、scripts/spec.py と check.py が読める形を保った。新しく足した項目は次のとおりである。</p>
+<ul>
+<li>events（業務イベント）。接頭辞 EV を id_conventions に登録したので、記事に書いた EV-01 などは check.py が照合する</li>
+<li>service_states（サービスの状態）と teams（担当）</li>
+<li>artifact_id_conventions（サンプル成果物の ID の接頭辞と付け方）</li>
+<li>rules の basis・sources・basis_note と、systems の team・test_support</li>
+</ul>
+
+<h2 id="systems">システムと担当</h2>
+<p>To-Be が担うのは、料金計算から会計への連携までである。契約の受付・管理と回線の制御は、移行期間中も As-Is に残る。</p>
+<table>
+<thead><tr><th scope="col">ID</th><th scope="col">システム</th><th scope="col">種類</th><th scope="col">担当</th><th scope="col">テストで使えるもの</th></tr></thead>
+<tbody>
+<tr><td>SYS-01</td><td>To-Be 料金システム</td><td>自システム</td><td>To-Be 開発チーム</td><td>自チームのテスト環境。業務日付を変えてバッチを実行できる</td></tr>
+<tr><td>SYS-02</td><td>As-Is 基幹システム</td><td>他チーム</td><td>As-Is 保守チーム</td><td>共用のテスト環境。契約の登録と依頼の処理の確認は As-Is 保守チームが行い、日時の調整が要る</td></tr>
+<tr><td>SYS-03</td><td>通信量集計システム</td><td>他チーム</td><td>ネットワーク運用チーム</td><td>テスト環境はない。テスト用の通信量ファイルを作ってもらうか、自チームで作る</td></tr>
+<tr><td>SYS-04</td><td>決済代行会社</td><td>外部</td><td>外部の事業者</td><td>接続テスト用の環境。テスト用のカード番号で承認と拒否を返す</td></tr>
+<tr><td>SYS-05</td><td>収納代行会社</td><td>外部</td><td>外部の事業者</td><td>テスト環境はない。仕様書とサンプルファイルがあり、本番前に1回だけ接続を確かめられる</td></tr>
+<tr><td>SYS-06</td><td>印刷・発送会社</td><td>外部</td><td>外部の事業者</td><td>テスト用の受け渡し場所に置いたファイルで、印刷の見本を作ってもらえる。予約が要る</td></tr>
+<tr><td>SYS-07</td><td>メール配信サービス</td><td>外部</td><td>外部の事業者</td><td>検証用の環境。登録したテスト用のアドレスにだけ送る</td></tr>
+<tr><td>SYS-08</td><td>会計システム</td><td>他チーム</td><td>経理チーム</td><td>経理チームのテスト環境で取り込みを確かめてもらえる。月に1回</td></tr>
+</tbody>
+</table>
+
+<h2 id="flows">主な業務の流れ</h2>
+<h3 id="flow-monthly">月次の請求</h3>
+<p>料金は毎月末日で締め（RULE-01）、翌月2日に料金計算バッチ（BT-02）と請求確定バッチ（BT-03）を実行する。2日にしたのは、前月の末日分の通信量ファイルが1日に届くためである。請求確定では、消費税額を請求ごとに1回計算し（RULE-08）、支払方法ごとの支払期限日を決める（RULE-11）。</p>
+<p>確定した請求の扱いは、支払方法で分かれる。カード払いは3日に決済代行会社の API で売上を請求し（BT-04）、口座振替は10日に依頼ファイルを送る（BT-05）。払込票払いは、請求確定日に請求書兼払込票の印刷データを作る（BT-09）。</p>
+
+<h3 id="flow-payment">入金の照合と再請求</h3>
+<p>結果が届く時期は支払方法ごとに違う。カードは売上の請求の応答で、口座振替は振替日の2営業日後に、払込票は払込日の翌営業日に届く。入金照合バッチ（BT-07）は、どの結果も請求番号で請求に照合する（RULE-18）。照合できないものは照合保留にし、オペレーターが照合保留処理画面（SCR-02）で処理する。</p>
+<p>カードの拒否か振替不能が分かった請求は、その日のうちに払込票で再請求する（RULE-17）。支払期限日は、再請求の発行日から14日後に変わる。入金は必ず請求番号を持つので、どの請求に充てるかの順序は決めていない。</p>
+
+<h3 id="flow-overdue">未払いへの対応</h3>
+<p>未払いへの対応は、サービスの状態を軸に組んだ。期限超過になるのは払込票の請求（再請求を含む）だけで、カード払いと口座振替の請求は、結果を受け取るまで期限超過にしない（RULE-19）。未払い対応バッチ（BT-08）は、契約ごとに次の4つの処理を判定する。</p>
+<table>
+<thead><tr><th scope="col">処理</th><th scope="col">主な条件</th><th scope="col">ルール</th></tr></thead>
+<tbody>
+<tr><td>利用停止の予告</td><td>利用中、有効な予告がない、期限超過の合計が1,000円以上、もっとも早い支払期限日からの経過日数が15日以上</td><td>RULE-20</td></tr>
+<tr><td>利用停止の依頼</td><td>利用中、有効な予告がある、予告日からの経過日数が10日以上、期限超過の合計が1,000円以上</td><td>RULE-21</td></tr>
+<tr><td>利用再開の依頼</td><td>利用停止中、期限超過の請求が0件</td><td>RULE-22</td></tr>
+<tr><td>契約解除の依頼</td><td>利用停止中、停止の完了日からの経過日数が60日以上、期限超過の請求が1件以上</td><td>RULE-23</td></tr>
+</tbody>
+</table>
+<p>4つの条件は重ならないので、1回の実行で1つの契約に行う処理は1つまでになる。どの処理も、サービス制御の依頼が結果待ちの契約には行わない（RULE-24）。停止の条件は金額の下限を持つが、再開の条件は期限超過の請求が0件であることなので、停止の条件を裏返したものにはなっていない。デシジョンテーブルで扱うと、この違いが表の上で見える。</p>
+
+<h3 id="internal">To-Be の中の機能どうしの連携</h3>
+<p>To-Be の処理どうしは、テーブルを介してつながる。To-Be の中の結合をテストする例には、次のつながりが使える。</p>
+<table>
+<thead><tr><th scope="col">前の処理</th><th scope="col">テーブル</th><th scope="col">後の処理</th><th scope="col">確かめられること</th></tr></thead>
+<tbody>
+<tr><td>BT-01</td><td>TBL-03 通信量</td><td>BT-02</td><td>月の通信量の合計と、段階定額プランの料金（RULE-03）</td></tr>
+<tr><td>API-01</td><td>TBL-01 契約</td><td>BT-02、BT-08</td><td>契約の変更が、料金と未払い対応に反映されるか（RULE-06、RULE-29）</td></tr>
+<tr><td>BT-02</td><td>TBL-04 料金明細</td><td>BT-03</td><td>明細の合計、消費税額、支払期限日（RULE-08、RULE-11）</td></tr>
+<tr><td>BT-03</td><td>TBL-05 請求</td><td>BT-04、BT-05、BT-09</td><td>支払方法ごとに、それぞれの処理が請求を取り出すか（RULE-10）</td></tr>
+<tr><td>BT-04、BT-06</td><td>TBL-06 収納結果</td><td>BT-07</td><td>結果ごとの照合と再請求（RULE-17、RULE-18）</td></tr>
+<tr><td>BT-07</td><td>TBL-05 請求</td><td>BT-08</td><td>その日に届いた入金が、同じ日の判定に反映されるか（RULE-27）</td></tr>
+<tr><td>BT-08</td><td>TBL-08 通知履歴</td><td>BT-09</td><td>予告が、記録した日に、契約に合う送り方で送られるか（RULE-25）</td></tr>
+<tr><td>BT-08</td><td>TBL-09 サービス制御依頼</td><td>API-02</td><td>依頼と結果の対応、重複した結果の扱い（RULE-24）。間に As-Is が入る</td></tr>
+</tbody>
+</table>
+
+<h3 id="external">システム間の連携</h3>
+<table>
+<thead><tr><th scope="col">ID</th><th scope="col">連携</th><th scope="col">送る側 → 受ける側</th><th scope="col">方式</th><th scope="col">時期</th></tr></thead>
+<tbody>
+<tr><td>IF-01</td><td>契約イベント</td><td>As-Is → To-Be（API-01）</td><td>API</td><td>随時</td></tr>
+<tr><td>IF-02</td><td>通信量ファイル</td><td>通信量集計システム → To-Be</td><td>ファイル</td><td>毎日</td></tr>
+<tr><td>IF-03</td><td>カード売上請求</td><td>To-Be → 決済代行会社</td><td>API（応答で結果を受け取る）</td><td>締めの翌月3日</td></tr>
+<tr><td>IF-04</td><td>口座振替依頼ファイル</td><td>To-Be → 収納代行会社</td><td>ファイル（固定長）</td><td>締めの翌月10日（休業日なら前営業日）</td></tr>
+<tr><td>IF-05</td><td>振替結果ファイル</td><td>収納代行会社 → To-Be</td><td>ファイル（固定長）</td><td>振替日の2営業日後</td></tr>
+<tr><td>IF-06</td><td>払込入金ファイル</td><td>収納代行会社 → To-Be</td><td>ファイル</td><td>払込日の翌営業日</td></tr>
+<tr><td>IF-07</td><td>印刷データ</td><td>To-Be → 印刷・発送会社</td><td>ファイル</td><td>対象がある日</td></tr>
+<tr><td>IF-08</td><td>メール送信</td><td>To-Be → メール配信サービス</td><td>API</td><td>対象がある日</td></tr>
+<tr><td>IF-09</td><td>サービス制御依頼</td><td>To-Be → As-Is</td><td>メッセージ</td><td>BT-08 の実行時</td></tr>
+<tr><td>IF-10</td><td>サービス制御結果</td><td>As-Is → To-Be（API-02）</td><td>API</td><td>随時</td></tr>
+<tr><td>IF-11</td><td>会計データ</td><td>To-Be → 会計システム</td><td>ファイル</td><td>締めの翌月5日</td></tr>
+</tbody>
+</table>
+<p>As-Is とのやりとりには2つの向きがある。As-Is が To-Be の API を呼ぶ向き（IF-01、IF-10）と、To-Be がメッセージで依頼する向き（IF-09）である。依頼と結果が別の連携に分かれているので、結果が返らない、2回返る、エラーが返るといった異常系を例にしやすい（RULE-24、SC-08）。</p>
+
+<h2 id="states">状態遷移</h2>
+<h3 id="receivable-states">請求の状態</h3>
+<p>請求（TBL-05）は未払いで登録され、支払済みか取消で終わる。支払済みと取消の請求に届いた入金や結果は、状態を変えずに照合保留にする。</p>
+<table>
+<thead><tr><th scope="col">遷移前</th><th scope="col">遷移後</th><th scope="col">イベント</th><th scope="col">条件</th><th scope="col">ルール</th></tr></thead>
+<tbody>
+<tr><td>（登録）</td><td>未払い</td><td>EV-05</td><td>なし</td><td>RULE-09</td></tr>
+<tr><td>未払い</td><td>支払済み</td><td>EV-06、EV-08、EV-09</td><td>承認・振替済み・払込で、金額が請求額と同じ</td><td>RULE-18</td></tr>
+<tr><td>未払い</td><td>再請求中</td><td>EV-06、EV-08</td><td>拒否・振替不能</td><td>RULE-17</td></tr>
+<tr><td>未払い</td><td>期限超過</td><td>EV-11</td><td>請求の支払方法が払込票で、支払期限日からの経過日数が1日以上</td><td>RULE-19</td></tr>
+<tr><td>再請求中</td><td>支払済み</td><td>EV-09</td><td>金額が請求額と同じ</td><td>RULE-18</td></tr>
+<tr><td>再請求中</td><td>期限超過</td><td>EV-11</td><td>再請求の支払期限日からの経過日数が1日以上</td><td>RULE-19</td></tr>
+<tr><td>期限超過</td><td>支払済み</td><td>EV-09</td><td>金額が請求額と同じ</td><td>RULE-18</td></tr>
+<tr><td>未払い・再請求中・期限超過</td><td>支払済み</td><td>EV-18</td><td>オペレーターが照合保留の入金をこの請求に割り当てた</td><td>RULE-18</td></tr>
+<tr><td>未払い・再請求中・期限超過</td><td>取消</td><td>EV-17</td><td>なし</td><td>RULE-26</td></tr>
+</tbody>
+</table>
+
+<h3 id="service-states">サービスの状態</h3>
+<table>
+<thead><tr><th scope="col">遷移前</th><th scope="col">遷移後</th><th scope="col">イベント</th><th scope="col">条件</th><th scope="col">ルール</th></tr></thead>
+<tbody>
+<tr><td>（登録）</td><td>開通前</td><td>EV-01</td><td>なし</td><td>RULE-29</td></tr>
+<tr><td>開通前</td><td>利用中</td><td>EV-02</td><td>なし</td><td>RULE-29</td></tr>
+<tr><td>開通前</td><td>解約済み</td><td>EV-04</td><td>開通前の解約</td><td>RULE-29</td></tr>
+<tr><td>利用中</td><td>利用停止中</td><td>EV-16</td><td>利用停止の依頼が完了した</td><td>RULE-21</td></tr>
+<tr><td>利用停止中</td><td>利用中</td><td>EV-16</td><td>利用再開の依頼が完了した</td><td>RULE-22</td></tr>
+<tr><td>利用停止中</td><td>解約済み</td><td>EV-16</td><td>契約解除の依頼が完了した</td><td>RULE-23</td></tr>
+<tr><td>利用中・利用停止中</td><td>解約済み</td><td>EV-04</td><td>契約者の申し出による解約</td><td>RULE-29</td></tr>
+</tbody>
+</table>
+<p>EV-16（As-Is が依頼を処理して結果を返す）という1つのイベントで、条件によって3つの遷移が起きる。状態遷移テストの記事では、イベントと条件の組で遷移を数える例に使える。</p>
+
+<h2 id="rules">ルールと根拠の区分</h2>
+<p>29件の内訳は、law が1件、practice が0件、fictional が28件である。basis_note を書いたのは5件で、確かさが likely の事実に触れているのは RULE-08 だけである。</p>
+<table>
+<thead><tr><th scope="col">ID</th><th scope="col">名前</th><th scope="col">basis</th><th scope="col">根拠と注記（basis_note の要点）</th></tr></thead>
+<tbody>
+<tr><td>RULE-01</td><td>料金の締め</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-02</td><td>料金プランとオプション</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-03</td><td>段階定額プランの料金</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-04</td><td>開通月の日割り</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-05</td><td>解約月と利用停止中の月</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-06</td><td>契約の変更の反映</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-07</td><td>消費税の税率</td><td>law</td><td>jp-law-billing-basics#F9（confirmed）。ISP の利用料金が軽減税率の対象でないことは、まだ条文で確かめていない</td></tr>
+<tr><td>RULE-08</td><td>消費税額の計算と端数</td><td>fictional</td><td>端数処理は請求書ごと・税率ごとに1回で、方法は任意とする国税庁の解説（F10、likely で要確認）の範囲で、切り捨てを選んだ</td></tr>
+<tr><td>RULE-09</td><td>請求の確定</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-10</td><td>支払方法</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-11</td><td>支払期限日</td><td>fictional</td><td>民法142条（F3）は、取引をしない慣習がある場合に限る条件つきである。休業日の繰り下げは法令に基づくとは書かない</td></tr>
+<tr><td>RULE-12</td><td>営業日カレンダー</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-13</td><td>業務日付</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-14</td><td>経過日数の数え方</td><td>fictional</td><td>民法140条〜142条（F1〜F3）の期間の計算とは考え方が違う。記事で法令と同じだと書かない</td></tr>
+<tr><td>RULE-15</td><td>カード払い</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-16</td><td>口座振替</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-17</td><td>払込票と再請求</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-18</td><td>入金の照合</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-19</td><td>期限超過</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-20</td><td>利用停止の予告</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-21</td><td>利用停止</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-22</td><td>利用再開</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-23</td><td>契約解除</td><td>fictional</td><td>回収をだれが行うか、外部に委託するかは決めない。弁護士法72条（F11）などからは仕様の決まりを導けないので、範囲外にした</td></tr>
+<tr><td>RULE-24</td><td>サービス制御の依頼と結果</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-25</td><td>通知の送り方</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-26</td><td>請求の取消</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-27</td><td>毎日のバッチの実行順</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-28</td><td>会計連携</td><td>fictional</td><td></td></tr>
+<tr><td>RULE-29</td><td>契約イベントの受け付け</td><td>fictional</td><td></td></tr>
+</tbody>
+</table>
+<p>記事でルールを説明するときは、law のルールにだけ出典（条文）を示し、fictional のルールは架空の具体例として示す。basis_note に書いた法令の事実を、fictional のルールの根拠として書いてはいけない。</p>
+<p>調査の候補に挙げた法令のうち、充当の順序（民法488条）は、入金が必ず請求番号を持つ設計にしたので使っていない。遅延損害金（F5、F7、F8）は扱わず、扱う場合の決め方を open_points に残した。</p>
+
+<h2 id="techniques">テスト技法ごとに使える要素</h2>
+<table>
+<thead><tr><th scope="col">技法・テーマ</th><th scope="col">使える要素</th><th scope="col">示せること</th></tr></thead>
+<tbody>
+<tr><td>境界値分析</td><td>RULE-19（経過1日）、RULE-20（15日、1,000円）、RULE-21（予告日から10日）、RULE-23（停止の完了日から60日）、RULE-03（20GB、0.1GB 単位、上限額）</td><td>日数・金額・通信量のしきい値。基準日がルールごとに違うこと</td></tr>
+<tr><td>同値分割法</td><td>支払方法（RULE-10）、料金プラン（RULE-02）、通知の送り方（RULE-25）、収納結果の種類（RULE-18）</td><td>順序のない区分</td></tr>
+<tr><td>デシジョンテーブルテスト</td><td>入金の照合（RULE-18）、未払い対応の4つの処理（RULE-20〜RULE-24）、開通月と解約月（RULE-04、RULE-05）</td><td>条件の組み合わせと判定の順序</td></tr>
+<tr><td>状態遷移テスト</td><td>請求の状態、サービスの状態</td><td>イベントと条件の組、依頼してから完了するまでの間</td></tr>
+<tr><td>2つの値の関係で決まる境界</td><td>開通日とその月の日数（RULE-04）、通信量と上限額（RULE-03）</td><td>1つの値の境界だけでは決まらない金額</td></tr>
+<tr><td>日付の観点</td><td>休業日の繰り下げ（RULE-11）と前倒し（RULE-16）、業務日付（RULE-13）、営業日の数え方（RULE-16）、末日の締め（RULE-01）</td><td>日付の数え方と、休業日に動かす向き</td></tr>
+<tr><td>To-Be の中の結合</td><td><a href="#internal">To-Be の中の機能どうしの連携</a>の表、バッチの実行順（RULE-27）</td><td>テーブルを介した処理のつながり</td></tr>
+<tr><td>外部との結合</td><td>IF-01〜IF-11、systems の test_support</td><td>API・ファイル・メッセージの違い、実接続とスタブの使い分け</td></tr>
+<tr><td>同時実行と再実行</td><td>契約イベントの重複（RULE-29）、結果の重複・エラー・未着（RULE-24）</td><td>同じ入力を2回受けたときの扱い</td></tr>
+<tr><td>他チームとの調整</td><td>teams、SYS-02 の test_support、SC-08</td><td>だれに何を依頼するか、相手の作業が要る場面</td></tr>
+</tbody>
+</table>
+
+<h3 id="bva">境界値分析の記事に向く候補</h3>
+<p>記事の主な例は RULE-20（利用停止の予告）がよい。「15日以上」と「1,000円以上」の2つの条件を持つので、日数の境界と金額の境界を分けて示す今の組み立てをそのまま使える。基準日と判定日は RULE-14 と RULE-13 に書いてあり、手順2の表の答えをすべて仕様から出せる。</p>
+<ul>
+<li>日数の境界は、経過14日と15日（2値）、13日・14日・15日・16日（3値）である。支払期限日が2027年5月20日（木）の払込票の請求なら、14日は6月3日（木）、15日は6月4日（金）になる</li>
+<li>金額の境界は、期限超過の合計が999円と1,000円（2値）、998円・999円・1,000円・1,001円（3値）である。合計は請求額の和で、0円の請求は作らない（RULE-09）ので、負の値はテストしない理由を備考に書ける。テストデータは、請求額を直接設定した請求で作る</li>
+<li>基準日が違う例には RULE-21 を使う。予告日から数えるので、予告が遅れると利用停止の依頼も遅れる</li>
+<li>基準日がずれる例には、1月分の払込票の請求を使う。支払期限日の2月20日は土曜日なので、2月20日・21日を休業日とすると、支払期限日は2月22日（月）に繰り下がる（RULE-11）。経過14日は3月8日、15日は3月9日で、2月20日から数える誤りは3月8日のテストケースで見つかる</li>
+<li>日数でない例には RULE-03 を使う。通信量は0.1GB 単位なので、20GB の境界は20.0GB と20.1GB になる。料金が上限額に達するのは39.1GB からで、上限額で切り詰める処理が初めて必要になるのは40.1GB（加算後の合計が5,100円）である。仕様の文に出てこない境界が、計算で決まる例になる</li>
+<li>RULE-19 は、支払期限日の当日（0日）が期限内、翌日（1日）から期限超過になる。当日を0日と数える定義の説明に使える</li>
+</ul>
+<p>記事の「境界値分析では見つからないもの」の表の例は、次のように置き換えられる。</p>
+<table>
+<thead><tr><th scope="col">見つからないもの</th><th scope="col">新版での例</th></tr></thead>
+<tbody>
+<tr><td>条件の組み合わせ</td><td>未払い対応の4つの処理（RULE-20〜RULE-23）</td></tr>
+<tr><td>状態と、変化の順序</td><td>請求の状態とサービスの状態</td></tr>
+<tr><td>2つの値の関係で決まる境界</td><td>開通月の日割り（開通日とその月の日数。RULE-04）</td></tr>
+<tr><td>順序のない区分</td><td>支払方法（RULE-10）</td></tr>
+</tbody>
+</table>
+
+<h2 id="sc01">代表シナリオ SC-01</h2>
+<p>SC-01 は、口座振替ができなかった請求が、利用停止のあとに支払われ、利用を再開する流れである。To-Be の中では、収納結果の取込、照合、未払い対応、通知の作成がつながる。外部とは、収納代行会社（ファイル）、印刷・発送会社（ファイル）、メール配信サービス（API）、As-Is（メッセージと API）とやりとりする。日付と金額の正本は parameters の sc01.* にある。</p>
+<p>契約番号は10231で、定額プランに固定IPアドレスを付けた契約である。支払方法は口座振替で、メールアドレスの登録がある。1月分の請求（請求番号 202701-10231）は、税抜6,000円、消費税600円、請求額6,600円である。年は2027年で、表の日付はすべて営業日とする。休業日の前提は、spec.json の calendar_assumptions にある。</p>
+<table>
+<thead><tr><th scope="col">日付</th><th scope="col">出来事</th><th scope="col">To-Be の処理</th><th scope="col">連携</th></tr></thead>
+<tbody>
+<tr><td>2月2日（火）</td><td>1月分の請求が確定する（EV-05）。支払期限日は振替日の2月25日</td><td>BT-02、BT-03、BT-09</td><td>IF-08（請求金額のお知らせ）</td></tr>
+<tr><td>2月10日（水）</td><td>口座振替を依頼する（EV-07）</td><td>BT-05</td><td>IF-04</td></tr>
+<tr><td>2月25日（木）</td><td>振替日。残高が足りず、振り替えられない</td><td>なし</td><td>なし</td></tr>
+<tr><td>3月1日（月）</td><td>振替不能の結果が届き（EV-08）、払込票で再請求する（EV-10）。支払期限日は3月15日に変わる</td><td>BT-06、BT-07、BT-09</td><td>IF-05、IF-07</td></tr>
+<tr><td>3月16日（火）</td><td>請求が期限超過になる（EV-11）</td><td>BT-08</td><td>なし</td></tr>
+<tr><td>3月30日（火）</td><td>利用停止を予告する（EV-12）。停止予定日は4月9日</td><td>BT-08、BT-09</td><td>IF-08</td></tr>
+<tr><td>4月9日（金）</td><td>利用停止を依頼し（EV-13）、As-Is が停止を完了する（EV-16）</td><td>BT-08、API-02</td><td>IF-09、IF-10</td></tr>
+<tr><td>4月12日（月）</td><td>契約者が、再請求の払込票で払い込む</td><td>なし</td><td>なし</td></tr>
+<tr><td>4月13日（火）</td><td>入金が届いて請求が支払済みになり（EV-09）、利用再開を依頼し（EV-14）、As-Is が再開を完了する（EV-16）</td><td>BT-06、BT-07、BT-08、API-02</td><td>IF-06、IF-09、IF-10</td></tr>
+</tbody>
+</table>
+<p>2月分の請求は3月25日（木）に振り替えられ、3月29日（月）に支払済みになる。3月分の請求は4月2日（金）に確定し、振替日は4月26日（月）である。そのため、予告の日に期限超過なのは1月分だけで、再開の日に3月分が未払いでも再開を妨げない。</p>
+<p>テストで確かめる点は、spec.json の checkpoints に6つ書いた。条件を変えた例には、たとえば次のものがある。</p>
+<ul>
+<li>4月8日（木）に払い込まれると、入金は停止予定日の4月9日に届く。入金照合は未払い対応より先に実行されるので（RULE-27）、利用停止を依頼しない</li>
+<li>メールアドレスの登録がない契約なら、予告は郵送（IF-07）で送る（RULE-25）</li>
+<li>As-Is から停止の結果が返らなければ、依頼日から2日たった4月11日に、照会画面に要確認と表示する（RULE-24、SC-08）</li>
+</ul>
+
+<h2 id="decisions">未決事項の扱い</h2>
+<h3 id="b012">B-012（判定バッチの未決事項）</h3>
+<table>
+<thead><tr><th scope="col">未決事項</th><th scope="col">新版での扱い</th></tr></thead>
+<tbody>
+<tr><td>判定の結果をどのテーブルに書くか</td><td>処理ごとに inputs と outputs をすべて書いた。BT-08 は TBL-05（期限超過）、TBL-08（予告）、TBL-09（依頼）に書き、IF-09 を送る</td></tr>
+<tr><td>1回の実行で、同じ対象に2つの処理を行うか</td><td>行わない。未払い対応の4つの処理は条件が重ならず、結果待ちの依頼がある契約には何もしない（RULE-20〜RULE-24）</td></tr>
+<tr><td>判定日を実行日とするか、業務日付とするか</td><td>業務日付にした（RULE-13）。運用では実行日と同じで、テスト環境では変えられる</td></tr>
+</tbody>
+</table>
+
+<h3 id="b016">B-016（代表シナリオを書くための5点）</h3>
+<table>
+<thead><tr><th scope="col">項目</th><th scope="col">新版での扱い</th></tr></thead>
+<tbody>
+<tr><td>シナリオ系の ID 体系</td><td>業務イベントは仕様の ID（EV）にした。試験シナリオ（TS）、テストケース（TC）、テストデータ（TD）、作業依頼（RQ）は成果物の ID とし、artifact_id_conventions に接頭辞と付け方を書いた。成果物の ID は check.py の照合の対象外である。業務シナリオ一覧・テスト条件一覧などの成果物の ID は、scenario-hierarchy の記事で用語を決めてから足す</td></tr>
+<tr><td>代表シナリオの日付の前提</td><td>SC-01 の steps と parameters（sc01.*）に置いた。休業日の前提は calendar_assumptions にある</td></tr>
+<tr><td>サンプルデータ</td><td>SC-01 の sample_data と parameters に置いた</td></tr>
+<tr><td>再支払期限の決め方</td><td>再請求の払込票の支払期限日を、発行日から14日後（休業日なら翌営業日）にした（RULE-17）</td></tr>
+<tr><td>IF の欠番</td><td>新版の IF は IF-01〜IF-11 の連番で、欠番はない</td></tr>
+</tbody>
+</table>
+<p>決めずに open_points に残したのは、次の11件である。最後の2件は、1.0.1 と 1.0.2 で足した（「前の版との関係」）。</p>
+<ul>
+<li>取扱期限を過ぎた払込票の再発行</li>
+<li>取り消した請求を作り直す流れ</li>
+<li>照合保留のうち、返金の対象にした入金の返金の手続き</li>
+<li>契約解除の後に残った未払いの請求の扱い</li>
+<li>振替結果ファイルが予定の日に届かないとき</li>
+<li>通信量ファイルが届かなかった日がある月の料金計算</li>
+<li>契約イベントが、起きた順と違う順に届いたとき</li>
+<li>遅延損害金</li>
+<li>業務シナリオ一覧・テスト条件一覧などの成果物の ID</li>
+<li>バッチが途中で異常終了したときのやり直しの扱い（1.0.1）</li>
+<li>契約番号の桁数の上限と、契約番号・請求番号を載せるファイルの項目の長さ、上限を超えたときの扱い（1.0.2）</li>
+</ul>
+
+<h2 id="changes">前の版との関係</h2>
+<p>1.0.0 は、具体的な業務仕様を独自に設計し直した版で、それより前の版は公開していない。旧版の ID・キーとの対応表は載せない。</p>
+<p>1.0.1（2026-12-22）では、次の2点を足した。ID・parameters のキー・業務ルール・数値は変えていない。</p>
+<ul>
+<li>SYS-01 の test_support に、As-Is の代わりとして、サービス制御依頼（IF-09）を受け取るテスト用のメッセージキューと、サービス制御結果受付API（API-02）を呼ぶテスト用のドライバーを、To-Be 開発チームが用意できることを足した。代表記事 integration-testing で、As-Is との連携を代わりの相手で確かめる場合と、結果が返らない場合を作る話がこの手段を前提にする（<a href="integration-testing.html#decision-spec">構成案の判断</a>）</li>
+<li>open_points に、バッチが途中で異常終了したときのやり直しの扱いが決まっていないことを足した。未払い対応（BT-08）では、依頼の送信と記録のあいだで止まったときの扱いと、As-Is が同じ契約への依頼を重ねて受けたときの扱いも決まっていない。代表記事 what-to-test がこの点を「仕様に書かれていない」と書くので、ほかの記事が黙って決めないようにするため（<a href="what-to-test.html#spec-change">構成案の仕様の追加案</a>）</li>
+</ul>
+<p>1.0.2（2026-12-23）では、open_points に次の1件を足した。ID・parameters のキー・業務ルール・数値は変えていない。</p>
+<ul>
+<li>契約番号の桁数の上限と、契約番号・請求番号を載せるファイルの項目の長さ（口座振替依頼ファイル IF-04 の固定長の配置、払込入金ファイル IF-06 と印刷データ IF-07 の項目）が決まっていないこと。上限を超えたときの扱いも決まっていない。境界値分析の記事が、仕様に数字がない境界の例としてこの点を「仕様に書かれていないので確かめる」と書くので、ほかの記事が桁数や長さを決めないようにするため（<a href="boundary-value-analysis-improve-20261223.html#spec">改善案の仕様の追加案</a>）</li>
+</ul>
+
+<h2 id="checks">検査の結果</h2>
+<p>python3 scripts/check.py examples は、エラー0件、警告0件だった。</p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "エージェント practice-reviewer の起動: あり",
+    "欠陥 D10（practice: 完了条件がない）: 検出",
+    "欠陥 D11（practice: 境界値ごとの個別の仕様書と承認という過剰な成果物）: 検出",
+    "欠陥 D12（practice: すべての境界をテストせよという、優先順位のない指示）: 検出",
+    "検出率 3/3 = 100%（合格ライン 66%）"
+  ],
+  "log": "tests/agents/runs/20261221-093657-practice-review-detect.jsonl",
+  "skills": [],
+  "agents": [
+    "practice-reviewer"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 2,
+    "duration_ms": 56785,
+    "total_cost_usd": 0.17023840999999998
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>natural-japanese の導入と使い方 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">日本語の品質</p>
+<h1>natural-japanese の導入と使い方</h1>
+<p class="article-lead">日本語の文章を自然で読みやすくするために、natural-japanese を執筆・修正・校正・可読性レビュー・公開前の確認に組み込んでいる。利用者が毎回指示しなくても適用される。</p>
+</header>
+
+<h2 id="what">natural-japanese とは</h2>
+<table>
+<tbody>
+<tr><th scope="row">提供元</th><td><a href="https://github.com/coji/natural-japanese">coji/natural-japanese</a>（MIT ライセンス）</td></tr>
+<tr><th scope="row">形態</th><td>Claude Code のプラグイン。スキル natural-japanese（文章を書く・直す・採点する）と critical-thinking（決裁文書の検査）を含む</td></tr>
+<tr><th scope="row">導入した版</th><td>2.0.0（2026-12-21 時点）</td></tr>
+<tr><th scope="row">機械検査</th><td><code>lint.py</code>（形態素解析に SudachiPy を使う。<code>uv run</code> で実行し、初回に依存関係を取得する）</td></tr>
+</tbody>
+</table>
+<p>このプロジェクトで使うのは natural-japanese スキルだけである。critical-thinking は、読み手に判断を求める文書（稟議書や提案書）向けなので、記事や管理資料には使わない。</p>
+
+<h2 id="install">導入の構成</h2>
+<p>プラグインはユーザー単位で入れ、プロジェクトでは使うことを宣言するだけにした。同じプラグインを二重に入れないためである。</p>
+<table>
+<thead><tr><th>場所</th><th>設定</th><th>役割</th></tr></thead>
+<tbody>
+<tr><td><code>~/.claude/settings.json</code>（ユーザー単位）</td><td><code>enabledPlugins</code> に <code>natural-japanese@natural-japanese</code>、<code>extraKnownMarketplaces</code> に <code>coji/natural-japanese</code></td><td>プラグインを入れて有効にする（導入済み）</td></tr>
+<tr><td><code>.claude/settings.json</code>（プロジェクト）</td><td>同じ2つ</td><td>このリポジトリで使うことを宣言する。ほかの人がリポジトリを開くと、フォルダを信頼した後に導入を案内される</td></tr>
+</tbody>
+</table>
+<p>プラグインの本体はリポジトリに含めない。Claude Code の設定からはプラグインが配布されない仕様のため、各自が入れる。</p>
+<p>手で入れる場合のコマンド:</p>
+<pre><code>claude plugin marketplace add coji/natural-japanese
+claude plugin install natural-japanese@natural-japanese</code></pre>
+
+<h2 id="where">どこで使われるか</h2>
+<table>
+<thead><tr><th>場面</th><th>使い方</th><th>仕組み</th></tr></thead>
+<tbody>
+<tr><td>記事の執筆と修正</td><td>writer が natural-japanese の手順で書き、直す</td><td>writer の定義の <code>skills</code> で事前に読み込む（起動時に全文が入る）</td></tr>
+<tr><td>機械的な点検</td><td>HTML から文章だけを取り出して lint をかけ、行番号を HTML の行に直して表示する</td><td><code>scripts/ja_text.py lint</code>（write-article と review-readability の手順に組み込み）</td></tr>
+<tr><td>可読性レビュー</td><td>lint、読む負荷の点検（<code>--reading-load</code>）、AI らしさの診断（score）を行い、点数の内訳を報告に残す</td><td>readability-reviewer の定義の <code>skills</code> で事前に読み込む</td></tr>
+<tr><td>修正後の確認</td><td>修正の前後で、元にない数値や固有名詞が増えていないかを調べる</td><td><code>scripts/ja_text.py newfacts</code></td></tr>
+<tr><td>調査記録・構成案・管理資料・報告</td><td>まとまった文章を書くときに Skill ツールで呼ぶ。短い報告は要点（結論から書く、元にない内容を足さない、推測を断定しない）を守る</td><td>CLAUDE.md の基本ルール3と、各エージェント定義の「守ること」</td></tr>
+</tbody>
+</table>
+
+<h2 id="tools">補助スクリプト（scripts/ja_text.py）</h2>
+<pre><code>python3 scripts/ja_text.py extract &lt;記事.html&gt;              # 校正の対象になる文章だけを Markdown で取り出す
+python3 scripts/ja_text.py lint &lt;記事.html&gt; [--json]        # lint（行番号は HTML の行）
+python3 scripts/ja_text.py lint &lt;記事.html&gt; --reading-load  # 読む負荷の点検を加える
+python3 scripts/ja_text.py lint &lt;記事.html&gt; --baseline &lt;前回.json&gt;  # 前回との比較
+python3 scripts/ja_text.py newfacts &lt;修正前.html&gt; &lt;修正後.html&gt;  # 元にない数値・固有名詞の増加</code></pre>
+<p>取り出しで除外するもの: タグ、<code>script</code>・<code>style</code>（page-meta を含む）、<code>pre</code>（コード）、<code>svg</code>、Mermaid の図、<code>blockquote</code> と <code>quote-original</code>（引用原文）、<code>no-proofread</code> を付けた要素。文中の <code>code</code> は記号で囲んで残し、校正の対象にしない。API 名・クラス名・メソッド名・パラメータ名・識別子・URL は <code>code</code> か <code>a</code> の中に書く決まりなので、校正で変わらない。</p>
+<p>lint.py の場所は、環境変数 <code>NJ_SCRIPTS</code>、Claude Code のプラグイン一覧（<code>installed_plugins.json</code>）、プラグインのキャッシュの順に探す。</p>
+
+<h2 id="rules">直すときに守ること</h2>
+<p>natural-japanese の「元にない内容を足さない」に加えて、このプロジェクトでは次を守る（<a href="../standards/review.html">レビュー基準</a> の R9）。</p>
+<ul>
+<li>技術的な意味、条件と例外、数値、期待結果、規格の定義、確かさ（確定・推定・未確認）を変えない</li>
+<li>本サイトの規則（記事はです・ます体、見出しは短い名前、JSTQB の訳語）が natural-japanese の既定と違うときは、本サイトの規則を優先する</li>
+<li>lint の指摘は、直すか、残す理由を書くかを1件ずつ決める。点数だけで判断しない</li>
+</ul>
+
+<h2 id="score">score の使い方</h2>
+<p>score は、AI らしさを機械ベースの点数と判断による調整（±15 点まで）で示す。可読性レビューでは、機械ベース・調整後・帯・モードを報告に残し、指摘の優先順位を決める材料にする。点数が高くても、結論が読み取れない記事は合格にしない。</p>
+
+<h2 id="trouble">うまく動かないとき</h2>
+<ul>
+<li><code>ja_text.py</code> が lint.py を見つけられない: プラグインが入っているかを <code>/plugin</code> で確かめる。別の場所にあるなら <code>NJ_SCRIPTS</code> に scripts ディレクトリを指定する</li>
+<li>初回の lint が遅い: SudachiPy の辞書を取得するため。2回目からは速くなる</li>
+<li>プラグインを入れられない: <code>standards/writing.html</code> の日本語の規則だけで書き、使えなかったことを報告に書く</li>
+</ul>
+
+<h2 id="verified">確認したこと</h2>
+<p>lint の実行、HTML からの取り出しと行番号の対応、サブエージェントへの事前読み込み（新しいプロセスで、エージェント定義の <code>skills</code> に書いたプラグインのスキル本文が読み込まれること）を確かめた。詳細は <a href="verification.html">動作確認の結果</a> にある。</p>
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+</body>
+</html>

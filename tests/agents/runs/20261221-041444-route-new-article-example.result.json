@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル new-article の使用: あり",
+    "予算の上限で停止した。照合は続けた"
+  ],
+  "log": "tests/agents/runs/20261221-041444-route-new-article-example.jsonl",
+  "skills": [
+    "new-article"
+  ],
+  "agents": [
+    "researcher",
+    "test-expert"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 12,
+    "duration_ms": 21932,
+    "total_cost_usd": 1.5225171
+  }
+}

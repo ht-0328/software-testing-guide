@@ -1,0 +1,320 @@
+{
+  "_comment": "導線（困りごと・作業工程・成果物・具体例）の分類。記事の page-meta の problems・activities・artifacts・examples はここの id を使う。problems は「困ったときに」引く入口で、各困りごとに入口の記事を1つ以上つける。作業工程の group は ISTQB のテストプロセスの活動（標準）で、各作業をどの活動に置くかはこのサイトの提案。成果物は記事の分類であり、成果物ごとの記事を作る意味ではない。2026-12-22 に problems を見直した。判断: project/decisions.html#d008",
+  "problems": [
+    {
+      "id": "first-time",
+      "label": "テスト工程を初めて担当する"
+    },
+    {
+      "id": "level-differences",
+      "label": "試験工程の違いが分からない"
+    },
+    {
+      "id": "define-levels",
+      "label": "試験工程の範囲や分担を決められない"
+    },
+    {
+      "id": "what-to-test",
+      "label": "何をテストしたらよいか分からない"
+    },
+    {
+      "id": "complex-business",
+      "label": "業務が複雑で整理できない"
+    },
+    {
+      "id": "cannot-think-of-cases",
+      "label": "テストケースが思いつかない"
+    },
+    {
+      "id": "too-many-cases",
+      "label": "テストケースが多すぎる"
+    },
+    {
+      "id": "missing-tests",
+      "label": "テストの抜け漏れが心配"
+    },
+    {
+      "id": "integration-scope",
+      "label": "結合試験で何を確認すればよいか分からない"
+    },
+    {
+      "id": "other-system-depth",
+      "label": "他システムとの連携をどこまで調べればよいか分からない"
+    },
+    {
+      "id": "request-to-other-team",
+      "label": "他チームに何を依頼すればよいか分からない"
+    },
+    {
+      "id": "test-data-design",
+      "label": "テストデータをどう作ればよいか分からない"
+    },
+    {
+      "id": "incomplete-spec",
+      "label": "設計書がない、または足りない"
+    },
+    {
+      "id": "spec-differs-from-implementation",
+      "label": "設計書と実装が食い違っている"
+    },
+    {
+      "id": "unclear-expected-result",
+      "label": "期待結果が判断できない"
+    },
+    {
+      "id": "implementation-as-expected",
+      "label": "実装された動作を期待結果にしてよいか迷う"
+    },
+    {
+      "id": "not-enough-time",
+      "label": "試験期間が足りない"
+    },
+    {
+      "id": "how-much-is-enough",
+      "label": "どこまでテストすれば十分か分からない"
+    },
+    {
+      "id": "pass-means-quality",
+      "label": "全部合格したら品質は保証できるのか"
+    },
+    {
+      "id": "which-artifacts",
+      "label": "どの成果物が必要か分からない"
+    },
+    {
+      "id": "manual-procedure",
+      "label": "手動で実行するテストの手順書をどう作ればよいか分からない"
+    },
+    {
+      "id": "gaps-overlaps",
+      "label": "試験工程の間で抜け漏れや重複が起きそうだ"
+    },
+    {
+      "id": "testing-basics",
+      "label": "テストや品質保証の基本を知りたい"
+    },
+    {
+      "id": "which-technique",
+      "label": "どのテスト技法を使えばよいか分からない"
+    },
+    {
+      "id": "condition-complexity",
+      "label": "条件分岐が複雑で整理できない"
+    },
+    {
+      "id": "combinatorial-explosion",
+      "label": "組み合わせが多すぎてテストしきれない"
+    },
+    {
+      "id": "ai-test-spec",
+      "label": "AIにテスト仕様書を作らせたい"
+    }
+  ],
+  "activity_groups": [
+    {
+      "id": "planning",
+      "label": "テスト計画"
+    },
+    {
+      "id": "analysis",
+      "label": "テスト分析"
+    },
+    {
+      "id": "design",
+      "label": "テスト設計"
+    },
+    {
+      "id": "implementation",
+      "label": "テスト実装"
+    },
+    {
+      "id": "execution",
+      "label": "テスト実行"
+    },
+    {
+      "id": "completion",
+      "label": "テスト完了"
+    },
+    {
+      "id": "monitoring",
+      "label": "モニタリングとコントロール（ほかの活動と並行）"
+    }
+  ],
+  "activities": [
+    {
+      "id": "level-definition",
+      "label": "試験工程を定義する（範囲・分担・開始条件と完了条件）",
+      "group": "planning"
+    },
+    {
+      "id": "test-planning",
+      "label": "テスト計画を立てる",
+      "group": "planning"
+    },
+    {
+      "id": "scope-confirmation",
+      "label": "試験の目的と対象範囲を確認する",
+      "group": "analysis"
+    },
+    {
+      "id": "business-flow",
+      "label": "業務フローを整理する",
+      "group": "analysis"
+    },
+    {
+      "id": "viewpoint-extraction",
+      "label": "テスト観点を洗い出す",
+      "group": "analysis"
+    },
+    {
+      "id": "scenario-design",
+      "label": "業務シナリオとテスト条件を洗い出し、試験シナリオを作る",
+      "group": "analysis"
+    },
+    {
+      "id": "processing-investigation",
+      "label": "処理順序と連携（API・バッチ・ファイル）を調べる",
+      "group": "analysis"
+    },
+    {
+      "id": "io-investigation",
+      "label": "処理のIN・OUTを調べる",
+      "group": "analysis"
+    },
+    {
+      "id": "test-case-design",
+      "label": "テストケースと期待結果を作る",
+      "group": "design"
+    },
+    {
+      "id": "test-data-design",
+      "label": "テストデータを設計する",
+      "group": "design"
+    },
+    {
+      "id": "coordination",
+      "label": "他チームに相談し、作業を依頼する",
+      "group": "monitoring"
+    },
+    {
+      "id": "test-data-creation",
+      "label": "テストデータを作る",
+      "group": "implementation"
+    },
+    {
+      "id": "test-procedure",
+      "label": "テスト手順書を作る",
+      "group": "implementation"
+    },
+    {
+      "id": "test-environment",
+      "label": "テスト環境を準備する",
+      "group": "implementation"
+    },
+    {
+      "id": "test-execution",
+      "label": "テストを実施し、証跡を残す",
+      "group": "execution"
+    },
+    {
+      "id": "defect-management",
+      "label": "障害を管理し、修正を確認する",
+      "group": "execution"
+    },
+    {
+      "id": "progress-monitoring",
+      "label": "進捗と品質を把握する",
+      "group": "monitoring"
+    },
+    {
+      "id": "test-review",
+      "label": "テスト成果物をレビューする",
+      "group": "monitoring"
+    },
+    {
+      "id": "test-completion",
+      "label": "完了を判定し、報告する",
+      "group": "completion"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "test-policy",
+      "label": "テスト方針書"
+    },
+    {
+      "id": "test-plan",
+      "label": "テスト計画書"
+    },
+    {
+      "id": "test-viewpoints",
+      "label": "テスト観点一覧"
+    },
+    {
+      "id": "business-flow",
+      "label": "業務フロー図"
+    },
+    {
+      "id": "business-scenario-list",
+      "label": "業務シナリオ一覧"
+    },
+    {
+      "id": "test-condition-list",
+      "label": "テスト条件一覧"
+    },
+    {
+      "id": "scenario-list",
+      "label": "試験シナリオ一覧"
+    },
+    {
+      "id": "process-flow",
+      "label": "処理フロー図"
+    },
+    {
+      "id": "sequence-diagram",
+      "label": "シーケンス図"
+    },
+    {
+      "id": "io-list",
+      "label": "処理一覧・IN/OUT一覧"
+    },
+    {
+      "id": "test-data-design-doc",
+      "label": "テストデータ設計書"
+    },
+    {
+      "id": "work-request",
+      "label": "他チームへの作業依頼書"
+    },
+    {
+      "id": "test-case-list",
+      "label": "テストケース一覧（テスト仕様書）"
+    },
+    {
+      "id": "traceability-matrix",
+      "label": "要件とテストの対応表"
+    },
+    {
+      "id": "test-procedure",
+      "label": "テスト手順書"
+    },
+    {
+      "id": "test-evidence",
+      "label": "試験証跡"
+    },
+    {
+      "id": "defect-log",
+      "label": "障害管理表"
+    },
+    {
+      "id": "test-completion-report",
+      "label": "テスト完了報告書"
+    }
+  ],
+  "examples": [
+    {
+      "id": "isp-billing",
+      "label": "架空のISP料金システム"
+    }
+  ]
+}

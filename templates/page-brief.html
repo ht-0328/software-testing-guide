@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>構成案: （記事タイトル） | プロジェクト資料</title>
+<link rel="stylesheet" href="../../site/assets/css/main.css">
+</head>
+<body>
+<!--
+  記事の構成案（ページブリーフ）の雛形。project/briefs/<記事id>.html にコピーして使う。
+  作成: テスト専門家（test-expert）または情報設計担当（content-architect）。読む人: 執筆担当（writer）と統括。
+  レビュー担当には渡さない（書き手の意図に引きずられないため）。
+  手順は .claude/skills/plan-content/SKILL.md、基準は standards/writing.html にある。
+  この構成案で決めるのは、記事の骨組み（読者の疑問の流れと、それに答える節の並び）である。
+  ほかの記事の構成をなぞらず、テーマの性質から組み立てる。
+-->
+<header class="site-header"><a class="site-title" href="../index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">構成案</p>
+<h1>（記事タイトル）</h1>
+<p class="article-lead">記事id: （id） / 区分: （section） / 作成日: （YYYY-MM-DD） / 作成: （エージェント名）</p>
+</header>
+
+<h2 id="reader">読者と場面</h2>
+<p>誰が、どんな場面で、何に困って、あるいは何を知りたくてこの記事を開くか。読まれ方（通して読む／困ったときに節を引く／考えを深めるために読む）のどれが多いか。</p>
+
+<h2 id="message">この記事で伝えたいこと</h2>
+<p>読者に持ち帰ってほしい考え方を、2〜3文で書く。読者がまだ持っていない見方や気づき（この記事を読む価値）を1つ以上含める。冒頭の要点の枠の下書きではない。</p>
+
+<h2 id="questions">読者の疑問の流れ</h2>
+<p>読者がこのテーマについて抱く疑問を、生まれる順に並べる。読者の言葉で書く。各疑問に、記事のどの節で答えるか、別の記事に任せるかを書く。</p>
+<ol><li>（最初の疑問）→ 節 xxx で答える</li><li>（前の答えを読んで生まれる疑問）→ …</li></ol>
+
+<h2 id="elements">要素の組み合わせ</h2>
+<p>執筆基準の9つの要素（基礎知識・考え方・問題提起・判断方法・実践方法・具体例・選択肢・注意点・裏付け）のうち、この記事で厚くするもの、軽く触れるもの、入れないものと、その理由。テーマの性質（概念・工程や範囲・困りごと・判断・技法・進め方など）から決める。</p>
+<table>
+<thead><tr><th>要素</th><th>扱い（厚く／軽く／入れない）</th><th>理由と中身</th></tr></thead>
+<tbody><tr><td>…</td><td>…</td><td>…</td></tr></tbody>
+</table>
+
+<h2 id="outline">構成</h2>
+<p>疑問の流れに沿った節の並び。見出しは短い名前か読者の問いにする。冒頭（書き出しの数文）で何を示すか、結びをどうするか（結びが要らなければ、そう書く）も決める。</p>
+<table>
+<thead><tr><th>見出し（h2 の id）</th><th>答える疑問</th><th>書くこと（使う具体例を含む）</th><th>分量</th></tr></thead>
+<tbody><tr><td>（書き出し）</td><td>…</td><td>…</td><td>短い</td></tr></tbody>
+</table>
+
+<h2 id="claims">主な記述と根拠</h2>
+<p>記事の主な記述ごとに、情報の性質と根拠を書く。性質は記事にラベルとして出さず、本文の書き方で表す（執筆基準の「情報の性質の書き分け」）。根拠のない記述は「不足している情報」に回す。</p>
+<table>
+<thead><tr><th>記述</th><th>性質</th><th>根拠（調査記録id:F番号、情報源id、仕様の ID）</th><th>本文での書き方</th></tr></thead>
+<tbody><tr><td>…</td><td>標準 / 実務慣行 / プロジェクトで決める / 提案 / 架空の例</td><td>…</td><td>（例:「ISTQB のシラバスは〜としています」）</td></tr></tbody>
+</table>
+
+<h2 id="examples">具体例</h2>
+<p>使う例と、その例で何を理解してもらうか。架空の仕様を使うなら、使う要素（ID、parameters のキー）と、本文では名前で呼ぶか ID で示すか。読者が自分の現場に置き換えるための手がかり（例の何が、読者の現場の何に当たるか）。仕様にない要素が要るなら、ここに書いて統括に仕様の更新を依頼する。</p>
+
+<h2 id="figures">図表</h2>
+<p>作る図表と、その目的。比較は表、流れ・やりとり・状態は図。</p>
+
+<h2 id="terms">用語</h2>
+<p>記事で説明する用語と、使う訳語（standards/terms.json）。説明なしに使ってよい語と、初出で説明する語を分ける。</p>
+
+<h2 id="leave-out">入れないもの</h2>
+<p>この記事に入れないものと理由。ほかの記事に任せる話題、このテーマには要らない定型の要素（要点の枠、チェックリスト、よくある失敗の表など）。入れる定型の要素があるなら、読者の役に立つ理由を書く。</p>
+
+<h2 id="placement">配置と導線</h2>
+<p>section・order・related・problems・activities・artifacts の案。重複しそうな既存記事と、その扱い。</p>
+
+<h2 id="gaps">不足している情報</h2>
+<ul><li>調査が必要な事項（統括が調査担当に依頼する）</li></ul>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{site_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{root}}assets/css/main.css">
+<script src="{{root}}assets/js/main.js" defer></script>
+{{head_extra}}
+</head>
+<body data-page-id="{{page_id}}" data-page-type="{{page_type}}" data-root="{{root}}">
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header">
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">メニュー</button>
+  <a class="site-title" href="{{root}}index.html">{{site_title}}</a>
+  <form class="site-search" role="search" action="{{root}}search.html">
+    <label class="visually-hidden" for="site-search-input">サイト内検索</label>
+    <input id="site-search-input" type="search" name="q" placeholder="サイト内を検索" autocomplete="off">
+  </form>
+</header>
+<div class="layout">
+  <nav id="site-nav" class="site-nav" aria-label="サイト内ナビゲーション">
+{{sidebar}}
+  </nav>
+  <main id="main" class="main">
+    <nav class="breadcrumbs" aria-label="パンくずリスト">{{breadcrumbs}}</nav>
+    <article class="article">
+      <header class="article-header">
+        <p class="article-section">{{section_title}}</p>
+        <h1>{{title}}</h1>
+        <p class="article-lead">{{description}}</p>
+        {{status_banner}}
+      </header>
+      {{toc}}
+      <div class="article-body">
+{{content}}
+      </div>
+      {{related}}
+      {{references}}
+      <footer class="article-footer"><p>最終更新日: {{updated}}</p></footer>
+    </article>
+    {{pager}}
+  </main>
+</div>
+<footer class="site-footer">
+  <p>{{site_title}}。記事中の料金システムの例は、説明のための架空の仕様です。</p>
+  <p><a href="{{root}}about/labels.html">情報源と具体例の扱いについて</a></p>
+</footer>
+</body>
+</html>

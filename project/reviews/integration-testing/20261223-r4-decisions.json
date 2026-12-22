@@ -1,0 +1,49 @@
+{
+  "page": "integration-testing",
+  "round": 4,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "readability:R4-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "節の結論を表2の直後に上げたため、あとで説明する3つ目の呼び方に結論が先に触れていた。理由の3つを続けて言い終えてから結論を置き、結論には小見出し「連携と両側のチームを名指しする」を付けて探せるようにした",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:R4-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確かめる5項目のリンクと ISTQB の属性の箇条書きのあいだに、属性で工程の受け取り方をそろえるというこのサイトのすすめを置いた。5項目が属性から導かれたとは書かない",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:R4-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「もう1つの料金プラン」を、本文だけで分かる「定額プランとは別の料金プラン」にした。例の文から、直前の文と重なる句を削った。「この架空の仕様に書かれていないので」も削ったが、文は、作れるとも作れないとも言っておらず、As-Is 保守チームに確かめるという結論は変わらない",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:R4-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表4の下を、④の準備の中身と、省いた列と備考の説明の、別の段落にした",
+      "status": "fixed",
+      "assignee": "writer"
+    },
+    {
+      "finding": "readability:R4-05",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "定義リストを各1文に縮めた結果で、API が依頼の状態を書き、バッチが読む流れは、図2と表1の行（④のうち、To-Be の中で…）で読める。名前を定義リストに戻すと、前回の major（覚える名前が多い）に戻る",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

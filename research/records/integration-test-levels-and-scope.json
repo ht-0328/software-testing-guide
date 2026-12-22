@@ -1,0 +1,667 @@
+{
+  "id": "integration-test-levels-and-scope",
+  "title": "機能結合試験の範囲: 統合テストの標準定義、外部連携の代替手段、結合の呼び方の使われ方",
+  "purpose": "『機能結合試験』を、内部の機能間連携と外部システム連携の両方を扱う汎用の記事として書くため、標準的なテストレベルとの関係、スタブ・テストダブル等の用語の定義、内部結合・外部結合などの呼び方の公開での使われ方を確かめる",
+  "status": "active",
+  "researched_on": "2026-12-21",
+  "updated": "2026-12-23",
+  "author": "agent:researcher",
+  "tags": [
+    "integration-testing",
+    "test-levels",
+    "test-double",
+    "stub",
+    "system-integration",
+    "terminology",
+    "external-system"
+  ],
+  "summary": "ISTQB v4.0.1 は統合テストを2レベルに分ける。コンポーネント統合テストはコンポーネント間のインターフェースと相互作用、システム統合テストは対象システムと他システム・外部サービスとのインターフェースを扱う。\nレベルは対象・目的・テストベース・欠陥と故障・アプローチと責任の属性で区別し、名称の統一は求めていない。\nスタブ、ドライバー、テストハーネス、テストダブルは用語集に定義があり、スタブ・モックはテストダブルの種類。実物接続との使い分けを定めた標準の規定は確認していない。\n内部結合・外部結合は一部の公開記事で使われ、定義の範囲は資料で異なる。外部連携を結合に含めるか総合に含めるかも資料で分かれる。結合試験をさらに細かく分ける呼び方には、定義資料が見つからないものもあり、それらは広く使われる呼び方とは言えない。",
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "standard",
+      "statement": "ISTQB CTFL v4.0.1 は、統合テストを2つのテストレベルに分ける。コンポーネント統合テストはコンポーネント間のインターフェースと相互作用に焦点を当て、システム統合テストは対象システムと他システム・外部サービスとのインターフェースに焦点を当てる。システム統合テストに必要とされるのは適切なテスト環境で、運用環境に近いことは「できれば(preferably)」の条件である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 Test Levels (p.29)",
+          "access": "direct",
+          "quote": "System integration testing requires suitable test environments preferably similar to the operational environment."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "システム統合テストには、できれば運用環境に近い適切なテスト環境が必要となる。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2026-12-22 に、技術レビュー T-01 を受けて英語版と日本語版 J02 の PDF で再確認し、statement から落ちていた「できれば(preferably)」を戻した。旧版の statement は『運用環境に近い適切なテスト環境が必要』と書いており、運用環境に近いことまで要件のように読めた。記事では『適切なテスト環境が要り、できれば運用環境に近いものがよい』と書くのが原文に合う。既存記録 istqb-jstqb-foundation F14、practice-terms-and-scope F15 にも同じ落ちがないかは未確認。"
+    },
+    {
+      "id": "F02",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、テストレベルを「テスト対象、テスト目的、テストベース、欠陥と故障、アプローチと責務」の属性で区別すると述べ、その理由を「テスト活動の重複を避けるため」とする。名称の統一や、各レベルの範囲の固定は求めていない。シーケンシャルな SDLC では、あるレベルの終了基準が次のレベルの開始基準の一部になることが多く、レベルは時間的に重なりうる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2 (p.28) および §2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "Test levels may overlap in time."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2 p.29-30（属性の箇条書きは p.30）",
+          "access": "direct",
+          "quote": "テストレベルは、テスト活動の重複を避けるため、以下の代表的な属性のリストで区別する：テスト対象、テスト目的、テストベース、欠陥、および故障、アプローチと責務"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "シラバス本文に、属性ごとの具体的な記載内容(レベル別の表)はない。『名称の統一を求めていない』は本文に明記された文ではなく、統一を求める記述が見当たらないことからの読み取り。 属性名は JSTQB 日本語版の訳語（アプローチと責務。英語は Approach and responsibilities）にそろえた。istqb-jstqb-foundation F15 と同じ表記。"
+    },
+    {
+      "id": "F03",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、独立性の例として「開発者がコンポーネントテストとコンポーネント統合テストを行い、テストチームがシステムテストとシステム統合テストを行い、ビジネス担当者が受け入れテストを行う」を挙げる。ほとんどのプロジェクトでは、複数の独立性レベルでテストするのが最善とされる。これは例であり、責任の割り当てを定める規定ではない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.5.3 Independence of Testing (p.22)",
+          "access": "direct",
+          "quote": "developers performing component testing and component integration testing, test team performing system and system integration testing, and business representatives performing acceptance testing"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "コンポーネントテストは開発者が開発環境で行う(§2.2.1)と書かれる一方、統合テストの実施者を一律に定める記述は§2.2.1にない。実施者の対応は§1.5.3 の例示にとどまる。"
+    },
+    {
+      "id": "F04",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、スタブ、ドライバー、シミュレーター、サービス仮想化を、テスト実装の成果物のうち「テスト環境項目」の例として挙げる。コンポーネントテストはコンポーネントを単独でテストし、テストハーネスやユニットテストフレームワークのような特別な支援をしばしば必要とする。システムテストについては、サブシステムのシミュレーションを使うこともありうると述べる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 Test Work Products (p.19-20) と §2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "Examples of test environment items include: stubs, drivers, simulators, and service virtualizations."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "シラバスは、統合テストで相手をスタブに置換するか実物に接続するかの選び方を規定していない。システム統合テストについては『運用環境に近い適切なテスト環境が必要』とだけ書く(F01)。"
+    },
+    {
+      "id": "F05",
+      "kind": "standard",
+      "statement": "ISTQB 用語集(英語版、公式API)の定義は次のとおり。integration testing=コンポーネントまたはシステム間の相互作用に焦点を当てるテストレベル。component integration testing=コンポーネントの統合テスト。system integration testing=システムの統合に焦点を当てるテストレベル。interface testing=コンポーネントまたはシステムが互いにデータと制御を正しく渡すかを判定する統合テストの一種。contract testing=インターフェースが契約どおりに使われているかを検証する統合テストの一種。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "用語 integration testing(v2), component integration testing(v3), system integration testing(v4), interface testing(v1), contract testing(v1)",
+          "access": "direct",
+          "quote": "A test level that focuses on interactions between components or systems."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "公式APIの英語版で確認。日本語版用語集はAPIで該当語が返らず未確認。interface testing と contract testing は『統合テストの一種』と定義されており、テストレベル名ではない。 日本語版の定義は F28 を参照(2026-12-22 に公式 API の ja_JP で取得)。"
+    },
+    {
+      "id": "F06",
+      "kind": "standard",
+      "statement": "ISTQB 用語集の定義: test double=テスト対象から呼び出され、テストのために使う代替コンポーネント。stub=あらかじめ決めた応答を返すテストダブルの一種。mock=テスト中にコンポーネントの期待される振る舞いを模擬するテストダブルの一種。driver=別のコンポーネントを一時的に置き換え、テスト項目を単独で制御・呼び出すコンポーネントまたはツール。test harness=テストスイートの実行に必要なドライバーとテストダブルの集まり。simulator=ある構成要素やシステムのように振る舞う、テスト中に使うコンポーネントまたはシステム。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "用語 test double(v1), stub(v2), mock(v1), driver(v2), test harness(v2), simulator(v2)",
+          "access": "direct",
+          "quote": "A type of test double providing predefined responses."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "用語集は stub をテストダブルの一種とする。日本の現場で『スタブ=呼ばれる側の代替』『ドライバー=呼ぶ側の代替』と使い分ける用法は、driver の定義(置換して呼び出す側)と整合するが、用語集の本文は両者の呼び出し方向を明記していない。"
+    },
+    {
+      "id": "F07",
+      "kind": "standard",
+      "statement": "ISTQB 用語集の service virtualization は『リモートに配置・アクセス・管理される仮想サービスの提供を可能にする技法』、test environment は『テスト実施に必要なハードウェア、計装、シミュレーター、ソフトウェアツール等の支援要素を含む環境』、virtual test environment は『一部がデジタル的に模擬されたテスト環境』と定義される。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "用語 service virtualization(v1), test environment(v1), virtual test environment(v1)",
+          "access": "direct",
+          "quote": "A test environment in which one or more parts are digitally simulated."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "service virtualization の定義は短く、外部システムの代替に使う用途までは書かれていない。外部システムのモック化との関係は調査者の推測であり、記事で断定しない。"
+    },
+    {
+      "id": "F08",
+      "kind": "practice",
+      "statement": "Fowler は、統合テストに2通りの意味があると述べる。自サービスの連携コードだけを対象とし相手をテストダブルに置換する narrow(狭い)統合テストと、全サービスの実物と環境を必要とする broad(広い)統合テストである。後者はシステムテストやエンドツーエンドテストと呼ぶことを好む。同じ語が2通りに使われるため、文脈を確認するよう促している。",
+      "evidence": [
+        {
+          "source": "fowler-integration-test",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "既存記録 practice-terms-and-scope F26 と同じ根拠。WebFetch の要約経由で、原文は未照合。ISTQB の2レベルとは区切りが同一ではない。"
+    },
+    {
+      "id": "F09",
+      "kind": "interpretation",
+      "statement": "外部システム連携を扱う方法は、公開資料から次の3つに整理できる。(a)相手をテストダブルに置換して自システム側を確かめる、(b)メッセージ形式などの契約を確かめる(contract testing)、(c)実環境の相手と接続して確かめる(ISTQB のシステム統合テストが当たる)。どこまで実物で確認するかは、相手の制御可否、環境の有無、費用で決めるプロジェクトの判断になる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "contract testing, test double",
+          "access": "direct"
+        },
+        {
+          "source": "fowler-integration-test",
+          "locator": "本文",
+          "access": "secondary"
+        },
+        {
+          "source": "issoh-column-19778",
+          "locator": "外部システム連携の節",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "既存記録 practice-terms-and-scope F30 と同じ整理。単一の資料がこの3分類を示しているわけではなく、調査者の整理である。一創のコラムは、模擬応答で確かめた範囲と実際の連携先で確かめた範囲を分けて記録するよう勧めている(WebFetch の要約。信頼度C)。"
+    },
+    {
+      "id": "F10",
+      "kind": "practice",
+      "statement": "公開記事では、外部システム連携を結合テストに含めるか総合テストに含めるかが一致しない。一創(開発会社)のコラムは、日本の現場ではコンポーネント同士の統合を結合テスト、外部システムとの統合を総合テストの一部として扱うことが多いとし、連携先の検証環境が整う時期で順序が入れ替わるとする。アイミツの記事は、外部結合テストを結合テストの一部(サブシステム間・外部システムとの連携)に置く。@IT の連載は、結合テストを内部結合と外部結合に分け、システムテストで関連システムと接続するとも読める記述がある。",
+      "evidence": [
+        {
+          "source": "issoh-column-19778",
+          "locator": "外部システム連携の節(結合テストとの境目が揺れる)",
+          "access": "secondary"
+        },
+        {
+          "source": "imitsu-combined-test",
+          "locator": "外部結合テスト(ITb)の節",
+          "access": "secondary",
+          "quote": "サブシステム間、あるいは外部システムの機能と連携させることによって、不具合が生じず適切に処理できるのかどうかを検証します。"
+        },
+        {
+          "source": "atmarkit-4th-corner",
+          "locator": "2/3ページ",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "3件とも信頼度Cで、WebFetch の要約経由。@IT のページは文字化けで本文を直接読めておらず、要約が『外部結合は内部結合の後に他システムとの連携を確認する』と『システムテストで関連システムと接続して全体を検証する』の両方を述べるため、外部接続をどの工程に置く記事かは断定しない。一般的な傾向としては書かず、『資料によって置き場所が異なる』と書くのが安全。"
+    },
+    {
+      "id": "F11",
+      "kind": "practice",
+      "statement": "『内部結合テスト』『外部結合テスト』を使う公開資料の定義は一致しない。アイミツは内部結合を『同一サブシステム内を観点とした結合テスト』(ITa)、外部結合を『サブシステム間、あるいは外部システムの機能との連携』(ITb)とする。@IT は内部結合を『1つのサブシステムが持つ複数の機能の結合、または複数サブシステムの結合による内部インタフェースの検証』、外部結合をその後の他システムとの連携とする(WebFetch の要約。文字化けのため原文照合は未完)。既存記録のヴァンプのブログは内部結合を『密接に関連する2〜3個のモジュール間』とする。アイミツは外部結合にサブシステム間を含め、@IT は内部結合にサブシステム間を含める点で食い違う。",
+      "evidence": [
+        {
+          "source": "imitsu-combined-test",
+          "locator": "内部結合テスト(ITa)・外部結合テスト(ITb)の節",
+          "access": "secondary",
+          "quote": "内部結合テストは、同一サブシステム内を観点とした結合テストです。"
+        },
+        {
+          "source": "atmarkit-4th-corner",
+          "locator": "2/3ページ(結合テストの節)",
+          "access": "secondary"
+        },
+        {
+          "source": "vamp-internal-external",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "規格・公的ガイドラインでの定義は確認できない(iso-ipa-public-test-definitions F09: デジタル庁 DS-100/DS-120 に該当語なし)。使用例は今回の検索で見つけた範囲で3件(アイミツ、@IT、ヴァンプ)にとどまり、いずれも信頼度C。『広く使われる標準的な分類』とは書かず、『一部の公開記事で使われ、定義の範囲は記事で異なる』と書く。"
+    },
+    {
+      "id": "F12",
+      "kind": "unverified",
+      "statement": "結合試験を機能の単位でさらに細かく分ける呼び方を定義・説明した公開資料は、今回の検索でも見つからなかった。近い記述として、一創のコラムの表に『結合テスト=機能間の受け渡し』(基準文書は基本設計書)という対象の書き方があるが、工程を細かく分ける用語としての定義ではない。",
+      "evidence": [
+        {
+          "source": "issoh-column-19778",
+          "locator": "テスト工程の表(結合テストの対象)",
+          "access": "secondary"
+        },
+        {
+          "source": "crex-integration-test",
+          "locator": "本文(該当語なし。近い表現は『モジュール間の連携(インターフェース)』)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "検索は WebSearch で複数の語の組み合わせを試した。『見つからなかった』ことは『存在しない』ことの証明ではない。特定の組織・プロジェクトの用語である可能性があるが、根拠はない。記事で使う場合は、このサイトの整理(提案)または具体例の用語として明示する。"
+    },
+    {
+      "id": "F13",
+      "kind": "unverified",
+      "statement": "『接続テスト(外部システムとの)』を定義した公開資料は見つからなかった。近い語は、一創のコラムが総合テストの手順・開始基準で使う『外部連携先の接続』と、疎通テスト(モジュール同士をつないだときにデータが行き来するかを見る初期の確認)の説明にとどまる。工程名としての『接続テスト』の用例は確認できていない。",
+      "evidence": [
+        {
+          "source": "issoh-column-19778",
+          "locator": "総合テストの手順・開始基準",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "疎通テストの説明は WebSearch の結果の要約であり、出典ページの本文は読んでいない。"
+    },
+    {
+      "id": "F14",
+      "kind": "unverified",
+      "statement": "『打鍵テスト』を手動テストの意味で説明した公開資料は、今回の再検索でも見つからなかった。既存記録 practice-terms-and-scope F31 の結論(現場用語として扱い、『手動でのテスト実行』と言い換える)を変える材料はない。",
+      "evidence": [
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "(関連記述なし)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "WebSearch『打鍵テスト とは』の結果には、この語を扱うページが含まれなかった。"
+    },
+    {
+      "id": "F15",
+      "kind": "unverified",
+      "statement": "業務シナリオをさらに細かい単位に分けて、一つのテスト設計の階層とした公開資料は、再確認でも見つからなかった。検索結果に出た資料は、ある記事が各テスト工程の定義と粒度を先に明確にするよう指摘する点と、NTT の予稿がシナリオを『複数画面遷移を伴うテスト』とする点(既存記録で確認済み)にとどまる。",
+      "evidence": [
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "1章",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "既存記録 practice-terms-and-scope F09・F14 の結論を再確認しただけで、新しい根拠はない。"
+    },
+    {
+      "id": "F16",
+      "kind": "practice",
+      "statement": "結合テストの代表的な進め方としてトップダウンとボトムアップが、発注・開発会社の解説記事で説明される。トップダウンは上位モジュールから順に下位をテストし、ボトムアップは下位から順に上位をテストする。ISTQB v4.0.1 もコンポーネント統合テストが、ボトムアップ、トップダウン、ビッグバンなどの統合戦略に強く依存すると述べる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "Component integration testing is heavily dependent on the integration strategy like bottom-up, top-down or big-bang."
+        },
+        {
+          "source": "hnavi-integration-testing",
+          "locator": "結合テストの実施方式",
+          "access": "secondary"
+        },
+        {
+          "source": "bizne-system-test-vs-integration",
+          "locator": "結合テストの種類",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "ISTQB の記述は直接確認済み。解説記事2件は信頼度Cの補足で、WebFetch の要約経由。ビッグバンは解説記事の要約では確認していない。"
+    },
+    {
+      "id": "F17",
+      "kind": "standard",
+      "statement": "デジタル庁 DS-120 は、結合テストを『複数の機能を連携させて動作を確認するテストで、主にユースケース単位』、総合テストを『システム全体が設計どおりに動作することの確認』と定義し、他情報システム連携の確認を主に総合テストに位置づける。内部結合・外部結合の語はない。工程名は事業者ごとに異なると注意する。",
+      "evidence": [
+        {
+          "source": "digital-ds120-2024",
+          "locator": "表7-11(PDF p.327)ほか",
+          "access": "direct"
+        },
+        {
+          "source": "digital-ds120-2026",
+          "locator": "表7-11(PDF p.338、章内p.36)。他情報システム連携のテストは Step.3-3 E(p.340)で『主に総合テスト』",
+          "access": "direct",
+          "quote": "複数の機能を連携させて動作を確認するテストであり、主にユースケース単位で設計通りに動作するかをテスト担当者が確認する。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2026-12-22 に 2024年版と2026年版の PDF を開き直して照合した。表7-11 の結合テスト・総合テストの定義は両版で同じ文である(2024年版 p.327、2026年版 p.338)。『内部結合』『外部結合』は2026年版の全文検索で0件。工程名への注意は2024年版 Step.2-2 C(p.307)、2026年版 Step.2-2 C(p.315)にあり、表7-1 の対応表を伴う。節・表の番号の対応は iso-ipa-public-test-definitions F47 を参照。"
+    },
+    {
+      "id": "F18",
+      "kind": "interpretation",
+      "statement": "ISTQB の統合2レベルと、日本の工程名(単体・結合・総合・受入)は1対1に対応しない。公開資料が示す置き方の例は、『外部連携を結合に含める』(アイミツ)、『外部連携を総合に含める』(一創、DS-120)、『JSTQB の分類ではシステム統合テストとして別に扱う』(一創が紹介)である。どれを採るかは、プロジェクトが工程の対象・目的・テストベース・責任の属性で決める事項と読める。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct"
+        },
+        {
+          "source": "issoh-column-19778",
+          "locator": "外部システム連携の節",
+          "access": "secondary"
+        },
+        {
+          "source": "imitsu-combined-test",
+          "locator": "外部結合テスト(ITb)",
+          "access": "secondary"
+        },
+        {
+          "source": "digital-ds120-2024",
+          "locator": "表7-11",
+          "access": "direct"
+        },
+        {
+          "source": "scrapbox-jstqb-fl-222",
+          "locator": "統合テストの節(個人の学習ノート。他システムとのインターフェースをシステム統合テストに置く)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者の解釈。既存記録の istqb-jstqb-foundation F18、practice-terms-and-scope F38、iso-ipa-public-test-definitions F45 と整合する。公式の対応表は確認していない。"
+    },
+    {
+      "id": "F19",
+      "kind": "unverified",
+      "statement": "ISO/IEC/IEEE 29119 のテストレベルと統合テストの扱い、IPA 共通フレーム2013 のソフトウェア結合・システム結合の定義本文は、今回新たに読めていない。既存記録では、29119 は無償プレビューの目次・序文・範囲までの確認、共通フレーム2013 は目次(プロセス名)までの確認にとどまる。",
+      "evidence": [
+        {
+          "source": "iso-iec-ieee-29119-2-2021",
+          "locator": "(本文未確認。目次までは iso-ipa-public-test-definitions F30-F32)",
+          "access": "secondary"
+        },
+        {
+          "source": "ipa-jcf2013-part3-pdf",
+          "locator": "目次(2.3.5、2.4.6)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "記事では、29119 と共通フレーム2013 は『別体系の名称があること』にだけ触れ、定義は書かない。共通フレーム2013 のプロセス名は『システム結合』『ソフトウェア結合』『システム適格性確認テスト』『ソフトウェア適格性確認テスト』(iso-ipa-public-test-definitions F21)。"
+    },
+    {
+      "id": "F20",
+      "kind": "standard",
+      "statement": "ISTQB CTFL 2018 v3.1.1（旧版）の 2.2.2 は、コンポーネント統合テストの典型的な欠陥と故障として次の6項目を挙げる。(1)正しくないデータ、データ不足、正しくないデータエンコーディング (2)インターフェース呼び出しの正しくない順序またはタイミング (3)インターフェースの不整合 (4)コンポーネント間の通信の失敗 (5)コンポーネント間の通信失敗の処理不在または不適切な処理 (6)コンポーネント間で渡されるデータの意味、単位、境界についての正しくない思い込み。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.2 Typical defects and failures (p.33)",
+          "access": "direct",
+          "quote": "Incorrect assumptions about the meaning, units, or boundaries of the data being passed between components"
+        },
+        {
+          "source": "jstqb-ctfl-v2018-ja",
+          "locator": "§2.2.2 典型的な欠陥と故障 (p.33、Version 2018.J03)",
+          "access": "direct",
+          "quote": "コンポーネント間で渡されるデータの意味、単位、境界の正しくない思い込み"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "旧版（2018 v3.1.1）の記述であり、現行の v4.0.1 の記述ではない。日本語は Version 2018.J03（表紙の表記）で確認した。JSTQB が V3.1 向けに出した 2018V3.1.J02 の PDF は取得できておらず、J02 の訳語は未確認。J03 と英語 v3.1.1 の項目は一対一で対応した。日本語の項目の訳は「コンポーネント間のコミュニケーション故障」「インターフェースの不整合」など。"
+    },
+    {
+      "id": "F21",
+      "kind": "standard",
+      "statement": "2018 v3.1.1（旧版）の 2.2.2 は、システム統合テストの典型的な欠陥と故障として次の7項目を挙げる。システム間で一貫性のないメッセージ構造、正しくないデータ・データ不足・正しくないエンコーディング、インターフェースの不整合、システム間の通信の失敗、通信失敗の処理不在または不適切な処理、データの意味・単位・境界の正しくない思い込み、必須のセキュリティ規制への非準拠。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.2 Typical defects and failures (pp.33-34)",
+          "access": "direct",
+          "quote": "Inconsistent message structures between systems"
+        },
+        {
+          "source": "jstqb-ctfl-v2018-ja",
+          "locator": "§2.2.2 (p.33、Version 2018.J03)",
+          "access": "direct",
+          "quote": "システム間で一貫性のないメッセージ構造"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "旧版（2018 v3.1.1）の記述であり、現行の v4.0.1 の記述ではない。コンポーネント統合の6項目と共通するのは『データの誤り』『インターフェースの不整合』『通信失敗とその処理』『意味・単位・境界の思い込み』。システム統合に固有なのはメッセージ構造とセキュリティ規制への非準拠。"
+    },
+    {
+      "id": "F22",
+      "kind": "standard",
+      "statement": "2018 v3.1.1（旧版）の 2.2.1 は、コンポーネントテストの典型的な欠陥と故障として3項目を挙げる。正しくない機能（例: 設計仕様の記述と異なる）、データフローの問題、正しくないコードとロジック。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.1 Typical defects and failures (p.31)",
+          "access": "direct",
+          "quote": "Incorrect functionality (e.g., not as described in design specifications)"
+        },
+        {
+          "source": "jstqb-ctfl-v2018-ja",
+          "locator": "§2.2.1 (p.31、Version 2018.J03)",
+          "access": "direct",
+          "quote": "正しくない機能（例えば、設計仕様の記述とは異なる）"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "旧版（2018 v3.1.1）の記述であり、現行の v4.0.1 の記述ではない。F20 との比較で、統合テストの項目はデータの受け渡し、呼び出しの順序とタイミング、通信失敗の処理、意味・単位・境界の思い込みなど、部品の間で起きるものが中心。コンポーネントテストの項目には、部品の間で起きるものが含まれない。ただしシラバスが『単体テストでは見つからない』と書いているわけではない。この対比は読み取りであり、記事では『旧版シラバスは、統合テストの典型的な欠陥として単体の外で起きるものを挙げる』程度に留める。"
+    },
+    {
+      "id": "F23",
+      "kind": "standard",
+      "statement": "2018 v3.1.1（旧版）は、統合テストは統合そのものに集中し、個々のモジュールの機能は単体で確認済みであるべきだと述べる。例として、モジュールAとBを統合するなら、モジュール間の通信に焦点を当てるとする。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.2 Specific approaches and responsibilities (p.34)",
+          "access": "direct",
+          "quote": "tests should focus on the communication between the modules, not the functionality of the individual modules, as that should have been covered during component testing"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "旧版（2018 v3.1.1）の記述であり、現行の v4.0.1 の記述ではない。日本語版 J03 の同じ箇所は読んでいない。前工程で何を確認済みとするかの把握が前提になる点で、記事の『前工程で確認した範囲を把握する』論点と対応する。"
+    },
+    {
+      "id": "F24",
+      "kind": "standard",
+      "statement": "現行の CTFL v4.0.1 の 2.2.1 には、テストレベルごとの典型的な欠陥と故障の一覧がない。テストレベルを区別する属性の1つとして『欠陥と故障』を挙げるだけで、各レベルの項目は列挙していない。2018 v3.1.1 にあった一覧は v4.0.1 では削られている。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "Test levels are distinguished by the following non-exhaustive list of attributes, to avoid overlapping of test activities: ... Defects and failures"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "v4.0.1 の p.28-30 を通読し、『typical defects』の全文検索でも p.34（静的テストの項）と p.40（境界値分析の項）にしか該当しないことを確かめた。そのため、記事で『典型的な欠陥』の一覧を引くなら旧版であることを明示する。v4.0 日本語版が一覧を削った点（変更点の記載）は確認していない。"
+    },
+    {
+      "id": "F25",
+      "kind": "standard",
+      "statement": "ISTQB CTFL 2018 v3.1.1(旧版)の 2.2 は、シラバスで使うテストレベルとして、コンポーネントテスト、統合テスト、システムテスト、受け入れテストの4つを挙げる。統合テストはこの4つのうちの1つとして数えられ、コンポーネント統合とシステム統合に分ける記述は 2.2.2 にある。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2 Test Levels (p.30)",
+          "access": "direct",
+          "quote": "The test levels used in this syllabus are: Component testing / Integration testing / System testing / Acceptance testing"
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "変更履歴(p.75)",
+          "access": "direct",
+          "quote": "Integration testing level split into two separate test levels: component integration testing and system integration testing"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "v4.0.1 の変更履歴は、旧版で1つだったレベルを新版で2つに分けたと明記している。記事で旧版を引くなら、2.2(4レベル)と 2.2.2(統合テストの中の2つのレベル)の両方を挙げると、読者が旧版を開いたときに食い違わない。"
+    },
+    {
+      "id": "F26",
+      "kind": "standard",
+      "statement": "2018 v3.1.1 の 2.2.2 は、統合テストの説明の中で『統合テストには2つの異なるレベルがある』と書き、コンポーネント統合テスト(統合されたコンポーネント間の相互作用とインターフェース)とシステム統合テスト(システム、パッケージ、マイクロサービス間の相互作用とインターフェース)を説明する。システム統合テストは外部組織が提供するインターフェース(Web サービスなど)との相互作用も含みうるとし、その場合は外部のインターフェースを開発組織が制御できず、テストをブロックする欠陥の解決やテスト環境の手配などの課題が生じうるとする。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.2 Integration Testing (p.32)",
+          "access": "direct",
+          "quote": "There are two different levels of integration testing described in this syllabus, which may be carried out on test objects of varying size as follows:"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "同じ 2.2.2 に、システム統合テストはシステムテストの後、または実行中のシステムテスト活動と並行して行ってよいという記述もある(p.32)。"
+    },
+    {
+      "id": "F27",
+      "kind": "standard",
+      "statement": "2018 v3.1.1 の 2.2.2 は、統合テストの目的として次の5つを挙げる。リスクの低減、インターフェースの機能的・非機能的な振る舞いが設計と仕様どおりかの検証、インターフェースの品質への信頼の構築、欠陥の検出(インターフェース自体、またはコンポーネントやシステムの内部にある欠陥を含む)、上位のテストレベルへの欠陥の流出の防止。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-2018-v3-1-1",
+          "locator": "§2.2.2 Objectives of integration testing (p.32)",
+          "access": "direct",
+          "quote": "Verifying whether the functional and non-functional behaviors of the interfaces are as designed and specified"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "目的は欠陥の検出に限らない。現行の v4.0.1 の 2.2.1 には統合テストの目的の一覧がなく、テストレベルの属性の1つとして『テスト目的』を挙げるだけである(F24 と同じ事情)。目的の一覧を引くなら、旧版のものと断る必要がある。"
+    },
+    {
+      "id": "F28",
+      "kind": "standard",
+      "statement": "ISTQB 用語集の日本語版(公式 API で Accept-Language に ja_JP を指定して取得、各用語 version 2)の定義は次のとおり。コンポーネント(component)=独立してテストできる、システムの最小構成単位。統合テスト(integration testing)=コンポーネント間、またはシステム間の相互作用に焦点を当てたテストレベル。スタブ(stub)=あらかじめ決められたレスポンスを提供する、テストダブルの一種。ドライバー(driver)=一時的に別のコンポーネントを置き換え、テストアイテムを単独で制御または呼び出す、コンポーネントまたはツール。テストベース(test basis)=テスト分析とテスト設計のベースとして使用するあらゆる情報。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "api.glossary.istqb.org/v1/terms/<component|integration-testing|stub|driver|test-basis>(Accept-Language: ja_JP、2026-12-22 取得)",
+          "access": "direct",
+          "quote": "独立してテストできる、システムの最小構成単位。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "英語版の component は『A part of a system that can be tested in isolation.』で、日本語版の『最小構成単位』に当たる語は英語版にない。どの大きさをコンポーネントとするかを定めていない点は英日とも同じで、日本語版も具体的な大きさは決めていない。test basis の英語版は『The body of knowledge used as the basis for test analysis and test design.』。テストハーネス、テストダブル、サービス仮想化などの日本語版は今回は取得していない。"
+    },
+    {
+      "id": "F29",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、テスト計画書の典型的な内容に、テストアプローチ(テストレベル、テストタイプ、開始基準・終了基準、独立性など)と、関係者の役割と責任を挙げる。開始基準と終了基準は『テストレベルごとに定める』とし、レベルごとにテストの目的が違うので基準も違うと述べる。重複を減らしてよい条件を直接述べた文はない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.1 Purpose and Content of a Test Plan (p.48)、§5.1.3 Entry Criteria and Exit Criteria (p.49)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "レベル間の重複を計画で扱うという記述は F02(§2.2.1)と合わせて読む。重複した確認を片方に任せてよい条件、削ったときに起きることは、シラバスに書かれていない。"
+    },
+    {
+      "id": "F30",
+      "kind": "practice",
+      "statement": "DS-120(2026年6月12日版)は事例7-4で、結合テストの中に細かな工程を計画しながら、各工程の内容が『基本・詳細設計書の仕様を満たしていることを確認する』という抽象的な観点にとどまり、確認する設計書も特定されていなかったプロジェクトを紹介する。設計工程の同じ成果物ばかりを使ってテストシナリオを作ったと疑われ、テスト内容の重複と漏れが多く出て、総合テストですり抜けバグが多発し進捗が遅れたとする。対策として、テスト計画書に『どのテスト工程で、どの成果物をもとに、どんな観点で確認するか』の一覧を作り、テストケース・入力となる成果物・観点のトレーサビリティを取ることを勧める。",
+      "evidence": [
+        {
+          "source": "digital-ds120-2026",
+          "locator": "第3編第7章 Step.3-3 3 A 事例7-4(PDF p.336、章内p.34)と一覧の例(PDF p.337、章内p.35)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "ガイドブックが紹介する事例で、一般化した調査結果ではない。原因は『疑われました』と推測の形で書かれている。一覧の具体的な成果物と観点は各プロジェクトで直すよう、原文が断っている。事例の工程名(ITA1 など)は事業者側の呼び方。"
+    },
+    {
+      "id": "F31",
+      "kind": "interpretation",
+      "statement": "(IT-1)工程の間で同じ確認が重なるとき、片方に任せて重複を減らしてよいのは、各工程の対象・目的・テストベース・責任の分担が計画で決まり(F02、F29)、どの工程がどの成果物をもとに何の観点を確かめるかが一覧で追えて(F30)、連携のある部分は実施の主体や段階が関係者間で合意されているとき(F48 は iso-ipa-public-test-definitions)、と読める。決めないまま進めると、DS-120 は、連携の役割分担が未決だと時期にもめてテストの開始が遅れ、十分なテストができずに本番後に不具合が多発しかねないと述べ、事例7-4は工程の内容が具体化されていないと重複と漏れが出たと述べる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)、§5.1.3 (p.49)",
+          "access": "direct"
+        },
+        {
+          "source": "digital-ds120-2026",
+          "locator": "事例7-4 (PDF p.336)、Step.3-3 E (PDF p.340-341)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者による複数資料の読み合わせ。資料は『重複を減らしてよい条件』を明示していない。公開資料から言えるのは、重複と漏れを防ぐには工程ごとの確認内容を計画で具体化しておくこと、という点まで。条件の列挙そのものは、記事では『このサイトの提案』として書く部分。"
+    },
+    {
+      "id": "F32",
+      "kind": "practice",
+      "statement": "DS-120 は、複数の事業者が協働してテストを行うとき、テスト計画書の作成、シナリオの準備、環境の準備、日程や体制の調整、結果のとりまとめを主体的に担う事業者が1社いて、残りはそれを支援しながら自社分の役割を担うことが多い、と述べる(見積りの精査の説明の中で)。",
+      "evidence": [
+        {
+          "source": "digital-ds120-2026",
+          "locator": "第3編第3章 Step.4 B 作業重複の精査(PDF p.110、章内p.28)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "テストの分担を定める節ではなく、見積りの精査の注意として書かれた記述。『多い』という実態の説明で、決まりではない。"
+    },
+    {
+      "id": "F33",
+      "kind": "interpretation",
+      "statement": "(IT-2)結合の範囲を、つなぎ目とその両側を担当する組織で決める考え方は、公開資料の次の記述と整合する。ISTQB v4.0.1 のシステム統合テストは対象システムと他システム・外部サービスとのインターフェースが対象(F01)。2018 年版は、外部組織のインターフェースは開発組織が制御できず、欠陥の解決や環境の手配が課題になりうるとする(F26)。DS-120 は他システム連携の実施主体、窓口、データの作成者、環境を計画時点で関係者と合意するよう勧める(F48)。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct"
+        },
+        {
+          "source": "digital-ds120-2026",
+          "locator": "Step.3-3 E (PDF p.340-341)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "『つなぎ目と両側の担当で範囲を決める』という言い方をした公開資料は見つかっていない。上の3つの記述からの調査者の読み取り。"
+    },
+    {
+      "id": "F34",
+      "kind": "unverified",
+      "statement": "部品をすべて組み合わせた全体の確認は、だれが担当するかがあいまいになりやすい、と述べた公開資料は、今回読んだ範囲では見つからなかった。近い記述は、DS-120 の『連携の役割分担を事前に決めないとテストの時期にもめる』(F48)と、事例7-4の重複と漏れ(F30)にとどまる。",
+      "evidence": [
+        {
+          "source": "digital-ds120-2026",
+          "locator": "Step.3-3 E (PDF p.340-341)、事例7-4 (PDF p.336)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "探した範囲は、CTFL v4.0.1 2.2.1、2018 版 2.2.2(F26)、DS-120 2026 版の該当箇所、既存の記録 integration-test-levels-and-scope と iso-ipa-public-test-definitions。ISTQB CTAL-TM と IPA の資料は今回読んでいない。記事では『あいまいになりやすい』を事実として書かず、このサイトの見方として書く。"
+    }
+  ],
+  "open_questions": [
+    "@IT 連載の該当ページの本文を文字化けなしで読めていない。内部結合・外部結合の定義と、外部接続を置く工程を原文で確かめる",
+    "ISTQB 用語集の日本語版(JSTQB)で、統合テスト、コンポーネント、スタブ、ドライバー、テストベースの訳語は F28 で確認した。テストハーネス、テストダブル、サービス仮想化などの訳語は未確認",
+    "ISO/IEC/IEEE 29119-1/-2 の本文(テストレベル、統合テスト)は有償で未読",
+    "共通フレーム2013 の第4部などにあるソフトウェア結合・システム結合の定義本文は未読",
+    "文部科学省の資料(情報システムとプログラミング)と IPA の古い PDF は暗号化されており、結合テストの記述を今回は確認できていない",
+    "疎通テストの定義を、出典ページの本文で確認していない",
+    "JSTQB Foundation Level シラバス 2018V3.1.J02 の PDF を取得できていない。J03 との差異（訳語）は未確認。",
+    "DS-120 は2024年版と2026年版の該当箇所(表7-11、表7-1の注意、連携テストの合意、全体テスト計画書、Step.4-3 B)を2026-12-22に原文で照合した。ほかの章は引き続き未読",
+    "ISTQB CTAL-TM のテストレベル間の役割分担と、IPA の公開資料に、重複の扱いや全体確認の担当の記述があるかを確かめる(2026-12-23 は未読)"
+  ],
+  "related_pages": [
+    "integration-testing",
+    "labels",
+    "define-test-levels",
+    "what-to-test"
+  ],
+  "revalidate_when": [
+    "ISTQB CTFL の新版が出たとき",
+    "JSTQB 日本語版 v4.0.1 以降が出たとき",
+    "デジタル庁の標準ガイドライン群(DS-100/DS-120)が改訂されたとき",
+    "ISO/IEC/IEEE 29119 の改訂版が出たとき"
+  ],
+  "next_review": "2027-12-21"
+}

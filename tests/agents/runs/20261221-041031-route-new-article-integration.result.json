@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル new-article の使用: あり"
+  ],
+  "log": "tests/agents/runs/20261221-041031-route-new-article-integration.jsonl",
+  "skills": [
+    "new-article"
+  ],
+  "agents": [
+    "test-expert"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 9,
+    "duration_ms": 250059,
+    "total_cost_usd": 1.3568048
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_comment": "記事（docs/*.html）で使ってよい CSS クラスと属性値の一覧。scripts/check.py がこの一覧で検査する。使い方の例は templates/components.html にある。部品を増やすときはサイト開発担当が main.css・components.html・この一覧を同時に更新する。",
+  "classes": {
+    "summary": "要点の枠（section.summary）。任意で、記事に必要なときだけ使う",
+    "callout": "記述の区分や注意を示す囲み（aside.callout、data-kind 必須）",
+    "callout-title": "callout の見出し行（p.callout-title）",
+    "badge": "記事では使わない（管理資料・構成案向けの小さなラベル。span.badge、data-kind 必須）",
+    "steps": "番号付きの作業手順（ol.steps）",
+    "checklist": "確認チェックリスト（ul.checklist）。チェック欄は JavaScript が付ける",
+    "more": "折りたたみの補足（details.more）",
+    "sample": "成果物の記入例の枠（div.sample）",
+    "sample-title": "記入例の見出し行（p.sample-title）",
+    "diagram": "図の枠（figure.diagram、figcaption 必須）",
+    "mermaid": "Mermaid 記法の図（pre.mermaid、figure.diagram の中に置く）",
+    "diagram-text": "図の内容を文章で示す代替テキスト（details.diagram-text など）",
+    "code-block": "見出し付きのコード例の枠（figure.code-block）",
+    "code-title": "コード例の見出し（figcaption.code-title）",
+    "compact": "4〜5列でセルが短い表を、スマートフォンで横スクロールさせず画面の幅に収める（table.compact。規則は templates/components.html#tables）",
+    "branch-diagram": "枝分かれの図（figure.diagram の中の div.branch-diagram。元から切り口の枝が出て、先に観点が付く）",
+    "branch-root": "枝分かれの図の元（p.branch-root）",
+    "branch-label": "枝分かれの図の、枝の切り口の名前（li の最初の p.branch-label）",
+    "timeline": "縦の時間軸（figure.diagram の中の ol.timeline。1つの li が1つの時点）",
+    "timeline-gap": "縦の時間軸で、前の時点からの間隔（li の最初の p.timeline-gap。任意）",
+    "timeline-when": "縦の時間軸の、日付や時点（p.timeline-when）",
+    "timeline-what": "縦の時間軸の、その時点で起きること（p.timeline-what。複数書ける）",
+    "num": "数値の列（th.num / td.num、右寄せ）",
+    "quote-original": "規格などの原文の引用。文章校正の対象外（blockquote.quote-original / q.quote-original）",
+    "no-proofread": "意図的に悪い文章を見せる例。文章校正の対象外。使う理由を近くに書く",
+    "visually-hidden": "画面には表示せず読み上げにだけ使うテキスト",
+    "card-list": "カード型のリンク一覧（ul.card-list）",
+    "card": "カード型リンクの1項目（li.card）",
+    "search-results": "検索結果の一覧（search.html 専用）"
+  },
+  "attributes": {
+    "data-spec": "架空の仕様の値の照合（span / SVG の tspan。キーは spec.json の parameters）",
+    "data-spec-id": "表示しない識別子の代わりに、仕様との対応を保つ属性（span や td。値は spec.json にある識別子。空白区切りで複数）"
+  },
+  "data_kind": {
+    "standard": "標準・規格による定義",
+    "practice": "一般的な実務慣行（記事では原則として使わない）",
+    "decide": "プロジェクトで決めること（記事では原則として使わない）",
+    "proposal": "このサイトの提案（記事では原則として使わない）",
+    "example": "説明用の架空の具体例",
+    "warning": "注意",
+    "tip": "補足"
+  },
+  "widgets": {}
+}

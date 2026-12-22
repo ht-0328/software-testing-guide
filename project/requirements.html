@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>要求整理 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">要求</p>
+<h1>要求整理</h1>
+<p class="article-lead">2026-12-21 のプロジェクト立ち上げの依頼と、同じ日の追加の依頼、2026-12-22 の方向性の見直しの依頼を、要求ごとに分けて ID を振り、どの仕組みや成果物で応えるかと、現在の状態をまとめた。依頼の内容を変えた点は末尾にある。見直しの分析は <a href="direction-review.html">方向性の見直し</a> にある。</p>
+</header>
+
+<h2 id="how-to-read">この資料の読み方</h2>
+<ul>
+<li>ID の頭文字は分類を表す。G: 目的と読者、C: コンテンツ、S: サイト、A: AI の作業基盤、J: 日本語、R: 調査、V: 検証、P: 進め方</li>
+<li>「依頼」の列は、立ち上げの依頼文の章番号である。「追加」は追加の依頼の項目番号、「見直し」は 2026-12-22 の方向性の見直しの依頼の章番号、「書籍」は同じ日の、購入した書籍の活用の依頼の章番号、「再確認」は 2026-12-23 の、作業報告を受けた依頼の章番号、「改善」は同じ日の、PR #2 の代表記事を読んだあとの依頼の章番号を表す</li>
+<li>見直しで置き換えた要求は、状態の列に置き換え先の ID を書いた</li>
+<li>状態は「対応済み」「一部対応」「Phase n」（その Phase で対応する予定）のどれか。「一部対応」の残りは <a href="index.html#backlog">課題一覧</a> か <a href="roadmap.html">ロードマップ</a> にある</li>
+</ul>
+
+<h2 id="goals">目的と読者</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>G1</td><td>ソフトウェアテストの知識体系、実務で使えるドキュメントサイト、AI エージェントの仕組みの3つを成果物として作る</td><td>1</td><td><a href="policy.html">プロジェクト方針</a></td><td>一部対応（サイトの記事は Phase 4 から）</td></tr>
+<tr><td>G2</td><td>特定の現場に限らず、さまざまな開発現場で使える汎用的なガイドにする</td><td>2</td><td>実務レビューの P8（別の現場でも使えるか）、方針の「読者」</td><td>対応済み</td></tr>
+<tr><td>G3</td><td>読者が問題に直面したときに、何を考え・確かめ・調べ・判断し、次に何をし、何ができれば完了かが分かる</td><td>3</td><td>旧版の執筆基準のページ種別の構成、実務レビューの P1〜P4</td><td>見直しで置き換え（G5、G6）。作業の進め方を扱う部分では引き続き求める（実務レビューの P4）</td></tr>
+<tr><td>G4</td><td>用語・理論・具体例・実践方法・判断方法を関連付けて説明する</td><td>3</td><td>執筆基準、構成案の雛形（<code>templates/page-brief.html</code>）</td><td>対応済み</td></tr>
+<tr><td>G5</td><td>専門的な技術書、経験のあるエンジニアが実務の知見をまとめた技術ブログ、困ったときに引くハンドブックを合わせた文書にする。講座や資格試験の教材の形にしない</td><td>見直し1</td><td><a href="policy.html">プロジェクト方針</a>、<a href="../standards/writing.html#aim">執筆基準</a>、<a href="decisions.html#d023">D-023</a></td><td>対応済み（基準と仕組み。記事は代表記事3本で確かめる）</td></tr>
+<tr><td>G6</td><td>読者が、知りたいときに読め、困ったときに参考にでき、新しい考え方や気づきを得て、自分の現場に置き換えて考えられる</td><td>見直し1</td><td>執筆基準の「記事が目指すもの」「読者と読まれ方」、実務レビューの P1・P2・P10</td><td>対応済み</td></tr>
+</tbody>
+</table>
+
+<h2 id="content">コンテンツ</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>8.1〜8.13 の候補を、不足・重複・分類軸の混在・技術的な誤りを調べたうえで再構成する</td><td>8</td><td><a href="site-structure.html">サイト構成案</a>、<a href="content-plan.html">コンテンツ一覧</a>、<a href="research-findings.html">調査結果のまとめ</a></td><td>対応済み（構成と一覧）</td></tr>
+<tr><td>C2</td><td>試験工程ごとに、目的・対象・確認する品質・観点・対象外・前後の関係・成果物・開始条件・完了条件・具体例を説明する。標準と現場の定義を混同しない</td><td>8.3</td><td>コンテンツ一覧の試験工程の記事、記述の区分の基準</td><td>Phase 4</td></tr>
+<tr><td>C3</td><td>何をテストすればよいか分からないときの考え方を、切り口の選び方と思考過程まで具体例で説明する（重点）</td><td>8.5</td><td>コンテンツ一覧の P1</td><td>Phase 4</td></tr>
+<tr><td>C4</td><td>技法ごとに、解決する問題・使う場面・向かない場面・適用方法・例・使い分け・できるテストケースを説明する</td><td>8.6</td><td>試行の記事「境界値分析」で形を確かめた</td><td>一部対応</td></tr>
+<tr><td>C5</td><td>業務フローからテストシナリオ・テスト条件・テストケースを導く関係を具体例で説明する。シナリオの分け方や呼び方は現場によって違うので、このサイトの整理を標準として扱わない</td><td>8.7</td><td>コンテンツ一覧、記述の区分（このサイトの提案）</td><td>Phase 4</td></tr>
+<tr><td>C6</td><td>機能結合試験の進め方を、作業の依存関係・並行できる作業・前工程に戻る場合を含めて整理する（重点）</td><td>8.8</td><td>コンテンツ一覧の P1</td><td>Phase 4</td></tr>
+<tr><td>C7</td><td>テストデータ設計、成果物（必須にしない、省略・代用・統合の判断を含む）、不完全な仕様への対応、品質管理、AI の活用を扱う</td><td>8.9〜8.13</td><td>コンテンツ一覧</td><td>Phase 4〜5</td></tr>
+<tr><td>C8</td><td>共通の具体例として、架空の ISP 料金システムを使う。仕様を共通管理し、記事どうしで矛盾させない。実在の案件の仕様や機密情報を使わず、公開資料と一般的な業務知識をもとに独自に設計する。業務ルールは法令・業務慣行・架空を区別し、法令に基づくものは一次情報で確かめる</td><td>9、追加2・3</td><td><code>examples/isp-billing/spec.json</code>（v1.0.0 で作り直した）、isp-billing-example スキル、<code>check.py examples</code> の <code>data-spec</code> と根拠の区分の検査</td><td>対応済み</td></tr>
+<tr><td>C9</td><td>単体・結合などの試験範囲の違いを、アプリケーションのコード例とテストコードの例で示す</td><td>10.1</td><td>コンテンツ一覧の P1</td><td>Phase 4</td></tr>
+<tr><td>C10</td><td>現行システムや外部システムとの連携を、自分たちが作るシステムを主体にして、処理単位の入出力とシステム間の送受信を混同せずに示す</td><td>10.2</td><td>架空の仕様（システム、連携、処理の入出力）、コンテンツ一覧</td><td>Phase 4</td></tr>
+<tr><td>C11</td><td>一つの業務シナリオを最後まで作り、成果物を同じ ID で追跡できるようにする</td><td>10.3</td><td>架空の仕様の代表シナリオ SC-01、コンテンツ一覧の具体例の記事（example-sc01-*）</td><td>Phase 4</td></tr>
+<tr><td>C12</td><td>結論を先に書く。14項目の構成を、記事の種類に応じて使う</td><td>11</td><td>旧版の執筆基準の「ページ種別と構成」</td><td>見直しで置き換え（C14）。冒頭の数文で問いと答えの方向を示すことは残した</td></tr>
+<tr><td>C13</td><td>機能結合試験を、内部の機能間の連携と、現行システムを含む外部システムとの連携の両方を扱う汎用の内容にする。両者を同じ試験工程に含めるとは限らず、工程の名称・範囲・責任がプロジェクトごとに違うことを説明する。何をもって機能結合試験とするか、内部と外部の結合の区別、実物と接続する場合と代替する場合の違い、工程ごとの確認内容、工程の定義の仕方に答える</td><td>追加1</td><td>調査記録 <code>integration-test-levels-and-scope</code>、<a href="decisions.html#d018">D-018</a>、コンテンツ一覧の結合テストの記事</td><td>一部対応（調査と構成。記事は Phase 4）</td></tr>
+<tr><td>C14</td><td>基礎知識・考え方・問題提起・判断方法・実践方法・具体例・選択肢・注意点・裏付けを、記事のテーマに合わせて組み合わせる。すべての記事に同じ見出しを設けない</td><td>見直し2</td><td>執筆基準の「記事の要素」「構成の決め方」、構成案の雛形、plan-content</td><td>対応済み</td></tr>
+<tr><td>C15</td><td>「結合試験では何をテストするのか」を、示された方向性（目的と単体との違い、何と何を結合するか、言葉だけで認識を合わせない、自分のプロジェクトで確かめること、工程が定義されていないとき）に沿って書く。技術的な内容は一次情報で確かめる</td><td>見直し3</td><td>代表記事 <code>integration-testing</code>、調査記録 <code>integration-test-levels-and-scope</code></td><td>対応済み（記事を書き、3観点のレビューと修正まで行った。状態はレビュー中。DS-120 の引用は2026年版の原文で確かめた）</td></tr>
+<tr><td>C16</td><td>切り口（入力・出力・条件・分岐・状態・状態遷移・時間・回数・順序・データ・権限・外部連携・異常・リスク）から観点を出す思考過程を、未払いへの対応のような例で示し、対象の特徴に合う考え方や技法につなげる</td><td>見直し4</td><td>代表記事 <code>what-to-test</code>、<code>boundary-value-analysis</code>、調査記録 <code>test-idea-heuristics</code></td><td>対応済み（2本とも、3観点のレビューと修正まで行った。状態はレビュー中）</td></tr>
+<tr><td>C17</td><td>テーマ候補の6群と既存のコンテンツ計画を踏まえて、サイト全体の構成と記事のテーマを再検討する</td><td>見直し5</td><td><code>site/data/sections.json</code>、<code>site/data/taxonomy.json</code>、<a href="content-plan.html">コンテンツ一覧</a>、<a href="decisions.html#d025">D-025</a></td><td>対応済み（構成と一覧）</td></tr>
+<tr><td>C18</td><td>対象読者・学べること・学習目標・前提知識・学習順序・到達目標・毎回同じまとめ・毎回同じチェックリストを機械的に表示しない。情報の性質のラベルを本文に頻出させず、自然な文章と、必要に応じた注釈・補足欄・参考資料で示す。情報源と判断根拠は内部で管理し、読者が必要に応じて確かめられるようにする</td><td>見直し6</td><td>執筆基準の「定型の要素」「情報の性質の書き分け」、根拠の基準、<code>check.py</code> の警告、参考資料の自動生成、<a href="decisions.html#d024">D-024</a></td><td>対応済み</td></tr>
+</table>
+
+<h2 id="site">サイト</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>HTML・CSS・JavaScript で作り、GitHub Pages で公開する。GitHub Actions で検証と公開を行う</td><td>12</td><td><code>scripts/build.py</code>、<code>site/</code>、<code>.github/workflows/</code></td><td>一部対応（最小限の基盤）</td></tr>
+<tr><td>S2</td><td>PC とスマートフォンに対応し、図や表が見切れない</td><td>12</td><td>CSS（表・図・コードは枠の中で横にスクロール）</td><td>一部対応（実機・ブラウザでの確認は Phase 3）</td></tr>
+<tr><td>S3</td><td>日本語の検索、サイドバー、目次、関連ページへの移動</td><td>12</td><td>検索ページ、ビルドで作るサイドバー・目次・関連ページ・前後のページ</td><td>対応済み（検索は簡易な全文検索）</td></tr>
+<tr><td>S4</td><td>共通部品でデザインと操作を統一し、記事ごとに独自のデザインを作らせない</td><td>12.2</td><td>共通 CSS・JS、部品カタログ、使えるクラスの許可リスト（<code>check.py</code>）</td><td>対応済み</td></tr>
+<tr><td>S5</td><td>図解、比較表、折りたたみ、ステップ、チェックリスト、コードのコピーなどの表現。条件を変えられる具体例</td><td>12.1</td><td>部品カタログ。条件を変えられる具体例は <code>data-widget</code> の仕組みだけ用意した</td><td>一部対応（対話的な部品は Phase 3〜4）</td></tr>
+<tr><td>S6</td><td>5つの導線（体系、困りごと、作業工程、成果物、具体例）</td><td>12.3</td><td>サイト構成案、<code>site/data/taxonomy.json</code>。見直しで「体系」はテーマ別の区分に置き換えた</td><td>一部対応（導線のページは Phase 3）</td></tr>
+<tr><td>S7</td><td>公開コンテンツ・調査資料・管理資料・AI の設定を分け、公開対象を明確にする</td><td>14</td><td>公開対象は <code>docs/</code> だけ（ビルドで <code>_site/</code> に出力）。CLAUDE.md のディレクトリ表</td><td>対応済み</td></tr>
+<tr><td>C19</td><td>改善の候補は、1〜3文を足すだけで足りるかを検討する。基礎知識が分かる、なぜその考え方が要るかが分かる、実務で起きる問題が分かる、問題に対する考え方が分かる、判断の切り口を得られる、自分の現場に置き換えられる、の6点を重く見て、必要なら構成や具体例を見直す。情報を足すことを目的にしない</td><td>再確認3</td><td>改善の設計で、方針ごとに「追記で足りるか」を先に検討した（<code>project/briefs/&lt;記事&gt;-improve-20261223.html</code>）。追記で済ませたのは WT-2 だけで、IT-1・BV-1 は新しい節、IT-2・WT-1・WT-3・BV-2 は節の書き直しにした。重なる説明は削り、採らない候補（BV-3）は理由を書いた。plan-content に、改善のときの分量の見積もりの出し方を足した（<a href="decisions.html#d031">D-031</a>）</td><td>対応済み（本文は3本とも元より 16〜21% 長くなった。3観点のレビューは、足した内容が読者の判断につながっていると判断した）</td></tr>
+<tr><td>C20</td><td>代表記事3本の読みやすさを見直す。1つの段落に複数の論点を詰めていないか、説明の順序、前提知識、用語の説明、図や表のほうが分かりやすくないか、重要な情報をすぐ見つけられるか、行動や判断につなげられるか。短くすることや情報を減らすことを目的にせず、必要な情報を保ったまま理解の負担を減らす</td><td>改善1</td><td>3本の修正（段落を論点で分ける、節の結論を先に置く、比べる内容を表にする、用語と業務の言葉をその場で補う）。5文以上か300字を超える段落は、3本で39から0になった。基準は <code>standards/writing.html#load</code>（<a href="decisions.html#d034">D-034</a>）。結果は <a href="verification.html#readability">動作確認の結果</a></td><td>対応済み（3本とも状態はレビュー中。課題 B-020）</td></tr>
+<tr><td>C21</td><td>文章だけでは分かりにくい内容を、HTML・CSS・JavaScript を使って視覚的に表す（試験対象の範囲と関係、工程ごとの責任範囲、対象を細かく分ける過程、観点を導く過程、状態の変化、条件による分岐、境界値とテストケースの関係）。図を増やすことを目的にせず、どの表現がいちばん分かりやすいかを判断する</td><td>改善2</td><td>図を3本で2つから9つにした（インライン SVG 7つ、HTML と CSS の部品2つ）。図にしない候補と理由を構成案に書いた（<code>project/briefs/readability-visual-20261223.html</code>）。JavaScript で操作する図は採らなかった（<a href="decisions.html#d034">D-034</a>）。部品は <code>templates/components.html</code> の枝分かれの図と縦の時間軸</td><td>対応済み（ダークモード・印刷・読み上げでの確認は課題 B-049）</td></tr>
+<tr><td>C22</td><td>料金系の具体例で、仕様を理解すること自体が読者の負担になっていないかを確かめる。管理用の識別子は、読者に要る場合に表示する。業務知識はその場で補い、ほかの記事や仕様書を読まなくても基本が分かるようにする</td><td>改善3</td><td>識別子の表示を、読者がその番号を使う場所だけにした（3本で66か所あったが、「何をテストすれば」の観点の表の1列の14か所だけにした）。仕様との対応は <code>data-spec-id</code> 属性で保つ。例の前提と業務の言葉を、使う場所で「この例では」と補った（<code>standards/writing.html#examples</code>）</td><td>一部対応（資料そのものの紹介は課題 B-047）</td></tr>
+</tbody>
+</table>
+
+<h2 id="ai">AI の作業基盤</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>CLAUDE.md・サブエージェント・スキル・フックを公式ドキュメントで調べ、存在しない機能を作らない</td><td>4</td><td>調査記録 <code>claude-code-features</code>、<code>check.py agents</code>（実在するフロントマターの項目だけを許可）</td><td>対応済み</td></tr>
+<tr><td>A2</td><td>Claude Code の契約の範囲で運用でき、追加の従量課金 API を必須にしない</td><td>4</td><td>サブスクリプションの認証で動く構成。<code>agent_eval.py</code> は API キーがあると実行しない</td><td>対応済み</td></tr>
+<tr><td>A3</td><td>統括と専門の担当に分け、各担当の12項目（名前〜他の担当との関係）を明確にし、プロジェクト単位で呼び出せるようにする</td><td>4.1、4.2</td><td><code>.claude/agents/</code> の8定義、<a href="ai-architecture.html">AI の作業基盤の構成</a></td><td>対応済み</td></tr>
+<tr><td>A4</td><td>繰り返す手順・知識・判断基準をスキルにし、重複させない。既存のスキルの再利用を検討する</td><td>4.3</td><td><code>.claude/skills/</code> の13スキル、natural-japanese の再利用</td><td>対応済み</td></tr>
+<tr><td>A5</td><td>短い指示で作業が進む。独立した作業は並列にし、重要なテーマは独立に検討させて統括が判断する</td><td>4.4</td><td>CLAUDE.md の振り分け表、new-article・review-cycle、<a href="workflow.html">AI の作業フロー</a></td><td>対応済み</td></tr>
+<tr><td>A6</td><td>レビュー担当を独立させ、同じファイルを同時に編集させない。修正担当を決め、再レビューの終了条件と未解決事項の扱いを決める</td><td>4.4</td><td>review-cycle、編集範囲のフック</td><td>対応済み</td></tr>
+<tr><td>A7</td><td>使用量を考え、規模に応じた担当の選択、調査の再利用、差分レビュー、スクリプトでの検証、モデルの選び分けを行う</td><td>4.5</td><td>new-article の規模、CLAUDE.md の「コストを抑える」、モデルの割り当て</td><td>対応済み</td></tr>
+<tr><td>A8</td><td>エージェントとスキルも品質管理の対象にし、検証用の入力例と期待動作を用意して実際に動かす</td><td>4.6</td><td><code>tests/agents/cases.json</code>、<code>scripts/agent_eval.py</code>、<a href="verification.html">動作確認の結果</a></td><td>対応済み（検証ケースは14件。2026-12-21 に当時の12件がすべて合格し、2026-12-22 の見直しの後に、可読性と実務のレビューの4件（追加した2件を含む）を動かして合格した。手順を変えたほかのケースは動かし直していない（B-027、B-028）。フックは自己テストで確かめる。確かめていない事項は動作確認の結果に書いた）</td></tr>
+<tr><td>A9</td><td>公開サイトだけでなく、リポジトリで閲覧できるすべてのファイルについて、実在の組織・案件を特定できる情報、現場固有の業務ルール・構成・連携方式・用語、個人の情報、認証情報、ローカル環境の情報が入っていないかを確かめる仕組みを、既存の作業基盤に組み込む。エージェントやスキルを増やしすぎない</td><td>追加4・5</td><td>根拠の基準の <a href="../standards/sources.html#public-info">公開してよい情報</a>、<code>check.py public</code>、コミット・プッシュ前のフック、レビュー観点の T10・P9、publish-check、<a href="decisions.html#d021">D-021</a></td><td>対応済み</td></tr>
+<tr><td>A10</td><td>記事1本の作業時間と使用量を分析し、品質を保ったまま効率を上げる改善を提案する。必要なレビューを使用量のために削らない</td><td>追加7</td><td><a href="efficiency.html">作業効率の分析</a></td><td>一部対応（分析と提案。実施は一部）</td></tr>
+<tr><td>A11</td><td>方針、要求、情報設計、コンテンツ計画、CLAUDE.md、エージェント、スキル、構成案と記事の雛形、執筆・可読性・実務・品質の基準、自動検証、検証ケースを見直し、記事の構成を過度に固定する仕組みや形式的な記述の要求を外す。有用な仕組みは残す</td><td>見直し8</td><td><a href="direction-review.html#changes">直した仕組み</a>、<a href="decisions.html#d023">D-023〜D-026</a></td><td>対応済み</td></tr>
+<tr><td>A12</td><td>今回の改善を、今後の記事にも適用する。執筆担当・可読性レビュー担当・実務レビュー担当の指示、記事作成スキル、レビュースキル、執筆基準、品質基準を確かめる。natural-japanese を引き続き使う。レビューに合格していた記事に改善の余地が残った理由を分析し、レビューの方法も改善する</td><td>改善5</td><td>原因の分析と対策は <a href="decisions.html#d034">D-034</a>。執筆基準（<code>#load</code>、<code>#examples</code>、<code>#figures</code>）、レビュー基準（R2・R3・R4・R7・R8、P1・P2、読みにくさを重要にできる）、品質基準、write-article・review-readability・review-practice・review-cycle・plan-content・diagram・isp-billing-example の各スキル、writer・readability-reviewer・practice-reviewer の定義を直した。機械の検査に読む負担の警告を足し、レビュー担当に表示した画面を渡すようにした</td><td>対応済み（新しい方法での再レビューの結果は <a href="verification.html#readability">動作確認の結果</a>）</td></tr>
+</tbody>
+</table>
+
+<h2 id="japanese">日本語</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>J1</td><td>natural-japanese を、内容を理解したうえで、重複させずに導入する</td><td>5</td><td>ユーザー単位で導入し、プロジェクトで宣言（<a href="natural-japanese.html">導入と使い方</a>）</td><td>対応済み</td></tr>
+<tr><td>J2</td><td>公開コンテンツから AI の報告書までに適用し、執筆・修正・校正・可読性レビュー・公開前の確認に組み込む。毎回指示しなくても適用される</td><td>5.1</td><td>writer と readability-reviewer への事前読み込み、write-article・review-readability の手順、CLAUDE.md の基本ルール</td><td>対応済み</td></tr>
+<tr><td>J3</td><td>日本語の品質基準を満たし、修正で意味・事実・確かさ・条件・数値・定義を変えない。score は点数だけで判断しない</td><td>5.2</td><td>執筆基準、レビュー基準の R1〜R10、<code>ja_text.py newfacts</code></td><td>対応済み</td></tr>
+<tr><td>J5</td><td>natural-japanese に加えて、疑問の順序、放置された疑問、用語の説明、抽象的すぎないか、具体例から考え方が分かるか、現場への応用、判断や行動につながるかを確かめる</td><td>見直し7</td><td>執筆基準の「書き終えたら確かめること」、可読性レビューの R2・R4〜R7、実務レビューの P1・P2、review-readability の手順3</td><td>対応済み</td></tr>
+<tr><td>J4</td><td>HTML の構造を壊さず、文章を取り出して検査する。タグ・コード・識別子・URL・引用原文などは校正しない</td><td>5.3</td><td><code>scripts/ja_text.py</code></td><td>対応済み</td></tr>
+</tbody>
+</table>
+
+<h2 id="research">調査</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>JSTQB・ISTQB・ISO/IEC/IEEE 29119・ISO/IEC 25010・IPA などの一次情報を中心に調べる</td><td>6</td><td>調査記録4件、情報源73件</td><td>一部対応（29119・25010 の本文は有料で未確認）</td></tr>
+<tr><td>R2</td><td>標準の定義・実務慣行・プロジェクトで決めること・サイトの提案・架空の例を区別する。AI の回答を根拠にしない。読めなかった資料を確認済みにしない</td><td>6</td><td>根拠と記述の区分の基準、調査記録の access と confidence、<code>check.py research</code></td><td>対応済み</td></tr>
+<tr><td>R3</td><td>依頼文に含まれる考え方や分類も、正しいことを前提にせず検証する</td><td>6</td><td><a href="research-findings.html">調査結果のまとめ</a> の「依頼文の検証」</td><td>対応済み</td></tr>
+<tr><td>R4</td><td>調査結果を管理項目付きで保存し、別のセッションやエージェントでも再利用する。古くなったときに影響する記事を特定できる</td><td>7</td><td><code>research/</code>、<code>scripts/research.py</code>（search・impact・stale）</td><td>対応済み</td></tr>
+<tr><td>R5</td><td>購入した書籍（PDF）を、継続して使う参考文献にする。章・節・ページ・テーマ・キーワード・関連記事・有効な場面の索引を作り、既存の調査の仕組みに統合して、毎回通読しなくても該当ページに届くようにする</td><td>書籍1・2</td><td><code>scripts/research.py</code> の <code>search</code> と <code>book</code>、資料ごとの公開利用の区分。索引は、公開利用できる資料が <code>research/books/</code>、保留する資料が <code>local/books/</code>（<a href="decisions.html#d028">D-028</a>、<a href="decisions.html#d030">D-030</a>）</td><td>一部対応（仕組みは動く。購入した2冊は、公開利用の可否が決まるまで記事の工程から外した。R11、課題 B-041）</td></tr>
+<tr><td>R6</td><td>調査、構成設計、執筆、技術レビュー、実務レビューの担当が、指示されなくても書籍を確かめる。新しい記事を作るときと、既存の記事をレビュー・改善するときに毎回確かめる</td><td>書籍3</td><td>CLAUDE.md の基本ルール10、担当5つの定義、スキル7つ、検証ケース2件</td><td>対応済み（記事を直す流れで、test-expert・writer・tech-reviewer・practice-reviewer が、指示されなくても参考資料の章を確かめた。<a href="verification.html#books-flow">動作確認の結果</a>。公開利用できる資料が1つだけなので、資料を選ぶ場面は確かめていない）</td></tr>
+<tr><td>R7</td><td>書籍を無条件に正しいものとして扱わない。標準の定義、著者の考え、実務上の提案、特定の開発を前提にした方法を見分け、ほかの情報源との違いと前提を整理する</td><td>書籍4</td><td>根拠の基準の「<a href="../standards/sources.html#books">参考資料（書籍・PDF）の扱い</a>」。参考資料を根拠にした記述は、だれの考えかが分かる形で書く。著者の意図が資料から確かめられないときは、推測で理由を書かない</td><td>対応済み</td></tr>
+<tr><td>R8</td><td>原本、取り出した本文、ページの画像、図表の転載、詳しい要約、入手元の URL とファイルの ID、ローカルのパスを公開しない。利用条件を確かめる。追加の従量課金 API を前提にしない</td><td>書籍5・6</td><td><code>local/</code>（git 管理外）、<code>.gitignore</code>、<code>check.py public</code> の検査（PDF、<code>local/</code> の下のファイル、入手元の URL、保留中の資料の id）</td><td>対応済み（見本の PDF を実際に git に追加して、検査とフックが止めることを確かめた。<a href="verification.html#books-public-use">動作確認の結果</a>。利用条件は調べ直した。R11）</td></tr>
+<tr><td>R9</td><td>書籍を踏まえて、コンテンツ計画と記事の構成を見直す。代表記事3本に関係する内容を調べ、改善の候補を示す</td><td>書籍7</td><td>書籍にもとづく見直しの提案と、調査記録に足した書籍の事実52件は、公開する側から取り下げた（<a href="decisions.html#d030">D-030</a>）。計画に足した記事2本は、公開資料で必要性を説明できるので残した（<a href="decisions.html#d029">D-029</a>）</td><td>R12 で置き換え（記事の改善は、公開されている情報源で根拠を確かめ直して行った）</td></tr>
+<tr><td>R10</td><td>書籍を追加するたびに、エージェントやスキルを大きく変えなくてよい。「このPDFを参考文献に追加して」で、確認から改善候補の提示までを行う</td><td>書籍8</td><td>add-book スキル（利用条件を確かめ、公開利用できるか保留かを決める）、<code>research.py book add --public-use</code>、CLAUDE.md の「依頼の振り分け」</td><td>対応済み（文字を取り出せない PDF は未対応。課題 B-039）</td></tr>
+<tr><td>R11</td><td>販売元の注意点のページ（生成 AI の利用の記載）を読み、書籍の利用条件を調べ直す。個人の利用のための調査と、公開するコンテンツの作成を区別する。公開利用の可否が明確になるまで、購入した PDF を公開記事の工程に入れない。引用してよいかを文字数で決めない。作成済みの索引と調査記録を、公開リポジトリに含めてよいか確かめ直す</td><td>再確認1</td><td>調査記録 reference-material-terms、資料ごとの公開利用の区分（<a href="decisions.html#d030">D-030</a>）、根拠の基準の「<a href="../standards/sources.html#books-terms">利用条件の確かめ方</a>」と「<a href="../standards/sources.html#copyright">著作権と引用</a>」、<code>check.py public</code>。購入した2冊の索引、調査記録の事実52件、情報源2件、見直しの提案を、公開する側から取り下げた（<a href="verification.html#books-hold">経緯</a>）</td><td>対応済み（公開利用の可否は権利者に確かめていない。課題 B-041。保留中の資料のファイルを直接開くことは、仕組みでは止めていない。課題 B-044）</td></tr>
+<tr><td>R12</td><td>採用した改善の方針（IT-1、IT-2、WT-1、WT-2、WT-3、BV-1）を、公開できる情報源で根拠を確かめ、独自の文章と具体例で記事に入れる。BV-2 は技術的な前提と定義を検証し直し、著者の意図を確かめられないことは推測で断定しない。BV-3 は、読者の理解に役立つ場合に限って補足にする</td><td>再確認2</td><td>代表記事3本の改善（<a href="decisions.html#d031">D-031</a>、<code>project/briefs/&lt;記事&gt;-improve-20261223.html</code>）。BV-2 は、シラバスの定義、ホワイトペーパー、上級シラバスの旧版の原文で確かめ直し、定義を当てはめた記事の数え方として書いた。BV-3 は採らなかった。差分のレビューと再レビューの結果は <a href="verification.html#article-revision">動作確認の結果</a></td><td>対応済み（3本とも状態はレビュー中。課題 B-020）</td></tr>
+<tr><td>R13</td><td>書籍の管理の実装を確かめ、問題があれば直す。利用条件が未入力のまま公開利用できる資料にできないか、同じ id で PDF を差し替えたときに前の区分が引き継がれないか、保留中の資料を記事を作る担当が直接開けないか。課題 B-044 の要否と方法を検討して対策する</td><td>改善6</td><td>3点とも抜け道があり、直した（<a href="decisions.html#d033">D-033</a>）。<code>book add</code> はいつも保留で登録し、<code>book clear</code> で利用条件の記録をそろえたときだけ公開利用できる。原本のハッシュが変わると保留として扱う。フック <code>scripts/hooks/guard_local.py</code> が、サブエージェントの <code>local/</code> の下の操作と <code>--personal</code> を止める</td><td>対応済み（確認は <a href="verification.html#books-guard">動作確認の結果</a>。フックで止められない操作は規則で守る）</td></tr>
+</tbody>
+</table>
+
+<h2 id="verification">検証</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>V1</td><td>AI のレビューと機械的な検証を、費用対効果を考えて組み合わせる</td><td>13</td><td><code>scripts/check.py</code>（構造・メタデータ・参照先・用語・ID の整合・定義の形式）、フック、CI</td><td>一部対応（Mermaid の描画と、ブラウザ・スマートフォンの幅での表示は、2026-12-23 に確かめられるようにした。V2。CSS・JS の静的検査とアクセシビリティの自動検査は Phase 3）</td></tr>
+<tr><td>V2</td><td>未検証の事項のうち、今回の作業に関係するものを、できる範囲で確かめる。writer・tech-reviewer・practice-reviewer の参照の手順、PDF や非公開の情報が git に入らないこと、ブラウザでの表示、スマートフォンでの表示。書籍の参照の確認には、公開利用できる代わりの資料を使ってよい</td><td>再確認4</td><td>ISTQB のシラバスを公開利用できる参考資料として登録し、記事を直す流れで各担当の動きを確かめた（<a href="verification.html#books-flow">記事を直す流れでの参照</a>）。見本の PDF と保留の索引を git に追加して、検査とフックが止めることを確かめた（<a href="verification.html#books-public-use">公開利用の区分の仕組み</a>）。Windows の Chrome を画面なしで動かす <code>scripts/browser_check.py</code> で、幅 1280px・390px・360px の表示を確かめた（<a href="verification.html#browser">ブラウザとスマートフォンの幅での表示</a>）</td><td>一部対応（実機のスマートフォン、Chrome 以外のブラウザ、暗い配色は確かめていない。課題 B-002、B-020。保留中の資料を読むよう researcher に直接頼む確認は、実行環境の許可判定で止まり、実行していない）</td></tr>
+<tr><td>V3</td><td>指摘を無条件に採らず、記事と実装を確かめて妥当性を判断する。必要なら複数のエージェントに独立して評価させる。修正のあと、技術的な正確さ、可読性、実用性を再レビューする。PC とスマートフォンの画面幅で表示し、文章の量、余白、視線の移動、図表の見やすさも確かめる。表示が崩れていないことだけで合格にしない</td><td>改善7</td><td>記事の計測と、予備知識のない読者役3人の独立した評価で、指摘の妥当性を確かめた。修正のあと、3本を3観点で全体レビューし、重要な指摘を直して再レビューした。統括と各担当が、幅1280・390・360 の画面の画像を見て判断した</td><td>対応済み（結果と、確かめていないことは <a href="verification.html#readability">動作確認の結果</a>）</td></tr>
+</tbody>
+</table>
+
+<h2 id="process">進め方</h2>
+<table>
+<thead><tr><th>ID</th><th>要求</th><th>依頼</th><th>対応</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>今回は Phase 1 と Phase 2 を行い、計画書だけで終わらせない。小さな題材で調査からレビュー後の再確認までを試す</td><td>16</td><td>試行の記事（境界値分析）と、その判断記録・レビュー記録</td><td>対応済み（試行で調査から再レビューまでを通した。記事は、実機での表示を確かめるまで review のまま。<a href="verification.html">動作確認の結果</a>）</td></tr>
+<tr><td>P2</td><td>重要な判断は理由を記録する。不明な事項を事実として扱わない。過剰な仕組みを作らない。検証していないことを完了扱いにしない</td><td>17</td><td><a href="decisions.html">判断記録</a>、CLAUDE.md の基本ルール</td><td>対応済み</td></tr>
+<tr><td>P3</td><td>差の分析、原因の調査、方針の見直し、情報設計とコンテンツ計画の見直し、エージェント・スキル・品質基準の修正を行い、代表記事3本（結合試験、何をテストすればよいか、境界値分析）を既存の担当とスキルで調査・構成設計・執筆・レビュー・修正まで行って、新しい方針を確かめる。3本に同じ雛形を当てはめない</td><td>見直し9</td><td><a href="direction-review.html">方向性の見直し</a>、代表記事3本とレビュー記録</td><td>対応済み（代表記事3本は、Chrome での表示を 2026-12-23 に確かめた。実機では確かめていないので、状態はレビュー中。方向性は、2026-12-23 にユーザーが、いったんこれでよいと判断した。<a href="decisions.html#d032">D-032</a>、課題 B-020）</td></tr>
+</tbody>
+</table>
+
+<h2 id="changes">依頼から変えた点</h2>
+<p>依頼文は「そのまま正解として扱わず、より適切な方法があれば根拠を示して改善する」ことを求めている。次の点を変えた。根拠は <a href="research-findings.html">調査結果のまとめ</a> と <a href="decisions.html">判断記録</a> にある。</p>
+<table>
+<thead><tr><th>依頼の内容</th><th>変えた点</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>8.3 の試験工程の一覧（単体〜受入と、回帰・性能・障害・運用が同じ並び）</td><td>テストレベルとテストタイプを別の軸として扱う</td><td>JSTQB・ISTQB ではレベルとタイプは別の分類軸で、性能や回帰はどのレベルでも行われる</td></tr>
+<tr><td>結合試験を細かく分ける呼び方と、業務シナリオを分解する階層の呼び方</td><td>標準の用語としては扱わず、プロジェクトで決めることとして扱う。公開資料で使用例を確認できない呼び方は記事で使わず、一般的な言い方で説明する。内部結合・外部結合は、一部の公開記事での使用例として紹介できる</td><td>調べた範囲の公的資料・シラバスに定義がなく、一部は公開資料での使用例もない（<a href="decisions.html#d020">D-020</a>）</td></tr>
+<tr><td>9章・10章の具体例の業務内容とシステム構成</td><td>具体的な業務ルール、処理の順序、システム構成、連携方式、各システムの責任範囲は採用せず、公開資料と一般的な業務知識をもとに、テストの学習に向く架空の仕様として設計し直した</td><td>公開するリポジトリの具体例が、特定の組織の仕様に似ないようにするため（追加2、<a href="decisions.html#d019">D-019</a>）</td></tr>
+<tr><td>11章の14項目の構成</td><td>全記事には強制せず、ページ種別ごとに必要な項目を選ぶ</td><td>用語の記事と手順の記事では、読者が必要とする項目が違う</td></tr>
+<tr><td>4.4 の17ステップ</td><td>作業の規模（S・M・L）に応じて、担当とステップを減らす</td><td>4.5 の「小さな作業ですべてのエージェントを起動しない」と両立させるため</td></tr>
+<tr><td>4.1 の9つの担当</td><td>統括はメインの会話が担い、サブエージェントは8つにした</td><td>ユーザーとのやり取りと最終判断はメインの会話でしかできない</td></tr>
+<tr><td>16 の「ブラウザでの表示確認」</td><td>立ち上げのときは未実施とした。2026-12-23 に、作業環境から Windows の Chrome を画面なしで動かす方法で確かめた（V2）</td><td>立ち上げのときは、作業環境から使えるブラウザを見つけていなかった</td></tr>
+<tr><td>見直し4 の「督促処理を例に」</td><td>架空の仕様にある未払い対応バッチと入金照合バッチを例にする。督促の段階や回数などの業務の流れは新しく作らない</td><td>具体例の業務ルールは仕様の正本だけから取る（<a href="decisions.html#d019">D-019</a>）。例は切り口の使い方を示すためのもので、仕様を増やす必要がない</td></tr>
+<tr><td>見直し5 のテーマ候補にある、一部の作業と成果物の呼び方</td><td>題名では一般的な言い方に置き換えた（「経路」「手動で実行するテストの手順書」など）</td><td>元の呼び方は、公開資料での使用例を確認していない（<a href="decisions.html#d020">D-020</a>）</td></tr>
+</tbody>
+</table>
+<p>最終更新日: 2026-12-23</p>
+</article></main>
+</body>
+</html>

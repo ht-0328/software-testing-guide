@@ -1,0 +1,194 @@
+{
+  "page": "integration-testing",
+  "round": 1,
+  "date": "2026-12-22",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "シラバスの原文にある「できれば」を落とさない。適切なテスト環境が要り、できれば運用環境に近いものがよい、という強さで書く。調査記録 integration-test-levels-and-scope の F01 も researcher が直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "DS-120 は単体の粒度を「一般論として」示している。「経験上の目安」という言い方をやめ、原文の言い方に合わせる。調査記録 iso-ipa-public-test-definitions の注記も researcher が直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "同じ資料を2つの版で引くと、現行版を開いた読者が別の箇所に行き着く。researcher が2026年版の節・表の番号を調査記録に書いたうえで、DS-120 の引用を2026年版にそろえる。2026年版で確かめられなかった記述だけは2024年版のまま残し、版を明記する。「合意するよう求めています」は、原文の「合意しましょう」に近い「勧めています」にする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "連携ごとに工程を割り当てる表は、このサイトの提案である。記事の中心になる方法なので、#undefined で一度、このサイトがすすめる方法だと分かるように書く。冒頭の「抜けと重複を防げます」は、表で得られることに合わせて「気づきやすくなります」のような強さにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "目的を欠陥の種類で書くのは、範囲をそろえるためのこのサイトのすすめ方だと分かるように書く。researcher が旧版シラバスの目的の一覧を調査記録に足せたら、インターフェースが仕様どおりに振る舞うことの確認のような目的もあることに1文で触れる。足せなければ、提案だと分かる書き方にとどめる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "引用先を原文に合わせる。旧版は統合テストをテストレベルの1つに数え（2.2）、その中にコンポーネント統合テストとシステム統合テストを置いていた（2.2.2）、と書く。researcher が調査記録に足してから直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "2つの記事で旧版シラバスの構成の書き方をそろえる。直すのは docs/about/labels.html の1文で、T-06 の書き方に合わせる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "工程の話と ISTQB の記述を分ける。完了条件（ISTQB の終了基準に当たるもの）は工程ごとに決める、シラバスも終了基準をテストレベルごとに決めるべきだとしている、と書き分ける",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-09",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "記事の主張は正しい。用語集の日本語版の訳語まで説明すると、定義の節がさらに重くなる（可読性の R-01 は、この節が重いと指摘している）。日本語版の定義は researcher が調査記録に残し、用語集のページを作るときに扱う（課題 B-008）",
+      "assignee": "統括",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "節は分けず、順序を直す。「つなぐと見つかる欠陥」では、6つの欠陥の一覧を先に置き、システム統合テストでの違いと、現行版に一覧がないことは、あとの段落にまとめる。内容は削らない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "指摘された3つの文を、項目と出典を変えずに分ける。5つのテストレベルの文は、列挙を文の最後に置くか2文に分ける",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "総合試験が何を確かめる工程かを、用語を取り決める段落で1文添える。#neighbors の記述（業務の流れ全体を通した確認）と食い違わない言い方にする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "連携の一覧の作り方がどこに書いてあるかを、#targets の段落に1文で示す。中身は移さない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「表2の記事」は、表2での資料の呼び方に合わせて、どの記事かが分かるように書く。もう一方の記事も同じ形で示し、何を指すか分からない括弧をなくす。「2つ目の確認」には、確認の中身を添える",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "行き先の記事（結合試験の進め方）はまだない。最後の1文を削り、直前の文で終える。公開していない記事を予告しない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "英語版と日本語版の両方を読者が確かめられるように、出典を2つ示している。括弧のまとめ方はサイト全体の決まりと表示の仕組みに関わるので、この記事だけ変えない。サイト全体での扱いを課題 B-036 に残す",
+      "assignee": "統括",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "スタブとドライバーの説明の最後に、この記事では2つを合わせて「代わりの相手」と呼ぶことを1文で添える。定義は削らない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-09",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "「このサイトでは〜すすめます」は、提案を標準の定義と書き分けるための表現で、レビュー担当も直さなくてよいとしている。技術の T-04 で、中心の提案にも同じ書き分けを足す",
+      "assignee": "統括",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "拠り所の資料がない、聞ける相手がいない、というときの次善策を、このサイトの提案として1〜2文で足す。いまの動きを仮の期待結果として表に書き、仮であることと確認待ちの相手を残して進める、という内容にする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の行の切り方を1〜2文で説明する。確かめる中身と、実物か代わりかの選び方が同じものを1行にまとめ、相手や環境が違えば分ける、という目安をこのサイトの提案として書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "連携が少ない現場や少人数の現場では、表3のような1枚の表に、目的・拠り所・完了条件を連携ごとに添えるだけでも足りることを、#confirm に1〜2文で書く。節は増やさない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "見つけた抜け（実物で確かめる工程が決まっていない連携）をどう決めるかを、このサイトの提案として2〜3文で足す。本番に近い形が要る確認は総合試験の側に置く、機会が1回なら確かめる項目を先に決めて渡す、担当が決まらなければ決まっていないことを計画書の課題に残す、という内容にする。架空の仕様にない事実は足さない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "分け方の2つ目にも、向く場面を1文で足す。相手のテスト環境を使える時期が遅く、先に自分たちの側を確かめたいとき、という内容にする",
+      "assignee": "writer",
+      "status": "fixed"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

@@ -1,0 +1,1479 @@
+{
+  "id": "istqb-jstqb-foundation",
+  "title": "ISTQB/JSTQB Foundation Level と用語集による基本概念の定義",
+  "purpose": "テストの基本概念・テストレベル・テストタイプ・テスト技法・テストプロセスの標準的な定義を確認するため",
+  "status": "active",
+  "researched_on": "2026-12-21",
+  "updated": "2026-12-23",
+  "author": "agent:general-purpose(Phase 1 調査)",
+  "tags": [
+    "istqb",
+    "jstqb",
+    "test-levels",
+    "test-types",
+    "test-techniques",
+    "test-process",
+    "glossary"
+  ],
+  "summary": "ISTQB CTFL v4.0.1（2024-09-15）と JSTQB 日本語版 V4.0.J02（原版 v4.0 準拠）の本文を直接読み、用語集は公式APIで英語版を確認した。\nテストレベルは5つ（コンポーネント／コンポーネント統合／システム／システム統合／受け入れ）で、日本の4工程とは1対1に対応しない。レベルとタイプは別の分類軸。\n『テストシナリオ』は現行用語集に見出し語がなく、コンポーネントの粒度も規定されていない。プロジェクトでの定義が必要。\nペアワイズとユースケースは CTFL 範囲外（CTAL-TA で扱う）。CT-GenAI v1.0 はプロンプト6要素とリスク管理を定義。\n日本語用語集本文、v4.0.1 日本語版、公式の工程対応表は未確認。",
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 では、テストは「欠陥を発見し、テスト対象（作業成果物）の品質を評価する一連の活動」と定義される。テスト実行だけではなく、計画・分析・設計なども含む。検証（仕様を満たすか）に加えて妥当性確認（利用者・ステークホルダーのニーズを運用環境で満たすか）も行う。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.1 p.15",
+          "access": "direct",
+          "quote": "Software testing is a set of activities to discover defects and evaluate the quality of software work products."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.1 p.16",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語: テスト対象、検証、妥当性確認、動的テスト、静的テスト"
+    },
+    {
+      "id": "F02",
+      "kind": "standard",
+      "statement": "典型的なテスト目的は9項目: 作業成果物の評価、故障の誘発と欠陥発見、必要なカバレッジの確保、品質不足のリスク低減、仕様化された要件の検証、契約・法規制への適合検証、ステークホルダーへの判断材料の提供、品質への信頼構築、妥当性確認。目的はテスト対象・テストレベル・リスク・SDLC・ビジネス文脈で変わる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.1.1 pp.15-16",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.1.1 pp.16-17",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F03",
+      "kind": "standard",
+      "statement": "テストとデバッグは別の活動。動的テストで故障が起きたとき、デバッグは再現→診断（欠陥の特定）→修正を担う。修正後の確認テストで解決を確認し、リグレッションテストで他への影響を確認する。静的テストで見つかった欠陥は直接取り除くので、再現・診断は不要。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.1.2 p.16",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.1.2 p.17",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語版は診断を「根本原因を発見すること」と訳しており、英語版の「finding the defect」と表現が異なる。ガイドでは『欠陥の特定』と書き、根本原因とは区別する方が安全。"
+    },
+    {
+      "id": "F04",
+      "kind": "standard",
+      "statement": "QAとテスト: テストは品質コントロール（QC）の主要な形式で、プロダクト指向・是正的。QAはプロセス指向・予防的で、開発とテストの両プロセスに適用され、プロジェクトの全員が責任を持つ。テスト結果はQCでは欠陥修正に、QAではプロセス改善のフィードバックに使う。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.2.2 p.17",
+          "access": "direct",
+          "quote": "Testing is a major form of quality control"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.2.2 p.18",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F05",
+      "kind": "standard",
+      "statement": "エラー（誤り、mistake）が欠陥（フォールト、バグ）を作り込み、欠陥が実行されると故障になりうる。欠陥が必ず故障になるとは限らず、特定条件でのみ故障になるものや、故障にならないものもある。故障は環境条件（放射線など）でも起きる。根本原因は問題の根底にある理由で、根本原因分析で特定する。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.2.3 p.17",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.2.3 p.18",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "term: error / defect / failure / root cause",
+          "access": "direct",
+          "quote": "A human action that results in a defect."
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F06",
+      "kind": "standard",
+      "statement": "テストの7原則（日本語版の訳語）: ①テストは欠陥があることは示せるが、欠陥がないことは示せない ②全数テストは不可能 ③早期テストで時間とコストを節約 ④欠陥の偏在 ⑤テストの弱化 ⑥テストはコンテキスト次第 ⑦「欠陥ゼロ」の落とし穴。①は『見つからなくても正しさは証明できない』、②はテスト技法・優先順位付け・リスクベースドテストで労力を集中する、という趣旨。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.3 pp.17-18",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.3 pp.18-19",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "原則⑦の英語は Absence-of-defects fallacy。"
+    },
+    {
+      "id": "F07",
+      "kind": "standard",
+      "statement": "テストプロセスの主な活動は7つ: テスト計画、テストのモニタリングとコントロール、テスト分析（何をテストするか）、テスト設計（どのようにテストするか）、テスト実装、テスト実行、テスト完了。多くは論理的に順に見えるが、実際は反復的・並行的に行われ、状況に合わせて調整する。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 pp.18-19",
+          "access": "direct",
+          "quote": "Test analysis answers the question “what to test?”"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.1 pp.19-20",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "分析は『テストベースを分析しテスト条件を定義・優先順位付け』、設計は『テスト条件をテストケース等に落とし込む』。"
+    },
+    {
+      "id": "F08",
+      "kind": "standard",
+      "statement": "各活動の成果物（テストウェア）の例: 計画=テスト計画書・スケジュール・リスクレジスター・開始/終了基準、モニタリング/コントロール=進捗レポート・コントロール指示、分析=優先順位付きテスト条件・テストベースの欠陥レポート、設計=テストケース・テストチャーター・カバレッジアイテム・テストデータ要件・環境要件、実装=テストプロシジャー・テストスクリプト・テストスイート・テストデータ・実行スケジュール・環境（スタブ・ドライバー等）、実行=テスト結果記録・欠陥レポート、完了=テスト完了レポート・改善アクション・教訓・変更要求。リストは網羅的ではなく、組織により名称や形式が大きく異なる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.3 p.20",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.3 p.21",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語訳: テスト結果記録（test log）、テストプロシジャー（test procedure）。"
+    },
+    {
+      "id": "F09",
+      "kind": "standard",
+      "statement": "トレーサビリティ（テストベース・テスト条件・リスク・テストケース・結果・欠陥の対応づけ）を維持すると、カバレッジ評価、変更影響の判定、監査対応、進捗・完了レポートの理解が容易になる。例: 要件とテストケースの対応で要件のカバーを検証、結果とリスクの対応で残留リスクを評価。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.4 pp.20-21",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.4 pp.21-22",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F10",
+      "kind": "standard",
+      "statement": "用語集の定義（英語）: test basis=テスト分析・設計の根拠となる知識の集合。test condition=テスト対象のテスト可能な側面（synonyms: test situation, test requirement, test idea）。test case=テスト条件に基づき作成した、事前条件・入力・アクション・期待結果・事後条件の組。test procedure=実行順に並べたテストケースの列と、事前条件の準備・後始末のアクション。test suite=特定のテストランで実行するテストスクリプトまたはテストプロシジャーの集合。test data=テスト実行に必要なデータ。expected result=テストベースに基づく、指定条件下でのテストアイテムの観測可能な予測挙動。test charter=探索的テストセッションを導くミッション記述。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "terms: test basis, test condition, test case, test procedure, test suite, test data, expected result, test charter",
+          "access": "direct",
+          "quote": "A set of preconditions, inputs, actions (where applicable), expected results and postconditions, developed based on test conditions."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語訳語はシラバスの用法に基づく: テストベース、テスト条件、テストケース、テストプロシジャー、テストスイート、テストデータ、期待結果、テストチャーター。用語集日本語版の本文は未確認。"
+    },
+    {
+      "id": "F11",
+      "kind": "standard",
+      "statement": "相互関係（シラバスと用語集から読み取れる範囲）: テストベース →(分析)→ テスト条件 →(設計)→ テストケース（カバレッジアイテムが入力の指針）→(実装)→ テストプロシジャー／テストスクリプト → テストスイート → テスト実行スケジュール。探索的テストではテストケースの代わりにテストチャーターを設計成果物とする。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 p.19, §4.4.2 p.44",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "terms: test case, test procedure, test suite",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "この連鎖の図示は調査者の整理だが、各要素の関係は原文の記述に基づく。"
+    },
+    {
+      "id": "F12",
+      "kind": "standard",
+      "statement": "現行の ISTQB 用語集（glossary.istqb.org、英語版）に「test scenario」という見出し語はなく、他の用語の同義語としても登録されていない（検索結果0件）。近い用語は scenario-based testing（テスト条件が外部アクターとテストアイテムの相互作用の列である black-box 技法）と scenario-based reviewing（レビュー技法）。CTFL v4.0.1 の本文には『テストシナリオ』の定義はない。『シナリオ』が出るのは受け入れ基準の書式（シナリオ指向=Given/When/Then）と、肯定・否定シナリオの記述のみ。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "search: 'test scenario' → 0 hits; 'scenario' → scenario-based testing, scenario-based reviewing",
+          "access": "direct",
+          "quote": "A black-box test technique in which test conditions are sequences of interactions between external actors and the test item."
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.5.2 pp.45-46; 全文検索で 'test scenario' なし",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "ガイドで『テストシナリオ』を使う場合は ISTQB 標準用語ではなく、プロジェクトごとの定義が必要な語として扱うべき。確認日時点の用語集で、旧版用語集の扱いは未確認。"
+    },
+    {
+      "id": "F13",
+      "kind": "standard",
+      "statement": "CTAL-TA v4.0 は『シナリオベースドテスト』を、現実的なシナリオの中でテストアイテムの振る舞いを評価する技法とし、ワークフローを通るアクションの列をシナリオモデル（アクティビティ図・ユースケース等）で表す。ユースケースは、メインシナリオ（ハッピーパス、1つだけ）、拡張（代替シナリオ）、例外の3種に分けられる。カバレッジアイテムはシナリオで、ループがある場合はシンプルループカバレッジ等を使う。システムテストや受け入れテストで多用される（エンドツーエンド）。",
+      "evidence": [
+        {
+          "source": "jstqb-ctal-ta-v4-0-j01",
+          "locator": "§3.2.3 pp.32-33（日本語版 PDF）",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "『シナリオ＝カバレッジアイテム』『ルート＝モデル上の経路』の整理に使える。ただしテストアナリストの上級資格での定義。"
+    },
+    {
+      "id": "F14",
+      "kind": "standard",
+      "statement": "5つのテストレベル: コンポーネントテスト（ユニットテストとも呼ばれ、コンポーネントを単独でテスト。通常は開発者が開発環境で実施、テストハーネスやユニットテストフレームワークを使う）、コンポーネント統合テスト（ユニット統合テストとも呼ばれ、コンポーネント間のインターフェースと相互作用。統合戦略としてボトムアップ・トップダウン・ビッグバンに依存）、システムテスト（システム全体の振る舞い・能力。エンドツーエンドの機能テストと非機能テスト。独立したテストチームが行うことがある）、システム統合テスト（テスト対象システムと他システム・外部サービスとのインターフェース）、受け入れテスト（妥当性確認とデプロイ準備の実証。想定ユーザーが行うのが理想。UAT・運用・契約・規制・アルファ・ベータ）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 pp.28-29",
+          "access": "direct",
+          "quote": "Component testing (also known as unit testing) focuses on testing components in isolation."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.1 pp.29-30",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "v3.1.1 までの『統合テスト』は v4.0 で『コンポーネント統合テスト』と『システム統合テスト』に分割された（付録の変更履歴）。"
+    },
+    {
+      "id": "F15",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、テストレベルを区別する属性として、テスト対象、テスト目的、テストベース、欠陥と故障、アプローチと責務（原文 Approach and responsibilities）を挙げ、『テスト活動の重複を避けるため』と説明する。各レベルは固有の目的を持ち、網羅性を保ちつつ冗長性を避けられる。シーケンシャルなSDLCでは、あるレベルの終了基準が次のレベルの開始基準の一部になることが多い。レベルは時間的に重なりうる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2 p.28-29（属性の箇条書きは p.29）, §2.2.1 p.29, §2.1.2 p.25",
+          "access": "direct",
+          "quote": "Defects and failures / Approach and responsibilities"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2 p.29-30（属性の箇条書きは p.30）, §2.2.1 p.30",
+          "access": "direct",
+          "quote": "テストレベルは、テスト活動の重複を避けるため、以下の代表的な属性のリストで区別する：テスト対象、テスト目的、テストベース、欠陥、および故障、アプローチと責務"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "試験工程の責任範囲を決める際の判断軸（5属性）として直接使える。 日本語版の属性名は『テスト対象／テスト目的／テストベース／欠陥、および故障／アプローチと責務』（2026-12-22 に p.30 の原文で確認）。『責任』ではなく『責務』。"
+    },
+    {
+      "id": "F16",
+      "kind": "standard",
+      "statement": "『コンポーネント』『ユニット』の定義: 用語集では component=システムの一部で単独でテストできるもの、component testing=個々のハードウェア/ソフトウェアコンポーネントに焦点を当てるテストレベル（同義語: module testing）、unit testing=コード中の単独でテスト可能な最小部分の評価に焦点を当てるテストレベル（別見出し）、component integration testing の同義語は module integration testing。つまり『モジュールテスト』はコンポーネントテストの同義語として登録されている一方、『ユニットテスト』は用語集では別見出しで、シラバスは『component testing (also known as unit testing)』と書く。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "terms: component, component testing, unit testing, component integration testing",
+          "access": "direct",
+          "quote": "A part of a system that can be tested in isolation."
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 p.29",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "コンポーネントの具体的な粒度（関数・クラス・バッチ・画面など）は資料では規定されておらず、プロジェクトで定義する事項（project-decision と解釈）。"
+    },
+    {
+      "id": "F17",
+      "kind": "project-decision",
+      "statement": "コンポーネントの粒度や『単体』の範囲を一律に定める記述は CTFL にも用語集にもない。シラバスは『テスト活動の重複を避けるため、テスト対象・目的・テストベース等の属性で各レベルを区別する』とだけ述べ、具体的な切り方は SDLC・組織・プロジェクトごとの文脈に委ねている（原則⑥テストはコンテキスト次第）。日本の現場の『単体・結合・総合・受入』の定義がプロジェクトで異なるのは、この構造的な余地による。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.3 principle 6 p.18, §2.2.1 p.29",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "term: component",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "『だから違う』という因果は調査者の解釈。原文は粒度を規定していない、という点のみが確認事項。"
+    },
+    {
+      "id": "F18",
+      "kind": "interpretation",
+      "statement": "日本の現場の工程名との対応（調査者の解釈。資料には対応表なし）: 単体試験≒コンポーネントテスト、結合試験≒コンポーネント統合テスト＋プロジェクトによってはシステム統合テスト（外部結合）、総合試験≒システムテスト（外部システム接続を含めばシステム統合テストも）、受入試験≒受け入れテスト。ただしISTQBは5レベルで、日本の4工程と1対1にならない。特に『外部結合』をどこに置くかはプロジェクト定義が必要。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 p.29",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.1 pp.29-30",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "対応づけは日本のプロジェクト慣行の一般的理解に基づく推論。JSTQBやIPA等の公式対応表は今回確認していない。ガイドでは『あくまで目安』と明記すること。"
+    },
+    {
+      "id": "F19",
+      "kind": "standard",
+      "statement": "テストタイプは『特定の品質特性に関連するテスト活動のグループ』で、ほとんどはすべてのテストレベルで実施できる。CTFL v4.0.1 は4タイプを扱う: 機能テスト（何をすべきか。機能完全性・正確性・適切性）、非機能テスト（どれだけうまく振る舞うか）、ブラックボックステスト（仕様ベース）、ホワイトボックステスト（構造ベース）。『4タイプすべてが全テストレベルに適用できるが、焦点はレベルごとに異なる』と明記。つまりテストレベルとテストタイプは別の分類軸。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2 p.28, §2.2.2 pp.29-30",
+          "access": "direct",
+          "quote": "All the four above mentioned test types can be applied to all test levels"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2, §2.2.2 pp.29-31",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "用語集では test level と test type が別見出しで定義される（level=テストプロセスの特定のインスタンス、type=特定の特性を対象とするテスト活動のグループ）。"
+    },
+    {
+      "id": "F20",
+      "kind": "standard",
+      "statement": "非機能の品質特性は ISO/IEC 25010 に基づいて分類。英語版 v4.0.1 は8特性（performance efficiency, compatibility, usability [interaction capability], reliability, security, maintainability, portability [flexibility], safety）、日本語版 V4.0.J02（v4.0 準拠）は7特性（性能効率性、互換性、使用性、信頼性、セキュリティ、保守性、移植性）で safety を含まない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.2 pp.29-30",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.2 p.30",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "版差の例。JA は v4.0.1 の改訂を未反映。"
+    },
+    {
+      "id": "F21",
+      "kind": "standard",
+      "statement": "確認テストは『修正した欠陥が直ったこと』を確認し、リグレッションテストは『変更（修正を含む）が悪影響を起こしていないこと』を確認する。リグレッションの範囲決定には影響分析が推奨され、スイートは反復ごとに増えるため自動化の有力候補。変更・修正があればすべてのテストレベルで必要になりうる。用語集では確認テストの同義語は retesting。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.3 pp.30-31",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "terms: confirmation testing, regression testing",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F22",
+      "kind": "standard",
+      "statement": "静的テストはソフトウェアを実行せず、レビューと静的解析を含む。動的テストは実行を伴う。静的テストは欠陥を直接見つけ、動的テストは故障を起こしてから欠陥を特定する。要件の矛盾・曖昧さ・漏れ、設計欠陥、インターフェース仕様の不一致、テストベースのカバレッジ不足なども静的テストで見つけやすい。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§3.1 p.33, §3.1.3 p.34",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§3.1.3",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F23",
+      "kind": "standard",
+      "statement": "レビュープロセスの活動は、計画、レビュー開始、個別レビュー、コミュニケーションと分析、修正と報告の5つ（ISO/IEC 20246 に基づく）。レビュー種類は非公式レビュー、ウォークスルー、テクニカルレビュー、インスペクション（最も形式的）。主な役割: マネージャー、作者、モデレーター、スクライブ、レビューアー、レビューリーダー。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§3.2.2-3.2.4 pp.35-37",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§3.2",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語訳語は日本語版の本文の該当節を確認すること（今回は種類名の訳語まで精査していない）。"
+    },
+    {
+      "id": "F24",
+      "kind": "standard",
+      "statement": "テスト技法は3分類（ブラックボックス＝仕様ベース、ホワイトボックス＝構造ベース、経験ベース）。ブラックボックスのテストケースは実装方法に依存せず、実装が変わっても振る舞いが同じなら再利用できる。ホワイトボックスは設計・実装後に作る。経験ベースは他の技法を補完する。協調ベースのアプローチ（4.5）は欠陥検出に加えて欠陥の予防も狙う。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.1 p.39, §4.5 p.45",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.1",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F25",
+      "kind": "standard",
+      "statement": "同値分割法（EP）: データを、同じ扱いを受けると期待される同値パーティションに分ける。パーティションは重複せず空でない。カバレッジアイテムはパーティションで、無効パーティションも含めて各1回以上で100%。複数パラメータの最も単純な基準は Each Choice カバレッジで、組み合わせは考慮しない。有効/無効値の定義はチームや組織で異なりうる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.1 pp.39-40",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.1",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F26",
+      "kind": "standard",
+      "statement": "境界値分析（BVA）: 順序のあるパーティションの境界を対象。2値BVAは各境界で『境界値とその隣接パーティション側の最近傍値』の2アイテム、3値BVAは『境界値と両隣の値』の3アイテム。3値の方が厳密で、例として if (x≤10) を if (x=10) と誤実装した欠陥は2値（x=10,11）から導出したテストデータでは検出できず、3値から導出される x=9 は検出する可能性がある（原文は \"is likely to detect it\"、断定ではない）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.2 p.40（フッターの Page 40 of 78 と PDF の通し番号は同じ）",
+          "access": "direct",
+          "quote": "x = 9, derived from the 3-value BVA, is likely to detect it."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 の x=9 の文は p.41（フッターの ページ41／73 と PDF の通し番号は同じ。英語版 v4.0.1 では p.40 にあたる）",
+          "access": "direct",
+          "quote": "3値BVAから導出されるx=9は、それを検出する可能性がある。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "旧記述は『3値で検出できる』と断定していた。原文は可能性の表現なので直した。日本語版は原版 v4.0 準拠で、英語版 v4.0.1 とページが1ページずれる。"
+    },
+    {
+      "id": "F27",
+      "kind": "standard",
+      "statement": "デシジョンテーブルテスト: 条件の組み合わせと結果の対応（業務ルール等）を表にする。限定入力と拡張入力の2形式。カバレッジアイテムは『実行可能な条件組み合わせの列』。条件数に対して列数が指数的に増えるため、最小化したテーブルやリスクベースで絞る。要件の抜け・矛盾の発見にも有効。記法は T/F/–（無関係）/N/A（実行不能）、アクションは X。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.3 p.41",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.3",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F28",
+      "kind": "standard",
+      "statement": "状態遷移テスト: 状態図（イベント[ガード条件]/アクション）または状態表で表す。状態表は無効遷移を空セルとして明示する。カバレッジ基準は3つ: 全状態、有効遷移（0-switch）、全遷移（無効遷移の試行を含む）。全遷移は安全・ミッションクリティカルでは最低要件とされる。無効遷移は1テストケースに1つとして欠陥のマスキングを避ける。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.4 pp.41-42",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.4",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F29",
+      "kind": "standard",
+      "statement": "ホワイトボックス技法は CTFL ではステートメントテストとブランチテストの2つ。ブランチカバレッジ100%はステートメントカバレッジ100%を包含する（逆は不成立）。ホワイトボックスは仕様が曖昧・古い・不完全でも実装全体を考慮して欠陥を検出できるが、未実装の要件（欠落欠陥）は見つけにくい。v4.0 では『デシジョンカバレッジ』をブランチカバレッジに置き換えた。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.3 pp.42-43, 変更履歴 p.75",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.3",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F30",
+      "kind": "standard",
+      "statement": "経験ベース技法は3つ: エラー推測（過去の動作・開発者の典型的エラー・類似アプリの故障から予測。フォールトアタックを含む）、探索的テスト（学習しながら設計・実行・評価を同時に行う。セッションベースでは時間枠・テストチャーター・デブリーフィング。仕様が乏しい、時間が少ない場合に有用）、チェックリストベースドテスト（質問形式の項目、定期更新、長くしすぎない。自動チェックできる項目や一般的すぎる項目は含めない）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.4 pp.43-45",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.4",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F31",
+      "kind": "standard",
+      "statement": "協調ベースのアプローチ: 協調的ユーザーストーリー作成（3C: Card/Conversation/Confirmation、INVEST）、受け入れ基準（シナリオ指向=Given/When/Then と ルール指向）、ATDD（仕様ワークショップ→受け入れ基準からテストケース作成。例とテストは同じもの）。欠陥の予防に重点を置く。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.5 pp.45-46",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.5",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F32",
+      "kind": "standard",
+      "statement": "ペアワイズ／組み合わせテストとユースケーステストは CTFL v4.0.1 の技法として扱われない。ユースケーステストは v4.0 で削除され『Advanced Test Analyst シラバスには残る』と変更履歴に明記。組み合わせテスト（ベースチョイス、ペアワイズ等）とシナリオベースドテスト（アクティビティ図・ユースケース）は CTAL-TA v4.0 の §3.1.2・§3.2.3 で扱う。用語集には pairwise testing（テスト条件がパラメータ値ペアの対）、combinatorial testing、use case testing の見出しがある。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "変更履歴 p.75",
+          "access": "direct",
+          "quote": "Use case testing removed (but still present in the Advanced Test Analyst syllabus)"
+        },
+        {
+          "source": "jstqb-ctal-ta-v4-0-j01",
+          "locator": "目次, §3.1.2, §3.2.3",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "terms: pairwise testing, combinatorial testing, use case testing",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "CTFL 本文に pairwise の語は出現しない（全文検索）。"
+    },
+    {
+      "id": "F33",
+      "kind": "standard",
+      "statement": "リスクは『悪影響を起こす潜在的な事象』で、可能性（確率）と影響（損害）の2要因でリスクレベルが決まる。リスクレベルは定量（可能性×影響）または定性（リスクマトリクス）で評価。種類はプロジェクトリスク（管理・統制に関するもの）とプロダクトリスク（品質特性に関するもの）。プロダクトリスク分析（識別＋評価）の結果で、テスト範囲、レベル・タイプ、技法とカバレッジ、工数、優先順位を決める。リスクコントロールはリスク軽減とリスクモニタリング。リスクに基づきテストを選択・優先順位付け・管理するアプローチがリスクベースドテスト。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.2 pp.51-53",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§5.2",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "term: risk-based testing",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F34",
+      "kind": "standard",
+      "statement": "開始基準（entry criteria）は活動を始めるための前提条件、終了基準（exit criteria）は活動の完了を宣言するために達成すべき条件。テストレベルごとに定義する。終了基準の例は、カバレッジ達成度・未解決欠陥数などの尺度と、計画テスト実行済みなどの二値基準。時間・予算切れも、ステークホルダーがリスクを承知で受け入れるなら有効な終了基準になりうる。アジャイルでは終了基準を Definition of Done（完了の定義）、ユーザーストーリーの開始基準を Definition of Ready（準備完了の定義）と呼ぶ。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.3 p.49",
+          "access": "direct",
+          "quote": "In Agile software development, exit criteria are often called Definition of Done"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§5.1.3 p.50",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "用語集には definition of done はあるが definition of ready の見出しは見つからなかった（検索時点）。"
+    },
+    {
+      "id": "F35",
+      "kind": "standard",
+      "statement": "テスト計画書の典型的内容: テストの背景（範囲・目的・テストベース）、前提と制約、ステークホルダー、コミュニケーション、リスクレジスター、テストアプローチ（レベル・タイプ・技法・成果物・開始/終了基準・独立性・メトリクス・テストデータ/環境要件・方針からの逸脱）、予算とスケジュール。詳細は ISO/IEC/IEEE 29119-3。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.1 p.48",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§5.1.1",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F36",
+      "kind": "standard",
+      "statement": "テストケース優先順位付けの代表的戦略は3つ（リスクベース、カバレッジベース、要件ベース）。依存関係がある場合は優先度の低いテストを先に実行する必要がある。見積り技法は4つ（比率、外挿、Wideband Delphi、3点見積り）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.4-5.1.5 pp.49-50",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§5.1.4-5.1.5",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F37",
+      "kind": "standard",
+      "statement": "テストピラミッド: 下層ほど粒度が細かく、分離され、高速で数が多い。上層ほどエンドツーエンドで遅く数は少ない。層の数や名称は一定ではない（Cohn は unit / service / UI の3層、他にコンポーネント/コンポーネント統合/E2E）。テストの四象限（Marick）: 縦軸=ビジネス向き/技術向き、横軸=チームを支援/プロダクトを批評。Q1=コンポーネント・コンポーネント統合（自動化・CI）、Q2=機能テスト・例・ストーリーテスト等、Q3=探索的・ユーザビリティ・UAT、Q4=スモーク・非機能（ユーザビリティ除く）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.6-5.1.7 pp.50-51",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§5.1.6-5.1.7",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "term: test pyramid",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "四象限はアジャイル文脈でレベルとタイプを整理するモデル。"
+    },
+    {
+      "id": "F38",
+      "kind": "standard",
+      "statement": "シフトレフトは『早期テストの原則』を指す呼び方で、テストをSDLCの早い段階で行う考え方。実践例: テスト担当者の視点での仕様レビュー、コード前のテストケース作成、CI/CD、静的解析、非機能テストをコンポーネントレベルから実施。『後工程のテストを軽視してよい』という意味ではなく、前倒しの追加コストは後工程で回収されると期待されるもの。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.1.5 p.27",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.1.5 p.28",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F39",
+      "kind": "standard",
+      "statement": "SDLCはテストに影響する: テストレベル・タイプの範囲と時期、ドキュメントの詳細度、技法・アプローチ、自動化の程度、テスト担当者の役割。シーケンシャルモデルでは初期に要件レビュー・テスト分析・設計を行い、動的テストは後期になる。アジャイルでは軽量ドキュメントと自動化、手動テストでは経験ベース技法が主。各開発活動に対応するテスト活動がある、というのが良い実践。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.1.1-2.1.2 pp.25-26",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.1.1-2.1.2",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F40",
+      "kind": "standard",
+      "statement": "テスト組織・役割: シラバスは『テストマネジメント役割（計画・モニタリング・コントロール・完了が中心）』と『テスト役割（分析・設計・実装・実行が中心）』の2つを扱う。独立性のテストにも長所・短所がある（1.5.3）。全員が品質に責任を持つ『チーム全体アプローチ』（1.5.2）も扱う。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.5 p.21, §1.5 p.21-22",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.5",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F41",
+      "kind": "standard",
+      "statement": "CTFLの『テストの目的』『品質コントロール』などの概念は、ISO/IEC/IEEE 29119（1:概念と定義、2:テストプロセス、3:ドキュメント、4:テスト技法）、ISO/IEC 25010（品質特性）、ISO/IEC 20246（レビュー）への参照で補強されている。シラバスは『標準の取り扱い』を明示し、標準そのものを網羅するものではない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.1, §1.4, §2.2.2, §3.2.2, §4.1, §5.1.1",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "各節",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "標準そのもの（ISO有償規格）は今回未確認。"
+    },
+    {
+      "id": "F42",
+      "kind": "standard",
+      "statement": "CT-GenAI（生成AIを使用したテスト）v1.0 はISTQBのスペシャリストレベル。章立て: 1 生成AIの概要（100分）、2 効果的なソフトウェアテストのためのプロンプトエンジニアリング（365分）、3 ソフトウェアテストにおける生成AIのリスク管理（160分）、4 LLMを利用したテストインフラ（110分、RAG・エージェント・ファインチューニング・LLMOps）、5 テスト組織への導入と統合（80分）。日本語版の改訂履歴は ISTQB v1.0=2025/07/25、JSTQB v1.0 J01=2026/10/13。",
+      "evidence": [
+        {
+          "source": "jstqb-ct-genai-v1-0-j01",
+          "locator": "目次 pp.4-6, 改訂履歴 p.3, 謝辞 p.7",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "別の二次情報では v1.0 のリリース日を 2025-06-10 とするものがあり、日付の食い違いが未解決（open_questions 参照）。"
+    },
+    {
+      "id": "F43",
+      "kind": "standard",
+      "statement": "CT-GenAI のプロンプト構造は6要素: 役割、コンテキスト、指示、入力データ、制約、出力形式。主要技法は3つ: プロンプトチェーン（タスクを複数ステップに分け中間出力を検証）、Few-Shot（例を与える）、メタプロンプト（AIにプロンプトを改善させる）。システムプロンプトとユーザープロンプトの区別も扱う。生成AIのテスト分析での用途例: テストベースの潜在欠陥の特定、テスト条件の生成、リスクに基づく優先順位付け、カバレッジ分析の支援、テスト技法の提案。",
+      "evidence": [
+        {
+          "source": "jstqb-ct-genai-v1-0-j01",
+          "locator": "§2.1.1 p.21, §2.1.2 p.22, §2.1.3 p.23, §2.2.1 p.24",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F44",
+      "kind": "standard",
+      "statement": "CT-GenAI のリスク管理: ハルシネーション・推論エラー・バイアスの軽減策として、完全なコンテキスト提供、プロンプトの分割（プロンプトチェーン）と段階的検証、明確なデータ形式、タスクに適したモデル選択、複数モデルの比較などを挙げる。LLM は非決定的で、同じ入力でも出力が変わりうる（Temperature の調整やシード設定でばらつきを減らせるが完全な再現性は保証されない）。データプライバシー・セキュリティ、規制・標準も扱う。",
+      "evidence": [
+        {
+          "source": "jstqb-ct-genai-v1-0-j01",
+          "locator": "§3.1.3-3.1.4 pp.36-37, 目次 §3.2-3.4",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "AIが生成したテスト仕様書の品質判断に直結する章。具体の検査観点（§2.3.1 評価メトリクス、§3.1.2 識別）は今回未精読。"
+    },
+    {
+      "id": "F45",
+      "kind": "standard",
+      "statement": "最新版の確認: ISTQB の CTFL 公式ページ（2026-12-21 取得）が掲載するシラバスは v4.0.1（2024-09-15、v4.0 の誤記訂正版）。v4.0（一般リリース）は 2023-04-21。JSTQB の日本語版は『Foundation Level シラバス Version 2023V4.0.J02』（2024-07-10 修正版。J01 は 2023-09-25、基準は ISTQB v4.0）で、v4.0.1 の日本語版は JSTQB ページから確認できなかった。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-page",
+          "locator": "Downloads: ISTQB CTFL Syllabus v4.0.1",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "改訂履歴 p.3",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "改訂履歴 p.5-6, 表紙",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-syllabus-page",
+          "locator": "Foundation Level 欄: Version 2023V4.0.J02",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F46",
+      "kind": "standard",
+      "statement": "用語集の運用: ISTQB 標準用語集は ISTQB が管理するWebサイト（glossary.istqb.org）で一元管理され、不定期に更新される。JSTQB の用語集ページはその旨を案内し、日本語版 PDF（V3.2.J01 イントロダクション）は旧版。日本語の用語集本文は今回取得できず、日本語訳語はシラバス日本語版（V4.0.J02）の用法で確認した。",
+      "evidence": [
+        {
+          "source": "jstqb-syllabus-page",
+          "locator": "用語集の欄: 用語集は…一元管理されることになりました",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-glossary-intro-v3-2-j01",
+          "locator": "p.1-2",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "glossary.istqb.org の英語版は公式APIから取得。日本語ロケールの項目は英語のまま返った。"
+    },
+    {
+      "id": "F47",
+      "kind": "practice",
+      "statement": "ISTQB は『全試験工程の定義』を規定しない。シラバスの考え方は、各テストレベルの目的・対象・テストベース・責務をプロジェクトで明確にし、重複を避けること、終了基準・開始基準をレベルごとに決めること。『どこまでテストすれば十分か』の答えは、リスク分析・カバレッジ基準・終了基準・ステークホルダーのリスク受容で決める（原則②、§5.1.3、§5.2）。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.3 p.18, §2.2.1 p.29, §5.1.3 p.49, §5.2.3 p.53",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "各節",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者による複数節の統合的な解釈。"
+    },
+    {
+      "id": "F48",
+      "kind": "unverified",
+      "statement": "JSTQB／ISTQB が公式に示した『単体・結合・総合・受入』と5レベルの対応表、および外部結合など、結合試験を細かく分ける分類は、今回調べた資料には存在しなかった。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "全文検索（'function integration' 等の該当なし）",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "全文検索（結合試験を細かく分ける呼び方の語なし）",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "日本のSIの慣行用語であり、国内資料（IPA『ソフトウェア開発データ白書』等）は別途調査が必要。"
+    },
+    {
+      "id": "F49",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 の境界値分析（BVA）は、同値パーティションの境界を確認することに基づく技法で、順序性のあるパーティションにのみ使える。1つのパーティションの最小値と最大値がその境界値である。BVA では、2つの要素が同じパーティションに属するなら、その間のすべての要素も同じパーティションに属していなければならない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.2 p.40",
+          "access": "direct",
+          "quote": "BVA can only be used for ordered partitions. The minimum and maximum values of a partition are its boundary values."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 p.40",
+          "access": "direct",
+          "quote": "BVAは順序性のあるパーティションにのみ使用できる。1つのパーティションの最小値と最大値はその境界値となる。"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F50",
+      "kind": "standard",
+      "statement": "BVA が境界値に着目する理由は、開発者が境界値でエラーを起こしやすいからである、とシラバスは書く。BVA で見つかる典型的な欠陥は、実装された境界が意図した位置より上や下にずれているもの、境界が完全に省略されているものである。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.2 p.40",
+          "access": "direct",
+          "quote": "developers are more likely to make errors with these boundary values"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 p.40",
+          "access": "direct",
+          "quote": "これは、開発担当者が境界値に関するエラーを起こしやすいためである。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "『エラーを起こしやすい』根拠となるデータや出典はシラバス本文に示されていない（本文は主張として述べる）。"
+    },
+    {
+      "id": "F51",
+      "kind": "standard",
+      "statement": "BVA のカバレッジアイテムと計算式。2値BVA: 境界値ごとに2つのアイテム（その境界値と、隣接パーティションに属する最も近い隣接値）。カバレッジは『通した境界値の数 ÷ 識別した境界値の総数』。3値BVA: 境界値ごとに3つのアイテム（その境界値と両方の隣接値）で、一部のアイテムは境界値にならない。カバレッジは『通した境界値とその隣接値の数 ÷ 識別した境界値とその隣接値の合計数』。どちらもパーセンテージで表す。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.2 p.40",
+          "access": "direct",
+          "quote": "Coverage is measured as the number of boundary values that were exercised, divided by the total number of identified boundary values"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 p.40",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2値BVAは『2つのカバレッジアイテム』と書きながら、100%の条件とカバレッジの式は境界値だけで書かれている（原文のまま。どう解釈するかは決めていない）。シラバスの具体例は F26 の if (x≤10) の1つだけで、2値BVAの境界値の数え方を示す数値例はない。"
+    },
+    {
+      "id": "F52",
+      "kind": "standard",
+      "statement": "JSTQB日本語版 V4.0.J02 §4.2.2（p.40）の本文表記: 「境界値分析（BVA）」「境界値」「2値BVA」「3値BVA」「カバレッジアイテム」「隣接値」「最も近い隣接値」「識別した境界値」。『2値境界値分析』『3値境界値分析』という長い表記は本文になく、略称 BVA を使う。『境界値カバレッジ』という語も本文になく、『カバレッジ』を使う。",
+      "evidence": [
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 p.40（目次 p.7、学習の目的 FL-4.2.2 p.38）",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "表記の有無は PDF のテキスト検索と該当ページの通読で確認した。J02 はフッターの日付が2023年4月12日（原版 v4.0 準拠）で、v4.0.1 の日本語版は未確認（F48 周辺の open_questions 参照）。"
+    },
+    {
+      "id": "F53",
+      "kind": "standard",
+      "statement": "CTAL-TA v4.0 日本語版（J01）は境界値分析を独立した節として扱わない。§3.1 は CTFL §4.2 の同値分割法（EP）と境界値分析（BVA）を前提とし、§3.1.1 ドメインテスト（p.28-29）を『EPとBVAを、複数のパラメーターと複雑なパーティションを持つドメインに拡張する』技法として置く。ドメインテストは ON/OFF/IN/OUT ポイントを使い、簡易ドメインカバレッジと信頼性の高いドメインカバレッジを定める。旧版の BVA（旧 K4 TA-3.2.2）は K3 TA-3.1.1 に置き換えられた（付録の変更点、p.64）。",
+      "evidence": [
+        {
+          "source": "jstqb-ctal-ta-v4-0-j01",
+          "locator": "§3.1 p.28、§3.1.1 pp.28-29、変更点 p.64",
+          "access": "direct",
+          "quote": "ドメインテスト - EPとBVAを、複数のパラメーターと複雑なパーティションを持つドメインに拡張する。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "同じ文書の p.38 は、ISO 26262（2018）が ASIL に応じて境界値分析などの技法の使用を要件とする例を挙げる（規制要件の例として。ISO 26262 本文は未確認）。原版（英語）は未読。『境界』を含む全ページを検索して確認したが、他に BVA の定義を示す節はなかった。"
+    },
+    {
+      "id": "F54",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 の 4.2.1 は、同値パーティションを識別できる対象を『テスト対象に関連するあらゆるデータ要素』とし、例として入力、出力、構成アイテム（configuration items）、内部値、時間関連の値、インターフェースパラメーターを挙げる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.1 (p.39)",
+          "access": "direct",
+          "quote": "Equivalence partitions can be identified for any data element related to the test object, including inputs, outputs, configuration items, internal values, time-related values, and interface parameters."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.1 (p.39)",
+          "access": "direct",
+          "quote": "入力、出力、構成アイテム、内部値、時間関連の値、インターフェースパラメーターなど、テスト対象に関連するあらゆるデータ要素について識別できる"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "日本語訳語は『構成アイテム』『内部値』『時間関連の値』『インターフェースパラメーター』。『設定項目』は本文の訳語ではない。例示は including による列挙で、網羅ではない。PDF 表紙は『V4.0 2023年4月12日』で、既存の出典 jstqb-ctfl-syllabus-v4-0-j02 の版表記（J02）と照合していない。"
+    },
+    {
+      "id": "F55",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 の 4.2.1 は、パーティションの性質を『連続または離散、順序ありまたは順序なし、有限または無限のいずれでもよい』とし、『重複せず、空でない集合』である必要があると述べる。BVA（4.2.2）は順序のあるパーティションにのみ使える。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.1 (p.39)、§4.2.2 (p.40)",
+          "access": "direct",
+          "quote": "The partitions may be continuous or discrete, ordered or unordered, finite or infinite. The partitions must not overlap and must be non-empty sets."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.1 (p.39)、§4.2.2 (p.40)",
+          "access": "direct",
+          "quote": "パーティションは、連続または離散、順序性ありまたは順序性なし、有限または無限のいずれでもよい。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "F54 と合わせると、出力・時間関連の値・内部値も順序があればパーティションの境界を持てる、と読める。ただし『境界は出力や時間の値にもある』と直接書いた箇所は本文にない。記事では F54（対象）と F55（順序性）から導いた読み取りであることが分かるように書く。"
+    },
+    {
+      "id": "F56",
+      "kind": "standard",
+      "statement": "デシジョンテーブルテスト（4.2.3）と状態遷移テスト（4.2.4）の適する対象について、v4.0.1 が述べるのは次のとおり。デシジョンテーブルは『条件の組み合わせが異なる結果をもたらすと仕様化された要件の実装のテスト』に使い、ビジネスルールなどの複雑なロジックを記録する方法として有効。状態遷移図は『システムの取りうる状態と有効な遷移を示して振る舞いをモデル化する』。『この対象に向く』という形の明示的な適用条件は、これ以外には書かれていない。F27・F28 で足り、追加の事実はない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.3 (p.41)",
+          "access": "direct",
+          "quote": "Decision tables are used for testing the implementation of requirements that specify how different combinations of conditions result in different outcomes."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.3 (p.41)",
+          "access": "direct",
+          "quote": "条件のさまざまな組み合わせがどのようにさまざまな結果をもたらすかを仕様化しているシステム要件の実装をテストするために使用する"
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.4 (p.41)",
+          "access": "direct",
+          "quote": "A state diagram models the behavior of a system by showing its possible states and valid state transitions."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "『状態を持つ処理に状態遷移テストが向く』という言い方は、4.2.4 の定義文からの読み取りであり、本文の適用条件の記述ではない。督促のような処理への当てはめは、このサイトの提案として書く。"
+    },
+    {
+      "id": "F57",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 は、テスト技法がテスト分析（何をテストするか）とテスト設計（どのようにテストするか）の両方を支える、と書く。§4.1 が明示し、§1.4.1 のテスト分析とテスト設計の説明にも、それぞれ技法による支援の記述がある。JSTQB 日本語版の訳は『テスト分析（何をテストするか）とテスト設計（どのようにテストするか）において、テスト担当者をサポートする』。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.1 p.39",
+          "access": "direct",
+          "quote": "Test techniques support the tester in test analysis (what to test) and in test design (how to test)."
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 p.19",
+          "access": "direct",
+          "quote": "Test analysis is often supported by the use of test techniques (see chapter 4)."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.1 p.39",
+          "access": "direct",
+          "quote": "テスト技法は、テスト分析（何をテストするか）とテスト設計（どのようにテストするか）において、テスト担当者をサポートする。"
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.1 p.20（英語版 p.19）",
+          "access": "direct",
+          "quote": "テスト分析では、多くの場合、この活動を支援するためにテスト技法を使用する(第4章を参照)。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "§1.4.1 のテスト設計の段落も『テスト技法（第4章を参照）が使用できる』と書く（英語 p.19、日本語 p.20）。ページは英語版 v4.0.1 の p.19 だが、日本語版は1.4.1 が p.19 から始まり、分析・設計の段落は p.20。依頼文の『§1.4.1 p.19』は英語版では合っている。2026-12-22 に原文で確認。"
+    },
+    {
+      "id": "F58",
+      "kind": "standard",
+      "statement": "CTFL v4.0.1 の §4.2.2 の全文（英語版 p.40、日本語版 p.40-41）を読んだ範囲では、2値BVA と3値BVA のどちらを使うかの基準や推奨の記述は見当たらない。書かれているのは、両者が『100%のカバレッジを達成するために通すカバレッジアイテムの数が境界ごとに違う』こと（F51）と、3値の方が厳密であること（F26）だけである。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.2 p.40（§4.2.2 全文。p.41 は §4.2.3 から始まる）",
+          "access": "direct",
+          "quote": "This syllabus covers two versions of the BVA: 2-value and 3-value BVA. They differ in terms of coverage items per boundary that need to be exercised to achieve 100% coverage."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§4.2.2 p.40-41（§4.2.2 全文）",
+          "access": "direct",
+          "quote": "本シラバスでは、2値BVAと3値BVAの2つのバージョンのBVAを扱っている。両者は、100%のカバレッジを達成するために通す必要がある境界ごとのカバレッジアイテムという点で異なっている。"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "確かめた範囲は §4.2.2 の本文全体（英語・日本語）。選び方の基準・推奨・既定の指定はなく、『3値の方が厳密』という比較だけがある（F26、F51）。したがって『どちらを選ぶか』の判断は、シラバスの内容ではなくこのサイトの提案や現場の判断として書く。ISO/IEC/IEEE 29119-4 など別資料での扱いは未確認。"
+    },
+    {
+      "id": "F59",
+      "kind": "standard",
+      "statement": "ISTQB が公開する BVA のホワイトペーパー（Hamburg と Roman による解説、2025年10月）は、隣り合う2つのパーティションを分ける境界の標準的な場合について、2値BVAのカバレッジアイテムは境界の両側に1つずつの2つ、3値BVAは4つだと述べる。例は、ログイン名の長さ（6〜15文字が有効）で、有効なパーティションの下限6と、その下の無効なパーティションの上限5のあいだの境界の3値BVAは、4、5、6、7の4つになる。同じ文書は、標準より数が少なくなる場合も挙げる。2値BVAでは、(1) 外側の端（片側にしかパーティションがない境界）は1つ、(2) 1つの値だけのパーティションの両側にある2つの境界は、重なるため4つでなく合計3つ。3値BVAでは、「標準は4つだが、2値と同じく、境界によっては4つより少ない」とし、その場合として (1) 外側の端と、(2) 要素が4つより少ないパーティションの両側の境界を挙げる。3値で数が減る場合の具体的な数は、文書は一般には示さない。例では、外側の端である長さ0の境界は 0 と 1 の2つで、-1 は長さとして成り立たないので数えない。",
+      "evidence": [
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§4 The number of coverage items p.4、§3 Table 1 と Step 5 pp.3-4",
+          "access": "direct",
+          "quote": "In 3-value BVA, the standard case is that there are four coverage items at a border separating two adjacent partitions."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "文書の種類は、シラバスそのものではなく、シラバス（CTFL v4.0）の BVA の適用方法を説明するホワイトペーパー（著者 Hamburg、Roman）。ISTQB が公式見解として出す旨の記述は、確かめた範囲（3節・4節）にはない。著者の解説として扱う。7ページ全体を読み、2026-12-23 に3節（pp.3-4）と4節（p.4）を原文で読み直した。技術レビュー（boundary-value-analysis の T-01）で、数が減る場合の条件が足りないと指摘され、statement を直した。レビュー担当の指摘と原文の違い: 3値で数が減る条件は、原文では『外側の端』と『4つより少ない要素のパーティションの両側の境界』の2つで、1つの値だけのパーティションの『合計3つ』は2値BVAの記述である（以前の記録は、これを3値の記述と読める書き方だった）。3値で1つの値だけのパーティションをはさむ場合の数は、原文は書かない（F61 のワインの温度の例では、5つの値の和集合になる）。『2値は境界の2倍、3値は3倍』という数え方は誤解だと同文書が述べている点に注意。ホワイトペーパーは、シラバスの2値BVAのカバレッジアイテムが『すべての境界値の集合と一致する』とも述べる（Step 4）。標準的な場合の数（2値で2つ、3値で4つ）と、外側の端の2値の1つは、以前の記録と原文が合っていた。"
+    },
+    {
+      "id": "F60",
+      "kind": "standard",
+      "statement": "CTFL v4.0 サンプル試験 A の問題 #21 は、0〜50、51〜60、61〜70、71〜80、81〜90、91〜100点の6つのパーティションで2値BVAのカバレッジを問い、解答は『境界値は 0、50、51、60、61、70、71、80、81、90、91、100 の12個』と数える。隣り合うパーティションのあいだでは、下側のパーティションの最大値（50）と上側の最小値（51）の両方を境界値として数える。示された6つのテストケース（91、50、81、60、70、80）は12個のうち6個を通すので、カバレッジは6/12＝50% である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-sample-exam-a-questions-v1-6",
+          "locator": "Question #21 p.15",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-ctfl-sample-exam-a-answers-v1-6",
+          "locator": "Answers #21 p.17",
+          "access": "direct",
+          "quote": "There are 12 boundary values for the final result values: 0, 50, 51, 60, 61, 70, 71, 80, 81, 90, 91, and 100."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "サンプル試験 A の質問書 v1.6 と解答書 v1.6 の対応する問題を読んだ（どちらも 2024-05-27 リリース）。v1.7 は取得できなかった。この問題は2値BVAの数え方を数値で示す、公開資料の中で確かめられた例で、シラバス本文には数値例がない（F51）。問題は3値BVAには触れない。サンプル試験 B と D の BVA の問題は F72、F73 に記録した。サンプル試験 C の質問書は取得時に403で未読。"
+    },
+    {
+      "id": "F61",
+      "kind": "standard",
+      "statement": "CTFL v4.0 サンプル試験 A の追加問題 #A15 は、ワインの温度 T（整数の℃）の判定（T=12 は最適、T<12 は低すぎる、T>12 は高すぎる）に3値BVAを適用し、100% のカバレッジを達成する最小のテスト入力を問う。解答は、パーティションを {…,10,11}、{12}、{13,14,…} の3つ、境界値を 11、12、13 とし、『各境界について、境界値と両方の隣接値をテストする』として、11 には 10・11・12、12 には 11・12・13、13 には 12・13・14 を挙げる。重なりをまとめた 10、11、12、13、14 の5つが正解（c）である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-sample-exam-a-questions-v1-6",
+          "locator": "Question #A15 p.27",
+          "access": "direct",
+          "quote": "You want to use the 3-point boundary value analysis (BVA) to verify the behavior of the control device."
+        },
+        {
+          "source": "istqb-ctfl-sample-exam-a-answers-v1-6",
+          "locator": "Answers #A15 p.33",
+          "access": "direct",
+          "quote": "In the three-point boundary value analysis for each boundary, we need to test the boundary and both its neighbors"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "この問題は、1つの値だけのパーティション {12} をはさむ2つの境界の例であり、『隣り合う2つのパーティションのあいだの境界1か所』の値を直接数えた例ではない。ただし、(1) 隣接値はどちらのパーティションに属してもよい、(2) 境界値ごとに両隣を取り、重なりを1つにまとめる、という数え方は読み取れる。問題文は『3-point』と書き、シラバスの『3-value』と表記が違う。"
+    },
+    {
+      "id": "F62",
+      "kind": "standard",
+      "statement": "CTAL-TA v3.1.2 の §3.2.2 は、2値境界テストを『境界上の値（境界値）と、必要な精度に基づく最小の増分だけ境界の外にある値』を使う方法、3値境界テストを『境界の手前、境界上、境界の外の値』を使う方法と書く。小数点以下2桁の通貨で、パーティションが 1 から 10 の値を含む例では、上限の2値は 10 と 10.01、下限の2値は 1 と 0.99、上限の3値は 9.99、10、10.01、下限の3値は 0.99、1、1.01 である。値は、パーティションの1つの境界（最大値の側か最小値の側）ごとに挙げる。境界は、定義された同値パーティションの最大値と最小値で決まるとし、有効な範囲に限る記述はない。2値と3値の選択は、テスト対象のリスクに基づいて決め、リスクの高い項目に3値を使うとする。",
+      "evidence": [
+        {
+          "source": "istqb-ctal-ta-syllabus-v3-1-2",
+          "locator": "§3.2.2 p.27",
+          "access": "direct",
+          "quote": "The decision regarding whether to use two-value or three-value boundary testing should be based on the risk associated with the item being tested"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2026-12-23 に §3.2.2（p.27）を原文で読み直した。技術レビュー（boundary-value-analysis の T-02）で、以前の記録の『有効な範囲の上限・下限』という限定は原文にないと指摘され、直した。原文は『定義された同値パーティションの最大値と最小値』と書き、同じ節の制限事項では、境界値分析は有効な入力の範囲に限らないとも書く（スプレッドシートのセル数の上限を超える側のパーティションの例）。CTFL v4.0.1（F51、F58）との違い: v3.1.2 は、1つの境界ごとに、境界上の値と、その前後（2値では外側の1つ）の値を挙げる。例の 10.01 や 0.99 は『境界の外の値』で、境界値とは書かれておらず、外側の隣のパーティションの最小値・最大値を別の境界値として数えるかは、原文からは決まらない。CTFL v4.0.1 は『パーティションの最小値と最大値』のすべてを境界値とする。このため、1か所の境界について、v3.1.2 の例のとおりに3値を挙げると 9.99、10、10.01 の3つで、CTFL の定義で隣のパーティションの最小値も境界値として数えると 10.02 が加わり4つになりうる（この数え比べは調査担当の当てはめで、v3.1.2 にこの比較は書かれていない）。また v3.1.2 は選び方の基準（リスク）を書くが、CTFL v4.0.1 にはない（F58）。v3.1.2 は旧版で、現行は v4.0（英語版は取得できず未読）。"
+    },
+    {
+      "id": "F63",
+      "kind": "standard",
+      "statement": "ホワイトペーパーは、1次元の値域では、一部の著者が使う ON/OFF の値（ON＝境界上の値、OFF＝隣のパーティションにある最も近い値）は2値BVAと同じだと述べる。IN/OUT の値（パーティションの内側、外側の値で、ON/OFF の隣とは限らない）が加わる点だけが BVA との違いだとする。多次元の値域には、シラバスの BVA はそのまま使えず、ON/OFF/IN/OUT に基づく拡張が必要で、これを『domain analysis』と呼ぶと書く。",
+      "evidence": [
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§7 Further practical considerations（ON, OFF, IN and OUT values、Multiple dimensions）p.7",
+          "access": "direct",
+          "quote": "For one-dimensional value domains, using ON and OFF values is equivalent to 2-value BVA."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "同じ拡張を、CTAL-TA v4.0 日本語版は『ドメインテスト』と呼ぶ（F53）。ホワイトペーパーの『domain analysis』が CTAL-TA の『domain testing』と同じものを指すかは、英語版 CTAL-TA v4.0 が読めず確かめていない。"
+    },
+    {
+      "id": "F64",
+      "kind": "interpretation",
+      "statement": "記事の『経過14日と15日のあいだの境界で、2値BVAは14と15の2つ、3値BVAは13、14、15、16の4つ』という数え方は、CTFL v4.0.1 の境界値の定義（F49）、2値・3値のカバレッジアイテムの定義（F51）、ホワイトペーパーの標準的な場合の説明（F59）、サンプル試験 A・B・D の数え方（F60、F61、F72、F73）と矛盾しない。シラバス本文だけから言えるのは定義までで、『境界1か所に4つ』という数は、定義の当てはめか、ホワイトペーパーの記述として言える。",
+      "evidence": [
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§4 p.4、§3 Table 1 p.3",
+          "access": "direct",
+          "quote": "In 3-value BVA, the standard case is that there are four coverage items at a border separating two adjacent partitions."
+        },
+        {
+          "source": "istqb-ctfl-sample-exam-a-answers-v1-6",
+          "locator": "Answers #21 p.17、#A15 p.33",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "(a) 資料の文言から直接言えること: シラバスは境界値＝各パーティションの最小値・最大値（F49）、3値BVAは境界値ごとに両方の隣接値（F51）。ホワイトペーパーは、隣り合う2つのパーティションを分ける境界の標準的な場合は、2値で2つ、3値で4つと明記する（F59）。サンプル問題の解答は、境界をはさむ両側の値（50 と 51 など）をどちらも境界値と数える（F60、F73）。サンプル試験 B の #21 は、6〜12文字が有効なパスワード長で、2値BVAの5つ（0、5、6、12、13）から3値BVAへの追加が 1、4、7、11、14 の5つになる、と数える（F72）。有効範囲の下限側の境界（5と6のあいだ）だけを見ると、3値で 4、5、6、7 の4つになる（調査担当の読み取り）。(b) 当てはめ: シラバスの定義だけを使う場合、下側の最大値と上側の最小値が両方とも境界値なので、それぞれに両隣を取った和集合が4つになる、という計算。これはシラバスに数値例がないため、読む側の当てはめになる（調査担当の解釈。ただしホワイトペーパーが同じ結果を明記している）。(c) 数え方の違い: CTAL-TA v3.1.2 はパーティションの最大値・最小値という境界ごとに値を挙げ、例では外側の隣の値を境界値とは書かないため、1か所の3値は3つと読める余地がある（F62）。(d) 資料から決まらないこと: 記事の例の『境界の外側の最小値（15）が境界値になるか』は、経過日数のパーティションをどう切るか（14以下と15以上の2つで、両方が順序のある同値パーティションであるか）に依存する。外側の端と、値の少ないパーティション（2値では値が1つだけ、3値では要素が4つより少ないもの）の両側の境界では、標準より数が少ない（F59）。経過日数が整数で、最小の増分が1日であることも、記事の前提であり、資料からは決まらない。記事の『4つ』は、(a) のうちホワイトペーパーの記述として書くか、『シラバスの定義を当てはめると』と書くのが、調査から言える範囲である。"
+    },
+    {
+      "id": "F65",
+      "kind": "standard",
+      "statement": "CTAL-TA v3.1.2 の §3.2.2 は、BVA を適用できるパーティションの例として、数値の範囲のほか、数値でない変数の数値的な属性（長さなど）、ループの実行回数、配列などのデータ構造の要素数、メモリなど物理的なもののサイズ、活動の所要時間を挙げる。順序のあるパーティションは有効な入力の範囲に限らず、スプレッドシートが対応するセル数の最大（境界）と、それを1つ超える数のように、上限をまたぐ場合もある。BVA が見つける欠陥には、同時に10,000人まで対応し、10,001人には対応しないシステムのような非機能の欠陥も含む。",
+      "evidence": [
+        {
+          "source": "istqb-ctal-ta-syllabus-v3-1-2",
+          "locator": "§3.2.2 Applicability / Limitations / Types of Defects p.27",
+          "access": "direct",
+          "quote": "a system supports 10,000 concurrent users but not 10,001"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "これらの上限や数が『仕様書に書かれているか』は、v3.1.2 の本文に書かれていない（例は、対応するセル数の『許される最大』など、上限がある前提で書かれている）。『仕様書にない境界も対象になる』という言い方は、この資料から直接は言えない。CTFL v4.0.1 §4.2.2 にはデータ型や内部の上限に触れた記述は見つからなかった（F49-F51、F58 の範囲）。"
+    },
+    {
+      "id": "F66",
+      "kind": "standard",
+      "statement": "ホワイトペーパーは、BVA の最初の手順を『値域の特定』とし、変数の型ごとに値域が決まると述べる（文字列の長さは非負の整数）。入力は、値域の内側の可能な入力と、値域の外側の不可能な入力に分け、不可能な入力に対するテスト対象の振る舞いは決めなくてよい、とする。値域の内側は、有効な入力（業務上の価値を返す入力）と、決められた方法で拒否される無効な入力に分ける。連続した値域では、精度を決めて分析する。",
+      "evidence": [
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§3 Step 1 p.2、§7 Clear value domains / Continuous domains pp.6-7",
+          "access": "direct",
+          "quote": "the tester should differentiate between possible inputs (within the value domain) and impossible ones"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "データ型の限界そのものを境界値分析の対象にせよ、とは書いていない。述べているのは、値域の特定が手順の最初にあること、型によって決まる値域があること、不可能な入力（たとえば負の長さ）を特別に確かめるのはふつうテストの範囲外であること。型の上限・下限をテストするかは、この資料からはリスクと仕様の判断になる。"
+    },
+    {
+      "id": "F67",
+      "kind": "standard",
+      "statement": "MITRE の CWE-190（Integer Overflow or Wraparound）は、整数が、対応する表現に収まらないほど大きな値に増やされたときに起きる弱点で、結果が非常に小さな数や負の数になりうる、と説明する。IPA の『セキュア・プログラミング講座 C/C++言語編』（2007年9月時点のアーカイブ）は、C/C++ では整数演算のオーバーフローや、ビット幅の小さい変数への代入で上位ビットが失われても、処理系が誤りとして検出しないことが多い、と説明する。",
+      "evidence": [
+        {
+          "source": "mitre-cwe-190",
+          "locator": "Description（ページ表示 CWE 5.1、Last Updated 2026-12-16）",
+          "access": "direct",
+          "quote": "This occurs when an integer value is incremented to a value that is too large to store in the associated representation."
+        },
+        {
+          "source": "ipa-secure-programming-cc10-7",
+          "locator": "第10章 整数オーバーフロー対策（2007年9月時点）",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "どちらも欠陥・弱点の種類の説明で、テストの文脈（境界値分析の対象）では述べていない。『型の上限・下限が境界値分析の対象になる』という結論は、この2つの資料からは出ない。内容の確認は WebFetch の要約経由で、原文の全体は読んでいない（CWE-190 には検出方法の欄があり、ファジングに触れていると要約にはあったが、境界値分析への言及は確かめていない）。IPA のページは2007年の情報で、現在の状況は保証されないと明記されている。"
+    },
+    {
+      "id": "F68",
+      "kind": "interpretation",
+      "statement": "データ型の上限・下限、桁数や長さの上限、内部で持つ上限のように、仕様書に書かれていない境界も BVA の対象になる、と明示した公開資料は、確かめた範囲（CTFL v4.0.1 §4.2.2、CTAL-TA v3.1.2 §3.2.2、ホワイトペーパー、CWE-190、IPA の旧ページ）では見つからなかった。公開資料から言えるのは、(1) BVA を適用できる対象に、長さ、要素数、メモリのサイズ、所要時間などの数値的な属性や、システムが対応できる数の上限が含まれること（F65）、(2) 値域の特定が BVA の最初の手順で、型ごとに値域があること（F66）、(3) 整数が表現の範囲を超える弱点が欠陥の種類として知られていること（F67）、までである。",
+      "evidence": [
+        {
+          "source": "istqb-ctal-ta-syllabus-v3-1-2",
+          "locator": "§3.2.2 p.27",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§3、§7 pp.2-7",
+          "access": "direct"
+        },
+        {
+          "source": "mitre-cwe-190",
+          "locator": "Description",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "見つからなかったことの確認範囲: 上の5資料の該当箇所と、CTAL-TA v4.0（日本語版は F53 の範囲。英語版は未読）。ISO/IEC/IEEE 29119-4 の本文（有償）、BS 7925-2、IPA の現行資料、書籍は読んでいない。したがって『資料がない』とは言えず、『確かめた範囲に見つからなかった』までである。記事に『仕様書にない境界もテストの対象になる』と書くなら、公開資料で裏付けられる部分（上の (1)〜(3)）と、このサイトの提案（仕様に書かれていない上限を確かめる価値がある）を分けて書く必要がある。"
+    },
+    {
+      "id": "F69",
+      "kind": "standard",
+      "statement": "ISTQB 用語集（公式 API で取得、英語）は、boundary value を『順序のある同値パーティションの最小値または最大値』、boundary value analysis を『テスト条件が境界値である black-box のテスト技法』と定義する。domain testing は、テスト条件が、入力の値域の同値パーティションの境界の上、近く、内側、外側の点である black-box のテスト技法とされ、boundary value analysis と関連語として結ばれている。",
+      "evidence": [
+        {
+          "source": "istqb-glossary",
+          "locator": "api.glossary.istqb.org/v1/terms/boundary-value（version 2）",
+          "access": "direct",
+          "quote": "A minimum or maximum value of an ordered equivalence partition."
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "api.glossary.istqb.org/v1/terms/boundary-value-analysis（version 3）",
+          "access": "direct",
+          "quote": "A black-box test technique in which the test conditions are boundary values."
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "api.glossary.istqb.org/v1/terms/domain-testing（version 1。Advanced Test Analyst v4.0 の用語）",
+          "access": "direct",
+          "quote": "A black-box test technique in which test conditions are points on, near to, inside or outside the boundaries"
+        }
+      ],
+      "confidence": "likely",
+      "note": "boundary value と boundary value analysis の定義は、取得結果の文言のとおり（確かめた）。domain testing の定義は、前半だけを引用として確かめ、後半（『同値パーティション』『入力の値域』）は取得ツールの要約による言い換えである。そのため、domain testing の定義全体の確かさは likely とした。用語集の日本語版は今回読んでいない。用語集の boundary value は CTFL v4.0.1 の定義（F49）と同じ内容。"
+    },
+    {
+      "id": "F70",
+      "kind": "practice",
+      "statement": "Kaner と Padmanabhan の講演スライド（VISTACON 2010）は、domain testing を『最も広く教えられている（おそらく最もよく使われている）テスト技法』と呼び、実務家は、その最も単純な場合を『boundary testing』と『equivalence class analysis』という別の名前で学ぶことが多い、と述べる。この単純な形は、入力変数だけ、システムレベルだけ、1つずつ、ごく表面的にだけ、という限定を持つが、実践と研究文献ではこれらの限定を外すのがふつうだとする。domain testing は、値域をサブドメイン（同値クラス）に分け、各サブドメインから値を選んでテストすることと説明される。",
+      "evidence": [
+        {
+          "source": "kaner-padmanabhan-vistacon-2010",
+          "locator": "Overview p.2、Understanding domain testing p.3",
+          "access": "direct",
+          "quote": "Practitioners often study the simplest cases of domain testing under two other names, \"boundary testing\" and \"equivalence class analysis.\""
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "Kaner らの立場を述べた資料で、標準の定義ではない。75枚のうち p.1-3、p.35-37、p.45-46、p.53 を読み、ほかは語の検索結果だけを見た。同資料は、『境界のケースで仕様の解釈が最も難しいことが多いので、同値クラスの内側のランダムな点でなく境界でテストする』と述べる（p.53）。"
+    },
+    {
+      "id": "F71",
+      "kind": "interpretation",
+      "statement": "『ドメインテスト（domain testing）』の指す範囲は、公開の資料によって違う。Kaner らは、境界値のテストと同値クラスの分析を、その最も単純な形として含む広い技法の名前として使う（F70）。CTAL-TA v4.0 日本語版は、EP と BVA を、複数のパラメーターと複雑なパーティションを持つドメインに拡張する技法として、EP・BVA の続きに置く（F53）。ISTQB 用語集は、境界の上、近く、内側、外側の点をテスト条件とする技法とし、BVA と結ぶ（F69）。ホワイトペーパーは、同じ拡張（ON/OFF/IN/OUT）を『domain analysis』と呼ぶ（F63）。",
+      "evidence": [
+        {
+          "source": "kaner-padmanabhan-vistacon-2010",
+          "locator": "p.2",
+          "access": "direct"
+        },
+        {
+          "source": "jstqb-ctal-ta-v4-0-j01",
+          "locator": "§3.1.1 pp.28-29",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-glossary",
+          "locator": "domain-testing",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§7 Multiple dimensions p.7",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "解釈は調査担当。4つの資料は、互いに矛盾するというより、強調する点が違う（Kaner らは『EP と BVA を含む広い見方』、ISTQB 側は『EP と BVA を拡張した技法』）。『ドメインテスト』を境界値のテストと同じ意味で使っている公開資料は、確かめた範囲では見つからなかった。ホワイトペーパーが『domain analysis』と書いた点は、CTAL-TA v4.0 英語版を読めなかったため、『domain testing』と同じものかを確かめていない。記事で『ドメインテスト』に触れるなら、資料によって範囲が違うことと、ISTQB の CTAL-TA では複数パラメーターへの拡張として置かれていることを分けて書ける。"
+    },
+    {
+      "id": "F72",
+      "kind": "standard",
+      "statement": "CTFL v4.0 サンプル試験 B の問題 #21 は、6〜12文字が正しい長さのパスワード欄で、2値BVAの100%を達成済みのとき、3値BVAの100%にするために追加すべき長さを問う。解答は、パーティションを {0〜5}（短すぎる）、{6〜12}（正しい）、{13〜}（長すぎる）とし、3値BVAでテストする値を 0、1、4、5、6、7、11、12、13、14、2値BVAで通済みの値を 0、5、6、12、13 とする。2値から3値に移るための追加は 1、4、7、11、14 の5つで、正解は d である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-sample-exam-b-questions-v1-6",
+          "locator": "Question #21 p.12",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-ctfl-sample-exam-b-answers-v1-6",
+          "locator": "Answers #21 p.25",
+          "access": "direct",
+          "quote": "the additional lengths that need to be covered to move from 2-value to 3-value are: 1, 4, 7, 11 and 14."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2つのパーティションにはさまれた境界（5と6のあいだ、12と13のあいだ）で、2値は両側の2つ（5、6／12、13）、3値は両側の境界値それぞれの両隣を足して4つ（4、5、6、7／11、12、13、14）になる、という数え方が読み取れる。この4つの区切り方を解答が明示しているわけではなく、解答が挙げるのは全体の和集合である。下限 0 は外側の端で、2値は 0 の1つ、3値は 0 と 1 になる（-1 は取らない）。サンプル試験 B の質問書・解答書 v1.6 から該当問題だけを読んだ。"
+    },
+    {
+      "id": "F73",
+      "kind": "standard",
+      "statement": "CTFL v4.0 サンプル試験 D の問題 #21 は、温度が整数で、0〜2度が OK、それより低いと too low、高いと too high のシステムに2値BVAを適用し、境界値のカバレッジが最も高い入力の組を問う。解答は、パーティションを {…,-2,-1}、{0,1,2}、{3,4,…} とし、2値BVAでは全パーティションの境界値をすべて通すこと、境界値は -1（too low の側）、0、2（OK の側）、3（too high の側）であることを述べ、正解は『-1、0、2、3』である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-sample-exam-d-questions-v1-4",
+          "locator": "Question #21 p.12",
+          "access": "direct"
+        },
+        {
+          "source": "istqb-ctfl-sample-exam-d-answers-v1-4",
+          "locator": "Answers #21 p.22",
+          "access": "direct",
+          "quote": "For 2-value BVA all the boundary values for all the equivalence partitions must be covered."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "隣り合うパーティションの両側の値（-1 と 0、2 と 3）を、どちらも境界値と数える例。サンプル試験 D の質問書 v1.4 と解答書 v1.4 から該当問題だけを読んだ。3値BVAの問題ではない。"
+    },
+    {
+      "id": "F74",
+      "kind": "standard",
+      "statement": "ISTQB が公開する BVA のホワイトペーパー（Hamburg と Roman、2025年10月）の5節は、境界の比較演算子を誤って実装した欠陥を、2値BVAと3値BVAのどちらの値で見つけられるかを表で示す。例はログイン名の長さ（6文字以上が有効）。下限の境界は、2値BVAでは5と6、3値BVAではさらに4と7になる。5以下を「短すぎる」とする実装（≤5）と、6未満とする実装（<6）はどちらも正しい。演算子を {<, ≤, =, ≠, ≥, >} から誤って選ぶ欠陥について、2値BVAの5と6は、誤った10通りの実装のうち8通りを見つけるが、「長さ = 5」と「長さ ≠ 6」の2つは見つけられない。この2つは、5と6での結果が正しい実装と同じになるためである。本文が述べるのは、5と6では見つけられない欠陥が2つあること、3値BVAは2値BVAより強いがカバレッジアイテムが増えること、リスクの水準によっては4と7を加える手間に見合うかもしれないことである。4と7で見つかるという文は本文にない。表4から読み取れるのは、「= 5」では4だけ、「≠ 6」では7だけが、正しい実装と違う結果になることである。したがって、この2つの欠陥は3値BVAで加わる4または7で見つかる。表の範囲は、境界の一方の側の条件（下限6）についての比較演算子の誤りで、「向きが逆」などの別の類型の名前付けはない。",
+      "evidence": [
+        {
+          "source": "istqb-bva-whitepaper-2025",
+          "locator": "§5 Defect types addressed by the BVA pp.4-5、Table 4 p.5",
+          "access": "direct",
+          "quote": "they fail to detect two cases of defective predicates: Length = 5 and Length ≠ 6."
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "2026-12-23 に WebFetch で取得した PDF の4〜5ページを pdf_text.py で読んで確かめた。技術レビュー（boundary-value-analysis の T-03）の報告（2値の5と6では「=5」「≠6」が見つからず、3値の4と7で見つかる）は、原文と一致した。F59 と同じく、シラバスそのものではなく、著者による適用方法の解説として扱う。ホワイトペーパーの表は、上限側（15と16）や『15日以上』のような別の条件は扱わない。 技術レビュー（boundary-value-analysis の T-03 の再レビュー）の指摘を表4で確かめて直した。初版は、「≠ 6」で4と7の両方が違う結果になる、本文が4と7で見つかると述べる、と読める書き方だった。表4では「= 5」で違うのは4だけ、「≠ 6」で違うのは7だけである。本文と表の読み取りを分けた。"
+    }
+  ],
+  "decisions": [],
+  "open_questions": [
+    "CTAL-TA v4.0 の英語版原文（istqb.org の sdm-uploads にある PDF）は取得時に403で読めなかった。2値・3値の記述と『ドメインテスト』の英語の定義は、日本語版（F53）と用語集（F69）で確かめた範囲にとどまる。",
+    "CTFL v4.0 サンプル試験 C、および各サンプル試験の v1.7 は取得時に403で読めなかった。BVA の問題の有無は、A・B・D の v1.4〜v1.6 で確かめた。サンプル問題に、隣り合う2つのパーティションのあいだの1か所だけを取り出して2値・3値の値を数えた問題は見つからなかった（F72 は全体の和集合を示す）。",
+    "ISO/IEC/IEEE 29119-4 の本文（5.2.3、6.2.3）、BS 7925-2、ISTQB 用語集の日本語版の『境界値』『ドメインテスト』は未読。仕様書にない境界（データ型の上限など）を BVA の対象として述べた公開資料は、確かめた範囲では見つからなかった（F68）。",
+    "CT-GenAI v1.0 の公開日: 日本語版は『2025/07/25 ISTQB総会で公式発表』、検索結果の二次情報は『2025-06-10』。ISTQB 公式の英語版PDFで確認が必要。v1.1（マイナー更新）の有無と日付も未確認。",
+    "JSTQB の日本語用語集: 2026-12-22 に、公式 API の Accept-Language に ja_JP を指定すると日本語版の定義が返ることを確認した(component、integration testing、stub、driver、test basis は integration-test-levels-and-scope F28 に記録)。それ以外の用語、特に『テスト条件』『ユニット』の訳語は未確認。以前の『ja_JP ロケールは英語の定義文が返る』という記述は、ロケールをパスや引数で指定した場合の結果で、ヘッダーで指定すれば日本語が返る。",
+    "旧版用語集（v3.x）での『test scenario』の扱い。現行版の見出し語にはない。",
+    "CTFL v4.0.1 の日本語版が公開されているか（JSTQB ページ上は V4.0.J02＝原版 v4.0 準拠のみ）。",
+    "日本の『単体・結合・総合・受入』や、結合試験を細かく分ける呼び方と、ISTQB 5レベルの公式な対応表の有無（IPA、JISA、JSTQB の資料を別途調査）。",
+    "CT-GenAI の評価メトリクス（§2.3.1）、LLM出力の識別（§3.1.2）、導入ロードマップ（第5章）の詳細。AI生成テスト仕様書のレビュー観点に使うため、精読が必要。",
+    "CTAL-TA v4.0 の英語版原文および用語集上の『scenario』関連語の扱い（日本語版のみ参照）。",
+    "ISO/IEC/IEEE 29119 各部の原文（有償）。ISTQBシラバス経由の記述のみ確認。"
+  ],
+  "related_pages": [
+    "boundary-value-analysis",
+    "what-to-test",
+    "integration-testing",
+    "labels"
+  ],
+  "revalidate_when": [
+    "CTFL シラバスの新版（v4.0.2 以降、v5.0）の公開",
+    "JSTQB が CTFL v4.0.1 以降の日本語版または新しい用語集を公開したとき",
+    "CT-GenAI の新版（v1.1 以降）の公開",
+    "ISTQB 用語集で test scenario 等の見出し語が追加・変更されたとき",
+    "日本の工程用語と ISTQB レベルの対応表を一次資料で確認したとき"
+  ],
+  "next_review": "2027-12-21"
+}

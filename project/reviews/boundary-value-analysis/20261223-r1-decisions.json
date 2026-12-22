@@ -1,0 +1,116 @@
+{
+  "page": "boundary-value-analysis",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01, readability:R-03",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "「4つになるのは、切れ目の両側のパーティションにそれぞれ2つ以上の値があるとき」という一般化は誤り。1か所の切れ目で3値が4つになる前提は、値が1日単位で並び、切れ目の両側に隣の値があること（端でないこと）である。パーティションが小さいときに起きるのは、隣り合う2つの切れ目で試す値が重なることで、重なる条件は2値と3値で違う。一般化した文を消し、前提を言い直す。請求額の例は、切れ目ごとに数えた数（2値で4つ、3値で8つ）から重なりを除いて3つと5つになる、と算術を添える。ホワイトペーパーの記述は、researcher が原文で確かめ直した調査記録（F59）のとおりに、標準的な場合と、数が減る場合に分けて書く。「さらに少なくなります」は、比べる対象が分かる書き方にする。段落は2つに分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-02, practice:P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "上級シラバスの旧版の説明にある「有効な範囲の上限と下限」は原文にない限定なので、「パーティションの上限と下限」にする。あわせて、旧版との比較の文は、数える単位が違うこと（1つのパーティションの境界値ごとに数えると3つ、隣り合う2つのパーティションの切れ目でまとめて数えると4つ）が分かるように書く。資料どうしの見解が食い違っているようには書かない。調査記録の F62 も researcher が直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "新しい節の「仕様」は、最初の文で「業務の仕様に数字がない上限」と範囲を示している。意味の誤りではなく、言い換えると語が増えるので、そのままにする",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "新しい節を挟んだため、「次の節で説明します」の行き先が変わった。日付の決め方を説明する節（values）へのリンクにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "向きが逆の実装の説明を挟んだため、次の段落の「予告に当てはめると」がつながらなくなった。向きが逆の実装の説明は独立した段落にし、予告に当てはめる段落の後ろに置く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "旧版との数え方の比較は、方式の名前でなく試す値そのものを一覧に書く、というすすめの理由として置いている。「3値なのに4つ」の疑問は、その場の手順の説明で解ける。場所は変えず、T-02 と P-05 の修正で、数える単位の違いだと分かる書き方にする",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-02",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "新しい節の後で、仕様に数字が書かれている境界の話に戻ることを、values の書き出しの一言で示す。文を足さず、書き出しの言い換えにとどめる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "新しい節の上級シラバスの文は、出典の表示を含む長さで、主張は1つである。もう1つの長い文は R-08 の修正で変わる",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "今回の差分の外の文で、前回のレビューを通っている。ほかの処理に置き換えて考える手掛かりになっている",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "現行のシラバス（技法とカバレッジをリスクの分析で決める）と上級シラバスの旧版（2値と3値をリスクで選ぶ）の2文を、出典を落とさずに1文にまとめて短くする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3をすべての項目に当てはめる作業だと読めると、調べる量が現実的でない。すべての項目を調べるのではなく、ほかのシステムに渡す項目と、件数とともに増える番号から先に見る、という順を1文で示す（このサイトの提案）。試さないと決めた境界の理由は、境界ごとの一覧に書く、と書く場所をそろえる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "一部を採る。試す値の例を「経過13日から16日」のように、境界からの数え方で書く。置き場所は、すでに「1か所に書けば足ります」と書いてあるので足さない。計画書のない現場への言及は、記事の範囲を広げるので足さない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "答えが出るまでの扱い（期待結果を空けておく、保留として記録する）は、リンク先の what-to-test の節にある。この記事に同じ説明を足さない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "表3が料金系に限らない形になっている。例を足すと、情報を足すことが目的になる",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

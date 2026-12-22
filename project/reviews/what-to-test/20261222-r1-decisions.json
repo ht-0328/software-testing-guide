@@ -1,0 +1,162 @@
+{
+  "page": "what-to-test",
+  "round": 1,
+  "date": "2026-12-22",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "正常系と異常系の2つに分ける見方を、一般的な定義のように書かない。「うまくいくかエラーになるかで分けると」と、分け方を前提として示す。DS-120 が例外的なパターンを別に挙げていることにも触れ、その分け方でも何を変えて確かめればよいかまでは分からない、とつなげる。記事の論旨は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "ISTQB の 1.4.1 の文が、技法をテスト設計の側だけに置く根拠のように読める。researcher が、技法がテスト分析とテスト設計の両方を支えるという記述を原文で確かめて調査記録に足す。確かめられたら、その事実を添える。確かめられなければ、技法との対応づけはこのサイトの整理だと分かる書き方にとどめる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "HTSM の引用のページと述語を、原文に合わせる（分析が要る、という強さにする）。調査記録 test-idea-heuristics の F06 も researcher が直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04, technical:T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「4つの技法の手順からは出てきにくい」は、このサイトの見方として書く。範囲も例に合わせる。回数の観点は、バッチの実行を出来事として書けば状態遷移テストでも扱えるので、出てきにくいのは異常と順序の観点だと書き分ける。確かめ方も、回数と異常は1回で正常に終わったときの結果と比べ、順序は仕様が決めている振る舞いと比べる、と書き分ける。表の最後の行も合わせる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "DS-120 の勧めは、結合テストの留意点として書かれている。そのことを添える。直す手間が小さく、出典の正確さに関わる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「2回目にはこの条件を満たしません」には、仕様上の例外がある（あいだにエラーの結果が届く、対象の請求が取り消される）。「あいだに依頼の結果が届いたり、請求が取り消されたりしなければ」のような条件を添える",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "直すのは境界値分析の記事の側である。表4の列名などを「判断の材料」のような語に変える（boundary-value-analysis の判断記録に入れた）。この記事は直さない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「書き出しの決まり」が何を指すかで読者が止まる。「期限を過ぎたものを対象にする」という決まりを、この節でも引き直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-02, practice:P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表に、本文で説明していない語と値が出る。(1) 予告の5つの条件と、合計額の基準を、例の本文で一度示す（仕様の RULE-20 で確かめ、数値は data-spec で書く）。(2) 表の ID が架空の仕様の項目の番号であることを1文で添える。(3) 依頼の呼び名を、仕様の語にそろえるか、初出で同じものだと示す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "非機能の観点は、出す方法があると言うだけで終わっている。この記事は機能の観点の出し方を扱う、と範囲を1文で断る",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "出力と分岐の切り口が、例でどうなったかが書かれていない。構成案では、出力と分岐からも観点が出る（予告の記録に停止予定日が入るか、契約ごとの動きのそれぞれに進む契約を確かめたか）が、説明していない仕様の要素が要るので表から外した。権限と入力の段落に、出力と分岐からも観点は出るがここでは省いたことを、仕様で確かめられる例を1つ添えて1〜2文で書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "主語が途中で変わる1文を、仕様に書かれている側を独立した文にして分ける",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「ソフトウェアを動かさずに行うテスト（静的テスト）」のように、言い換えを先に置く。直す手間が小さい",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "例の前提の囲みを、処理の流れと、日数の数え方・業務日付の2つの段落に分ける。中身は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "結びの1文の前に、出典の確認だけの段落が2つ続く。ISTQB と HTSM の段落を節の前半（技法が対象を形でとらえる話の近く）に移し、記事を読者の次の行動で終える。T-02 と T-03 の修正と同じ段落なので、あわせて直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "対象が大きいときの分け方の目安と、観点出しをどこで終えるかが書かれていない。分け方は、1つの画面の操作、1本のバッチ、1つの API のように、入口と結果を1組で言える単位という目安を、このサイトの提案として1文で足す。終わり方は、切り口を一巡したら終え、残った確認事項は別に持つ、という目安を1文で示し、プロジェクトで決めることだと分かるように書く。大きな対象の分け方の全体には立ち入らない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確認事項に答えが来ないまま、レビューや実施の日が来たときの進め方がない。確認事項の一覧をテスト設計のレビューに出して回答者と期限を決めること、答えが出ないまま実施するなら結果を保留として記録することを、このサイトの提案として1〜2文で足す。期待結果の決め方には立ち入らない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "例がバッチだけで、画面や API で入力・権限の切り口から出る観点が想像しにくい。apply に、架空の仕様に頼らない一般的な観点の一文を2〜3個足す。例の細部は増やさない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "リスクでの重み付けが、影響の1点だけで説明されている。影響と起きやすさの2つで見ること（シラバスの説明は angles にある）と、起きやすさを見る手掛かり（条件が込み入っている、変更したばかり、過去に不具合があった）を1〜2文で足す。重みの決め方は、仕様や運用の担当者と合意して決めることだと書く",
+      "assignee": "writer",
+      "status": "fixed"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

@@ -1,0 +1,1660 @@
+{
+  "_comment": "記事の一覧（予定を含む）。2026-12-22 に、講座風の区分とシラバスの章立てをやめ、読者の問いを1テーマにする構成へ作り直した（旧102本）。priority: P1=代表記事3本（integration-testing、what-to-test、boundary-value-analysis）とトップページ・labels の見直し、P2=読者が真っ先に引く問いの記事、P3=既存の計画から残したテーマ。replaces は、その記事が引き継いだ旧記事の id（統合・改題・分割したもの。id を引き継ぐ記事には付けない）。note は、その記事が答える読者の問いと、近い記事との分担。type は内部の分類で、記事の構成を固定しない。区分・分類の id は site/data/ の JSON。判断: project/decisions.html#d025（区分の切り直し）、#d008（導線の分類）",
+  "updated": "2026-12-22",
+  "sources": [
+    "project/decisions.html#d008"
+  ],
+  "articles": [
+    {
+      "id": "home",
+      "title": "ソフトウェアテスト実践ガイド（トップページ）",
+      "type": "home",
+      "section": "start",
+      "priority": "P1",
+      "requirements": [
+        "12.3"
+      ],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "published",
+      "note": "見直し対象。入口を「困ったときに」「テーマから」の2本にし、旧版の講座風の案内（読み方の手順、学習順序）を置かない。成果物・作業工程から探す入口は find-by-problem に集める"
+    },
+    {
+      "id": "search",
+      "title": "検索",
+      "type": "utility",
+      "section": "start",
+      "priority": "P3",
+      "requirements": [],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "published",
+      "note": "全文検索。記事ではない。作成済み"
+    },
+    {
+      "id": "what-is-testing",
+      "title": "テストとは何か、何のために実施するのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P2",
+      "requirements": [
+        "8.1"
+      ],
+      "problems": [
+        "testing-basics"
+      ],
+      "activities": [
+        "test-planning"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: テストは何をする活動で、なぜ必要か。品質保証との違いは quality-and-qa、できないことは testing-limits に譲り、ここでは目的（欠陥の発見、情報の提供、リスクの低減など）に絞る"
+    },
+    {
+      "id": "quality-and-qa",
+      "title": "テストと品質保証は何が違うのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P2",
+      "requirements": [
+        "8.1"
+      ],
+      "problems": [
+        "testing-basics"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 品質保証とテストは同じものか。品質とは何かから入り、テストは品質保証の手段の1つであることを示す。標準の定義は ISO 9000 などの一次情報で確かめる。"
+    },
+    {
+      "id": "testing-limits",
+      "title": "テストで保証できることと保証できないこと",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P2",
+      "requirements": [
+        "8.1"
+      ],
+      "problems": [
+        "testing-basics",
+        "pass-means-quality"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: テストで何が言えて何が言えないか。「欠陥がないことは示せない」を中心にする。テストの7原則はここに統合する。合格の意味は judgment の all-tests-passed、組み合わせの数は exhaustive-testing が扱う",
+      "replaces": [
+        "testing-principles"
+      ]
+    },
+    {
+      "id": "exhaustive-testing",
+      "title": "なぜすべての組み合わせをテストできないのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P2",
+      "requirements": [
+        "8.1",
+        "8.5"
+      ],
+      "problems": [
+        "testing-basics",
+        "too-many-cases"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 全数テストが成り立たない理由と、その結果として何を選ぶことになるか。数の見積もりを具体例で示す。対処の技法は combinatorial-testing、絞り込みは prioritize-test-cases へリンクする"
+    },
+    {
+      "id": "levels-vs-types",
+      "title": "テストレベルとテストタイプの違い",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P2",
+      "requirements": [
+        "8.2",
+        "8.3"
+      ],
+      "problems": [
+        "testing-basics",
+        "level-differences"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 「結合」「性能」「回帰」のような言葉が、別々の軸の話であることをどう見分けるか。レベル（どの範囲を確かめるか）とタイプ（何を確かめるか）を分けて示す。旧 classification の全体像を、技法・静的動的・手動自動の軸を含めて引き継ぐ。標準の意味と現場の言い方が違う語は、どちらの意味かを書き分ける。",
+      "replaces": [
+        "test-classification-overview",
+        "test-types"
+      ]
+    },
+    {
+      "id": "error-defect-failure",
+      "title": "「バグ」「障害」「不具合」は何が違うのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P3",
+      "requirements": [
+        "8.1",
+        "8.8",
+        "8.12"
+      ],
+      "problems": [
+        "testing-basics"
+      ],
+      "activities": [
+        "defect-management"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 現場の呼び方と標準の用語（エラー・欠陥・故障）の対応。用語だけの記事にならないよう、1つの欠陥が故障になる流れを例で示す"
+    },
+    {
+      "id": "test-process",
+      "title": "テストはどんな活動で進むのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P3",
+      "requirements": [
+        "8.2",
+        "8.8"
+      ],
+      "problems": [],
+      "activities": [
+        "test-planning"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 計画から完了までに、どんな作業があるか。7活動の列挙で終わらせず、各作業で何が決まるかを示す。taxonomy の activities の根拠にもなる"
+    },
+    {
+      "id": "sdlc-and-testing",
+      "title": "開発の進め方によって、テストはどう変わるか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P3",
+      "requirements": [],
+      "problems": [
+        "level-differences"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: ウォーターフォール型とアジャイル型で、テストの時期と担当はどう違うか。test-levels-differences と重ならないよう、ここは開発モデルの違いだけを扱う。根拠は公開されている一次情報（ISTQB・JSTQB の開発モデルとテストの関係）で確かめる。"
+    },
+    {
+      "id": "non-functional-testing",
+      "title": "性能や運用に関する確認は、どのテストで扱うのか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P3",
+      "requirements": [
+        "8.2",
+        "8.3"
+      ],
+      "problems": [
+        "level-differences"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 機能以外の品質（性能、可用性、運用）の確認は、どの工程で誰が見るか。levels-vs-types のタイプの1つを掘り下げる"
+    },
+    {
+      "id": "manual-and-automated-testing",
+      "title": "手動テストと自動テストはどう使い分けるか",
+      "type": "concept",
+      "section": "basics",
+      "priority": "P3",
+      "requirements": [
+        "8.2",
+        "10.1"
+      ],
+      "problems": [],
+      "activities": [
+        "test-planning"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 何を自動化し、何を手で確かめるか。テストピラミッドは取り上げるが、自動化の技術は扱わない"
+    },
+    {
+      "id": "test-levels-differences",
+      "title": "プロジェクトによって試験工程が異なるのはなぜか",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P2",
+      "requirements": [
+        "8.3",
+        "10.1"
+      ],
+      "problems": [
+        "level-differences",
+        "define-levels"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 同じ「結合試験」が現場ごとに違う理由。標準のテストレベルと現場の工程名がずれる原因を示す。名前の対応表は reference の level-name-mapping、定義の決め方は define-test-levels。定義は ISTQB で書く。"
+    },
+    {
+      "id": "component-testing",
+      "title": "単体試験の「単体」とは何か",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P2",
+      "requirements": [
+        "8.3",
+        "10.1"
+      ],
+      "problems": [
+        "level-differences",
+        "define-levels"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 単体とはメソッド、クラス、モジュールのどれか。範囲によって何が確かめられるか。結合との境界は integration-testing に譲り、ここは単体側の範囲の決め方に絞る"
+    },
+    {
+      "id": "integration-testing",
+      "title": "結合試験では何をテストするのか",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P1",
+      "requirements": [
+        "8.3",
+        "8.4",
+        "8.8",
+        "10.2",
+        "10.1"
+      ],
+      "problems": [
+        "integration-scope",
+        "level-differences",
+        "define-levels",
+        "gaps-overlaps"
+      ],
+      "activities": [
+        "level-definition",
+        "scope-confirmation"
+      ],
+      "artifacts": [],
+      "status": "review",
+      "note": "代表記事。答える問い: 結合試験は何を確かめる工程か、何と何を結合するかをどう決めるか。目的、単体との違い、結合の粒度（メソッドからシステム間まで）、認識合わせ、自プロジェクトでの確認項目、定義がないときの責任範囲表を扱う。作業の進め方（何から始めるか）は functional-integration-testing が担当し、ここでは範囲の決め方で止める。旧記事の結合テストの分け方、アプリ内とシステム間の範囲をここに統合",
+      "replaces": [
+        "integration-test-subdivisions",
+        "component-integration-testing",
+        "system-integration-testing",
+        "scope-within-application",
+        "scope-across-systems"
+      ]
+    },
+    {
+      "id": "integration-vs-system-testing",
+      "title": "結合試験と総合試験は何が違うのか",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P2",
+      "requirements": [
+        "8.3"
+      ],
+      "problems": [
+        "level-differences",
+        "gaps-overlaps"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 結合試験で確かめたことを、総合試験で繰り返さないための線引き。システムテストの標準の定義と現場の「総合試験」の関係を示す。integration-testing の範囲の決め方を前提にする。総合試験から外せる条件は前提つきで書き、ISTQB との違いを示す。",
+      "replaces": [
+        "system-testing"
+      ]
+    },
+    {
+      "id": "define-test-levels",
+      "title": "試験工程ごとの責任範囲をどう決めるか",
+      "type": "howto",
+      "section": "levels",
+      "priority": "P2",
+      "requirements": [
+        "8.4",
+        "8.3"
+      ],
+      "problems": [
+        "define-levels",
+        "gaps-overlaps"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 工程の定義が決まっていないとき、目的・範囲・分担をどう決めるか。確認対象と工程の表で整理する方法を示す。integration-testing の表の考え方を、工程全体に広げる。重複を避けるためにレベルを区別するという ISTQB の説明を根拠にし、削ってよい条件は前提つきで書く。"
+    },
+    {
+      "id": "prior-level-coverage",
+      "title": "前工程でどこまで確認したかを把握する重要性",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P2",
+      "requirements": [
+        "8.4"
+      ],
+      "problems": [
+        "gaps-overlaps",
+        "missing-tests"
+      ],
+      "activities": [
+        "scope-confirmation"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 前の工程の確認範囲を知らないと何が起きるか（重複、抜け漏れ）。把握のしかた（前工程の成果物、担当者への確認）。旧 test-scope-and-overlap を引き継ぐ",
+      "replaces": [
+        "test-scope-and-overlap"
+      ]
+    },
+    {
+      "id": "entry-exit-criteria",
+      "title": "試験の開始条件と完了条件はどう決めるか",
+      "type": "howto",
+      "section": "levels",
+      "priority": "P3",
+      "requirements": [
+        "8.4",
+        "8.3",
+        "8.12"
+      ],
+      "problems": [
+        "define-levels"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 工程を始めてよい条件と終えてよい条件の書き方。完了判定そのものは judgment の test-completion-judgment が担当する。終了条件の数値は記載例で、推奨値にしない。"
+    },
+    {
+      "id": "acceptance-testing",
+      "title": "受け入れテストでは何を確認するのか",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P3",
+      "requirements": [
+        "8.3"
+      ],
+      "problems": [
+        "level-differences"
+      ],
+      "activities": [
+        "level-definition"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 受入・運用テストで確かめることと、システムテストとの違い"
+    },
+    {
+      "id": "external-integration-stages",
+      "title": "外部システムとつなぐ前に、どこまで確かめられるか",
+      "type": "concept",
+      "section": "levels",
+      "priority": "P3",
+      "requirements": [
+        "10.2",
+        "8.3",
+        "10.1"
+      ],
+      "problems": [
+        "other-system-depth",
+        "integration-scope"
+      ],
+      "activities": [
+        "processing-investigation"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 連携先が使えないとき、スタブやモックで何を確かめ、実接続で何を確かめるか。テストダブルの記事をここに統合。テスト容易性を独立した記事にするかは未決。",
+      "replaces": [
+        "test-doubles"
+      ]
+    },
+    {
+      "id": "what-to-test",
+      "title": "何をテストすればよいか分からないときの考え方",
+      "type": "problem",
+      "section": "design",
+      "priority": "P1",
+      "requirements": [
+        "8.5",
+        "3"
+      ],
+      "problems": [
+        "what-to-test",
+        "cannot-think-of-cases",
+        "which-technique"
+      ],
+      "activities": [
+        "viewpoint-extraction",
+        "test-case-design"
+      ],
+      "artifacts": [
+        "test-viewpoints"
+      ],
+      "status": "review",
+      "note": "代表記事。答える問い: テスト対象を前にして手が止まったとき、何を手掛かりに観点を出すか。入力・出力・条件・状態・時間・回数・順序・権限・外部連携・異常・リスクの切り口を、督促処理のような例で観点に変える。技法の選択は techniques に渡す。切り口の細分化の詳細は decomposition-axes"
+    },
+    {
+      "id": "decomposition-axes",
+      "title": "テスト対象をどのように細分化するか",
+      "type": "howto",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.5"
+      ],
+      "problems": [
+        "what-to-test",
+        "complex-business"
+      ],
+      "activities": [
+        "viewpoint-extraction"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 大きな対象をどの単位に分ければ、観点を出しやすいか。what-to-test が切り口の紹介、ここは分け方の判断（機能・データ・状態・外部連携）。テストベースの形式に合わせた分け方を確かめる。"
+    },
+    {
+      "id": "test-terms-relationship",
+      "title": "テスト観点とテストケースは何が違うのか",
+      "type": "concept",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.7",
+        "8.5",
+        "8.10"
+      ],
+      "problems": [
+        "what-to-test",
+        "cannot-think-of-cases"
+      ],
+      "activities": [
+        "viewpoint-extraction",
+        "test-case-design"
+      ],
+      "artifacts": [
+        "test-viewpoints",
+        "test-condition-list"
+      ],
+      "status": "planned",
+      "note": "答える問い: 観点・条件・ケースの関係と、一覧にするときの粒度。テスト観点一覧の作り方と要否もここで扱う（旧 test-viewpoint-list を統合）。「観点」の意味が資料によって分かれるので、サイトでの使い方を先に決めて示す。ケースの粒度・詳細度は test-case-detail で扱う。",
+      "replaces": [
+        "test-viewpoint-list"
+      ]
+    },
+    {
+      "id": "test-case-detail",
+      "title": "テストケースはどこまで細かく書けばよいか",
+      "type": "howto",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.10",
+        "8.7"
+      ],
+      "problems": [
+        "cannot-think-of-cases",
+        "which-artifacts"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 1件のケースに何を入れるか（粒度）と、どこまで書き込むか（詳細度）の決め方。分担: test-terms-relationship は観点・条件・ケースの関係、manual-test-procedure は手で実行する手順の書き方、test-artifacts はどの成果物を作るか。根拠は公開されている一次情報で確かめる。手掛かりは、ISTQB のテスト条件・テストケース・テスト手順の区別と、テストウェアの位置づけ（調査記録 practice-terms-and-scope の F01・F02、istqb-jstqb-foundation の F08・F10・F11）。詳細度を決める材料（実行する人、自動化の有無など）の公開の一次情報での裏付けは未調査。"
+    },
+    {
+      "id": "beyond-normal-and-abnormal",
+      "title": "正常系と異常系だけで十分なのか",
+      "type": "problem",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.5"
+      ],
+      "problems": [
+        "missing-tests",
+        "cannot-think-of-cases"
+      ],
+      "activities": [
+        "viewpoint-extraction"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 正常・異常の二分で漏れるものは何か。状態、時間、回数、順序、データの違いなど、二分を超える切り口を示す。what-to-test の切り口を使う"
+    },
+    {
+      "id": "prioritize-test-cases",
+      "title": "テストケースが多すぎるときにどうするか",
+      "type": "problem",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.1",
+        "8.12",
+        "3",
+        "8.4"
+      ],
+      "problems": [
+        "too-many-cases",
+        "not-enough-time"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: ケースが多すぎるとき、何を残し何を減らすか。減らす判断（優先順位と絞り込み）に絞る。リスクの考え方と、ケースを作る前に厚みを決める話は risk-based-focus。"
+    },
+    {
+      "id": "coverage-and-traceability",
+      "title": "テストの抜け漏れをどう確認するか",
+      "type": "howto",
+      "section": "design",
+      "priority": "P2",
+      "requirements": [
+        "8.12",
+        "8.10"
+      ],
+      "problems": [
+        "missing-tests",
+        "gaps-overlaps"
+      ],
+      "activities": [
+        "test-review",
+        "test-case-design"
+      ],
+      "artifacts": [
+        "traceability-matrix",
+        "test-case-list"
+      ],
+      "status": "planned",
+      "note": "答える問い: 抜け漏れを何と照らして確かめるか（要件、観点、状態、データ）。要件との対応表の要否と作り方、テストケースの品質の見方を統合",
+      "replaces": [
+        "test-case-quality",
+        "traceability-matrix"
+      ]
+    },
+    {
+      "id": "date-and-time-viewpoints",
+      "title": "日付や時間が絡む処理では何を確かめるか",
+      "type": "concept",
+      "section": "design",
+      "priority": "P3",
+      "requirements": [
+        "8.5",
+        "8.9"
+      ],
+      "problems": [
+        "what-to-test"
+      ],
+      "activities": [
+        "viewpoint-extraction"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 締め日、支払期限、休業日をまたぐ処理でどんな観点が要るか。what-to-test の「時間」の切り口の掘り下げ"
+    },
+    {
+      "id": "concurrency-and-rerun",
+      "title": "再実行や同時実行で、何が起きるかを確かめるには",
+      "type": "concept",
+      "section": "design",
+      "priority": "P3",
+      "requirements": [
+        "8.5"
+      ],
+      "problems": [
+        "what-to-test"
+      ],
+      "activities": [
+        "viewpoint-extraction"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 二重実行、排他制御、再実行で問題が起きる処理をどう見つけるか。what-to-test の「回数」の掘り下げ"
+    },
+    {
+      "id": "functional-integration-testing",
+      "title": "機能結合試験を任されたら何から始めるか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.8",
+        "10.2",
+        "10.3"
+      ],
+      "problems": [
+        "first-time",
+        "integration-scope"
+      ],
+      "activities": [
+        "scope-confirmation",
+        "processing-investigation",
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 担当になった直後、どの順で何を確認し、何を作るか。integration-testing が範囲の決め方、ここは作業の進め方（既存の構成案 project/briefs/functional-integration-testing.html が材料）。成果物は作業の中で要否と粒度を示す。統合戦略の置き場所はここにする。"
+    },
+    {
+      "id": "scenario-organization",
+      "title": "シナリオ、経路、イベントなどをどう整理するか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.7",
+        "8.8",
+        "8.6",
+        "8.10"
+      ],
+      "problems": [
+        "complex-business",
+        "cannot-think-of-cases"
+      ],
+      "activities": [
+        "business-flow",
+        "scenario-design"
+      ],
+      "artifacts": [
+        "business-flow",
+        "business-scenario-list",
+        "scenario-list"
+      ],
+      "status": "planned",
+      "note": "答える問い: 業務の流れからテストの単位をどう切り出すか。業務シナリオから試験シナリオまでの段階と作り方、シナリオに基づく技法の位置づけを統合。「ルート」は公開資料での使用例を確かめていないので、タイトルでは「経路」と書き、使う前に調査で確かめる",
+      "replaces": [
+        "scenario-hierarchy",
+        "scenario-design-steps",
+        "scenario-based-testing",
+        "scenario-lists"
+      ]
+    },
+    {
+      "id": "processing-order",
+      "title": "処理シーケンスと処理一覧は何のために作るのか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.8",
+        "10.2",
+        "8.10"
+      ],
+      "problems": [
+        "integration-scope",
+        "other-system-depth"
+      ],
+      "activities": [
+        "processing-investigation"
+      ],
+      "artifacts": [
+        "process-flow",
+        "sequence-diagram"
+      ],
+      "status": "planned",
+      "note": "答える問い: 図と一覧で何が分かり、何を確認できるか。作らなくてよい場合も示す。処理順序と連携方式の調べ方、フロー図・シーケンス図の要否を統合",
+      "replaces": [
+        "flow-and-sequence-diagrams"
+      ]
+    },
+    {
+      "id": "io-and-interfaces",
+      "title": "処理のIN・OUTをどこまで調べるか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.8",
+        "10.2",
+        "8.9",
+        "8.10"
+      ],
+      "problems": [
+        "other-system-depth",
+        "integration-scope"
+      ],
+      "activities": [
+        "io-investigation",
+        "processing-investigation"
+      ],
+      "artifacts": [
+        "io-list"
+      ],
+      "status": "planned",
+      "note": "答える問い: 入出力の調査を、どの深さで止めるか。システム間の送信と受信の分け方、現行システム（As-Is）との連携で自チームがどこまで調べるかを統合。IN/OUT 一覧の要否もここで扱う",
+      "replaces": [
+        "as-is-to-be-scope",
+        "io-list"
+      ]
+    },
+    {
+      "id": "test-data-design",
+      "title": "必要なテストデータをどう導き出すか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.9",
+        "8.8"
+      ],
+      "problems": [
+        "test-data-design"
+      ],
+      "activities": [
+        "test-data-design"
+      ],
+      "artifacts": [
+        "test-data-design-doc"
+      ],
+      "status": "planned",
+      "note": "答える問い: テストケースから必要なデータをどう割り出すか。データの種類（マスタ、前提データ、入力）の分け方。計画・設計・作成の違いは test-data-stages に譲る"
+    },
+    {
+      "id": "test-data-stages",
+      "title": "テストデータの計画・設計・作成は何が違うのか",
+      "type": "concept",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.9",
+        "8.8",
+        "8.10"
+      ],
+      "problems": [
+        "test-data-design"
+      ],
+      "activities": [
+        "test-data-design",
+        "test-data-creation"
+      ],
+      "artifacts": [
+        "test-data-design-doc"
+      ],
+      "status": "planned",
+      "note": "答える問い: 3つの段階で決めることの違いと、各段階で作るもの。作成・使い回し・復旧・干渉の防止、業務日付と試験中に変わるデータの扱い、テストデータ設計書の要否を統合",
+      "replaces": [
+        "test-data-preparation",
+        "test-data-design-doc",
+        "business-date-and-test-data"
+      ]
+    },
+    {
+      "id": "other-team-requests",
+      "title": "他チームに何を依頼するか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.8",
+        "10.2",
+        "8.10"
+      ],
+      "problems": [
+        "request-to-other-team"
+      ],
+      "activities": [
+        "coordination"
+      ],
+      "artifacts": [
+        "work-request"
+      ],
+      "status": "planned",
+      "note": "答える問い: 他チームに頼むこと、頼み方、依頼の記録の残し方。作業依頼書の要否と書く項目を統合。契約で成果物が決まっている場合は、プロジェクトで決めることとして書く。",
+      "replaces": [
+        "work-request-doc"
+      ]
+    },
+    {
+      "id": "manual-test-procedure",
+      "title": "手動で実行するテストの手順書をどう作るか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.10",
+        "8.8"
+      ],
+      "problems": [
+        "manual-procedure"
+      ],
+      "activities": [
+        "test-procedure"
+      ],
+      "artifacts": [
+        "test-procedure"
+      ],
+      "status": "planned",
+      "note": "答える問い: 実行者が迷わず同じ結果を得られる手順書の粒度と書き方。旧計画の「打鍵」は公開資料での使用例を確認できなかった語（調査 practice-terms-and-scope F31、判断 D-020）なので、タイトルに使わない ケース1件の粒度・詳細度の決め方は test-case-detail。ここは実行者が迷わない手順の書き方に絞る。",
+      "replaces": [
+        "test-procedure-doc"
+      ]
+    },
+    {
+      "id": "test-artifacts",
+      "title": "テストの成果物はどこまで作るのか",
+      "type": "guide",
+      "section": "practice",
+      "priority": "P2",
+      "requirements": [
+        "8.10"
+      ],
+      "problems": [
+        "which-artifacts"
+      ],
+      "activities": [
+        "test-planning",
+        "test-case-design"
+      ],
+      "artifacts": [
+        "test-case-list",
+        "test-plan"
+      ],
+      "status": "planned",
+      "note": "答える問い: どの成果物が必要で、どの粒度で作り、何を省けるか。成果物を種類ごとの記事に分けず、つながり・要否・省略・統合をここにまとめる。テストケース一覧や業務シナリオ一覧の様式を含む。独立の記事を残したのは test-plan だけ ケースの詳細度の決め方は test-case-detail。",
+      "replaces": [
+        "artifact-map",
+        "test-case-list"
+      ]
+    },
+    {
+      "id": "test-plan",
+      "title": "テスト計画書には何を書くのか",
+      "type": "artifact",
+      "section": "practice",
+      "priority": "P3",
+      "requirements": [
+        "8.10",
+        "8.4"
+      ],
+      "problems": [
+        "which-artifacts"
+      ],
+      "activities": [
+        "test-planning"
+      ],
+      "artifacts": [
+        "test-plan",
+        "test-policy"
+      ],
+      "status": "planned",
+      "note": "独立させる理由: 全体と工程別があり、標準（計画書の様式）の参照先が明確で、ほかの作業の記事に収まりきらない。答える問い: 計画書の項目と、小規模な現場での書き方。現行の規格（ISO/IEC/IEEE 29119-3 のテスト計画書）との対応は、調査記録 iso-ipa-public-test-definitions の F32 を手掛かりに調べてから書く。"
+    },
+    {
+      "id": "test-environment",
+      "title": "テスト環境では何を準備しておくか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P3",
+      "requirements": [
+        "8.8"
+      ],
+      "problems": [],
+      "activities": [
+        "test-environment"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 環境の準備で見落としやすいもの（ジョブの実行、業務日付、連携先）。テスト容易性を独立した記事にするかは未決。"
+    },
+    {
+      "id": "test-execution",
+      "title": "テストの実施中に何を記録するか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P3",
+      "requirements": [
+        "8.8",
+        "8.10"
+      ],
+      "problems": [],
+      "activities": [
+        "test-execution"
+      ],
+      "artifacts": [
+        "test-evidence"
+      ],
+      "status": "planned",
+      "note": "答える問い: 実施の進め方と、証跡の残し方・要否。試験証跡の記事を統合",
+      "replaces": [
+        "test-evidence"
+      ]
+    },
+    {
+      "id": "defect-management",
+      "title": "不具合が見つかったとき、どう記録し切り分けるか",
+      "type": "howto",
+      "section": "practice",
+      "priority": "P3",
+      "requirements": [
+        "8.8",
+        "8.12",
+        "8.10"
+      ],
+      "problems": [],
+      "activities": [
+        "defect-management"
+      ],
+      "artifacts": [
+        "defect-log"
+      ],
+      "status": "planned",
+      "note": "答える問い: 記録する項目、原因の切り分け、修正後の確認。障害管理表の要否を統合。見つかった不具合の傾向を次のテストの重点に戻す話の置き場は、test-completion-judgment との分担を決めてから確かめる。",
+      "replaces": [
+        "defect-log"
+      ]
+    },
+    {
+      "id": "confirmation-and-regression",
+      "title": "修正後の確認と、ほかへの影響の確認はどう違うのか",
+      "type": "concept",
+      "section": "practice",
+      "priority": "P3",
+      "requirements": [
+        "8.3",
+        "8.2"
+      ],
+      "problems": [],
+      "activities": [
+        "defect-management"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 確認テストと回帰テストの違いと、回帰の範囲の決め方"
+    },
+    {
+      "id": "incomplete-spec",
+      "title": "設計書が存在しない、または足りないとき、何を根拠にテストするか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.11"
+      ],
+      "problems": [
+        "incomplete-spec"
+      ],
+      "activities": [
+        "scope-confirmation",
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 設計書がない・不完全・矛盾しているとき、何を手掛かりに期待結果を決めるか。実装との不一致は spec-implementation-mismatch、期待結果の根拠は expected-result-basis が担当。仕様がまったくないのか、あるが足りないのかで、取れる手を分けて示す。"
+    },
+    {
+      "id": "spec-implementation-mismatch",
+      "title": "設計書と実装が異なるとき、どちらを正とするか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.11"
+      ],
+      "problems": [
+        "spec-differs-from-implementation"
+      ],
+      "activities": [
+        "coordination"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 設計書と実装が食い違うときの確認の順序と、決まったことの記録。仕様の問い合わせの進め方を統合。",
+      "replaces": [
+        "spec-inquiry"
+      ]
+    },
+    {
+      "id": "expected-result-basis",
+      "title": "期待結果が判断できないとき、何を根拠に決めるか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.11",
+        "8.7"
+      ],
+      "problems": [
+        "unclear-expected-result"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 期待結果の根拠の候補（要件、設計書、業務ルール、過去の動作）と選び方。実装の動作を使う場合は as-is-behavior-as-oracle"
+    },
+    {
+      "id": "as-is-behavior-as-oracle",
+      "title": "実装された動作を期待結果としてよいのか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.11",
+        "10.2"
+      ],
+      "problems": [
+        "implementation-as-expected",
+        "unclear-expected-result"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 動いている現行システムや実装の動作を期待結果に使ってよい条件と、使うときの注意"
+    },
+    {
+      "id": "risk-based-focus",
+      "title": "どこを重点的にテストするかを、どう決めるか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.1",
+        "8.12",
+        "8.4"
+      ],
+      "problems": [
+        "too-many-cases",
+        "how-much-is-enough"
+      ],
+      "activities": [
+        "test-planning",
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 計画や設計の段階で、機能や部品ごとにテストの厚みをどう変えるか。影響の大きさと起きやすさの見方、リスクの探し方、決めた厚みの合意。ケースを作る前に厚みを決める場面を受け持ち、ケースが多すぎるときの絞り込みは prioritize-test-cases、期間が足りないときは not-enough-time、十分さは how-much-is-enough。根拠は公開されている一次情報で確かめる。手掛かりは、ISTQB のリスクの定義（可能性と影響、プロダクトリスクとプロジェクトリスク）と、リスクベースを含む優先順位付けの戦略（調査記録 istqb-jstqb-foundation の F33・F36）、ISO/IEC/IEEE 29119-1 のリスクに基づく戦略（iso-ipa-public-test-definitions の F30、目次のみ確認）。リスクの探し方と、厚みの合意のしかたの公開の一次情報での裏付けは未調査。",
+      "replaces": [
+        "risk-based-testing"
+      ]
+    },
+    {
+      "id": "not-enough-time",
+      "title": "試験期間が足りないとき、何を削り何を残すか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.4",
+        "8.12"
+      ],
+      "problems": [
+        "not-enough-time"
+      ],
+      "activities": [
+        "test-planning",
+        "progress-monitoring"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 時間が足りないときの絞り込みの判断と、関係者への伝え方。品質目標とスケジュール・コストの制約の扱いを統合。ケースの絞り方は prioritize-test-cases",
+      "replaces": [
+        "quality-goals-and-constraints"
+      ]
+    },
+    {
+      "id": "how-much-is-enough",
+      "title": "どこまでテストすれば十分なのか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.1",
+        "8.12"
+      ],
+      "problems": [
+        "how-much-is-enough"
+      ],
+      "activities": [
+        "test-completion",
+        "progress-monitoring"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 十分さを何で判断するか。網羅性、リスク、品質指標の見方。完了の判定と報告は test-completion-judgment。「必要十分な品質」の考え方は、前提（業務向けか、人命に関わるか）を示して書く。"
+    },
+    {
+      "id": "all-tests-passed",
+      "title": "テストがすべて合格したら、品質は保証できるのか",
+      "type": "problem",
+      "section": "judgment",
+      "priority": "P2",
+      "requirements": [
+        "8.1",
+        "8.12"
+      ],
+      "problems": [
+        "pass-means-quality"
+      ],
+      "activities": [
+        "test-completion"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 全件合格が言えることと言えないこと。testing-limits の考え方を、完了判定の場面に当てはめる"
+    },
+    {
+      "id": "test-completion-judgment",
+      "title": "テストの完了をどう判断し、どう報告するか",
+      "type": "howto",
+      "section": "judgment",
+      "priority": "P3",
+      "requirements": [
+        "8.12",
+        "8.8",
+        "8.10",
+        "8.4"
+      ],
+      "problems": [
+        "how-much-is-enough"
+      ],
+      "activities": [
+        "test-completion"
+      ],
+      "artifacts": [
+        "test-completion-report"
+      ],
+      "status": "planned",
+      "note": "答える問い: 完了の判断材料（障害の傾向、残存リスク、品質指標）と報告の書き方。完了報告書の要否を統合。不具合の傾向を次の重点に戻す話は defect-management と分担を決める。",
+      "replaces": [
+        "test-completion-report",
+        "quality-metrics",
+        "defect-analysis-and-residual-risk"
+      ]
+    },
+    {
+      "id": "technique-selection",
+      "title": "試験対象の特徴から、どの技法を選ぶか",
+      "type": "guide",
+      "section": "techniques",
+      "priority": "P2",
+      "requirements": [
+        "8.6"
+      ],
+      "problems": [
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 対象の特徴（範囲のある入力、状態、条件の組み合わせなど）から、どの技法が役立つか。技法の名前の一覧にしない。技法の分類は ISTQB のものを使い、技法の割り当ては一例として扱う。"
+    },
+    {
+      "id": "equivalence-partitioning",
+      "title": "同値分割とは何か、どんな場合に使えるのか",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P2",
+      "requirements": [
+        "8.6"
+      ],
+      "problems": [
+        "cannot-think-of-cases",
+        "too-many-cases",
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [
+        "test-case-list"
+      ],
+      "status": "planned",
+      "note": "答える問い: 入力をどう分け、各グループから何を選ぶか。境界値分析との組み合わせ方は boundary-value-analysis。"
+    },
+    {
+      "id": "boundary-value-analysis",
+      "title": "境界値分析とは何か、どんなときに使えるのか",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P1",
+      "requirements": [
+        "8.6",
+        "8.5"
+      ],
+      "problems": [
+        "cannot-think-of-cases",
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "review",
+      "note": "代表記事。見直し対象（現状は review）。id は変えない。答える問い: 境界はどこにあり、どう見つけ、どう使うか。技法の手順だけでなく、境界が現れる対象の特徴を示す"
+    },
+    {
+      "id": "state-transition-testing",
+      "title": "状態遷移を意識すべき処理とは何か",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P2",
+      "requirements": [
+        "8.6",
+        "8.5"
+      ],
+      "problems": [
+        "which-technique",
+        "what-to-test"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: どんな処理で状態を考える必要があるか、状態遷移テストで何を確かめるか。what-to-test の「状態」の掘り下げ"
+    },
+    {
+      "id": "decision-table-testing",
+      "title": "複雑な条件分岐を整理する方法",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P2",
+      "requirements": [
+        "8.6"
+      ],
+      "problems": [
+        "condition-complexity",
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 条件が重なる仕様の抜け漏れをどう見つけるか。デシジョンテーブルの作り方と、表が大きくなったときの対処"
+    },
+    {
+      "id": "combinatorial-testing",
+      "title": "組み合わせ爆発にどう対処するか",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P2",
+      "requirements": [
+        "8.6"
+      ],
+      "problems": [
+        "combinatorial-explosion",
+        "too-many-cases",
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 組み合わせが多すぎるとき、どう絞るか。ペアワイズ法の考え方と限界。exhaustive-testing の対処の続き"
+    },
+    {
+      "id": "white-box-and-coverage",
+      "title": "コードの網羅率は、何を表し何を表さないのか",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P3",
+      "requirements": [
+        "8.6",
+        "10.1"
+      ],
+      "problems": [
+        "which-technique"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: ステートメント・ブランチのカバレッジが示す範囲と限界。業務の網羅性は coverage-and-traceability"
+    },
+    {
+      "id": "experience-based-techniques",
+      "title": "手順を決めずに探るテストは、どんなときに有効か",
+      "type": "technique",
+      "section": "techniques",
+      "priority": "P3",
+      "requirements": [
+        "8.6",
+        "8.11"
+      ],
+      "problems": [
+        "which-technique",
+        "cannot-think-of-cases"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 探索的テスト、エラー推測、チェックリストの使いどころ"
+    },
+    {
+      "id": "static-testing-and-review",
+      "title": "実行する前にできる確認にはどんなものがあるか",
+      "type": "concept",
+      "section": "techniques",
+      "priority": "P3",
+      "requirements": [
+        "8.2",
+        "8.11",
+        "8.12"
+      ],
+      "problems": [
+        "missing-tests"
+      ],
+      "activities": [
+        "test-review"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: レビューと静的解析で何が見つかるか。テスト成果物のレビューもここで扱う",
+      "replaces": [
+        "test-review"
+      ]
+    },
+    {
+      "id": "ai-in-testing",
+      "title": "テスト工程でAIに任せる作業と、人が判断する作業",
+      "type": "concept",
+      "section": "ai",
+      "priority": "P3",
+      "requirements": [
+        "8.13"
+      ],
+      "problems": [
+        "ai-test-spec"
+      ],
+      "activities": [
+        "test-planning"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: AIを使える作業と使えない作業の見分け方。エージェントやスキルの使い方もここに統合",
+      "replaces": [
+        "ai-agents-and-skills"
+      ]
+    },
+    {
+      "id": "ai-test-design",
+      "title": "AIにテスト観点・テストケース・テストデータ案を作らせる進め方",
+      "type": "howto",
+      "section": "ai",
+      "priority": "P3",
+      "requirements": [
+        "8.13",
+        "8.11"
+      ],
+      "problems": [
+        "ai-test-spec"
+      ],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 指示の与え方と、出力を観点に照らして直す方法。仕様の矛盾や不足の確認への利用を統合",
+      "replaces": [
+        "ai-spec-review"
+      ]
+    },
+    {
+      "id": "ai-output-verification",
+      "title": "AIの出力をどう検証するか",
+      "type": "howto",
+      "section": "ai",
+      "priority": "P3",
+      "requirements": [
+        "8.13"
+      ],
+      "problems": [
+        "ai-test-spec"
+      ],
+      "activities": [
+        "test-review"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: AIの出力のうち、人が確かめるべき点"
+    },
+    {
+      "id": "ai-test-code",
+      "title": "AIでテストコードを生成するときの注意",
+      "type": "howto",
+      "section": "ai",
+      "priority": "P3",
+      "requirements": [
+        "8.13",
+        "10.1"
+      ],
+      "problems": [],
+      "activities": [
+        "test-case-design"
+      ],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 生成したテストコードの確認の仕方"
+    },
+    {
+      "id": "isp-billing-overview",
+      "title": "共通の具体例：架空のISP料金システムの概要",
+      "type": "example",
+      "section": "examples",
+      "priority": "P3",
+      "requirements": [
+        "9",
+        "10.3",
+        "9.3",
+        "8.5"
+      ],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "答える問い: 記事で使う架空の仕様の全体像。SC-01 の全体像もここに統合し、ほかのシナリオへの広げ方は末尾で触れる",
+      "replaces": [
+        "example-sc01-overview",
+        "example-more-scenarios"
+      ]
+    },
+    {
+      "id": "example-sc01-scenarios",
+      "title": "SC-01：業務フローからシナリオ一覧まで",
+      "type": "example",
+      "section": "examples",
+      "priority": "P3",
+      "requirements": [
+        "10.3",
+        "8.7"
+      ],
+      "problems": [],
+      "activities": [
+        "business-flow",
+        "scenario-design"
+      ],
+      "artifacts": [
+        "scenario-list"
+      ],
+      "status": "planned",
+      "note": "scenario-organization の記入例"
+    },
+    {
+      "id": "example-sc01-flow-io",
+      "title": "SC-01：処理フロー図・シーケンス図・処理一覧・IN/OUT一覧",
+      "type": "example",
+      "section": "examples",
+      "priority": "P3",
+      "requirements": [
+        "10.3",
+        "10.2"
+      ],
+      "problems": [],
+      "activities": [
+        "processing-investigation",
+        "io-investigation"
+      ],
+      "artifacts": [
+        "process-flow",
+        "sequence-diagram",
+        "io-list"
+      ],
+      "status": "planned",
+      "note": "processing-order・io-and-interfaces の記入例"
+    },
+    {
+      "id": "example-sc01-data-request",
+      "title": "SC-01：テストデータ設計書と他チームへの作業依頼書",
+      "type": "example",
+      "section": "examples",
+      "priority": "P3",
+      "requirements": [
+        "10.3",
+        "10.2",
+        "8.9"
+      ],
+      "problems": [],
+      "activities": [
+        "test-data-design",
+        "coordination"
+      ],
+      "artifacts": [
+        "test-data-design-doc",
+        "work-request"
+      ],
+      "status": "planned",
+      "note": "test-data-stages・other-team-requests の記入例"
+    },
+    {
+      "id": "example-sc01-procedure-results",
+      "title": "SC-01：テスト手順書と試験結果の記入例",
+      "type": "example",
+      "section": "examples",
+      "priority": "P3",
+      "requirements": [
+        "10.3"
+      ],
+      "problems": [],
+      "activities": [
+        "test-procedure",
+        "test-execution"
+      ],
+      "artifacts": [
+        "test-procedure",
+        "test-evidence"
+      ],
+      "status": "planned",
+      "note": "manual-test-procedure の記入例"
+    },
+    {
+      "id": "glossary",
+      "title": "用語集",
+      "type": "reference",
+      "section": "reference",
+      "priority": "P3",
+      "requirements": [
+        "11",
+        "8.7"
+      ],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "標準の用語と現場の用語の対応を引く。記事の中の用語は、初出の場所で説明する。ISTQB・JSTQB の意味と現場の用法が違う語は、1文で触れる。"
+    },
+    {
+      "id": "level-name-mapping",
+      "title": "工程名の対応表（ISTQB・デジタル庁・IPA・共通フレーム）",
+      "type": "reference",
+      "section": "reference",
+      "priority": "P3",
+      "requirements": [
+        "8.3"
+      ],
+      "problems": [
+        "level-differences"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "test-levels-differences から参照する対応表"
+    },
+    {
+      "id": "references",
+      "title": "参考資料の一覧と読み方",
+      "type": "reference",
+      "section": "reference",
+      "priority": "P3",
+      "requirements": [
+        "11"
+      ],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "標準・公開資料の一覧"
+    },
+    {
+      "id": "find-by-problem",
+      "title": "困ったときの索引（困りごと・作業・成果物から探す）",
+      "type": "guide",
+      "section": "reference",
+      "priority": "P2",
+      "requirements": [
+        "12.3",
+        "3"
+      ],
+      "problems": [],
+      "activities": [],
+      "artifacts": [],
+      "status": "planned",
+      "note": "困りごと・作業・成果物の分類から記事を引く索引。taxonomy と page-meta からビルドで生成するのが望ましい（サイト開発担当に依頼）。旧 find-by-activity と find-by-artifact を統合",
+      "replaces": [
+        "find-by-activity",
+        "find-by-artifact"
+      ]
+    },
+    {
+      "id": "labels",
+      "title": "情報源と具体例の扱い",
+      "type": "reference",
+      "section": "about",
+      "priority": "P1",
+      "requirements": [
+        "6"
+      ],
+      "problems": [
+        "first-time"
+      ],
+      "activities": [],
+      "artifacts": [],
+      "status": "draft",
+      "note": "見直し対象。区分のラベルを本文に頻出させない方針に合わせ、読者向けに情報源の見方と架空の具体例の扱いを説明する。page-meta の section を about に変える（writer）"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!--
+  記事の雛形。docs/<区分>/<記事id>.html にコピーして使う。
+  - 書き方の基準: standards/writing.html。構成は構成案（project/briefs/<記事id>.html）で決めた順にする
+  - 使える部品: templates/components.html（一覧は site/data/components.json）
+  - h1・関連ページ・参考資料はビルドが作るので書かない
+  - この雛形は page-meta と書き出しの形だけを示す。決まった節（結論の枠、よくある失敗の表、
+    チェックリスト、まとめ）はない。テーマに要るときだけ、構成案で決めて足す
+  - 情報の性質（標準の定義・実務慣行・プロジェクトで決めること・提案・架空の例）は文章で書き分ける。
+    文中のラベル（span.badge）は使わない。囲みは、標準の定義（standard）と架空の例の前提（example）、
+    補足（tip）・注意（warning）に限る
+  - このコメントは消してよい（残しても表示されない）
+-->
+<script type="application/json" id="page-meta">
+{
+  "id": "記事id（ファイル名と同じ。半角英小文字とハイフン）",
+  "title": "記事のタイトル（読者の問いか、テーマが分かる言い方）",
+  "description": "検索結果と記事冒頭に出る説明（120字程度まで）。記事が答える問いと、答えの方向が分かるように書く",
+  "section": "site/data/sections.json の id",
+  "type": "concept | technique | howto | artifact | problem | example | reference | guide（サイト内の分類。構成は決めない）",
+  "order": 10,
+  "status": "draft",
+  "updated": "YYYY-MM-DD",
+  "audience": "想定読者と、読む場面（内部の項目。記事には表示しない）",
+  "sources": ["research/sources.json の id"],
+  "research": ["research/records/ の id"],
+  "related": ["関連する記事の id"],
+  "problems": ["site/data/taxonomy.json の problems の id"],
+  "activities": ["site/data/taxonomy.json の activities の id"],
+  "artifacts": [],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<p>書き出し。記事が答える問いと、答えの方向を数文で示す。読者がこの記事を読み進めるかを判断できればよい。です・ます体で、一文60字程度を目安にする。</p>
+
+<h2 id="first-question">（読者が最初に抱く疑問に答える節。見出しは短い名前か問いにする）</h2>
+<p>本文。抽象的な説明のすぐ後に具体例を置き、例から分かる考え方を一般的な言葉で言い直す。標準の定義を根拠にする文には、<a href="#ref-情報源id">（出典 節番号）</a>のように参考資料へのリンクを添える。</p>
+
+<h2 id="next-question">（前の節を読んだ読者に生まれる、次の疑問に答える節）</h2>
+<p>本文。</p>

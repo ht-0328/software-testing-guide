@@ -1,0 +1,24 @@
+{
+  "page": "what-to-test",
+  "round": 4,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "readability:R-14",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "仕様で確かめた。「有効な予告がない」と「サービス制御の依頼が結果待ちでない」は、どちらも利用停止の予告の条件である（RULE-20）。「結果待ちでない」は、利用停止の依頼の条件にも入っている（RULE-21）。5つの条件の箇条書きも、回数の節の書き分け（予告の2回目を防ぐのは有効な予告、依頼の2回目を防ぐのは結果待ち）も、仕様と合っている。依頼の条件の一覧を足すと、例の前提が増える。レビュー担当の確信度も低い",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-15",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "レビュー担当も直さなくてよいとしている。Spring Batch の段落は、状況を作って確かめる話の根拠として、その直後に置いた。観点の表の外部連携の行は、仕様（RULE-24）の事実をそのまま観点にしたもので、表の列で仕様との対応が分かる",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

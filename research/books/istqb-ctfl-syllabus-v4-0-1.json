@@ -1,0 +1,829 @@
+{
+  "id": "istqb-ctfl-syllabus-v4-0-1",
+  "public_use": "cleared",
+  "status": "active",
+  "title": "Certified Tester Foundation Level Syllabus v4.0.1",
+  "authors": [
+    "ISTQB Foundation Level Working Group（v4.0.1 の著作者は p.2 に記載）"
+  ],
+  "publisher": "International Software Testing Qualifications Board (ISTQB)",
+  "published": "2024-09-15",
+  "edition": "v4.0.1（2024-09-15、v4.0 の誤記訂正版）",
+  "language": "en",
+  "pdf_pages": 78,
+  "page_offset": 0,
+  "page_note": "PDF の各ページのフッターにある「Page N of 78」と PDF の通し番号が同じ（p.4、p.40、p.61 などで確認）。",
+  "terms_of_use": "p.2 の Copyright Notice は、著者と ISTQB を出典・著作権者として明記すれば、個人または個人のグループがシラバスを記事・書籍の基礎として使ってよいとする。それ以外の使用は ISTQB の書面による承認が要る。公開利用の区分は cleared。使うときは出典と著作権者（著者と ISTQB）を明記する。『基礎として使う』の範囲は条文では細かく決まらないため、引用は事実を支える必要な範囲にとどめる。読んだページ: p.2（確認日 2026-12-23）。根拠: 調査記録 reference-material-terms の F14。",
+  "terms": {
+    "license": "ISTQB の Copyright Notice（出典と著作権者の明記を条件に、記事・書籍の基礎として使える）",
+    "urls": [],
+    "pages": [
+      "PDF p.2"
+    ],
+    "checked": "2026-12-23",
+    "basis": "調査記録 reference-material-terms の F14（p.2 の Copyright Notice）",
+    "source_sha256": "3b072f81db5c7671aadacc42553e726faa93913a969cc7a89e9dc28c2318d1f1"
+  },
+  "profile": {
+    "features": "ISTQB が公開する Foundation Level の公式シラバス。テストの基本、SDLC とテストレベル、静的テスト、テスト分析と設計（技法）、テスト活動の管理、ツールの6章からなる。学習目標と K レベルが各章の冒頭にある。",
+    "stance": "国際的な資格団体（ISTQB）の公式文書で、標準的な用語と考え方の根拠になる。特定の開発手法に偏らず、シーケンシャルとアジャイルの両方を想定する。2024-09-15 版は v4.0 の誤記訂正版。",
+    "use_for": [
+      "テスト用語・テストレベル・テスト技法の標準的な定義の確認",
+      "章と節番号での出典の特定（調査記録の locator に使う）",
+      "日本の現場の工程名と国際的な分類の違いの確認"
+    ],
+    "cautions": [
+      "標準的な定義の根拠として使える",
+      "日本語の訳語は JSTQB 日本語版で確かめる（日本語版は v4.0 準拠で、v4.0.1 とは版が違う）",
+      "資格試験向けの範囲（Foundation Level）なので、上位レベルの技法（ペアワイズ、ユースケースなど）は載っていない",
+      "利用条件に従い、出典と著作権者（著者と ISTQB）を明記する"
+    ]
+  },
+  "chapters": [
+    {
+      "no": "0",
+      "title": "Introduction",
+      "pages": "10-13",
+      "read": "toc",
+      "themes": [
+        "test-basics"
+      ],
+      "keywords": [
+        "シラバスの目的",
+        "Purpose of this Syllabus",
+        "学習目標",
+        "Learning Objectives",
+        "K レベル",
+        "標準の扱い",
+        "Handling of Standards"
+      ],
+      "related_pages": [
+        "glossary",
+        "references"
+      ],
+      "useful_when": "シラバスの位置づけ、学習目標の K レベル、規格の扱い（0.8）を確かめるとき。",
+      "sections": [
+        {
+          "no": "0.1",
+          "title": "Purpose of this Syllabus",
+          "page": 10
+        },
+        {
+          "no": "0.2",
+          "title": "The Certified Tester Foundation Level in Software Testing",
+          "page": 10
+        },
+        {
+          "no": "0.3",
+          "title": "Career Path for Testers",
+          "page": 10
+        },
+        {
+          "no": "0.4",
+          "title": "Business Outcomes",
+          "page": 11
+        },
+        {
+          "no": "0.5",
+          "title": "Examinable Learning Objectives and Cognitive Level of Knowledge",
+          "page": 11
+        },
+        {
+          "no": "0.6",
+          "title": "The Foundation Level Certificate Exam",
+          "page": 12
+        },
+        {
+          "no": "0.7",
+          "title": "Accreditation",
+          "page": 12
+        },
+        {
+          "no": "0.8",
+          "title": "Handling of Standards",
+          "page": 12
+        },
+        {
+          "no": "0.9",
+          "title": "Staying Current",
+          "page": 12
+        },
+        {
+          "no": "0.10",
+          "title": "Level of Detail",
+          "page": 12
+        },
+        {
+          "no": "0.11",
+          "title": "How this Syllabus is Organized",
+          "page": 13
+        }
+      ],
+      "pdf_pages": "10-13"
+    },
+    {
+      "no": "1",
+      "title": "Fundamentals of Testing",
+      "pages": "14-23",
+      "read": "read",
+      "themes": [
+        "test-basics",
+        "test-objectives",
+        "test-management",
+        "team-skills"
+      ],
+      "keywords": [
+        "テストとは",
+        "What is Testing",
+        "テストの目的",
+        "test objectives",
+        "デバッグ",
+        "品質保証",
+        "QA",
+        "エラー",
+        "欠陥",
+        "故障",
+        "根本原因",
+        "テストの原則",
+        "テスト活動",
+        "テスト分析",
+        "テスト設計",
+        "テストウェア",
+        "トレーサビリティ",
+        "テストベース",
+        "テストの独立性",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5"
+      ],
+      "related_pages": [
+        "coverage-and-traceability",
+        "error-defect-failure",
+        "exhaustive-testing",
+        "glossary",
+        "level-name-mapping",
+        "quality-and-qa",
+        "test-artifacts",
+        "test-process",
+        "test-terms-relationship",
+        "testing-limits",
+        "what-is-testing",
+        "what-to-test"
+      ],
+      "useful_when": "テストの定義、目的、原則、テスト活動とテストウェアの関係を確かめるとき（1.1〜1.4）。テストの独立性や全員参加の考え方は 1.5。",
+      "sections": [
+        {
+          "no": "1.1",
+          "title": "What is Testing?",
+          "page": 15
+        },
+        {
+          "no": "1.1.1",
+          "title": "Test Objectives",
+          "page": 15
+        },
+        {
+          "no": "1.1.2",
+          "title": "Testing and Debugging",
+          "page": 16
+        },
+        {
+          "no": "1.2",
+          "title": "Why is Testing Necessary?",
+          "page": 16
+        },
+        {
+          "no": "1.2.1",
+          "title": "Testing’s Contributions to Success",
+          "page": 16
+        },
+        {
+          "no": "1.2.2",
+          "title": "Testing and Quality Assurance (QA)",
+          "page": 17
+        },
+        {
+          "no": "1.2.3",
+          "title": "Errors, Defects, Failures, and Root Causes",
+          "page": 17
+        },
+        {
+          "no": "1.3",
+          "title": "Testing Principles",
+          "page": 17
+        },
+        {
+          "no": "1.4",
+          "title": "Test Activities, Testware and Test Roles",
+          "page": 18
+        },
+        {
+          "no": "1.4.1",
+          "title": "Test Activities and Tasks",
+          "page": 18
+        },
+        {
+          "no": "1.4.2",
+          "title": "Test Process in Context",
+          "page": 19
+        },
+        {
+          "no": "1.4.3",
+          "title": "Testware",
+          "page": 20
+        },
+        {
+          "no": "1.4.4",
+          "title": "Traceability between the Test Basis and Testware",
+          "page": 20
+        },
+        {
+          "no": "1.4.5",
+          "title": "Roles in Testing",
+          "page": 21
+        },
+        {
+          "no": "1.5",
+          "title": "Essential Skills and Good Practices in Testing",
+          "page": 21
+        },
+        {
+          "no": "1.5.1",
+          "title": "Generic Skills Required for Testing",
+          "page": 21
+        },
+        {
+          "no": "1.5.2",
+          "title": "Whole Team Approach",
+          "page": 22
+        },
+        {
+          "no": "1.5.3",
+          "title": "Independence of Testing",
+          "page": 22
+        }
+      ],
+      "pdf_pages": "14-23"
+    },
+    {
+      "no": "2",
+      "title": "Testing Throughout the Software Development Lifecycle",
+      "pages": "24-31",
+      "read": "read",
+      "themes": [
+        "test-levels",
+        "agile-devops",
+        "test-basics"
+      ],
+      "keywords": [
+        "テストレベル",
+        "test levels",
+        "コンポーネントテスト",
+        "コンポーネント統合テスト",
+        "システムテスト",
+        "システム統合テスト",
+        "受け入れテスト",
+        "テストタイプ",
+        "test types",
+        "確認テスト",
+        "リグレッションテスト",
+        "保守テスト",
+        "シフトレフト",
+        "DevOps",
+        "SDLC",
+        "結合テスト",
+        "2.2.1",
+        "2.2.2",
+        "2.2.3"
+      ],
+      "related_pages": [
+        "acceptance-testing",
+        "component-testing",
+        "confirmation-and-regression",
+        "define-test-levels",
+        "external-integration-stages",
+        "integration-testing",
+        "integration-vs-system-testing",
+        "level-name-mapping",
+        "levels-vs-types",
+        "prior-level-coverage",
+        "sdlc-and-testing",
+        "test-levels-differences"
+      ],
+      "useful_when": "テストレベル（2.2.1）とテストタイプ（2.2.2）の違い、各レベルの対象・目的、確認テストとリグレッションテスト（2.2.3）を確かめるとき。",
+      "sections": [
+        {
+          "no": "2.1",
+          "title": "Testing in the Context of a Software Development Lifecycle (SDLC)",
+          "page": 25
+        },
+        {
+          "no": "2.1.1",
+          "title": "Impact of the Software Development Lifecycle on Testing",
+          "page": 25
+        },
+        {
+          "no": "2.1.2",
+          "title": "Software Development Lifecycle and Good Testing Practices",
+          "page": 25
+        },
+        {
+          "no": "2.1.3",
+          "title": "Testing as a Driver for Software Development",
+          "page": 26
+        },
+        {
+          "no": "2.1.4",
+          "title": "DevOps and Testing",
+          "page": 26
+        },
+        {
+          "no": "2.1.5",
+          "title": "Shift Left",
+          "page": 27
+        },
+        {
+          "no": "2.1.6",
+          "title": "Retrospectives and Process Improvement",
+          "page": 28
+        },
+        {
+          "no": "2.2",
+          "title": "Test Levels and Test Types",
+          "page": 28
+        },
+        {
+          "no": "2.2.1",
+          "title": "Test Levels",
+          "page": 28
+        },
+        {
+          "no": "2.2.2",
+          "title": "Test Types",
+          "page": 29
+        },
+        {
+          "no": "2.2.3",
+          "title": "Confirmation Testing and Regression Testing",
+          "page": 30
+        },
+        {
+          "no": "2.3",
+          "title": "Maintenance Testing",
+          "page": 31
+        }
+      ],
+      "pdf_pages": "24-31"
+    },
+    {
+      "no": "3",
+      "title": "Static Testing",
+      "pages": "32-37",
+      "read": "read",
+      "themes": [
+        "review-static",
+        "test-basics"
+      ],
+      "keywords": [
+        "静的テスト",
+        "static testing",
+        "レビュー",
+        "review",
+        "静的解析",
+        "動的テスト",
+        "ウォークスルー",
+        "インスペクション",
+        "テクニカルレビュー",
+        "3.1",
+        "3.2"
+      ],
+      "related_pages": [
+        "static-testing-and-review"
+      ],
+      "useful_when": "静的テストと動的テストの違い、レビュープロセス、レビューの種類と成功要因を確かめるとき。",
+      "sections": [
+        {
+          "no": "3.1",
+          "title": "Static Testing Basics",
+          "page": 33
+        },
+        {
+          "no": "3.1.1",
+          "title": "Work Products Examinable by Static Testing",
+          "page": 33
+        },
+        {
+          "no": "3.1.2",
+          "title": "Value of Static Testing",
+          "page": 33
+        },
+        {
+          "no": "3.1.3",
+          "title": "Differences between Static Testing and Dynamic Testing",
+          "page": 34
+        },
+        {
+          "no": "3.2",
+          "title": "Feedback and Review Process",
+          "page": 35
+        },
+        {
+          "no": "3.2.1",
+          "title": "Benefits of Early and Frequent Stakeholder Feedback",
+          "page": 35
+        },
+        {
+          "no": "3.2.2",
+          "title": "Review Process Activities",
+          "page": 35
+        },
+        {
+          "no": "3.2.3",
+          "title": "Roles and Responsibilities in Reviews",
+          "page": 36
+        },
+        {
+          "no": "3.2.4",
+          "title": "Review Types",
+          "page": 36
+        },
+        {
+          "no": "3.2.5",
+          "title": "Success Factors for Reviews",
+          "page": 37
+        }
+      ],
+      "pdf_pages": "32-37"
+    },
+    {
+      "no": "4",
+      "title": "Test Analysis and Design",
+      "pages": "38-46",
+      "read": "read",
+      "themes": [
+        "test-techniques",
+        "test-design",
+        "test-case-derivation",
+        "test-analysis",
+        "test-viewpoints"
+      ],
+      "keywords": [
+        "テスト技法",
+        "test techniques",
+        "ブラックボックス",
+        "ホワイトボックス",
+        "経験ベース",
+        "同値分割",
+        "equivalence partitioning",
+        "境界値分析",
+        "boundary value analysis",
+        "BVA",
+        "デシジョンテーブル",
+        "状態遷移",
+        "ステートメントカバレッジ",
+        "ブランチカバレッジ",
+        "エラー推測",
+        "探索的テスト",
+        "チェックリストベース",
+        "ユーザーストーリー",
+        "受け入れ基準",
+        "ATDD",
+        "カバレッジアイテム",
+        "4.2.1",
+        "4.2.2",
+        "4.2.3",
+        "4.2.4",
+        "4.3",
+        "4.4",
+        "4.5"
+      ],
+      "related_pages": [
+        "beyond-normal-and-abnormal",
+        "boundary-value-analysis",
+        "combinatorial-testing",
+        "coverage-and-traceability",
+        "decision-table-testing",
+        "equivalence-partitioning",
+        "expected-result-basis",
+        "experience-based-techniques",
+        "state-transition-testing",
+        "technique-selection",
+        "test-case-detail",
+        "what-to-test",
+        "white-box-and-coverage"
+      ],
+      "useful_when": "技法の定義と適用の考え方を確かめるとき。境界値分析は 4.2.2（p.40）、同値分割は 4.2.1（pp.39-40）、デシジョンテーブルは 4.2.3、状態遷移は 4.2.4、経験ベースは 4.4、受け入れ基準は 4.5.2。",
+      "sections": [
+        {
+          "no": "4.1",
+          "title": "Test Techniques Overview",
+          "page": 39
+        },
+        {
+          "no": "4.2",
+          "title": "Black-Box Test Techniques",
+          "page": 39
+        },
+        {
+          "no": "4.2.1",
+          "title": "Equivalence Partitioning",
+          "page": 39
+        },
+        {
+          "no": "4.2.2",
+          "title": "Boundary Value Analysis",
+          "page": 40
+        },
+        {
+          "no": "4.2.3",
+          "title": "Decision Table Testing",
+          "page": 41
+        },
+        {
+          "no": "4.2.4",
+          "title": "State Transition Testing",
+          "page": 41
+        },
+        {
+          "no": "4.3",
+          "title": "White-Box Test Techniques",
+          "page": 42
+        },
+        {
+          "no": "4.3.1",
+          "title": "Statement Testing and Statement Coverage",
+          "page": 42
+        },
+        {
+          "no": "4.3.2",
+          "title": "Branch Testing and Branch Coverage",
+          "page": 43
+        },
+        {
+          "no": "4.3.3",
+          "title": "The Value of White-box Testing",
+          "page": 43
+        },
+        {
+          "no": "4.4",
+          "title": "Experience-based Test Techniques",
+          "page": 43
+        },
+        {
+          "no": "4.4.1",
+          "title": "Error Guessing",
+          "page": 43
+        },
+        {
+          "no": "4.4.2",
+          "title": "Exploratory Testing",
+          "page": 44
+        },
+        {
+          "no": "4.4.3",
+          "title": "Checklist-Based Testing",
+          "page": 44
+        },
+        {
+          "no": "4.5",
+          "title": "Collaboration-based Test Approaches",
+          "page": 45
+        },
+        {
+          "no": "4.5.1",
+          "title": "Collaborative User Story Writing",
+          "page": 45
+        },
+        {
+          "no": "4.5.2",
+          "title": "Acceptance Criteria",
+          "page": 45
+        },
+        {
+          "no": "4.5.3",
+          "title": "Acceptance Test-driven Development (ATDD)",
+          "page": 46
+        }
+      ],
+      "pdf_pages": "38-46"
+    },
+    {
+      "no": "5",
+      "title": "Managing the Test Activities",
+      "pages": "47-57",
+      "read": "read",
+      "themes": [
+        "test-planning",
+        "risk-management",
+        "test-management",
+        "defect-management",
+        "quality-management",
+        "test-strategy",
+        "practical-judgment"
+      ],
+      "keywords": [
+        "テスト計画",
+        "test plan",
+        "開始基準",
+        "終了基準",
+        "entry criteria",
+        "exit criteria",
+        "見積り",
+        "estimation",
+        "優先順位付け",
+        "prioritization",
+        "テストピラミッド",
+        "テストの四象限",
+        "リスク",
+        "risk",
+        "プロダクトリスク",
+        "テストモニタリング",
+        "テストレポート",
+        "メトリクス",
+        "構成管理",
+        "欠陥管理",
+        "defect report",
+        "5.1.3",
+        "5.1.5",
+        "5.2",
+        "5.3",
+        "5.5"
+      ],
+      "related_pages": [
+        "all-tests-passed",
+        "coverage-and-traceability",
+        "defect-management",
+        "entry-exit-criteria",
+        "how-much-is-enough",
+        "integration-testing",
+        "not-enough-time",
+        "prioritize-test-cases",
+        "risk-based-focus",
+        "test-completion-judgment",
+        "test-plan",
+        "what-to-test"
+      ],
+      "useful_when": "テスト計画の内容、開始・終了基準（5.1.3）、優先順位付け（5.1.5）、リスクの扱い（5.2）、報告と欠陥管理（5.3、5.5）を確かめるとき。",
+      "sections": [
+        {
+          "no": "5.1",
+          "title": "Test Planning",
+          "page": 48
+        },
+        {
+          "no": "5.1.1",
+          "title": "Purpose and Content of a Test Plan",
+          "page": 48
+        },
+        {
+          "no": "5.1.2",
+          "title": "Tester's Contribution to Iteration and Release Planning",
+          "page": 48
+        },
+        {
+          "no": "5.1.3",
+          "title": "Entry Criteria and Exit Criteria",
+          "page": 49
+        },
+        {
+          "no": "5.1.4",
+          "title": "Estimation Techniques",
+          "page": 49
+        },
+        {
+          "no": "5.1.5",
+          "title": "Test Case Prioritization",
+          "page": 50
+        },
+        {
+          "no": "5.1.6",
+          "title": "Test Pyramid",
+          "page": 50
+        },
+        {
+          "no": "5.1.7",
+          "title": "Testing Quadrants",
+          "page": 51
+        },
+        {
+          "no": "5.2",
+          "title": "Risk Management",
+          "page": 51
+        },
+        {
+          "no": "5.2.1",
+          "title": "Risk Definition and Risk Attributes",
+          "page": 52
+        },
+        {
+          "no": "5.2.2",
+          "title": "Project Risks and Product Risks",
+          "page": 52
+        },
+        {
+          "no": "5.2.3",
+          "title": "Product Risk Analysis",
+          "page": 52
+        },
+        {
+          "no": "5.2.4",
+          "title": "Product Risk Control",
+          "page": 53
+        },
+        {
+          "no": "5.3",
+          "title": "Test Monitoring, Test Control and Test Completion",
+          "page": 53
+        },
+        {
+          "no": "5.3.1",
+          "title": "Metrics used in Testing",
+          "page": 54
+        },
+        {
+          "no": "5.3.2",
+          "title": "Purpose, Content and Audience for Test Reports",
+          "page": 54
+        },
+        {
+          "no": "5.3.3",
+          "title": "Communicating the Status of Testing",
+          "page": 55
+        },
+        {
+          "no": "5.4",
+          "title": "Configuration Management",
+          "page": 56
+        },
+        {
+          "no": "5.5",
+          "title": "Defect Management",
+          "page": 56
+        }
+      ],
+      "pdf_pages": "47-57"
+    },
+    {
+      "no": "6",
+      "title": "Test Tools",
+      "pages": "58-60",
+      "read": "skimmed",
+      "themes": [
+        "test-automation"
+      ],
+      "keywords": [
+        "テストツール",
+        "test tools",
+        "テスト自動化",
+        "test automation",
+        "メリット",
+        "リスク",
+        "6.1",
+        "6.2"
+      ],
+      "related_pages": [
+        "manual-and-automated-testing"
+      ],
+      "useful_when": "テストツールの種類と、テスト自動化の利点とリスクを確かめるとき。",
+      "sections": [
+        {
+          "no": "6.1",
+          "title": "Tool Support for Testing",
+          "page": 59
+        },
+        {
+          "no": "6.2",
+          "title": "Benefits and Risks of Test Automation",
+          "page": 59
+        }
+      ],
+      "pdf_pages": "58-60"
+    },
+    {
+      "no": "10",
+      "title": "Appendix C – Release Notes",
+      "pages": "72-75",
+      "read": "skimmed",
+      "themes": [
+        "test-basics"
+      ],
+      "keywords": [
+        "リリースノート",
+        "変更履歴",
+        "v4.0 の変更点",
+        "ユースケーステストの削除",
+        "Release Notes"
+      ],
+      "related_pages": [
+        "combinatorial-testing",
+        "references"
+      ],
+      "useful_when": "v3.1 から v4.0、v4.0.1 への変更点（技法の追加・削除など）を確かめるとき。",
+      "pdf_pages": "72-75"
+    }
+  ],
+  "indexed": "2026-12-23",
+  "updated": "2026-12-23"
+}

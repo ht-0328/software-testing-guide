@@ -1,0 +1,547 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "boundary-value-analysis",
+  "title": "境界値分析とは何か、どんなときに使えるのか",
+  "description": "「〜日以上」「〜円を超えたら」のように順序のある値で扱いが切り替わる条件で、切り替わる位置の両側の値を試す技法です。料金の上限や集計した金額にも現れる境界や、仕様に数字がない上限の見つけ方、日付や金額の境界値の決め方、2値と3値の選び方を、架空の料金システムの例で説明します。",
+  "section": "techniques",
+  "type": "technique",
+  "order": 30,
+  "status": "review",
+  "updated": "2026-12-23",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "audience": "境界値分析の名前と「境界の前後を試す」ことは知っているが、仕様のどこに境界があるかを見つけられない、2値と3値のどちらを使うかを決められない、日付や金額の計算が絡む条件で試す値を決められない開発担当者。テストケースを作る前か、作っている途中に読む",
+  "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctfl-syllabus-v4-0-j02", "jstqb-ctal-ta-v4-0-j01", "iso-iec-ieee-29119-4-2021", "istqb-ctal-ta-syllabus-v3-1-2", "istqb-bva-whitepaper-2025", "mitre-cwe-190"],
+  "research": ["istqb-jstqb-foundation", "iso-ipa-public-test-definitions"],
+  "related": ["what-to-test"],
+  "problems": ["cannot-think-of-cases", "which-technique"],
+  "activities": ["test-case-design"],
+  "artifacts": [],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<p>境界値分析（BVA）は、「〜日以上」「〜円を超えたら」のように、順序のある値で扱いが切り替わる条件について、切り替わる位置の両側の値を試す技法です。試す値の選び方には<a href="#two-or-three">2値と3値</a>という決まった形がありますが、手間がかかるのは、その前に境界を見つけ、境界値を正確に決めるところです。</p>
+<p>境界は、入力の値を「以上」「以下」で比べる条件だけでなく、料金の上限、日付から数えた日数、集計した金額にもあります。項目の長さや件数の上限のように、業務の仕様に数字が書かれていない境界もあります。2値と3値のどちらで試すかは、境界ごとに、見つけたい誤りと、誤ったときの影響を見て選ぶことをすすめます。</p>
+
+<h2 id="what">境界値分析は何を確かめるのか</h2>
+<p>例には、架空の ISP（インターネット接続サービスの事業者）の料金システムを使います。このシステムでは、<span data-spec-id="BT-08">未払い対応バッチ</span>が毎日動き、条件を満たす契約に<span data-spec-id="RULE-20">利用停止を予告</span>します。利用停止の予告は、支払いがなければ回線を止めることと、止める予定の日を、契約者に知らせることです。予告の条件の1つは、支払期限日からの経過日数が<span data-spec="notice.days_after_due">15</span>日以上であることです。</p>
+<p>ほかの条件は「<a href="#align">試すときは、ほかの条件を満たす側にそろえる</a>」で挙げる4つで、ここでは4つとも満たしている契約で考えます。経過日数が14日なら予告せず、15日なら予告します。扱いは、14日と15日のあいだで「予告しない」から「予告する」に切り替わります。</p>
+<p>この切れ目を境界と呼び、境界の両側の値である14日と15日を境界値と呼びます。境界値分析は、境界値を試して、扱いが切り替わる位置が仕様どおりかを確かめる技法です。</p>
+<p>テスト技術者の資格制度を運営する ISTQB の Foundation Level シラバス（以降はシラバス）は、境界値に着目する理由を、開発担当者が境界値でエラーを起こしやすいためとしています。典型的な欠陥として挙げているのは、実装した境界が意図した位置より上か下にずれているものと、境界がまるごと抜けているものです<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a>。</p>
+<p>予告の「<span data-spec="notice.days_after_due">15</span>日以上」という判定に当てはめると、次のようになります。</p>
+<ul>
+<li>「15日を超える」と実装すると、境界が上にずれ、経過15日で予告されません</li>
+<li>「14日以上」と実装すると、境界が下にずれ、経過14日で予告されます</li>
+<li>経過日数の判定がまるごと抜けていると、ほかの条件を満たした時点で予告されるので、経過14日を試すとやはり予告されます</li>
+</ul>
+<p>14日と15日を両方試せば、どの欠陥も、どちらかの値で期待結果との違いとして表れます。</p>
+<p>扱いが同じになると期待される値のまとまりを、同値パーティション（以降はパーティション）と呼びます<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.1）</a>。境界は、隣り合うパーティションの切れ目です。予告するかどうかだけで見ると、経過日数が14日以下の値と、15日以上の値が、それぞれ1つのパーティションになります。</p>
+
+<aside class="callout" data-kind="standard">
+<p class="callout-title">ISTQB の定義</p>
+<p>ISTQB の Foundation Level シラバスは、境界値分析を、同値パーティションの境界を確かめることに基づく技法としています。日本語版の 4.2.2 には、次のように書かれています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a><a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 4.2.2）</a>。</p>
+<blockquote class="quote-original"><p>BVAは順序性のあるパーティションにのみ使用できる。1つのパーティションの最小値と最大値はその境界値となる。</p></blockquote>
+</aside>
+
+<p>テスト技法の国際規格である ISO/IEC/IEEE 29119-4 も、境界値分析を同じ趣旨で定義しています。仕様をもとにテストケースを作る技法の1つで、同値パーティションの境界を確かめることに基づく、という定義です<a href="#ref-iso-iec-ieee-29119-4-2021">（ISO/IEC/IEEE 29119-4 用語 3.3）</a>。</p>
+<p>経過日数という1つの値には、境界がもう1つあります。未払い対応バッチは、払込票の請求を、支払期限日からの経過日数が<span data-spec="overdue.days_after_due">1</span>日以上になると<span data-spec-id="RULE-19">期限超過</span>にするからです。払込票は、契約者に郵送する支払い用の用紙です。経過日数の値は、期限内の0日以下、期限超過だが予告しない1日〜14日、予告する15日以上の3つのパーティションに分かれます。</p>
+<p>シラバスの定義では、パーティションの最小値と最大値がどちらも境界値なので、1日〜14日のパーティションでは、14日だけでなく1日も境界値になります。期限内のパーティションの最大値である0日も境界値です。図1では、0日、1日、14日、15日の4つの境界値を点で示しています。この記事では、予告の境界である14日と15日を中心に説明します。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 176" width="360" height="176" role="img" aria-labelledby="fig1-svg-title">
+<title id="fig1-svg-title">支払期限日からの経過日数のパーティションと境界</title>
+<rect x="6" y="28" width="56" height="44" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="62" y="28" width="180" height="44" fill="currentColor" fill-opacity="0.11" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="242" y="28" width="112" height="44" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="34" y="46" font-size="14" text-anchor="middle" fill="currentColor">期限内</text>
+<text x="34" y="64" font-size="13" text-anchor="middle" fill="currentColor">0日以下</text>
+<text x="152" y="46" font-size="14" text-anchor="middle" fill="currentColor">期限超過（予告しない）</text>
+<text x="152" y="64" font-size="13" text-anchor="middle" fill="currentColor"><tspan data-spec="overdue.days_after_due">1</tspan>日〜14日</text>
+<text x="298" y="46" font-size="14" text-anchor="middle" fill="currentColor">予告する</text>
+<text x="298" y="64" font-size="13" text-anchor="middle" fill="currentColor"><tspan data-spec="notice.days_after_due">15</tspan>日以上</text>
+<line x1="62" y1="17" x2="62" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="242" y1="17" x2="242" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="62" y="13" font-size="14" text-anchor="middle" fill="currentColor">境界</text>
+<text x="242" y="13" font-size="14" text-anchor="middle" fill="currentColor">境界</text>
+<line x1="10" y1="92" x2="350" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="4,92 12,88 12,96" fill="currentColor"/>
+<polygon points="356,92 348,88 348,96" fill="currentColor"/>
+<circle cx="44" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="80" cy="92" r="4.5" fill="currentColor"/>
+<line x1="116" y1="87" x2="116" y2="97" stroke="currentColor" stroke-width="1.5"/>
+<line x1="188" y1="87" x2="188" y2="97" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="224" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="260" cy="92" r="4.5" fill="currentColor"/>
+<line x1="296" y1="87" x2="296" y2="97" stroke="currentColor" stroke-width="1.5"/>
+<text x="44" y="118" font-size="15" text-anchor="middle" fill="currentColor">0</text>
+<text x="80" y="118" font-size="15" text-anchor="middle" fill="currentColor"><tspan data-spec="overdue.days_after_due">1</tspan></text>
+<text x="116" y="118" font-size="15" text-anchor="middle" fill="currentColor">2</text>
+<text x="152" y="118" font-size="15" text-anchor="middle" fill="currentColor">…</text>
+<text x="188" y="118" font-size="15" text-anchor="middle" fill="currentColor">13</text>
+<text x="224" y="118" font-size="15" text-anchor="middle" fill="currentColor">14</text>
+<text x="260" y="118" font-size="15" text-anchor="middle" fill="currentColor"><tspan data-spec="notice.days_after_due">15</tspan></text>
+<text x="296" y="118" font-size="15" text-anchor="middle" fill="currentColor">16</text>
+<text x="332" y="118" font-size="15" text-anchor="middle" fill="currentColor">…</text>
+<text x="180" y="142" font-size="14" text-anchor="middle" fill="currentColor">支払期限日からの経過日数（日）</text>
+<circle cx="152" cy="162" r="4.5" fill="currentColor"/>
+<text x="162" y="167" font-size="14" fill="currentColor">境界値</text>
+</svg>
+<figcaption>図1 支払期限日からの経過日数のパーティションと境界。架空の仕様で、払込票の請求が1件だけあり、予告のほかの条件を満たしている契約の場合</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>横軸は、支払期限日からの経過日数です。0日以下は期限内、<span data-spec="overdue.days_after_due">1</span>日から14日は期限超過だが予告しない、<span data-spec="notice.days_after_due">15</span>日以上は予告する、の3つのパーティションに分かれます。境界は、0日と1日のあいだと、14日と15日のあいだの2か所です。0日、1日、14日、15日の4つが境界値で、図では点で示しています。</p></details>
+</figure>
+
+<h2 id="where">境界はどこにあるのか</h2>
+<p>境界を探す最初の手がかりは、仕様の中の比べる言葉です。「以上」「以下」「未満」「超える」「まで」「上限」「下限」のような言葉が付いた数字のところには、境界があります。</p>
+<p>ただし、比べる言葉を探し終えても、境界をすべて見つけたことにはなりません。仕様の数字と比べている値が、テストで直接動かす値とは限らないからです。ここで紹介するのは、仕様に出てくる数字ごとに、その数字と比べているのは何の値かをたどる探し方です。比べている値がテストで直接動かせる値でなければ、動かせる値に直します。</p>
+<p>シラバスは、パーティションを識別できる対象を、テスト対象に関連するあらゆるデータ要素としています。例に挙げているのは、入力、出力、構成アイテム、内部値、時間関連の値、インターフェースパラメーターなどです<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.1）</a>。境界値分析は順序のあるパーティションに使う技法なので、これらの値に順序があれば、そこにも境界があることになります。架空の仕様で境界が現れる場所を、表1に5つに分けて示します。</p>
+
+<table>
+<caption>表1 境界が現れる場所（架空の仕様の例）</caption>
+<thead><tr><th scope="col">現れる場所</th><th scope="col">この例の決まり</th><th scope="col">見つけるときの注意</th></tr></thead>
+<tbody>
+<tr><td>入力の値</td><td data-spec-id="RULE-03">月の通信量が<span data-spec="plan.tiered.included_gb">20</span>GB以下なら、料金は基本料だけ</td><td>境界値は値の最小単位（<span data-spec="usage.unit_gb">0.1</span>GB）で決まる</td></tr>
+<tr><td>出力や計算の途中の値</td><td>基本料と加算額の合計が<span data-spec="plan.tiered.cap_fee">5,000</span>円を超えたら、料金を<span data-spec="plan.tiered.cap_fee">5,000</span>円にする</td><td>通信量での位置は、計算して出す</td></tr>
+<tr><td>時間の値</td><td data-spec-id="RULE-20">支払期限日からの経過日数が<span data-spec="notice.days_after_due">15</span>日以上なら、利用停止を予告する</td><td>何月何日が境界かは、数え方と基準日で決まる</td></tr>
+<tr><td>集計した内部の値</td><td>期限超過の請求の合計額が<span data-spec="overdue.min_amount">1,000</span>円以上なら、利用停止を予告する</td><td>請求のデータから作る。何を合計に入れるかを確かめる</td></tr>
+<tr><td>外部から届く値</td><td data-spec-id="RULE-18 IF-06">届いた払込の金額が請求額と同じなら、請求を支払済みにする</td><td>1円少ない側と1円多い側の2つの境界がある</td></tr>
+</tbody>
+</table>
+
+<p>表1の時間の値と集計した値は、境界値の決め方と合わせて、「<a href="#values">日付や金額の境界値をどう決めるか</a>」の節で説明します。</p>
+<p>テストで確かめる点を、入力や出力、時間のような切り口から探す考え方は、「<a href="page:what-to-test">何をテストすればよいか分からないときの考え方</a>」にまとめています。ここでは、そのうち境界がどこに現れるかだけを扱います。</p>
+
+<h3 id="computed">計算した値の境界は、動かせる値に直す</h3>
+<p>段階定額プランの料金で、この探し方を試します。<span data-spec-id="RULE-03">段階定額プラン</span>は、月の通信量が<span data-spec="plan.tiered.included_gb">20</span>GBを超えると<span data-spec="plan.tiered.step_gb">1</span>GBごとに料金が上がり、上限額で止まる料金プランです。</p>
+
+<aside class="callout" data-kind="example">
+<p class="callout-title">段階定額プランの料金の決まり（架空の仕様、税抜）</p>
+<dl>
+<dt>基本料</dt>
+<dd>月の通信量が<span data-spec="plan.tiered.included_gb">20</span>GB以下なら、料金は基本料の<span data-spec="plan.tiered.base_fee">3,000</span>円だけ</dd>
+<dt>加算額</dt>
+<dd><span data-spec="plan.tiered.included_gb">20</span>GBを超えたら、超えた分の<span data-spec="plan.tiered.step_gb">1</span>GBごとに<span data-spec="plan.tiered.step_fee">100</span>円を加える。<span data-spec="plan.tiered.step_gb">1</span>GBに満たない端数も<span data-spec="plan.tiered.step_gb">1</span>GBとして数える</dd>
+<dt>上限額</dt>
+<dd>基本料と加算額の合計が<span data-spec="plan.tiered.cap_fee">5,000</span>円を超えるときは、料金を<span data-spec="plan.tiered.cap_fee">5,000</span>円にする</dd>
+<dt>通信量の単位</dt>
+<dd><span data-spec="usage.unit_gb">0.1</span>GB単位</dd>
+</dl>
+</aside>
+
+<p>月の通信量は日ごとの通信量の合計ですが、ここでは料金の計算への入力として扱います。<span data-spec-id="BT-02">料金計算バッチ</span>を動かすテストでは、日ごとの通信量のデータを作り、その合計を20.0GBや20.1GBにします。</p>
+<p><span data-spec="plan.tiered.included_gb">20</span>GBは、通信量と比べる数字なので、そのまま通信量の境界になります。<span data-spec="plan.tiered.cap_fee">5,000</span>円は、基本料と加算額の合計と比べる数字です。テストで動かすのは通信量なので、合計が<span data-spec="plan.tiered.cap_fee">5,000</span>円を超えるのは通信量がいくつのときかを計算します。計算すると、上限額に抑える処理を確かめる境界値は、図2と表2に③で示した40.0GBと40.1GBです。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 346" width="360" height="346" role="img" aria-labelledby="fig2-svg-title">
+<title id="fig2-svg-title">段階定額プランの月の通信量と料金、3つの境界</title>
+<line x1="58" y1="48" x2="352" y2="48" stroke="currentColor" stroke-opacity="0.15"/>
+<line x1="58" y1="76" x2="352" y2="76" stroke="currentColor" stroke-opacity="0.15"/>
+<line x1="58" y1="104" x2="352" y2="104" stroke="currentColor" stroke-opacity="0.15"/>
+<line x1="58" y1="150" x2="352" y2="150" stroke="currentColor" stroke-opacity="0.15"/>
+<line x1="58" y1="178" x2="352" y2="178" stroke="currentColor" stroke-opacity="0.15"/>
+<line x1="58" y1="30" x2="58" y2="196" stroke="currentColor" stroke-width="1.5"/>
+<line x1="58" y1="196" x2="350" y2="196" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="356,196 348,192 348,200" fill="currentColor"/>
+<line x1="106" y1="22" x2="106" y2="196" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="214" y1="22" x2="214" y2="196" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="298" y1="22" x2="298" y2="196" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="106" y="16" font-size="15" text-anchor="middle" fill="currentColor">①</text>
+<text x="214" y="16" font-size="15" text-anchor="middle" fill="currentColor">②</text>
+<text x="298" y="16" font-size="15" text-anchor="middle" fill="currentColor">③</text>
+<text x="52" y="53" font-size="14" text-anchor="end" fill="currentColor">5,100円</text>
+<text x="52" y="81" font-size="14" text-anchor="end" fill="currentColor"><tspan data-spec="plan.tiered.cap_fee">5,000</tspan>円</text>
+<text x="52" y="109" font-size="14" text-anchor="end" fill="currentColor">4,900円</text>
+<text x="40" y="132" font-size="14" text-anchor="middle" fill="currentColor">…</text>
+<text x="52" y="155" font-size="14" text-anchor="end" fill="currentColor">3,100円</text>
+<text x="52" y="183" font-size="14" text-anchor="end" fill="currentColor"><tspan data-spec="plan.tiered.base_fee">3,000</tspan>円</text>
+<polyline points="58,178 106,178 106,150 138,150" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<line x1="143" y1="145" x2="177" y2="109" stroke="currentColor" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+<polyline points="182,104 214,104 214,76 352,76" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<polyline points="298,76 298,48 310,48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="322" y1="48" x2="352" y2="48" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="88" cy="178" r="4.5" fill="currentColor"/>
+<circle cx="124" cy="150" r="4.5" fill="currentColor"/>
+<circle cx="196" cy="104" r="4.5" fill="currentColor"/>
+<circle cx="232" cy="76" r="4.5" fill="currentColor"/>
+<circle cx="280" cy="76" r="4.5" fill="currentColor"/>
+<circle cx="316" cy="76" r="4.5" fill="currentColor"/>
+<circle cx="316" cy="48" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="256" y="96" font-size="14" text-anchor="middle" fill="currentColor">料金</text>
+<text x="335" y="39" font-size="14" text-anchor="middle" fill="currentColor">合計</text>
+<line x1="88" y1="192" x2="88" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<line x1="124" y1="192" x2="124" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196" y1="192" x2="196" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<line x1="232" y1="192" x2="232" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280" y1="192" x2="280" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<line x1="316" y1="192" x2="316" y2="200" stroke="currentColor" stroke-width="1.5"/>
+<text x="88" y="216" font-size="14" text-anchor="middle" fill="currentColor">20.0</text>
+<text x="124" y="216" font-size="14" text-anchor="middle" fill="currentColor">20.1</text>
+<text x="160" y="216" font-size="14" text-anchor="middle" fill="currentColor">…</text>
+<text x="196" y="216" font-size="14" text-anchor="middle" fill="currentColor">39.0</text>
+<text x="232" y="216" font-size="14" text-anchor="middle" fill="currentColor">39.1</text>
+<text x="280" y="216" font-size="14" text-anchor="middle" fill="currentColor">40.0</text>
+<text x="316" y="216" font-size="14" text-anchor="middle" fill="currentColor">40.1</text>
+<text x="205" y="238" font-size="14" text-anchor="middle" fill="currentColor">月の通信量（GB）</text>
+<line x1="60" y1="258" x2="92" y2="258" stroke="currentColor" stroke-width="2.5"/>
+<text x="100" y="263" font-size="14" fill="currentColor">料金</text>
+<line x1="60" y1="276" x2="92" y2="276" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="100" y="281" font-size="14" fill="currentColor">基本料と加算額の合計</text>
+<text x="60" y="304" font-size="14" fill="currentColor">① 加算が始まる</text>
+<text x="60" y="322" font-size="14" fill="currentColor">② 料金が上限額に達する</text>
+<text x="60" y="340" font-size="14" fill="currentColor">③ 上限額に抑える処理が初めて働く</text>
+</svg>
+<figcaption>図2 段階定額プランの月の通信量と料金（架空の例、税抜）。①〜③は境界。合計は、40.0GBまで料金と重なる。軸は、20GBまで、途中の段、39.1GBから40.0GBのあいだを省いて描いている</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>横軸は月の通信量、縦軸は金額です。料金は、20.0GBまで<span data-spec="plan.tiered.base_fee">3,000</span>円で、20.1GBで3,100円になり、そこから<span data-spec="plan.tiered.step_gb">1</span>GBごとに<span data-spec="plan.tiered.step_fee">100</span>円ずつ上がります。39.0GBで4,900円、39.1GBで<span data-spec="plan.tiered.cap_fee">5,000</span>円になり、それより多い通信量では<span data-spec="plan.tiered.cap_fee">5,000</span>円のままです。基本料と加算額の合計は、40.0GBまで料金と同じで、40.1GBで5,100円になり、料金より高くなります。境界は3つです。①は20.0GBと20.1GBのあいだ、②は39.0GBと39.1GBのあいだ、③は40.0GBと40.1GBのあいだです。</p></details>
+</figure>
+
+<p>表2の「超えた分」は、<span data-spec="plan.tiered.included_gb">20</span>GBを超えた分を<span data-spec="plan.tiered.step_gb">1</span>GB単位に切り上げた値です。「合計」は、基本料と加算額の合計です。</p>
+
+<table class="compact">
+<caption>表2 段階定額プランの3つの境界と、両側の料金（架空の例、税抜）</caption>
+<thead><tr><th scope="col">通信量</th><th scope="col">超えた分</th><th scope="col">合計</th><th scope="col">料金</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">① 加算が始まる</th></tr>
+<tr><td>20.0GB</td><td>なし</td><td>3,000円</td><td>3,000円</td></tr>
+<tr><td>20.1GB</td><td>1GB</td><td>3,100円</td><td>3,100円</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">② 料金が上限額に達する</th></tr>
+<tr><td>39.0GB</td><td>19GB</td><td>4,900円</td><td>4,900円</td></tr>
+<tr><td>39.1GB</td><td>20GB</td><td>5,000円</td><td>5,000円</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">③ 上限額に抑える処理が初めて働く</th></tr>
+<tr><td>40.0GB</td><td>20GB</td><td>5,000円</td><td>5,000円</td></tr>
+<tr><td>40.1GB</td><td>21GB</td><td>5,100円</td><td>5,000円<br><small>上限額</small></td></tr>
+</tbody>
+</table>
+
+<p>仕様の数字から出てくる境界は、図2と表2の①〜③の3つです。②と③は、文に通信量として書かれていないので、計算しないと出てきません。②の39.0GBと39.1GBは、1GBごとの段の切れ目にも当たります。段の切れ目も料金が変わる境界ですが、これは「<a href="#with-ep">同値分割法とどう組み合わせるか</a>」の節で扱います。</p>
+<p>料金の側だけを見て、料金が<span data-spec="plan.tiered.cap_fee">5,000</span>円になる39.1GBを上限の境界だと考えると、誤りを見逃します。上限額に抑える処理が実装から抜けていても、40.0GBまでは合計が<span data-spec="plan.tiered.cap_fee">5,000</span>円以下なので、料金は期待結果どおりになるからです。</p>
+<p>従量課金の段階、割引やポイントの上限、送料が無料になる金額のように、計算した結果に上限や段がある処理でも、比べている値を動かせる値に直してから境界を探します。</p>
+
+<h3 id="equal">「同じなら」という条件にも境界がある</h3>
+<p>外部から届く値では、「同じなら」という条件にも境界があります。この例では、契約者が払込票で払い込むと、<span data-spec-id="SYS-05">収納代行会社</span>が<span data-spec-id="IF-06">払込入金ファイル</span>で入金を知らせてきます。収納代行会社は、事業者に代わって支払いを受け付け、結果を知らせる会社です。</p>
+<p><span data-spec-id="BT-07">入金照合バッチ</span>は、支払済みでも取消でもない請求について、届いた払込の金額を請求額と照らし合わせ、同じなら支払済みに、違えば<span data-spec-id="RULE-18">照合保留</span>にします。照合保留は、自動では支払済みにできなかった入金で、オペレーターが画面で、正しい請求に割り当てるか、返金の対象にします。</p>
+<p>境界値分析では、2つの値が同じパーティションに属するなら、そのあいだの値もすべて同じパーティションに属していなければなりません<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a>。請求額より1円少ない金額と1円多い金額のあいだには「同じ」の請求額があるので、「違う」は少ない側と多い側の2つのパーティションに分かれます。図3のとおり、境界は2つになり、境界値は請求額の1円下、請求額、1円上です。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 178" width="360" height="178" role="img" aria-labelledby="fig3-svg-title">
+<title id="fig3-svg-title">届いた払込の金額のパーティションと境界</title>
+<rect x="6" y="28" width="144" height="44" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="150" y="28" width="60" height="44" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="210" y="28" width="144" height="44" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="78" y="46" font-size="14" text-anchor="middle" fill="currentColor">少ない</text>
+<text x="78" y="64" font-size="13" text-anchor="middle" fill="currentColor">照合保留</text>
+<text x="180" y="46" font-size="14" text-anchor="middle" fill="currentColor">同じ</text>
+<text x="180" y="64" font-size="13" text-anchor="middle" fill="currentColor">支払済み</text>
+<text x="282" y="46" font-size="14" text-anchor="middle" fill="currentColor">多い</text>
+<text x="282" y="64" font-size="13" text-anchor="middle" fill="currentColor">照合保留</text>
+<line x1="150" y1="17" x2="150" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="210" y1="17" x2="210" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="150" y="13" font-size="14" text-anchor="middle" fill="currentColor">境界</text>
+<text x="210" y="13" font-size="14" text-anchor="middle" fill="currentColor">境界</text>
+<line x1="10" y1="92" x2="55" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<line x1="65" y1="92" x2="295" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<line x1="305" y1="92" x2="350" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="4,92 12,88 12,96" fill="currentColor"/>
+<polygon points="356,92 348,88 348,96" fill="currentColor"/>
+<circle cx="60" cy="92" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="180" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="240" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="300" cy="92" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60" y="118" font-size="14" text-anchor="middle" fill="currentColor">2円下</text>
+<text x="120" y="118" font-size="14" text-anchor="middle" fill="currentColor">1円下</text>
+<text x="180" y="118" font-size="14" text-anchor="middle" fill="currentColor">請求額</text>
+<text x="240" y="118" font-size="14" text-anchor="middle" fill="currentColor">1円上</text>
+<text x="300" y="118" font-size="14" text-anchor="middle" fill="currentColor">2円上</text>
+<text x="180" y="142" font-size="14" text-anchor="middle" fill="currentColor">届いた払込の金額</text>
+<circle cx="62" cy="162" r="4.5" fill="currentColor"/>
+<text x="72" y="167" font-size="14" fill="currentColor">境界値</text>
+<circle cx="150" cy="162" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="160" y="167" font-size="14" fill="currentColor">3値で加わる値</text>
+</svg>
+<figcaption>図3 届いた払込の金額のパーティションと境界。架空の仕様で、支払済みでも取消でもない請求の場合。白丸は、3値で試すときに加わる値で、「<a href="#count">試す値の数が少なくなる境界</a>」で説明する</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>横軸は、届いた払込の金額です。請求額より少ない金額は照合保留、請求額と同じ金額は支払済み、請求額より多い金額は照合保留、の3つのパーティションに分かれます。「同じ」のパーティションの値は、請求額の1つだけです。境界は、請求額の1円下と請求額のあいだと、請求額と1円上のあいだの2か所です。境界値は、請求額の1円下、請求額、1円上の3つで、黒丸で示しています。白丸で示した2円下と2円上は、3値で試すときに加わる値です。</p></details>
+</figure>
+
+<p>突合や照合、件数の一致を確かめる処理でも、少ない側と多い側を分けて考えます。</p>
+
+<h3 id="coverage">境界の見落としは、カバレッジでは見つからない</h3>
+<p>境界の見落としは、カバレッジを計っても見つかりません。シラバスは、境界値分析でどこまで試したかを、カバレッジで計るとしています。カバレッジは、識別した境界値などのうち、テストで通したものの割合で、パーセンテージで表します<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a>。</p>
+<p>分母は自分たちが識別した値なので、上限額の境界を見落としたまま、ほかの境界値をすべて試せば、カバレッジは100%になりえます。境界を見つけることに時間をかけるのは、そのためです。</p>
+
+<h2 id="unwritten">仕様に数字がない境界はどう探すか</h2>
+<p>前の節の探し方は、仕様に書かれた数字から始めます。そのため、項目の長さや一度に扱える件数のように、業務の仕様に数字がない上限を見落とします。このサイトでは、仕様に数字がなくても、値をどんな形で持ち、どこへ渡し、一度にいくつ扱うかをたどって、こうした上限も境界を探す対象に入れることをすすめます。</p>
+<p>ISTQB のテストアナリスト向けの上級シラバスの旧版（v3.1.2）は、境界値分析を使える対象に、長さ、データ構造の要素数、所要時間などを挙げています<a href="#ref-istqb-ctal-ta-syllabus-v3-1-2">（ISTQB CTAL-TA v3.1.2 3.2.2）</a>。</p>
+<p>架空の仕様では、<span data-spec-id="RULE-09">請求番号</span>は「対象年月6桁-契約番号」の形で、たとえば<span data-spec="sc01.invoice_no">202701-10231</span>です。この番号は、<span data-spec-id="IF-04">口座振替依頼ファイル</span>に入れて収納代行会社に送ります。口座振替依頼ファイルは、口座振替の請求について、収納代行会社に引き落としを頼むために送る、固定長のテキストのファイルです。契約番号が何桁まであるかも、ファイルの項目の長さも、仕様には書かれていません。</p>
+<p>契約番号の桁が1つ増えると、請求番号も1文字長くなります。料金システムのテーブル、固定長の項目、ファイルを受け取る会社のシステムで、収まる長さが同じとは限りません。それぞれに、収まる最も長い番号と、それより1桁長い番号のあいだの境界があります。</p>
+<p>テストデータの契約番号がどれも同じ桁数なら、表1に挙げた境界をすべて試しても、これらの境界は試されないまま残ります。初めて試されるのは、本番で契約番号の桁が増えたときです。</p>
+<p>こうした上限が決まるところと確認先の例を、表3に整理します。すべての項目を調べるのではなく、ほかのシステムに渡す項目と、件数とともに増える番号から先に見ることをすすめます。</p>
+
+<table>
+<caption>表3 仕様に数字がない上限を探す場所（このサイトの整理）</caption>
+<thead><tr><th scope="col">上限が決まるところ</th><th scope="col">上限の例</th><th scope="col">確認先の例</th></tr></thead>
+<tbody>
+<tr><td>項目の型と長さ（データベース、画面、ファイル、API）</td><td>文字数、桁数、整数の型が表せる最大値</td><td>項目定義、テーブル定義、開発担当者</td></tr>
+<tr><td>ほかのシステムとの受け渡し</td><td>相手側の項目の長さ、1ファイルに入る件数</td><td>インターフェースの仕様書、相手先の担当者</td></tr>
+<tr><td>件数と、一度に扱う数</td><td>登録できる件数、1回の処理の件数、同時に受け付けるリクエストの数</td><td>システム構成の資料、基盤の担当者</td></tr>
+<tr><td>時間</td><td>タイムアウトまでの時間、処理を終えなければならない時刻</td><td>運用の設計資料、運用の担当者</td></tr>
+</tbody>
+</table>
+
+<p>見つけた上限は、次の3つを確かめて扱いを決めることをすすめます。</p>
+<dl>
+<dt>業務で取りうる値が、その上限に届くか</dt>
+<dd>顧客番号や注文番号のように件数とともに増える番号は、いまのデータが届いていなくても、届くものとして扱います。届かないと言えるなら、試さない境界として、<a href="#record">境界ごとの一覧</a>に理由を書きます。</dd>
+<dt>上限を超えたときの扱いが決まっているか</dt>
+<dd><p>上限を超えても、エラーになるとは限りません。整数では、表せる範囲を超えた結果が非常に小さな数や負の数になりうると説明されています<a href="#ref-mitre-cwe-190">（MITRE CWE-190）</a>。扱いが決まっていなければ、期待結果を書けません。</p>
+<p>境界値分析は仕様をもとにテストケースを作る技法なので、このサイトでは、上限と、超えたときの扱いを、仕様を決める人に確かめ、決まってから使うことをすすめます。確かめ方は、「<a href="page:what-to-test#unanswered">何をテストすればよいか分からないときの考え方</a>」の記事にまとめています。</p></dd>
+<dt>渡す側と受け取る側で、上限が同じか</dt>
+<dd>上限が違えば、小さいほうの上限が、確かめる境界になります。架空の仕様の収納代行会社には接続できるテスト環境がないので、相手側の上限は、ファイルの仕様書か相手先の担当者に確かめます。</dd>
+</dl>
+
+<h2 id="values">日付や金額の境界値をどう決めるか</h2>
+<p>仕様に数字が書かれている境界に話を戻すと、境界値は、比べる値の最小単位で決まります。段階定額プランの通信量は<span data-spec="usage.unit_gb">0.1</span>GB単位なので、「<span data-spec="plan.tiered.included_gb">20</span>GB以下」の境界値は20.0GBと20.1GBです。料金システムの例では、金額は1円、日数は1日が最小単位です。</p>
+<p>1GB単位だと思い込んで20GBと21GBを試すと、1GBに満たない端数を切り捨てる誤った実装を見逃します。21.0GBは超えた分がちょうど1GBなので、正しい実装でも誤った実装でも加算は1GB分になり、結果が同じになるからです。20.1GBなら、正しい実装は1GB分を加え、誤った実装は何も加えないので、違いが出ます。</p>
+<p>日数の条件には、もう1つ確かめることがあります。「経過日数が<span data-spec="notice.days_after_due">15</span>日以上」という文は、何月何日が境界かを決めていません。何から数えるか、当日を何日目とするか、暦日で数えるか営業日で数えるかで、日付が変わるからです。確かめることと、架空の仕様での答えを表4に示します。</p>
+
+<table>
+<caption>表4 日数の数え方で確かめること（架空の仕様での答え）</caption>
+<thead><tr><th scope="col">確かめること</th><th scope="col">架空の仕様での答え</th></tr></thead>
+<tbody>
+<tr><td>何から数えるか（基準日）</td><td data-spec-id="RULE-20">期限超過の請求のうち、支払期限日がもっとも早い請求の支払期限日</td></tr>
+<tr><td>基準日の当日を何日目とするか</td><td data-spec-id="RULE-14">当日は0日、翌日は1日</td></tr>
+<tr><td>暦日か営業日か</td><td>暦日。休業日も1日として数える</td></tr>
+<tr><td>基準日が動くことはあるか</td><td data-spec-id="RULE-11 RULE-17">ある。支払期限日が<span data-spec-id="RULE-12">休業日</span>なら、翌営業日に繰り下がる。再請求をすると、支払期限日が再請求の発行日から数え直される</td></tr>
+<tr><td>いつの時点で判定するか（判定日）</td><td data-spec-id="RULE-13">未払い対応バッチの業務日付</td></tr>
+</tbody>
+</table>
+
+<p>表4の再請求は、カードの売上が拒否されたり、口座から引き落とせなかったりした請求を、払込票で請求し直すことです。判定日に使う業務日付は、バッチが判定や記録に使う日付で、運用ではバッチを実行する日と同じ日にします。</p>
+<p>例として、払込票で支払う契約の請求を考えます。日付は、以降すべて2027年です。この例では、料金は<span data-spec-id="RULE-01">毎月1日から末日までを1か月として末日で締めます</span>。<span data-spec-id="RULE-11">払込票の請求の支払期限日</span>は、締めた翌月の<span data-spec="due.slip_day">20</span>日です。</p>
+<p>4月分の請求の支払期限日は5月20日（木）で、この例では5月20日を営業日とします。当日を0日と数えるので、経過14日は6月3日（木）、経過15日は6月4日（金）です。もし当日を1日目と数えると、経過15日は6月3日になり、試す日付がすべて1日前にずれます。</p>
+<p>1月分の請求では、基準日が動きます。支払期限日の2月20日は土曜日で、この例では休業日とするからです。休業日は、料金システムの営業日カレンダーで休みとした日です。</p>
+<ul>
+<li>21日（日）も休業日、22日（月）は営業日とする</li>
+<li>支払期限日は、翌営業日の2月22日（月）に繰り下がる</li>
+<li>経過14日は3月8日（月）、経過15日は3月9日（火）になる</li>
+</ul>
+<p>ここで、繰り下げ前の2月20日から数える誤りが実装にあると、3月7日（日）を経過15日として予告してしまいます。この誤りは、表5のとおり、経過14日の3月8日を試すと見つかります。表5は、判定日ごとに別の契約で試した場合の結果で、×を付けた太字が、期待結果と違う結果です。</p>
+
+<table>
+<caption>表5 繰り下げ前の日から数える誤りと、判定日ごとの結果（架空の例）</caption>
+<thead><tr><th scope="col">判定日</th><th scope="col">正しい実装<br><small>2月22日から数える</small></th><th scope="col">誤った実装<br><small>2月20日から数える</small></th></tr></thead>
+<tbody>
+<tr><td>3月7日（日）</td><td>経過13日<br>予告しない</td><td>経過15日<br><strong>予告する ×</strong></td></tr>
+<tr><td>3月8日（月）</td><td>経過14日<br>予告しない</td><td>経過16日<br><strong>予告する ×</strong></td></tr>
+<tr><td>3月9日（火）</td><td>経過15日<br>予告する</td><td>経過17日<br>予告する</td></tr>
+</tbody>
+</table>
+
+<p>繰り下げのない月のデータだけで試していると、この誤りは表に出ません。境界の日付は月によって動きます。休業日をまたぐ期限や、月末日のように月で変わる日付を扱う処理では、日付が動く月のデータも試す値に入れます。</p>
+<p>日数の数え方と同じように、集計した値でも、何を合計に入れるかと、いつの時点の値で判定するかを確かめます。架空の仕様では、予告の判定に使う合計額には、期限超過の請求だけを入れます。その日に届いた入金は、同じ日の未払い対応バッチの判定に反映されます。</p>
+<p>期限超過の請求の合計額は、請求を集計した値で、テストで直接入れる項目がありません。請求のデータを作り、その合計として境界の前後の値にします。通常の料金計算では、<a href="#making">境界の前後の値を作れないこともあります</a>。残高、累計額、未処理の件数のように、複数のデータを集計して判定する値も同じです。</p>
+<p>数え方が仕様に書かれていなければ、値を決める前に、仕様を決める人に確かめます。誰に確かめ、答えをどこに残すかはプロジェクトで決めることですが、確かめた数え方は、テストケースの前提に書いておくことをすすめます。答えが得られないままテストケースを作るなら、仮の数え方を前提に書き、前提が変わると試す日付がずれることも書いておくのがよいと、このサイトでは考えています。正確な境界値を決めようとすると、仕様に書かれていないことが見つかります。</p>
+
+<h2 id="two-or-three">2値と3値のどちらを使うか</h2>
+<p>境界のまわりで試す値について、シラバスは2つの方法を定義しています。2値BVA では、境界値ごとに、その境界値と、隣のパーティションにある最も近い隣接値の2つを使います。3値BVA では、境界値ごとに、その境界値と両方の隣接値の3つを使います<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a><a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 4.2.2）</a>。隣接値は、境界値の隣の値です。</p>
+<p>予告の境界値である経過14日と15日に当てはめると、試す値は図4のとおりです。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 200" width="360" height="200" role="img" aria-labelledby="fig4-svg-title">
+<title id="fig4-svg-title">予告の境界で、2値と3値で試す値</title>
+<rect x="6" y="28" width="174" height="44" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="180" y="28" width="174" height="44" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="93" y="46" font-size="14" text-anchor="middle" fill="currentColor">予告しない</text>
+<text x="93" y="64" font-size="14" text-anchor="middle" fill="currentColor">14日以下</text>
+<text x="267" y="46" font-size="14" text-anchor="middle" fill="currentColor">予告する</text>
+<text x="267" y="64" font-size="14" text-anchor="middle" fill="currentColor"><tspan data-spec="notice.days_after_due">15</tspan>日以上</text>
+<line x1="180" y1="17" x2="180" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="180" y="13" font-size="14" text-anchor="middle" fill="currentColor">境界</text>
+<line x1="10" y1="92" x2="55" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<line x1="65" y1="92" x2="295" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<line x1="305" y1="92" x2="350" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="4,92 12,88 12,96" fill="currentColor"/>
+<polygon points="356,92 348,88 348,96" fill="currentColor"/>
+<circle cx="60" cy="92" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="220" cy="92" r="4.5" fill="currentColor"/>
+<circle cx="300" cy="92" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60" y="118" font-size="14" text-anchor="middle" fill="currentColor">13日</text>
+<text x="140" y="118" font-size="14" text-anchor="middle" fill="currentColor">14日</text>
+<text x="220" y="118" font-size="14" text-anchor="middle" fill="currentColor"><tspan data-spec="notice.days_after_due">15</tspan>日</text>
+<text x="300" y="118" font-size="14" text-anchor="middle" fill="currentColor">16日</text>
+<text x="60" y="137" font-size="14" text-anchor="middle" fill="currentColor">6月2日</text>
+<text x="140" y="137" font-size="14" text-anchor="middle" fill="currentColor">6月3日</text>
+<text x="220" y="137" font-size="14" text-anchor="middle" fill="currentColor">6月4日</text>
+<text x="300" y="137" font-size="14" text-anchor="middle" fill="currentColor">6月5日</text>
+<text x="180" y="161" font-size="14" text-anchor="middle" fill="currentColor">支払期限日からの経過日数と、判定日</text>
+<circle cx="52" cy="184" r="4.5" fill="currentColor"/>
+<text x="62" y="189" font-size="14" fill="currentColor">2値で試す値</text>
+<circle cx="190" cy="184" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="200" y="189" font-size="14" fill="currentColor">3値で加わる値</text>
+</svg>
+<figcaption>図4 予告の境界で、2値BVA と3値BVA で試す値。架空の仕様で、支払期限日が5月20日の請求の場合</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>横軸は、支払期限日からの経過日数です。14日以下は予告しない、<span data-spec="notice.days_after_due">15</span>日以上は予告する、の2つのパーティションに分かれ、境界は14日と15日のあいだにあります。黒丸で示した14日（6月3日）と15日（6月4日）は、境界値で、2値BVA で試す値です。白丸で示した13日（6月2日）と16日（6月5日）は、3値BVA で加わる値です。3値BVA では、13日から16日の4つを試します。</p></details>
+</figure>
+
+<p>名前は3値でも1か所の切れ目で4つになるのは、切れ目の両側の14日と15日が、どちらも境界値だからです。14日の両隣の13日と15日、15日の両隣の14日と16日を取り、重なる値をまとめています。</p>
+
+<h3 id="three-adds">3値で加わる値が見つける誤り</h3>
+<p>2値でも、<a href="#what">最初の節</a>で見た境界のずれと抜けは見つかります。3値で加わる値が見つけるのは、2値の値では正しく見える誤りです。表6に、実装の誤りごとに、経過13日から16日の結果を並べます。並べたのは、境界が上下にずれた実装、判定の抜け、条件を等号に変えた実装（仕様と同じ向きと逆の向き）で、自分の境界でも同じ型を並べれば、どの値がどの誤りを見つけるかが分かります。</p>
+<p>表6の「する」は予告する、「しない」は予告しないの意味で、×を付けた太字が、期待結果と違う結果です。ほかの条件を満たしている契約を、値ごとに別に用意して試す場合の結果です。</p>
+
+<table class="compact">
+<caption>表6 実装の誤りと、試す値ごとの結果（架空の例）</caption>
+<thead>
+<tr><th scope="col">3値で加わる値</th><th scope="colgroup" colspan="2">2値で試す値</th><th scope="col">3値で加わる値</th></tr>
+</thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">仕様どおり（15日以上なら予告する）</th></tr>
+<tr><td><small>13日</small><br>しない</td><td><small>14日</small><br>しない</td><td><small>15日</small><br>する</td><td><small>16日</small><br>する</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">「15日を超えたら予告する」と実装（境界が上にずれる）</th></tr>
+<tr><td><small>13日</small><br>しない</td><td><small>14日</small><br>しない</td><td><small>15日</small><br><strong>しない ×</strong></td><td><small>16日</small><br>する</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">「14日以上なら予告する」と実装（境界が下にずれる）</th></tr>
+<tr><td><small>13日</small><br>しない</td><td><small>14日</small><br><strong>する ×</strong></td><td><small>15日</small><br>する</td><td><small>16日</small><br>する</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">経過日数の判定が抜けている</th></tr>
+<tr><td><small>13日</small><br><strong>する ×</strong></td><td><small>14日</small><br><strong>する ×</strong></td><td><small>15日</small><br>する</td><td><small>16日</small><br>する</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">「15日ちょうどなら予告する」と実装</th></tr>
+<tr><td><small>13日</small><br>しない</td><td><small>14日</small><br>しない</td><td><small>15日</small><br>する</td><td><small>16日</small><br><strong>しない ×</strong></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="4">「14日以下なら予告しない」を「14日ちょうどなら予告しない」と実装</th></tr>
+<tr><td><small>13日</small><br><strong>する ×</strong></td><td><small>14日</small><br>しない</td><td><small>15日</small><br>する</td><td><small>16日</small><br>する</td></tr>
+</tbody>
+</table>
+
+<p>3値で加わる13日と16日が見つけるのは、表6の下の2行、「以上」や「以下」を「ちょうど」と実装した誤りです。どちらの行も、2値で試す14日と15日は期待結果どおりになります。</p>
+<p>シラバスは、3値BVA の方が2値BVA より厳密だとしています。例に挙げているのは、<code>x≤10</code> とすべき判定を <code>x=10</code> と実装した欠陥です。2値BVA の値（<code>x=10</code> と <code>x=11</code>）からは見つからず、3値BVA で加わる <code>x=9</code> なら見つけられる可能性がある、としています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a>。</p>
+<p>シラバスの境界値分析の使い方を解説した Hamburg と Roman のホワイトペーパーは、比較の演算子を誤って選んだ実装10通りを表にしています。例は6文字以上が有効なログイン名の長さで、2値BVA の値（5と6）で見つけられないのは、短すぎると判定する条件を「長さ = 5」か「長さ ≠ 6」とした2通りです。表では、3値BVA で加わる値のうち、前者は4、後者は7の結果が、正しい実装と違います<a href="#ref-istqb-bva-whitepaper-2025">（Hamburg、Roman 2025 5節）</a>。</p>
+<p>ここから先の、予告の例への当てはめと運用の説明は、資料にはなく、このサイトで考えたものです。「以下」や「以上」を「ちょうど」と実装した欠陥を見つけられるのは、3値で加わる値のうち、条件を満たす側の隣接値です。シラバスの例は「10以下」という上限の境界なので9でしたが、予告の「15日以上」は下限の境界なので、16日になります。</p>
+<p>16日で見つかるのは、実装が仕様と同じ向きで条件を書いているときです。表6の最後の行は、「経過14日以下なら予告しない」と逆の向きで書いた実装が、「以下」を「ちょうど」と誤った場合です。14日から16日は期待結果どおりになり、13日で予告されてしまいます。13日と16日の両方を試せば、どちらの向きの実装でも、この誤りは見つかります。</p>
+<p>普段の運用でも、「15日ちょうど」の誤りには気づきにくくなります。未払い対応バッチは毎日動くので、ほかの条件を満たしている契約は、経過15日の日に予告されるからです。</p>
+<p>予告されないまま残るのは、経過15日の日に、合計額などほかの条件を満たしていなかった契約です。あとで条件を満たしても、経過日数はもう15日にならないので、予告されません。</p>
+<p>このサイトでは、有効期限や保存期間、再試行の間隔のように、ある日から数えた日数で毎日判定する処理でも、等号で実装した誤りは同じように普段は表に出にくいと考えています。</p>
+
+<h3 id="count">試す値の数が少なくなる境界</h3>
+<p>入金の照合の「請求額と同じ」は、値が1つだけのパーティションです。この記事で定義を当てはめると、試す値は、2値で請求額の1円下、請求額、1円上の3つ、3値で2円下と2円上を加えた5つになります。<a href="#equal">図3</a>の黒丸が2値の3つ、白丸が3値で加わる2つです。両側の2つの切れ目で試す値が重なるので、重なる値を1つに数えています。</p>
+<p>予告の境界で試す値が4つになる前提は、値が1日単位で並び、切れ目の両側に隣の値があること、つまり取りうる値の端でないことです。</p>
+<p>Hamburg と Roman のホワイトペーパーも、隣り合う2つのパーティションの切れ目では、2値で2つ、3値で4つを標準的な場合としています。標準より少なくなる場合として挙げているのは、端の境界と、値の少ないパーティションの両側にある境界です。値の少ないパーティションとは、2値では値が1つだけ、3値では値が4つより少ないものです<a href="#ref-istqb-bva-whitepaper-2025">（Hamburg、Roman 2025 3節、4節）</a>。</p>
+
+<h3 id="choose">どちらを使うかを、どう決めるか</h3>
+<p>どちらを使うかは、プロジェクトで決めます。ここでは、プロジェクト全体で1つに決めるのではなく、境界ごとに選ぶことをすすめます。表7は、そのための目安です。</p>
+<p>判断の材料によって3値と2値に分かれたときは、1件の手間より、誤りの起きやすさと誤ったときの影響を優先します。この2つが、リスクを決める、起きる可能性と影響に当たるからです。</p>
+
+<table>
+<caption>表7 3値にする境界と2値でよい境界の目安（このサイトの目安）</caption>
+<thead><tr><th scope="col">3値にする</th><th scope="col">2値でよい</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="2">誤りの起きやすさ</th></tr>
+<tr><td><ul>
+<li>計算や基準日のずれで決まる境界</li>
+<li>「〜日目に」「〜になったら」のように、等しいかどうかで実装されやすい書き方の仕様</li>
+<li>毎日の判定のように、等号で実装した誤りが普段は表に出にくい処理</li>
+</ul></td><td>仕様の値と入力をそのまま比べるだけで、計算も基準日のずれもない境界</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2">誤ったときの影響</th></tr>
+<tr><td>顧客に届く処理や、取り消しにくい処理が誤って動く（利用停止の予告、利用停止の依頼）</td><td>誤って動いても影響が小さく、すぐに直せる</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2">1件の手間</th></tr>
+<tr><td>判定のロジックだけを単独で試せる</td><td>1件ごとに、テストデータの準備、業務日付の変更、他チームとの日程の調整が要る</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2">別のテストでの確認</th></tr>
+<tr><td>同じ境界を、ほかのテストで3値で確かめていない</td><td>判定のロジックを単独で試すテストで、すでに3値で確かめている</td></tr>
+</tbody>
+</table>
+
+<p>シラバスの 4.2.2 は、2値と3値の違いと、3値の方が厳密であることを述べていますが、どちらを選ぶかの基準は示していません<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.2）</a>。一方でシラバスは、使う技法とカバレッジを、リスク（起きる可能性と、起きたときの影響）の分析の結果で決めるとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 5.2）</a>。上級シラバスの旧版（v3.1.2）は、リスクの高い対象に3値を使うとしています<a href="#ref-istqb-ctal-ta-syllabus-v3-1-2">（ISTQB CTAL-TA v3.1.2 3.2.2）</a>。</p>
+<p>手間は、テストを分けると減らせます。たとえば、判定のロジックだけを単独で試すテストで3値にし、未払い対応バッチを動かすテストでは2値にします。</p>
+<p>別のテストが同じ境界を3値で確かめているかどうかは、そのテストの担当者に聞くか、テストの設計を見て確かめます。分からないときは、3値にします。3値にして増えるのは、予告の例のような切れ目なら、1つの切れ目につき2つの値で、13日と16日です。</p>
+<p>時間が足りないときは、表7で誤りが起きやすい、または影響が大きいとした境界と、<a href="#unwritten">ほかのシステムに渡す項目や、件数とともに増える番号の上限</a>から先に試すことをすすめます。</p>
+
+<h3 id="record">決めた方式を、どこにどう書くか</h3>
+<p>決めた方式は、テスト計画書のようなテストの方針の文書に、境界ごとの一覧として1か所に書けば足ります。この一覧には、「3値」のような方式の名前だけでなく、予告なら経過13日から16日の4つというように、試す値そのものを書いておくことをすすめます。名前だけでは、1か所で試す値が3つなのか4つなのかが伝わらないことがあるからです。次の記入例の項目は目安で、組み方は現場で決めてかまいません。</p>
+
+<div class="sample">
+<p class="sample-title">記入例: 境界ごとの一覧（架空の ISP 料金システム）</p>
+<table>
+<tbody>
+<tr><th scope="rowgroup" colspan="2" data-spec-id="RULE-20">予告の経過日数（<span data-spec="notice.days_after_due">15</span>日以上）: 判定のロジックを単独で試すテスト</th></tr>
+<tr><th scope="row">方式</th><td>3値</td></tr>
+<tr><th scope="row">試す値</th><td>経過13日、14日、15日、16日</td></tr>
+<tr><th scope="row">理由</th><td>顧客に届く処理で、毎日の判定のため、等号で実装した誤りが普段は表に出にくい</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2" data-spec-id="BT-08">予告の経過日数（<span data-spec="notice.days_after_due">15</span>日以上）: 未払い対応バッチを動かすテスト</th></tr>
+<tr><th scope="row">方式</th><td>2値</td></tr>
+<tr><th scope="row">試す値</th><td>経過14日、15日</td></tr>
+<tr><th scope="row">理由</th><td>判定のロジックを単独で試すテストで、3値で確かめている</td></tr>
+<tr><th scope="row">前提</th><td>ほかの条件は満たす側にそろえ、値ごとに別の契約を使う</td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" colspan="2" data-spec-id="IF-04">請求番号の長さ: 収納代行会社のシステムでの上限</th></tr>
+<tr><th scope="row">方式</th><td>試さない</td></tr>
+<tr><th scope="row">理由</th><td data-spec-id="SYS-05">接続できるテスト環境がない。本番の前に1回できる、テスト用のファイルの送受信で確かめるかは、別に決める。上限は、ファイルの仕様書で確かめる</td></tr>
+<tr><th scope="row">残るリスク</th><td>相手側のシステムが、確かめた上限どおりに受け取るかは、テストで確かめていない</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>上級シラバスの旧版は、3値では、パーティションの上限と下限のそれぞれに、境界の手前、境界上、境界の外という3つの値を挙げています<a href="#ref-istqb-ctal-ta-syllabus-v3-1-2">（ISTQB CTAL-TA v3.1.2 3.2.2）</a>。この記事の4つは、切れ目ごとに、両側の境界値の分をまとめた数で、数える単位が違います。2値は、どちらの数え方でも2つです。</p>
+
+<h3 id="align">試すときは、ほかの条件を満たす側にそろえる</h3>
+<p>値を試すときは、確かめる境界のほかの条件を、満たす側にそろえます。1件で動かす境界を1つにしておけば、期待結果と違ったときに、どの境界が原因かが分かります。経過日数の境界なら、次の条件をすべて満たす契約で試します。</p>
+<ul>
+<li>サービスが利用中である</li>
+<li>有効な予告がない</li>
+<li>サービス制御の依頼（回線の停止や再開を頼む依頼）が結果待ちでない</li>
+<li>期限超過の請求の合計額が<span data-spec="overdue.min_amount">1,000</span>円以上である</li>
+</ul>
+<p>そろえた条件どうしの組み合わせは、<a href="#limits">最後の節</a>で扱います。</p>
+
+<h2 id="making">境界の値をテストで作れないとき</h2>
+<p>決めた境界値を、テストで作れないこともあります。予告の判定日は、未払い対応バッチの<span data-spec-id="RULE-13">業務日付</span>です。架空の仕様では、テスト環境で業務日付を変えてバッチを実行できます。支払期限日が5月20日の請求なら、業務日付を6月4日にすれば、経過15日の判定を試せます。</p>
+<p>同じ契約で業務日付を1日ずつ進め、13日から16日を続けて試すと、15日に記録された予告が有効なまま残り、16日には予告されません。有効な予告がないことが、予告の条件の1つだからです。この例の予告は、対象の請求が支払われるか取り消されるか、利用停止が完了するまで有効です。</p>
+<p>16日の値で見つけたかった「15日ちょうど」の誤りも、これでは見つかりません。値ごとに別の契約を使うか、データを戻してから試すことをすすめます。</p>
+<p>実際のテスト環境で業務日付を変えられるかどうかは、環境によって違います。業務日付を変えられない環境では、テストを実行する日が経過15日になるように、支払期限日を逆算したテストデータを作る方法があります。この仕様では支払期限日が休業日にならないので、ずらした支払期限日も営業日にします。業務日付を変えられず、こうしたテストデータも作れなければ、判定のロジックだけを単独で試すテストで確かめます。</p>
+<p>金額にも、境界の値を作りにくいものがあります。この料金システムの仕様では、<span data-spec-id="RULE-08">消費税額</span>を請求ごとに1回、税抜金額の合計に税率<span data-spec="tax.rate_percent">10</span>%を掛けて計算し、1円未満を切り捨てます。そのため、税抜909円の請求は999円、910円の請求は1,001円になり、1件の請求では、期限超過の請求の合計額をちょうど<span data-spec="overdue.min_amount">1,000</span>円にできません。通常の料金計算では境界値の<span data-spec="overdue.min_amount">1,000</span>円を作れないので、請求額を直接決めたテストデータを使うか、判定のロジックに合計額を直接与えて試します。</p>
+<p>どの方法でも作れない境界は、テストしない境界として、理由と残るリスクを書いておきます。理由がないと、外したのか漏れたのかを後から区別できません。</p>
+
+<h2 id="with-ep">同値分割法とどう組み合わせるか</h2>
+<p>試すのが境界の両側の値だけなら、経過7日や経過30日のような、境界から離れた値は試さないことになります。それで足りるかどうかは、同値分割法との関係を見ると分かります。</p>
+<p>同値分割法は、値をパーティションに分け、パーティションごとに少なくとも1つの値を試す技法です<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.1）</a>。一方、境界値分析が試すのは、パーティションの端です。境界値もどれかのパーティションに属するので、境界値を試せば、そのパーティションも試したことになります。順序のあるパーティションでは、同値分割法で選ぶ値を、境界値で兼ねられるわけです。</p>
+<p>境界から離れた値も試すのは、パーティションの中で扱いが変わる疑いがあるときです。扱いが変わるなら、そこは別のパーティションで、境界があります。</p>
+<p>段階定額プランでは、<span data-spec="plan.tiered.included_gb">20</span>GBを超えた分の<span data-spec="plan.tiered.step_gb">1</span>GBごとに料金が<span data-spec="plan.tiered.step_fee">100</span>円ずつ上がります。21.0GBなら3,100円、21.1GBなら3,200円なので、21.0GBと21.1GBのような段の切れ目も境界です。すべての段を試すかは、誤りの起きやすさと手間を見て決め、試さない段には理由を残します。</p>
+<p>支払方法のように順序のない区分には、境界がありません。最初の節で見た定義のとおり、境界値分析は順序のあるパーティションにしか使えないので、支払方法の区分からは、同値分割法だけで値を選びます。区分コード、種別、地域のような値も同じです。</p>
+<p>このサイトでは、2つの技法を次の順に使うことをすすめます。まず、順序のない区分も含めて、値をパーティションに分けます。そのうえで、順序のあるパーティションの切れ目に境界値分析を使います。パーティションの分け方は、同値分割法の記事（準備中）で詳しく扱います。</p>
+
+<h2 id="limits">境界値分析が向かないもの</h2>
+<p>境界値分析は、1つの値の境界を確かめる技法です。順序のない区分や、複数の条件の組み合わせ、状態の変化を確かめるテストケースは、境界値分析からは出てきません。向かないものと、代わりに使う技法を表8にまとめます。</p>
+
+<table>
+<caption>表8 境界値分析が向かないものと、使う技法</caption>
+<thead><tr><th scope="col">向かないもの</th><th scope="col">架空の仕様での例</th><th scope="col">使う技法</th></tr></thead>
+<tbody>
+<tr><td>順序のない区分</td><td data-spec-id="RULE-10">支払方法（クレジットカード、口座振替、払込票）</td><td>同値分割法</td></tr>
+<tr><td>条件の組み合わせ</td><td data-spec-id="RULE-20">利用停止の予告の5つの条件の組み合わせ。経過日数は<span data-spec="notice.days_after_due">15</span>日以上だが、期限超過の請求の合計額が<span data-spec="overdue.min_amount">1,000</span>円未満の契約</td><td>デシジョンテーブルテスト</td></tr>
+<tr><td>状態と、変化の順序</td><td data-spec-id="SC-01">サービスの状態が、利用中から利用停止中へ、利用停止中から利用中へと変わること。予告、利用停止、支払い、利用再開と進む流れ</td><td>状態遷移テスト</td></tr>
+<tr><td>2つの値の関係で決まる境界</td><td data-spec-id="RULE-04">開通月の日割り。開通日の上限は月末日で、何日かは月によって違う</td><td>ドメインテスト</td></tr>
+</tbody>
+</table>
+
+<p>デシジョンテーブルテストは、条件の組み合わせと結果の対応を表にしてテストする技法です。状態遷移テストは、システムの取りうる状態と状態のあいだの遷移を、状態遷移図などで表してテストする技法です<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.3、4.2.4）</a>。</p>
+<p>ドメインテストは、テストアナリスト向けの上級シラバスが扱う技法です。同値分割法と境界値分析を、複数のパラメーターと複雑なパーティションを持つドメインに広げる技法とされています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 3.1、3.1.1）</a>。</p>
+<p>表8の開通月の日割りは、開通した月の料金プランの月額を、開通日から月末までの日数がその月の日数に占める割合で計算することです。開始日と終了日のように、月の日数や期間の長さで上限が変わる値も、2つの値の関係で決まる境界に当たります。</p>
+<p>「<a href="#two-or-three">2値と3値のどちらを使うか</a>」の節では、ほかの条件を満たす側にそろえ、1件で1つの境界だけを動かしました。そろえた条件どうしの組み合わせは、デシジョンテーブルテストで別に確かめます。</p>

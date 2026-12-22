@@ -1,0 +1,681 @@
+{
+  "id": "practice-terms-and-scope",
+  "title": "現場で使われるテスト用語・結合テストの細分類・単体の定義の検証",
+  "purpose": "企画者が使う用語や分類が標準的な定義を持つのか現場の慣行なのかを区別し、サイトで独自の整理を標準として扱わないようにするため",
+  "status": "active",
+  "researched_on": "2026-12-21",
+  "updated": "2026-12-21",
+  "author": "agent:general-purpose(Phase 1 調査)",
+  "tags": [
+    "terminology",
+    "test-viewpoint",
+    "integration-testing",
+    "unit-definition",
+    "scenario",
+    "contract-testing",
+    "ai-testing"
+  ],
+  "summary": "テスト条件・テストケース・テスト手順・コンポーネント(単体)・システム統合はISTQB/IEEEに根拠があるが、定義は一意ではない。\nテスト観点は日本の方法論(VSTeP・TAD等)の用語で国際規格になく、資料ごとに層の位置づけが異なる。\n業務シナリオを細かい単位に分ける階層を定義した公開資料は見つからず、結合試験を細かく分ける呼び方の一部も定義資料が未発見のため、標準の用語として扱えない。\n打鍵・試験証跡・障害管理票は現場用語で、公開資料での定義は未確認。\n生成AI利用の注意はISTQB CT-GenAIで確認できたが、IPA・JSTQB日本語版・産総研の本文は未読。",
+  "findings": [
+    {
+      "id": "F01",
+      "kind": "standard",
+      "statement": "ISTQB v4.0.1 はテストプロセスの中で「テスト条件」「テストケース」「テスト手順」を区別して使う。テスト分析で定義・優先付けされたテスト条件が、テスト設計でテストケースなどに具体化され、テストケースはテスト手順にまとめられる。テスト分析は「何をテストするか」、テスト設計は「どのようにテストするか」に答えるとされる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 Test Activities and Tasks (p.19)",
+          "access": "direct",
+          "quote": "Test analysis answers the question “what to test?” in terms of measurable coverage criteria."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§1.4.1 テストアクティビティとタスク",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F02",
+      "kind": "standard",
+      "statement": "ISTQB v4.0.1 のシラバスは、テストデータを「テスト実装で作成・入手するテストウェア」、テスト設計では「テストデータ要件の定義」を行うものとして位置づけている。「期待結果」はこのシラバスの該当節では独立した用語としては扱われていない(テストケースの構成要素としては現れうるが、今回の調査では定義文を確認していない)。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 Test Design / Test Implementation (p.19)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "期待結果・テストデータの用語集上の定義は ISTQB Glossary を開けなかったため未確認。"
+    },
+    {
+      "id": "F03",
+      "kind": "practice",
+      "statement": "「テスト観点」は ISTQB のシラバスには用語として出てこない(今回確認した v4.0.1 の語彙は test condition / coverage item / test basis 等)。日本の実務・研究コミュニティ(VSTeP・TAD・テスト設計コンテスト等)で使われる語であり、国際規格上の定義はない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 および用語一覧(p.19)",
+          "access": "direct"
+        },
+        {
+          "source": "jasst12-akiyama-tad",
+          "locator": "スライド2・4",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "「ISTQBに存在しない」は v4.0.1 の本文に出てこないことの確認であり、Glossary 全体の網羅確認ではない。"
+    },
+    {
+      "id": "F04",
+      "kind": "practice",
+      "statement": "「テスト観点」の定義は提唱者・資料ごとに異なる。秋山浩一(JaSST'12)は「テストの関心ごとを列挙したもの」とし、テスト目的(欠陥を見つける視点)とテスト対象(欠陥を持つ場所)に分類する。",
+      "evidence": [
+        {
+          "source": "jasst12-akiyama-tad",
+          "locator": "スライド4",
+          "access": "direct",
+          "quote": "テスト観点とは テストの関心ごとを列挙したもの"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F05",
+      "kind": "practice",
+      "statement": "秋山資料では、テスト要求分析(TRA)が観点を扱いやすい粒度に分解・体系化し、テストアーキテクチャ設計が観点を網羅・俯瞰できる構造にし、後工程のテスト詳細設計がテスト技法でテスト条件を抽出する。したがってこの体系では「テスト観点」が「テスト条件」より上位(抽象的)に置かれる。また What と How は厳密に分かれずオーバーラップするとも述べている。",
+      "evidence": [
+        {
+          "source": "jasst12-akiyama-tad",
+          "locator": "スライド2",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "この位置づけは秋山の方法論の中の定義であり、他の資料にそのまま当てはまるとは限らない。"
+    },
+    {
+      "id": "F06",
+      "kind": "practice",
+      "statement": "同じ日本語の用語でも、資料によって層が入れ替わる。日立チーム(テスト設計コンテスト'13)は「網羅観点(テスト条件)」と書き、観点とテスト条件を同一視ないし括弧書きで併記している。",
+      "evidence": [
+        {
+          "source": "hitachi-tesukon13",
+          "locator": "スライド13(テスト仕様の記述)",
+          "access": "direct",
+          "quote": "網羅観点(テスト条件)もあわせて記述する"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "一事例。標準ではなくチームの用語選択。"
+    },
+    {
+      "id": "F07",
+      "kind": "practice",
+      "statement": "山﨑崇(JaSST'26 Kansai)は、テストベースからテスト観点を抽出・構造化し、観点を詳細化(テストパラメータ)、網羅基準を設定してテストケース(テスト値)を導くという段階的な流れを図示している。生成AIにテストベースから直接テストケースを作らせると「それっぽいが大丈夫か分からない」という悩みが多いとし、説明性のため段階的な詳細化を勧めている。",
+      "evidence": [
+        {
+          "source": "jasst26-yamasaki",
+          "locator": "スライド6・7・64",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F08",
+      "kind": "unverified",
+      "statement": "VSTeP・NGT・HAYST法の各一次資料(提唱者の論文・書籍)は今回直接読めていない。秋山資料(JaSST'12)と山﨑資料(JaSST'26)の記述から、VSTeP が「テスト観点に基づくテスト開発方法論」(西康晴)であること、NGT が観点をツリーで整理する記法であること、HAYST法が直交表を使う組合せ設計手法として JaSST で発表されていることの存在は把握したが、定義は引用元の再確認が必要。ゆもつよメソッドは公開資料を見つけられなかった。",
+      "evidence": [
+        {
+          "source": "jasst26-yamasaki",
+          "locator": "スライド(VSTeP/HAYST法の言及箇所)",
+          "access": "secondary"
+        },
+        {
+          "source": "jasst12-akiyama-tad",
+          "locator": "スライド2・4",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified"
+    },
+    {
+      "id": "F09",
+      "kind": "practice",
+      "statement": "業務シナリオをさらに細かい単位に分けて、一つのテスト設計の階層とした公開資料は、今回の調査では見つからなかった。階層の各段に使われる語は、別々の文脈で別々の意味を持つ。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.4 State Transition Testing (p.41)",
+          "access": "direct",
+          "quote": "A transition is initiated by an event"
+        },
+        {
+          "source": "cockburn-use-cases-draft",
+          "locator": "Reminders p.1",
+          "access": "direct",
+          "quote": "the main success scenario"
+        },
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "1・2章",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "「見つからなかった」ことは「存在しない」ことの証明ではない。"
+    },
+    {
+      "id": "F10",
+      "kind": "standard",
+      "statement": "「イベント」は状態遷移テストでは「遷移を引き起こすもの」を指し、状態遷移図は「イベント[ガード条件]/アクション」の書式をとる。状態遷移に基づくテストケースは通常イベントの列で表される。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.2.4 State Transition Testing (p.41)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F11",
+      "kind": "practice",
+      "statement": "ユースケース記述では、Cockburn が「主成功シナリオ(main success scenario)」と「拡張(extensions)」を分け、精度を段階的に上げる書き方を示す。日本の資料では基本フロー・代替フロー(例外フロー)という呼び方が使われ、NTT の予稿は基本フローを正常系シナリオ、代替/例外フローを準正常系シナリオと呼んでいる。",
+      "evidence": [
+        {
+          "source": "cockburn-use-cases-draft",
+          "locator": "Reminders p.1(Precision Level 2〜4)",
+          "access": "direct"
+        },
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "2章 提案手法",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "Cockburn は書籍本体でなく抜粋の draft を確認。"
+    },
+    {
+      "id": "F12",
+      "kind": "practice",
+      "statement": "「シナリオテスト」の意味は資料ごとに異なる。NTT の予稿は「単一画面遷移より粒度の大きい、複数画面遷移を伴うテスト」をシナリオテストと呼ぶ(本予稿内での定義)。SHIFT の JaSST'25 発表は、シナリオの洗い出しが難しいという顧客の声を背景とし、利用者の質問例として「『シナリオ』がどの部分になるのか分からない」を挙げている。",
+      "evidence": [
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "1章 はじめに",
+          "access": "direct"
+        },
+        {
+          "source": "jasst25-shift-scenario",
+          "locator": "スライド5",
+          "access": "direct",
+          "quote": "「シナリオ」 というのがどの部分になるのかがよく分からなくなってしまいました"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F13",
+      "kind": "standard",
+      "statement": "ISTQB v4.0.1 では、ユースケーステストはFoundationの技法から削除された(Advanced Test Analyst には残る)。受入基準の書式として「シナリオ指向(Given/When/Then)」と「ルール指向」を挙げている。ここでの「シナリオ」はBDDの文脈であり、業務シナリオとは別物である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§4.5.2 Acceptance Criteria (p.45-46) および変更履歴(p.75)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F14",
+      "kind": "unverified",
+      "statement": "「業務フロー」や、業務シナリオを分ける単位の呼び方をテスト設計用語として定義した規格・公式資料は確認できなかった。「業務フロー」は一般に業務分析・要件定義の用語である(今回は一次資料を確認していない)。",
+      "evidence": [
+        {
+          "source": "jasst25-shift-scenario",
+          "locator": "スライド5〜8",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "サイトで使う場合は独自定義として明示する。"
+    },
+    {
+      "id": "F15",
+      "kind": "standard",
+      "statement": "ISTQB v4.0.1 / JSTQB V4.0.J02 は5つのテストレベル(コンポーネント、コンポーネント統合、システム、システム統合、受け入れ)を挙げる。コンポーネント統合テストは「コンポーネント間のインターフェースと相互作用」、システム統合テストは「テスト対象システムと他のシステム・外部サービスとのインターフェース」に焦点を当てる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 Test Levels (p.29)",
+          "access": "direct",
+          "quote": "System integration testing focuses on testing the interfaces of the system under test and other systems and external services."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.1 テストレベル",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F16",
+      "kind": "standard",
+      "statement": "ISTQB はテストレベルを、テスト対象・テスト目的・テストベース・欠陥と故障・アプローチと責務などの属性で区別すると述べる。レベルの名前や粒度は固定されておらず、プロジェクトで定義する前提である。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29-30)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F17",
+      "kind": "standard",
+      "statement": "IPAの共通フレーム2013のプロセス名は「システム結合」「システム適格性確認テスト」「システム受入れ支援」、およびソフトウェア側の「ソフトウェア結合」「ソフトウェア適格性確認テスト」「ソフトウェア受入れ支援」であり、「単体試験・結合試験・総合試験」とは名前が異なる。",
+      "evidence": [
+        {
+          "source": "ipa-jcf2013-part3-pdf",
+          "locator": "目次(2.3.5〜2.3.8、2.4.6〜2.4.9)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "プロセスの定義本文は第4部等にあり未確認。単体/結合/総合との対応は今回確認していない。"
+    },
+    {
+      "id": "F18",
+      "kind": "practice",
+      "statement": "「内部結合/外部結合」は日本の解説記事で、内部=1サブシステム内の機能の結合と内部インタフェース、外部=他システムとの接続、として説明される例がある。ただし出典は@ITの記事とブログ(信頼度C)であり、規格や公的ガイドラインでの定義は確認できなかった。ヴァンプのブログは内部結合を「密接に関連する2〜3個のモジュール間」とし、@ITとは境界が異なる。",
+      "evidence": [
+        {
+          "source": "atmarkit-4th-corner",
+          "locator": "2/3ページ",
+          "access": "secondary"
+        },
+        {
+          "source": "vamp-internal-external",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "@ITの記述はサブシステム単位、ヴァンプはモジュール数単位という違いが、定義の揺れの実例。"
+    },
+    {
+      "id": "F19",
+      "kind": "unverified",
+      "statement": "結合試験を細かく分ける呼び方(システム間結合、サブシステム結合など)を定義した公開資料(調達仕様書、テスト計画書のひな形、ガイドライン等)は今回見つからなかった。特許庁の開発ガイドライン(jpo.go.jp)はアクセスが拒否(403)され未確認。",
+      "evidence": [
+        {
+          "source": "ipa-jcf2013-part3-pdf",
+          "locator": "目次(上記プロセス名に該当語なし)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "現場・発注者・ベンダーの独自用語である可能性が高いが、「標準にない」と断定する根拠は不足している。"
+    },
+    {
+      "id": "F20",
+      "kind": "standard",
+      "statement": "ISTQB は component testing を unit testing とも呼ぶと述べ、「コンポーネントを単独で(in isolation)テストする」ものとし、テストハーネスやユニットテストフレームワークが必要になることが多く、通常は開発者が開発環境で行うとする。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct",
+          "quote": "Component testing (also known as unit testing) focuses on testing components in isolation."
+        },
+        {
+          "source": "jstqb-ctfl-syllabus-v4-0-j02",
+          "locator": "§2.2.1",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "「コンポーネントとは何か」の具体的な定義は、シラバス本文では確認していない(ISTQB Glossary 未確認)。"
+    },
+    {
+      "id": "F21",
+      "kind": "standard",
+      "statement": "IEEE 1008-1987 は「unit」を単独では定義せず「test unit」を参照させる。test unit は、単一のプログラムに属する1つ以上のモジュールと関連データ・手順の集合で、新規または変更モジュールのうち少なくとも1つが単体テスト未完了であり、その集合が単独のテスト対象となるもの、と定義される。つまり「単体=1関数・1クラス」とは限らない。",
+      "evidence": [
+        {
+          "source": "ieee-1008-1987",
+          "locator": "§2 Definitions: test unit / unit",
+          "access": "direct",
+          "quote": "A set of one or more computer program modules together with associated control data"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "1987年版は廃止(Superseded)表示。"
+    },
+    {
+      "id": "F22",
+      "kind": "practice",
+      "statement": "Fowler は、ユニットテストは小さい部分に注目し他のテストより大幅に速いという共通点を持つが、「単体」の範囲はチームが決めるものとし、クラス・関数・関連クラス群などがありうるとする。また solitary(協調相手をテストダブルで置換)と sociable(実物の協調相手を使う)の流儀があるとする。",
+      "evidence": [
+        {
+          "source": "fowler-unit-test",
+          "locator": "本文(Solitary/Sociable の節)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "WebFetchの要約出力に基づく。原文の文言は未照合。"
+    },
+    {
+      "id": "F23",
+      "kind": "practice",
+      "statement": "Kent C. Dodds は、ユニット=ロジックを持つ1つの関数・クラス・オブジェクトとし、「ユニットテストの定義は2ダースある」と述べ、分類は自分の仕事・教育に合わせた個人的な選択だと明言している。",
+      "evidence": [
+        {
+          "source": "dodds-testing-trophy",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "提唱者本人の記事。WebFetchの要約出力に基づく。"
+    },
+    {
+      "id": "F24",
+      "kind": "practice",
+      "statement": "Google はテストを「サイズ」(small=単一プロセス内、medium=単一マシン内で複数プロセス・localhostまで、large=複数マシン)で分類し、「スコープ」(unit/integration/e2e=どれだけのコードを検証するか)とは別の軸として扱う。つまり Google の small は ISTQB の component test と同義ではない。",
+      "evidence": [
+        {
+          "source": "swe-at-google-ch11",
+          "locator": "Test Size / Test Scope の節",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "WebFetchの要約出力に基づく。Google Testing Blog 'Test Sizes'(2010)本文は取得できなかった。"
+    },
+    {
+      "id": "F25",
+      "kind": "interpretation",
+      "statement": "「単体」の定義は、(1)対象の粒度(関数/クラス/モジュール群)、(2)協調相手の扱い(実物/テストダブル)、(3)実行制約(プロセス・I/O・時間)という独立した軸で異なる。日本の現場の「単体試験」は設計書の機能単位(画面・バッチ・API等)で定義される場合があるが、これを裏付ける公開資料は今回確認していない。",
+      "evidence": [
+        {
+          "source": "ieee-1008-1987",
+          "locator": "test unit の定義",
+          "access": "direct"
+        },
+        {
+          "source": "swe-at-google-ch11",
+          "locator": "Test Size / Scope",
+          "access": "secondary"
+        },
+        {
+          "source": "fowler-unit-test",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "複数資料からの調査者による整理(解釈)。日本の現場慣行の部分は未確認。"
+    },
+    {
+      "id": "F26",
+      "kind": "practice",
+      "statement": "Fowler の IntegrationTest は、狭い(narrow)統合テスト=自サービスの連携コードのみを対象とし相手はテストダブルで置換、広い(broad)統合テスト=全サービスの実物と環境を必要とし、後者は system test / end-to-end test と呼ぶことを好む、と整理する。同じ語が2通りに使われ混乱するため文脈を確認せよとも述べる。",
+      "evidence": [
+        {
+          "source": "fowler-integration-test",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "WebFetchの要約出力に基づく。"
+    },
+    {
+      "id": "F27",
+      "kind": "practice",
+      "statement": "Fowler のTestDoubleは dummy / fake / stub / spy / mock を区別する(stub=決まった回答を返す、mock=期待される呼び出しを事前設定し検証する等)。日本の現場では「スタブ・モック」が曖昧に使われることがあるが、その実態を示す公開資料は確認していない。",
+      "evidence": [
+        {
+          "source": "fowler-test-double",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "日本の現場での使われ方は未確認。"
+    },
+    {
+      "id": "F28",
+      "kind": "standard",
+      "statement": "Pact公式ドキュメントは、契約テストを「各アプリケーションを個別に検証することで統合点をテストする技法」とし、Pactをコード先行のコンシューマー駆動契約テストツールとする。適さない場面として、コンシューマーを特定できない公開API、性能・負荷テスト、プロバイダーの機能テスト等を挙げ、機能的な振る舞い全体を置き換えるものではないとしている。",
+      "evidence": [
+        {
+          "source": "pact-docs",
+          "locator": "docs.pact.io トップ/ What is Pact good for",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "WebFetchの要約出力に基づく。"
+    },
+    {
+      "id": "F29",
+      "kind": "practice",
+      "statement": "テストピラミッドは Mike Cohn の「Test Automation Pyramid」に由来し、Fowler は下層(ユニット)を多く、GUI経由を少なくという原則を支持しつつ、層の名前は誤解を招きうるので一貫していれば別名でもよいと述べる。ISTQB v4.0.1 もテストピラミッドを紹介し、層の数や名前は異なりうると明記している。批判・代替としてテストトロフィー(Dodds)があり、統合テストの比重を高める主張だが、Fowler は定義の違いが主因とみる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§5.1.6 Test Pyramid (p.50-51)",
+          "access": "direct",
+          "quote": "The number and naming of the layers may differ."
+        },
+        {
+          "source": "fowler-test-pyramid",
+          "locator": "本文",
+          "access": "secondary"
+        },
+        {
+          "source": "fowler-practical-pyramid",
+          "locator": "本文",
+          "access": "secondary"
+        },
+        {
+          "source": "dodds-testing-trophy",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "F30",
+      "kind": "interpretation",
+      "statement": "外部システム連携のテストは、(a)相手をテストダブルに置換した自システム側の検証、(b)契約(メッセージ形式)の検証、(c)実環境の相手との接続確認、に分けて考えるのが公開資料に共通する整理と読める。ISTQB のシステム統合テストは(c)に近い。どこまで実物で確認するかは、相手の制御可否・環境の有無・コストで決めるプロジェクト判断になる。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29)",
+          "access": "direct"
+        },
+        {
+          "source": "fowler-integration-test",
+          "locator": "本文",
+          "access": "secondary"
+        },
+        {
+          "source": "pact-docs",
+          "locator": "What is Pact good for",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者の整理。単一の資料がこの3分類を提示しているわけではない。"
+    },
+    {
+      "id": "F31",
+      "kind": "unverified",
+      "statement": "「打鍵」を手動テスト実行の意味で定義した公開資料は確認できなかった。検索では、キー入力そのものを指す用法(タイピング・ワープロ研究)が見つかったのみ。現場用語(口語)として扱い、サイトでは「手動でのテスト実行」と言い換えて初出時に説明するのが無難。",
+      "evidence": [
+        {
+          "source": "ipsj-ntt-scenario-test",
+          "locator": "(関連記述なし)",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "一次資料に当たれていないため、意味・普及度は断定しない。"
+    },
+    {
+      "id": "F32",
+      "kind": "unverified",
+      "statement": "「試験証跡(エビデンス)」は、@IT連載の見出しなどから、テスト実施結果(スクリーンショット等)の記録を指す日本の現場用語と推測されるが、定義を示す公的・専門機関の資料は確認できなかった。「障害管理票」の記載項目の標準も確認できなかった。ISTQB v4.0.1 は欠陥レポートやテスト結果をテストウェアの一部として扱う。",
+      "evidence": [
+        {
+          "source": "atmarkit-test-evidence-series",
+          "locator": "連載見出し(スニペットのみ)",
+          "access": "secondary"
+        },
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 Test Implementation/Execution (p.19-20)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "unverified",
+      "note": "連載ページ本体は未読。"
+    },
+    {
+      "id": "F33",
+      "kind": "project-decision",
+      "statement": "どの試験成果物(手順書・証跡・障害票)を、どの粒度で、誰が保管するかは、契約・監査・品質計画で決まるプロジェクトの判断事項であり、標準的な必須成果物は確認できていない。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§1.4.1 Test Work Products (p.19-20)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者の解釈を含む。"
+    },
+    {
+      "id": "F34",
+      "kind": "standard",
+      "statement": "ISTQB CT-GenAI v1.0 は、LLM のリスクとして幻覚・推論の誤り・バイアスを挙げ、テストでは「架空または無関係なテストケース」「存在しない受入基準を検証するテストケース」などとして現れうると述べる。テスト計画やテストケースの優先順位付けは論理的推論が必要で誤りが起きやすい例とされる。",
+      "evidence": [
+        {
+          "source": "istqb-ct-genai-syllabus-v1-0-en",
+          "locator": "§3.1.1 (p.34)",
+          "access": "direct",
+          "quote": "LLMs creating fictitious or irrelevant test cases"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F35",
+      "kind": "standard",
+      "statement": "CT-GenAI v1.0 の緩和策は、完全な文脈の提供、プロンプトの分割(prompt chaining)と各段階の出力検証、曖昧でないデータ形式、タスクに適したモデルの選択、複数モデルでの比較。データプライバシー・セキュリティ(機密情報の扱い)も独立したリスクとして扱う。",
+      "evidence": [
+        {
+          "source": "istqb-ct-genai-syllabus-v1-0-en",
+          "locator": "§3.1.3 (p.35), §3.2.1 (p.37)",
+          "access": "direct"
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "F36",
+      "kind": "practice",
+      "statement": "JaSST'26 Kansai の山﨑資料は、AIに一足飛びで出力させず、段階的に中間成果物を出させて確認・修正すること、どの段階を踏ませるかは人が設計する必要があると述べる。NTTデータの解説(2025-10)も、生成AIの成果物は「たたき台」であり最終判断は人が行う、テストコードも境界値・異常系を人が確認・補強する、と述べる。",
+      "evidence": [
+        {
+          "source": "jasst26-yamasaki",
+          "locator": "スライド65",
+          "access": "direct"
+        },
+        {
+          "source": "nttdata-genai-quality",
+          "locator": "本文",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "confirmed",
+      "note": "NTTデータは企業記事(信頼度B)であり公的機関・資格団体の資料ではない。"
+    },
+    {
+      "id": "F37",
+      "kind": "unverified",
+      "statement": "IPA・JSTQB(日本語版CT-GenAIの本文)・産総研の生成AI品質マネジメントガイドラインについては、存在は検索結果で把握したが本文を開いていないため、記述内容は確認済みとして扱わない。IPA・JaSSTが「テスト設計へのAI活用」を直接扱う公式ガイドを出しているかは未確認。",
+      "evidence": [
+        {
+          "source": "jstqb-genai-ja",
+          "locator": "検索結果のみ",
+          "access": "secondary"
+        },
+        {
+          "source": "aist-genai-quality-guideline",
+          "locator": "検索結果のみ",
+          "access": "secondary"
+        }
+      ],
+      "confidence": "unverified"
+    },
+    {
+      "id": "F38",
+      "kind": "interpretation",
+      "statement": "テストレベル名(単体・結合・総合・受入)は、ISTQB・IEEE・IPAの間で名称も区切りも一致しない。標準資料はレベルの「属性(対象・目的・ベース・責任)で区別する」ことを求めており、名称の統一を求めてはいない。したがって「試験工程の定義」は各プロジェクトが決める事項(project-decision)として扱うのが資料と整合する。",
+      "evidence": [
+        {
+          "source": "istqb-ctfl-syllabus-v4-0-1",
+          "locator": "§2.2.1 (p.29-30)",
+          "access": "direct"
+        },
+        {
+          "source": "ipa-jcf2013-part3-pdf",
+          "locator": "目次",
+          "access": "direct"
+        },
+        {
+          "source": "ieee-1008-1987",
+          "locator": "§2",
+          "access": "direct"
+        }
+      ],
+      "confidence": "likely",
+      "note": "調査者の解釈。"
+    }
+  ],
+  "decisions": [],
+  "open_questions": [
+    "ISTQB Glossary(test condition / test case / test procedure / component / test scenario 等)の公式定義を未確認。JS描画で取得できなかったため、別経路での確認が必要。",
+    "VSTeP・NGT・HAYST法の提唱者本人の一次資料(西康晴、秋山浩一の書籍・論文)と、ゆもつよメソッドの公開資料を未確認。",
+    "結合試験を細かく分ける呼び方(システム間結合、サブシステム結合など)を定義する調達仕様書・テスト計画書のひな形・ガイドライン(特許庁の開発ガイドラインは403で未読)。",
+    "IPA共通フレーム2013 第4部等での「システム結合」「ソフトウェア適格性確認テスト」の定義本文と、単体/結合/総合との対応。IPAソフトウェア開発データ白書のテスト工程の用語定義。",
+    "Google Testing Blog 'Test Sizes' 本文の直接確認、Fowler記事の原文との照合(今回は要約ツール経由)。",
+    "「打鍵」「エビデンス(試験証跡)」「障害管理票」の公開資料での定義・記載項目。",
+    "JSTQB CT-GenAI 日本語版本文、産総研『生成AI品質マネジメントガイドライン』、IPAの生成AI関連資料の本文。",
+    "IEEE 29119 (ISO/IEC/IEEE 29119) のテスト用語・テスト設計プロセスの定義(有償規格のため未確認)。"
+  ],
+  "related_pages": ["what-to-test", "integration-testing", "labels"],
+  "revalidate_when": [
+    "ISTQB Foundation Level シラバスが v4.0.1 から改訂されたとき、または JSTQB が日本語版を更新したとき",
+    "ISTQB CT-GenAI が v1.1 以降に改訂されたとき(v1.1の存在を示す第三者資料があったが未確認)",
+    "サイトで特定の用語(観点・シナリオ・結合の細分類)を標準として扱う記述を追加するとき",
+    "IPA・JSTQB・JaSST が生成AIのテスト設計への利用ガイドを公開したとき",
+    "単体テストの定義を断定的に書く記事を作るとき(Fowler・Google・IEEE の原文との照合後)"
+  ],
+  "next_review": "2027-12-21"
+}

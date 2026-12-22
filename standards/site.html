@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サイト開発基準 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../project/index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">基準</p>
+<h1>サイト開発基準</h1>
+<p class="article-lead">HTML・CSS・JavaScript・ビルドスクリプトを変更するときの条件。主にサイト開発担当（site-developer）が使う。</p>
+</header>
+
+<h2 id="architecture">構成</h2>
+<ul>
+<li>記事は <code>docs/</code> に HTML の断片として置き、<code>python3 scripts/build.py</code> が <code>site/layouts/page.html</code> で包んで <code>_site/</code> に出力する</li>
+<li>ビルドと検査は Python の標準ライブラリだけで動かす。Node.js などの実行環境を必須にしない</li>
+<li>GitHub Pages ではサブパス（<code>/software-testing-guide/</code>）で公開されるため、出力するリンクはすべて相対パスにする</li>
+<li>外部から読み込むのは、版を固定した Mermaid（jsDelivr）だけにする。版は <code>site/config.json</code> で管理する</li>
+<li>アクセス解析や広告など、読者の情報を外部に送るスクリプトは入れない</li>
+</ul>
+
+<h2 id="components">共通部品</h2>
+<ul>
+<li>記事で使える CSS クラスは <code>site/data/components.json</code> に登録したものだけ。登録・変更するときは、<code>site/assets/css/main.css</code>、<code>templates/components.html</code>（使用例）、<code>components.json</code> を同時に更新する</li>
+<li>動きのある部品（タブ、条件を変えられる図解など）は <code>site/assets/js/</code> に作り、記事からは <code>data-widget</code> 属性で呼び出す。記事に script を書かせない</li>
+<li>JavaScript が動かなくても本文が読めるようにする。JavaScript は操作性を補う役割にとどめる</li>
+<li>配色は囲みの種類（標準・架空の具体例・注意・補足）と対応させ、色だけで意味を伝えない（見出しの文字でも種類を示す）。実務慣行・プロジェクトで決めること・提案の色は管理資料と構成案向けで、記事では原則として使わない（<a href="writing.html#nature">執筆基準</a>）</li>
+<li>記事本文の出典リンク（<code>#ref-</code> へのリンク）は、本文より小さく控えめな色で表示し、本文の流れを妨げないようにする</li>
+</ul>
+
+<h2 id="accessibility">アクセシビリティ</h2>
+<ul>
+<li>見出しの階層を飛ばさない。ランドマーク（header、nav、main、footer）を使う</li>
+<li>画像には alt、図には figcaption と、必要なら文章による代替を付ける</li>
+<li>文字と背景のコントラスト比は WCAG 2.2 の AA（通常の文字で 4.5:1）以上にする</li>
+<li>キーボードだけで操作でき、フォーカスの位置が見えるようにする</li>
+<li>動きは <code>prefers-reduced-motion</code> を尊重する</li>
+</ul>
+
+<h2 id="responsive">スマートフォン対応</h2>
+<ul>
+<li>幅 360px の画面で、横スクロールが必要なのは表と図とコードの枠の中だけにする（ページ全体を横にスクロールさせない）</li>
+<li>表はビルドが横スクロールの枠で囲む。幅640px以下では、列の数で扱いが決まる。3列以下の表は、画面の幅に収めて折り返す。4列以上の表は、最小幅（32rem）をかけて横にスクロールさせる。4〜5列でセルが短い表（4列は全角4字、5列は全角3字まで）には <code>table.compact</code> を付けると、画面の幅に収まる。規則と見本は <code>templates/components.html#table-width</code></li>
+<li>文字の大きさは 16px を下回らない（表と補足は 14px まで）</li>
+</ul>
+
+<h2 id="verification">変更したときの確認</h2>
+<ol>
+<li><code>python3 scripts/check.py all</code> と <code>python3 scripts/build.py</code> がエラーなく終わる</li>
+<li>ローカルで表示を確認する（<code>python3 -m http.server -d _site 8000</code>）。PC 幅とスマートフォン幅の両方で見る</li>
+<li>共通部品を変えたら、<code>templates/components.html</code> と既存の記事の表示が崩れていないかを見る</li>
+<li>ブラウザでの表示確認は <code>scripts/browser_check.py</code> で行う（下の「ブラウザでの表示確認」）。アクセシビリティの自動検査（axe など）は整備していない</li>
+</ol>
+
+<h3 id="browser-check">ブラウザでの表示確認</h3>
+<p>WSL2 から Windows 側の Chrome をヘッドレスで動かし、幅ごとにページ全体のスクリーンショットと計測値を取る。標準ライブラリの Python と、Windows 標準の PowerShell だけで動く。</p>
+<ol>
+<li><code>python3 scripts/build.py</code> のあと、<code>python3 scripts/browser_check.py --out &lt;リポジトリの外の保存先&gt;</code> を実行する。<code>http.server</code> と Chrome は、このスクリプトが起動して終了時に止める</li>
+<li>既定では、主要な 6 ページを 1280px、390px、360px で撮る。スマートフォン幅では、メニューを開いた状態と details を開いた状態も撮る。<code>--pages</code>、<code>--widths</code> で絞れる。長いページの一部は <code>--clip-selector "pre.mermaid" --tag=-mermaid</code> のように要素を指定して拡大して撮る</li>
+<li>画面の幅は DevTools の端末エミュレーションで指定するため、ウィンドウの最小幅の制約を受けず、390px と 360px になる。計測値の <code>innerWidth</code> で確かめる</li>
+<li>標準出力に、ページ全体の横はみ出し（<code>scrollWidth</code> が幅を超える）、枠の外にはみ出した要素、枠の中で横スクロールする要素、Mermaid の描画数、コンソールのエラーが出る。<code>NG</code> は、ページ全体が横にはみ出すか、コンソールにエラーがあることを示す</li>
+<li>スクリーンショットは Read ツールなどで見て、表・図・コード・補足欄・目次・メニューが崩れていないかを確かめる。保存先は git に入れない</li>
+<li>レビュー担当に実際の画面を渡すときは <code>--sections</code> を付ける（例: <code>--pages levels/integration-testing --widths 1280,390 --sections</code>）。ページと幅ごとに、h2 の節（冒頭を含む）を1つずつ切り出し、<code>&lt;ページ&gt;_w&lt;幅&gt;_s&lt;節の順番&gt;-&lt;節の id&gt;_&lt;分割の番号&gt;.png</code> として保存する。1枚の高さの上限は幅1280で3,000px、幅390で4,000px（<code>--section-max-height</code> で変えられる）で、超える節は続きを次の画像に分ける。どの画像がどの節かは、標準出力と <code>&lt;保存先&gt;/sections.json</code> に出る</li>
+</ol>
+
+<h3 id="load-check">読む負担の警告</h3>
+<p><code>python3 scripts/check.py content</code>（<code>check.py file</code> と編集後のフックを含む）は、記事の状態にかかわらず、読む負担の警告を出す。すべて警告で、エラーにはしない。直すか、残す理由を報告に書く（<code>standards/writing.html#load</code>）。閾値は <code>scripts/check.py</code> 冒頭の <code>LOAD_</code> で始まる定数にある。</p>
+<ul>
+<li>長い段落: 1つの <code>p</code> が、括弧と引用の外の句点で数えて5文以上、または出典の括弧を除いて300字を超える。表、<code>li</code>、<code>pre</code>、図、サンプルの囲みの中は対象外</li>
+<li>地の文の識別子: <code>p</code> と <code>li</code> の地の文に、仕様（<code>spec.json</code> の <code>id_conventions</code>）の接頭辞の ID が見えている。<code>code</code>、<code>small</code>、表、図、サンプルの囲み、<code>data-spec</code> の中は対象外。段落ごとに1件にまとめる</li>
+<li>図のない長い記事: 本文が6,000字を超えるのに図（<code>figure</code>、Mermaid、SVG、画像、<code>data-widget</code>）がない。h2 の節が1,500字を超えるのに、図・表・箇条書き・サンプルの囲みがない</li>
+<li>1文に出典の括弧が2つ以上: <code>#ref-</code> へのリンクの括弧を数える。間に文字のない連続した括弧は1つと数える（ISTQB と JSTQB の併記など）</li>
+</ul>
+<p>識別子と数値の照合は、読む負担の警告とは別の、エラーになる検査である。</p>
+<ul>
+<li>具体例の識別子: 本文と属性の値にある識別子が、仕様（<code>spec.json</code>）にあるかを調べる。「確かめるのはRULE-20です」のように日本語と隣り合う識別子も対象にする</li>
+<li><code>data-spec-id</code>: 値（空白区切りで複数）が仕様の識別子であること。記事の <code>examples</code> に具体例がないと使えない。識別子を表示しない代わりに、仕様との対応を残す属性である</li>
+<li><code>data-spec</code>: 値の照合は <code>span</code> に加えて、SVG の <code>tspan</code> も対象にする</li>
+<li>地の文の識別子の警告は、<code>small</code> の中と属性の値を対象にしない（名前のあとに <code>small</code> で添える書き方）</li>
+</ul>
+<p>図の部品（<code>branch-diagram</code>、<code>timeline</code>）は <code>figure.diagram</code> の中に置き、図として数える。HTML の文字がそのまま読めるので <code>details.diagram-text</code> は要らない。インライン SVG は、位置や形を読み上げで伝えにくいので、文章でも書く。</p>
+<p>検出と非検出のケースは <code>scripts/selftest_load.py</code> にあり、<code>check.py content</code> を全件で実行するときに一緒に走る。</p>
+<p>仕組み: WSL2（NAT）からは Windows 側の loopback の DevTools ポートに届かないため、Chrome の起動は WSL の <code>/init</code> 経由で行い、DevTools の操作は Windows 側の PowerShell（<code>scripts/browser_cdp.ps1</code>）が行う。<code>chrome.exe</code> を直接実行すると binfmt が無効な環境では失敗するので <code>/init</code> を使う。<code>--screenshot</code> や <code>--dump-dom</code> はこの環境では終了しなかった。DevTools のポートを 0.0.0.0 で公開しない。Mermaid は CDN から読み込むため、ネットワークが必要である。メニューの開閉は押した結果を確認でき、検索は結果ページの表示で確認できるが、入力欄に打鍵する操作は確認していない。</p>
+</article></main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンテンツ一覧 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">設計</p>
+<h1>コンテンツ一覧</h1>
+<p class="article-lead">作る予定の記事と、その優先度・作る順序。一覧の正本は <code>project/content-plan.json</code> で、このページはそれを表示する。区分と探し方は <a href="site-structure.html">サイト構成案</a> にある。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ul>
+<li>記事は76本を予定する。2026-12-22 の方向性の見直しで、102本の計画を、読者の問い1つを1本にする形に作り直して74本にした（<a href="decisions.html#d025">D-025</a>）。同じ日に、購入した書籍を踏まえて2本を足した（<a href="decisions.html#d029">D-029</a>）。題名は読者の問いの形にしている</li>
+<li>P1 は、新しい方針を確かめる代表記事3本（integration-testing、what-to-test、boundary-value-analysis）と、トップページ・labels の見直しの5本である</li>
+<li>記事の type はサイト内の分類に使う項目で、記事の構成を決めない。各記事の note に、答える問いと近い記事との分担を書いた</li>
+<li>記事を作ったら、<code>content-plan.json</code> の status を記事の page-meta に合わせる。一覧を直すのは content-architect である</li>
+</ul>
+
+<h2 id="priority">優先度</h2>
+<table>
+<thead><tr><th>優先度</th><th>意味</th><th>本数</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>新しい方針を確かめる代表記事3本と、トップページ・labels の見直し</td><td>5</td></tr>
+<tr><td>P2</td><td>読者が真っ先に引く問いの記事。ユーザーが示したテーマ候補の多くがここに入る</td><td>39</td></tr>
+<tr><td>P3</td><td>既存の計画から残したテーマ。拡充のときに扱う</td><td>32</td></tr>
+</tbody>
+</table>
+<p>境界値分析（boundary-value-analysis）は、旧方針の試行で作った記事を、新しい方針で見直して代表記事にした。</p>
+
+<h2 id="stages">P2 を作る順序</h2>
+<p>P2 の順序は、ユーザーが代表記事3本を読んで方向性を確かめてから決める。旧計画の段階0〜5の順序は、記事の構成が変わったので使わない。順序を決めるときは、次の2点を考える。</p>
+<ul>
+<li>代表記事からリンクする記事（component-testing、integration-vs-system-testing、define-test-levels、decomposition-axes、equivalence-partitioning、technique-selection など）を先に作ると、代表記事の中のまだない記事へのリンクが早く解消する</li>
+<li>機能結合試験の進め方（functional-integration-testing）と、それが参照する作業の記事（io-and-interfaces、test-data-design、other-team-requests など）は、まとめて作る</li>
+</ul>
+<p>記事を書く前に調べる問いと、具体例の仕様に残っている作業は、<a href="roadmap.html">ロードマップ</a> と課題一覧にある。</p>
+
+<h2 id="all">記事の一覧</h2>
+<p>status の planned は予定、draft は下書き、review はレビュー中、published は公開済みである。requirements は、依頼のどの節に対応するかを示す。</p>
+<div class="json-view" data-src="content-plan.json" data-path="articles" data-columns="priority:優先度,id:ID,title:タイトル,section:区分,type:種類,status:状態,requirements:依頼の節"></div>
+
+<p>最終更新日: 2026-12-22</p>
+</article></main>
+<script src="assets/viewer.js"></script>
+</body>
+</html>

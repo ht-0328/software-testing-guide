@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロジェクト資料 | ソフトウェアテスト実践ガイド</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">入口</p>
+<h1>プロジェクト資料</h1>
+<p class="article-lead">サイトを作り、保つための資料の一覧。公開サイトには含めない。JSON の一覧を表示するには、リポジトリのルートで <code>python3 -m http.server</code> を起動して開く。</p>
+</header>
+
+<h2 id="first">まず読む資料</h2>
+<ol>
+<li><a href="usage.html">今後の使い方</a>: Claude Code への指示の出し方と、よく使う依頼の例</li>
+<li><a href="policy.html">プロジェクト方針</a>: 何を作り、何を大事にし、何をしないか</li>
+<li><a href="direction-review.html">方向性の見直し（2026-12-22）</a>: 当初の想定との差、原因、直した方針と仕組み</li>
+<li><a href="roadmap.html">ロードマップ</a>: Phase ごとの作業と優先順位</li>
+</ol>
+
+<h2 id="docs">資料の一覧</h2>
+<table>
+<thead><tr><th>分類</th><th>資料</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">方針と要求</td><td><a href="policy.html">プロジェクト方針</a></td><td>目的、読者、コンテンツと AI 運用の原則、技術の方針、しないこと</td></tr>
+<tr><td><a href="direction-review.html">方向性の見直し</a></td><td>2026-12-22 の見直し。当初の想定との差、原因、見直した方針・サイト構成・仕組み、代表記事での検証</td></tr>
+<tr><td><a href="requirements.html">要求整理</a></td><td>依頼を要求ごとに分けた一覧と、対応する仕組み・状態、依頼から変えた点</td></tr>
+<tr><td><a href="decisions.html">判断記録</a></td><td>設計上の重要な判断と理由、検討した他の案</td></tr>
+<tr><td rowspan="3">調査と設計</td><td><a href="research-findings.html">調査結果のまとめ</a></td><td>調査4件の結論、依頼文の検証、不足しているテーマ</td></tr>
+<tr><td><a href="site-structure.html">サイト構成案</a></td><td>区分、探し方（テーマ・困りごと・作業工程・成果物・具体例）、ページ種別、URL、ビルドの流れ</td></tr>
+<tr><td><a href="content-plan.html">コンテンツ一覧</a></td><td>記事の一覧と優先度、作る順序（正本は <code>content-plan.json</code>）</td></tr>
+<tr><td rowspan="5">AI の作業基盤</td><td><a href="ai-architecture.html">AI の作業基盤の構成</a></td><td>エージェント、スキル、フック、権限と、その理由</td></tr>
+<tr><td><a href="workflow.html">AI の作業フロー</a></td><td>新しい記事、レビューと修正、その他の作業の流れと終了条件</td></tr>
+<tr><td><a href="natural-japanese.html">natural-japanese の導入と使い方</a></td><td>日本語の品質を保つ仕組み</td></tr>
+<tr><td><a href="verification.html">動作確認の結果</a></td><td>エージェント・スキル・フック・試行の記事の検証結果と、未検証の事項</td></tr>
+<tr><td><a href="efficiency.html">作業効率の分析と改善案</a></td><td>試行の記事1本の時間と使用量の内訳、無駄の原因、品質を保つ改善案</td></tr>
+<tr><td rowspan="2">進め方</td><td><a href="roadmap.html">ロードマップ</a></td><td>Phase 3〜6 の作業と優先順位</td></tr>
+<tr><td><a href="usage.html">今後の使い方</a></td><td>指示の出し方、依頼の例、困ったとき</td></tr>
+</tbody>
+</table>
+
+<h2 id="standards">基準</h2>
+<ul>
+<li><a href="../standards/sources.html">根拠と記述の区分の基準</a></li>
+<li><a href="../standards/writing.html">執筆基準</a></li>
+<li><a href="../standards/review.html">レビュー基準</a></li>
+<li><a href="../standards/quality.html">品質基準</a></li>
+<li><a href="../standards/site.html">サイト開発基準</a></li>
+</ul>
+
+<h2 id="backlog">課題一覧</h2>
+<p>後回しにした課題。正本は <code>project/backlog.json</code>。</p>
+<div class="json-view" data-src="backlog.json" data-path="items" data-columns="id:ID,title:課題,priority:優先度,phase:Phase,status:状態,source:出どころ"></div>
+<p>最終更新日: 2026-12-22</p>
+</article></main>
+<script src="assets/viewer.js"></script>
+</body>
+</html>

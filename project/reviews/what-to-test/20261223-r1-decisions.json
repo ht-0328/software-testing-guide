@@ -1,0 +1,120 @@
+{
+  "page": "what-to-test",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01, practice:P-06, readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "デジタル庁の実践ガイドブックが要件定義書を常に最新にするよう勧める理由は、原文では、プロジェクトの関係者に要件を正確に伝えるためのものだから、である（統括が PDF p.201 を取り出して確かめた）。テストのインプットになるという記述は、続く段落にある。理由を原文どおりに直し、ガイドブックの記述が要件定義書についてのものだと分かる書き方にする。調査記録の F21 は直した。直後の「ただし、すべての答えを仕様書に反映してもらう必要はありません」は、ガイドブックを打ち消しているようにも読め、比較表の2行目と同じ内容なので削る",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02, practice:P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「どちらの資料も、対象や状況に合わせて作り変える前提で示されている、と読めます」は、講演資料から確かめられない意図を推し量っているので削る。講演資料の紹介は、何を切り口にしているかと、この記事の切り口と範囲も前提も同じではないことだけにして短くする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "期待結果を今の動きで埋めないという説明と、結合試験の記事の「聞ける相手がいないときは、いまの動きを仮の期待結果にして、仮であることを記録する」が、条件に触れないまま並んでいる。この記事の側に、聞ける相手がいないときの進め方は結合試験の記事にある、と1文でつなぐ",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "前回の T-01 で入れた「うまくいくかエラーになるかで分けると」という前提が、今回の書き直しで抜けた。戻す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "発表資料の出典のページを、記事が述べた内容のあるページ（p.35）にする。原文の「第一に開発のため」という限定を落とさない。調査記録の locator は変えない（別の記述のページも含むため）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-05, readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "同じガイドブックの2か所を引いているので、章を添えて「DS-120 第3編第7章 Step.4-3」と「DS-120 第3編第5章 Step.4」にそろえる。Step.4-3 が第3編第7章にあることは、統括が PDF p.353 で確かめた",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-07",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "境界値分析の記事（数え方をテストケースの前提に書く）とは扱う対象が違い、矛盾ではない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "節の後半（答えをどこに残すか）は、答えが来たあとの話で、いまの見出しからはたどれない。後半の手前に h3 を1つ足す。前半には小見出しを付けない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-02, practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "レビューに出して回答者と期限を決める話が、節の前半と最後の段落で重なっている。最後の段落は、残す場所も同じ機会に決める、という新しい点だけに縮める。課題管理の手続きやツールがすでにある現場では、確認事項の一覧をその票で代えられることを、一覧を説明する箇所で1文で断る 修正の確認（2026-12-23）: 最後の段落に「仕様の変更の手続きがすでにあるなら、仕様書への反映はその手続きで扱えば足ります」の1文が残った。前の段落と重なる説明ではなく、すすめが当てはまる条件なので、残すと判断した。",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「仕様書が答えていない問いに気づくことも成果で」は、後の節の文と同じ主張なので、後の節へのリンクだけにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "ほかのバッチの担当者が同じ問いに違う答えを受け取るおそれは、テスト担当者のほかに答えを知る必要がある人がいるか、という1つ目の問いを支える例で、架空の仕様とも合っている（技術レビューで確認）。残す",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様書の項目とテストの対応表を求められる読者が、観点を足す進め方に移れない。対応を確かめることが役に立つと述べた段落に、仕様書の項目の下に、問いから出た観点を足していけば対応は保てる、という1文を足す（このサイトの提案）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "2つの問いの答えから表のどの行を選ぶかで迷ったときの決め方がない。迷ったら確認事項の一覧に残す、という既定を1文で足す（このサイトの提案）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「決まりの番号」は番号のある仕様書を前提にしている。番号がなければ章や節の見出しでよい、と一言添える",
+      "assignee": "writer",
+      "status": "fixed"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

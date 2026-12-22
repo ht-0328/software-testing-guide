@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI の作業基盤の構成 | プロジェクト資料</title>
+<link rel="stylesheet" href="../site/assets/css/main.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="index.html">ソフトウェアテスト実践ガイド プロジェクト資料</a></header>
+<main class="main"><article class="article">
+<header class="article-header">
+<p class="article-section">AI の作業基盤</p>
+<h1>AI の作業基盤の構成</h1>
+<p class="article-lead">サブエージェント8つ、スキル15個、フック5つ、検査スクリプトで、記事の調査からレビューまでを分担して進める。エージェントやスキルを変えるときに読む。</p>
+</header>
+
+<h2 id="first">まず覚えること</h2>
+<ol>
+<li>統括はメインの会話が担う。依頼を手順（スキル）に振り分け、サブエージェントに作業を渡し、結果を統合して報告する</li>
+<li>記事（<code>docs/</code>）を編集するのは writer だけ。レビュー担当は報告を書くだけで、記事は直さない</li>
+<li>満たすべき条件は <code>standards/</code>、手順はスキル、役割はエージェント定義に書く。同じことを2か所に書かない</li>
+<li><code>.claude/agents/</code> と <code>.claude/skills/</code> は、Claude Code を起動したときに読み込まれる。このフォルダがない状態で起動したセッションでは、途中で作っても使えなかった（<a href="verification.html">動作確認の結果</a>）</li>
+</ol>
+<p>初めて読むときは「全体の流れ」と「エージェント」を読む。ほかの節は、変更するときに開けばよい。</p>
+
+<h2 id="overview">全体の流れ</h2>
+<p>ユーザーの依頼は統括が受け、CLAUDE.md の振り分け表で手順（スキル）を選ぶ。手順に沿って、調査は researcher、構成案は test-expert、執筆は writer に渡す。書き上がった記事は3人のレビュー担当が別々に読み、統括が指摘を取捨選択して writer に直させる。各担当が書いたファイルは、編集のたびにフックが機械的に検査する。</p>
+<pre class="mermaid">
+flowchart LR
+  U[ユーザー] --> O[統括（メインの会話）]
+  O -->|調査| R[researcher]
+  O -->|構成案| T[test-expert]
+  O -->|配置・導線| C[content-architect]
+  O -->|執筆・修正| W[writer]
+  O -->|並列にレビュー| V1[tech-reviewer]
+  O --> V2[readability-reviewer]
+  O --> V3[practice-reviewer]
+  O -->|サイトの仕組み| S[site-developer]
+  R --> RS[(research/)]
+  T --> B[(project/briefs/)]
+  W --> D[(docs/)]
+  V1 & V2 & V3 --> RV[(project/reviews/)]
+</pre>
+<p>図の要点: 統括だけが各担当に作業を渡し、担当どうしは直接やり取りしない。担当ごとに書き込むフォルダが決まっている。</p>
+
+<h2 id="agents">エージェント</h2>
+<p>定義は <code>.claude/agents/&lt;名前&gt;.md</code> にある。各定義には、役割、担当すること・しないこと、受け取るもの、進め方、返すもの、完了の条件、守ること、判断できないとき、ほかの担当との関係を書いた。</p>
+<table>
+<thead><tr><th>名前</th><th>役割</th><th>モデル</th><th>編集できる範囲</th><th>事前に読み込むスキル</th></tr></thead>
+<tbody>
+<tr><td>researcher</td><td>一次情報を調べ、調査記録を作る。既存の記録を先に探す</td><td>sonnet</td><td><code>research/</code></td><td>research</td></tr>
+<tr><td>test-expert</td><td>構成案を作る。テストの内容を設計する。架空の仕様を管理する</td><td>opus</td><td><code>project/briefs/</code>、<code>examples/</code></td><td>plan-content、isp-billing-example</td></tr>
+<tr><td>content-architect</td><td>区分・導線・コンテンツ一覧を管理し、記事の配置と重複の解消を決める案を作る</td><td>sonnet</td><td><code>project/briefs/</code>、<code>project/content-plan.json</code>、<code>site/data/sections.json</code>、<code>site/data/taxonomy.json</code></td><td>plan-content</td></tr>
+<tr><td>writer</td><td>記事を書き、直す</td><td>統括と同じ</td><td><code>docs/</code></td><td>write-article、natural-japanese</td></tr>
+<tr><td>tech-reviewer</td><td>技術的な正確さをレビューする（T1〜T10）</td><td>opus</td><td><code>project/reviews/</code></td><td>review-technical</td></tr>
+<tr><td>readability-reviewer</td><td>日本語の読みやすさと説明の流れをレビューする（R1〜R10）</td><td>sonnet</td><td><code>project/reviews/</code></td><td>review-readability、natural-japanese</td></tr>
+<tr><td>practice-reviewer</td><td>実務で役に立つかをレビューする（P1〜P10）</td><td>sonnet</td><td><code>project/reviews/</code></td><td>review-practice</td></tr>
+<tr><td>site-developer</td><td>レイアウト・CSS・JS・ビルド・検査・公開の仕組みを作り、保つ</td><td>sonnet</td><td><code>site/</code>、<code>scripts/</code>、<code>templates/components.html</code>、<code>.github/workflows/</code>、<code>docs/search.html</code></td><td>publish-check</td></tr>
+</tbody>
+</table>
+<p>使えるツールは、定義の <code>tools</code> で許可したものだけである。どの定義にも Agent ツールを入れていないので、担当が別の担当を起動することはない。Web を調べられるのは researcher、tech-reviewer、site-developer の3つで、test-expert・content-architect・writer は調査記録を根拠に作業する。</p>
+
+<h3 id="models">モデルの選び方</h3>
+<ul>
+<li>opus: 判断の誤りが記事の正しさに直結する test-expert と tech-reviewer</li>
+<li>sonnet: 手順と基準が明確な調査、情報設計、可読性と実務のレビュー、サイトの開発</li>
+<li>統括と同じ: writer。文章の質は統括のモデルに合わせる。統括が軽いモデルで動くと writer も軽くなるので、記事を書くときは統括を opus か sonnet で動かす</li>
+</ul>
+
+<h2 id="skills">スキル</h2>
+<p>スキルは <code>.claude/skills/&lt;名前&gt;/SKILL.md</code> にある。統括が使う「流れのスキル」と、担当が使う「作業のスキル」に分かれる。</p>
+<table>
+<thead><tr><th>名前</th><th>使う担当</th><th>使う場面</th></tr></thead>
+<tbody>
+<tr><td>new-article</td><td>統括</td><td>新しい記事を作る。規模（S/M/L）に応じて担当の組み合わせを決める</td></tr>
+<tr><td>revise-article</td><td>統括</td><td>既存の記事をレビューする・直す・最新か確かめる（review・improve・refresh の3つのモード）。ユーザーの「レビューして」はここで受ける</td></tr>
+<tr><td>review-cycle</td><td>統括</td><td>レビューを並列で行い、指摘を判断し、修正と再確認を終了条件まで回す。new-article と revise-article から使う</td></tr>
+<tr><td>improve-agents</td><td>統括</td><td>エージェント・スキル・フック・基準を点検し、直して、動かして確かめる</td></tr>
+<tr><td>publish-check</td><td>統括、site-developer</td><td>公開前に検査・ビルド・表示を確かめる</td></tr>
+<tr><td>commit-pr</td><td>統括</td><td>頼まれたときに、変更をコミットし、プッシュして PR を作る。ブランチ名（<code>feature/〜</code>）、コミットを目的ごとに分ける粒度、メッセージの形（<code>feat:</code>・<code>fix:</code>・<code>docs:</code>・<code>chore:</code> で始める）、PR の本文の書き方（AI の署名行を入れない）を定める。PR の本文は <code>.github/PULL_REQUEST_TEMPLATE.md</code> に沿って書く</td></tr>
+<tr><td>add-book</td><td>統括</td><td>書籍や PDF を参考資料に追加する。原本を git 管理外に置き、利用条件を確かめて、公開利用できるか保留かを決める。索引づくりを researcher に渡し、公開利用できる資料は、内容の調査と計画の見直しまで進める</td></tr>
+<tr><td>research</td><td>researcher</td><td>一次情報を調べ、調査記録を作る・更新する。索引のある参考資料は、公開利用できるものだけを、索引で特定したページだけ読む</td></tr>
+<tr><td>plan-content</td><td>test-expert、content-architect</td><td>記事の構成案を作る</td></tr>
+<tr><td>write-article</td><td>writer</td><td>記事を書き、直し、機械検査と lint を通す</td></tr>
+<tr><td>isp-billing-example</td><td>test-expert、writer</td><td>架空の ISP 料金システムを例に使う・仕様を変える</td></tr>
+<tr><td>diagram</td><td>writer ほか</td><td>図を描く（Mermaid、SVG、表との使い分け）</td></tr>
+<tr><td>review-technical</td><td>tech-reviewer</td><td>技術レビューの手順</td></tr>
+<tr><td>review-readability</td><td>readability-reviewer</td><td>可読性レビューの手順（lint と natural-japanese の診断）</td></tr>
+<tr><td>review-practice</td><td>practice-reviewer</td><td>実務レビューの手順</td></tr>
+</tbody>
+</table>
+<p>natural-japanese はプラグインのスキルで、リポジトリには含めない（<a href="natural-japanese.html">導入と使い方</a>）。</p>
+
+<h3 id="books">参考資料（書籍・PDF）の参照</h3>
+<p>書籍や長い PDF の資料は、索引で管理する。索引には、書誌情報、章と節の見出しとページ、テーマ、キーワード、関連する記事、どこまで読んだか、利用条件を書く。資料ごとに、公開するコンテンツに使ってよいかの区分を持つ（<a href="decisions.html#d030">D-030</a>）。原本と取り出した本文は、どの資料でも <code>local/books/</code> に置き、git に入れない。</p>
+<table>
+<thead><tr><th>区分</th><th>索引の場所</th><th>だれが使うか</th></tr></thead>
+<tbody>
+<tr><td>公開利用できる資料（cleared）</td><td><code>research/books/</code>（git に入る）</td><td>researcher、test-expert、writer、tech-reviewer、practice-reviewer が、記事を作る・レビューする作業で使う</td></tr>
+<tr><td>公開利用を保留する資料（hold。購入した書籍）</td><td><code>local/books/index/</code>（git に入らない）</td><td>統括だけが、ユーザーが自分の理解のために内容を尋ねたときに使う。記事を作る作業では使わない</td></tr>
+</tbody>
+</table>
+<ul>
+<li>探す: <code>python3 scripts/research.py search &lt;語&gt;</code> が、調査記録と一緒に、公開利用できる資料の章も表示する。記事に関係する章は <code>book for &lt;記事id&gt;</code>、テーマからは <code>book theme &lt;テーマid&gt;</code> で探す。保留中の資料は、<code>--personal</code> を付けたときだけ出る</li>
+<li>読む: <code>book pages &lt;資料id&gt; &lt;範囲&gt;</code> で該当ページだけを読む。全文検索は <code>book grep</code>。本文はあらかじめテキストにして置いてあるので、読むたびに PDF を解析しない。保留中の資料は、<code>--personal</code> がなければ本文も索引も表示しない</li>
+<li>使う担当: 担当の定義とスキルに、ユーザーに言われなくても関係する章を確かめる手順と、<code>--personal</code> を付けないことを書いた</li>
+<li>足す: 「このPDFを参考文献に追加して」と頼むと、統括が add-book の手順で進める。利用条件を、注意点や禁止行為のページまで読んで確かめ、区分を決める。エージェントとスキルの定義は変えなくてよい</li>
+<li>守る: 基準は <code>standards/sources.html#books</code> にある。<code>python3 scripts/check.py public</code> が、git の管理下に PDF や <code>local/</code> の下のファイルがないか、入手元の URL がないか、保留中の資料の id が git に入るファイルに書かれていないかを確かめる。<code>check.py research</code> は、git に入る場所の索引が cleared で、利用条件が書かれていることを確かめる</li>
+</ul>
+
+<h2 id="hooks">フック</h2>
+<p>設定は <code>.claude/settings.json</code> にある。どれも Python の標準ライブラリだけで動き、失敗しても作業を止めない作りにした（担当範囲の拒否と、公開してはいけない情報が見つかったときのコミット・プッシュの拒否を除く）。</p>
+<table>
+<thead><tr><th>イベント</th><th>スクリプト</th><th>すること</th></tr></thead>
+<tbody>
+<tr><td>SessionStart</td><td><code>scripts/hooks/session_start.py</code></td><td>記事の状態ごとの件数、鮮度の確認が要る調査記録、未完了の課題の件数を会話に入れる</td></tr>
+<tr><td>PreToolUse（Write、Edit）</td><td><code>scripts/hooks/guard_paths.py</code></td><td>サブエージェントが担当範囲外のファイルを編集しようとしたら拒否する。範囲は <code>scripts/hooks/ownership.json</code></td></tr>
+<tr><td>PreToolUse（Read、Grep、Glob、Bash、Edit、Write、NotebookEdit）</td><td><code>scripts/hooks/guard_local.py</code></td><td>サブエージェントが、git に入れない資料の置き場所（<code>local/</code> の下）を開こうとしたら拒否する。<code>--personal</code> を付けたコマンドも拒否する。公開利用を保留している資料を、記事の工程の担当が直接読めないようにするためである（<a href="decisions.html#d033">D-033</a>）。統括は対象にしない。シェルの変数やワイルドカードで組み立てたパスまでは止められない</td></tr>
+<tr><td>PreToolUse（Bash）</td><td><code>scripts/hooks/guard_publish.py</code></td><td><code>git commit</code>・<code>git push</code>・<code>gh pr create</code>・<code>gh pr merge</code> の前に <code>check.py public</code> を動かし、公開してはいけない情報が見つかったら拒否する（<a href="decisions.html#d021">D-021</a>）</td></tr>
+<tr><td>PostToolUse（Write、Edit）</td><td><code>scripts/hooks/post_edit.py</code></td><td>編集したファイルを種類に応じて検査する。公開してよい情報かの検査（<code>check.py public</code>）も含む。エラーは Claude に伝えて直させ、警告は文脈に加える</td></tr>
+</tbody>
+</table>
+<p>Bash から書き込んだファイルは、PreToolUse のフックでは止められない。そのため、エージェント定義の「守ること」にも編集範囲を書いている。guard_paths.py と guard_publish.py の判定は、入力の例を直接与える自己テスト（<code>scripts/hooks/selftest.py</code>）で確かめる。自己テストは <code>python3 scripts/check.py agents</code> と CI でも実行される。</p>
+
+<h2 id="permissions">権限</h2>
+<p><code>.claude/settings.json</code> の <code>permissions.allow</code> には、検査・ビルド・補助スクリプトと、読み取りだけの git コマンドを入れた。プロジェクトの許可はフォルダを信頼するまで効かない（Claude Code の仕様）。新しいプロセスでエージェントを動かすときの許可は、<code>scripts/agent_eval.py</code> の <code>ALLOWED_TOOLS</code> で渡す。</p>
+
+<h2 id="why">この構成にした理由</h2>
+<h3 id="why-orchestrator">統括をメインの会話にした</h3>
+<p>依頼で候補に挙がった9つの役割のうち、統括はサブエージェントにしなかった。ユーザーとのやり取りと最終判断はメインの会話でしかできず、統括をサブエージェントにすると作業の割り振りが入れ子になって、費用と流れの見通しが悪くなるためである。</p>
+<h3 id="why-no-qa-agent">品質管理の担当を置かなかった</h3>
+<p>品質の確認は、機械で確かめられる部分を検査スクリプトとフックに、内容の判断を3人のレビュー担当に、仕組みの改善を improve-agents スキルに分けた。品質管理だけをする担当を置くと、レビュー担当と仕事が重なる。</p>
+<h3 id="why-three-reviewers">レビュー担当を3つに分けた</h3>
+<p>技術的な正しさ・読みやすさ・実務での使いやすさは、必要な知識も使う道具も違う。分けると、変更の種類に合う観点だけを選んで起動でき、並列にも動かせる。観点がぶつかったときは、技術的な正確さ、実務での有用性、読みやすさの順で優先する（review-cycle）。</p>
+<h3 id="why-example-owner">架空の仕様の管理を test-expert にした</h3>
+<p>具体例の仕様は、テストの技法や工程を説明できるように作る必要があり、テストの知識が要る。仕様を変える担当を1人に決めると、記事ごとに仕様が食い違うのを防げる。</p>
+
+<h2 id="limits">制約と未確認の事項</h2>
+<table>
+<thead><tr><th>事項</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td>セッションの途中で作った <code>.claude/agents/</code> と <code>.claude/skills/</code></td><td>そのセッションでは読み込まれなかった。新しいプロセスでは読み込まれた（Claude Code v2.1.352 で確認）</td></tr>
+<tr><td>Bash からの書き込み</td><td>フックでは止められない。エージェント定義の指示で防ぐ</td></tr>
+<tr><td><code>maxTurns</code> の効き方</td><td>試行で test-expert が上限（当時50）に達し、作業の途中で統括に戻った。構成案は保存されていて、統括が中身を確かめて先に進めた。test-expert の上限は80に上げた。2026-12-21 の境界値分析の記事の再レビューでは、tech-reviewer が上限（50）に達して報告を書く前に止まった。統括が続きを依頼して報告を書かせ、上限を80に上げた。手順（review-technical）には、仕様の ID と日付をまとめて照合する書き方を足した</td></tr>
+<tr><td>サブエージェントの中で発火したフックの <code>agent_type</code></td><td>入る。試行で researcher と test-expert が編集したとき、フックの入力にエージェント名が入っていた（<a href="verification.html">動作確認の結果</a>）</td></tr>
+</tbody>
+</table>
+<p>最終更新日: 2026-12-21</p>
+</article></main>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs";
+mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });
+</script>
+</body>
+</html>

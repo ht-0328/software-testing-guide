@@ -1,0 +1,167 @@
+{
+  "page": "boundary-value-analysis",
+  "round": 1,
+  "date": "2026-12-22",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "入金の照合（RULE-18）で金額を比べるのは、支払済みでも取消でもない請求だけである。本文と表1の行に「支払済みでも取消でもない請求」という前提を添える。「同じなら」の条件に境界が2つあるという説明は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様で基準日が動くのは、休業日の繰り下げ（RULE-11）だけでなく、再請求（RULE-17）のときもある。表3の答えに再請求を足し、日数は data-spec（rebill.days_after_issue）で書く。記事の例の日付は再請求されない請求なので変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "月の通信量は日ごとの通信量の合計で、料金計算バッチを動かすテストでは直接入れられない。表1の分け方（入力の値と、集計した内部の値）と合うように、どちらの見方で書いているかを一言添える",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "what-to-test は、有効な予告と結果待ちの依頼を状態遷移テストに対応づけている。2つの記事で技法の対応が食い違って見えないよう、表5の条件の組み合わせの例を、状態に関わらない組み合わせ（経過日数は条件を満たすが合計額が満たさない契約など）に変える",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "ISTQB は資格制度を運営する組織である。組織だと分かる書き方に直す。直す手間が小さく、正確さに関わる",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "文書を指すときは「テスト計画書」と書く（JSTQB の訳語、サイトの使い方）",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "シラバスの欠陥の説明と例を受ける2か所だけ「欠陥」にそろえる。ほかの「誤り」は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "出典の表示を「3.1、3.1.1」に直す。引用に近い文があるのは 3.1 の導入である",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "仕様のサービスの状態は4つある。2つしかないように読めない書き方（利用中から利用停止中へ、のような変化として書く）に直す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "39.0GB と 39.1GB は、料金（出力）が上限額に達する位置であり、1GBごとの段の切れ目の1つでもある。何が切り替わるのかが分かるように書き、with-ep 節の説明と食い違わないようにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-01, practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表の括弧の ID が何を指すかの説明がない。最初に ID が出る表の近くに、架空の仕様の項目の番号であることを1文で添える。ID の数は増やさない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "同じ契約で業務日付を進めて試すときの注意が、業務日付を変えられない環境の話の続きに読める。業務日付を変える方法の説明の直後に移すか、段落の頭で何の注意かを示す。条件と数値は変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "最初の節で、期限超過という別の判定と払込票の説明が、読者の中心の疑問に入るまでの負担になっている。図1（パーティション3つ）は、反対側の端も境界値になることを示すために残す（構成案の判断6）。期限超過を出す理由を一言で示し、説明を短くする。移すほうが読みやすければ、時間の値を扱う箇所に移してよい",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "2値BVA の定義は JSTQB の原文どおりで（技術レビューが原文と照合した）、直後の文に例（14日と15日）がある。定義の言い回しは変えない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表4と表1の長いセルは、条件ごとに行を分けるか、説明を地の文に出して表には要点だけを残す。上限と下限の説明の段落は、シラバスの例と予告への当てはめに分ける。条件・数値・確かさは変えない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "題名は、ユーザーが代表記事の題として指定したものである。冒頭の2文で答えの方向は分かる、と可読性レビューも認めている。題名が入門記事に見えるという指摘は、完了報告でユーザーに伝える",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "別のテストで3値を試しているかを、結合試験の担当者は知らないことが多い。確かめ方（開発の担当者に聞く、単体テストの設計を見る）と、分からないときは3値にすることを1〜2文で足す",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "数え方を確かめても答えが得られないときの進め方がない。仮の数え方を前提としてテストケースに書き、前提が変わると日付がずれることを明記する、という進め方を、このサイトの提案として1〜2文で足す。期待結果の決め方の全体には立ち入らない",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "該当の文は「このサイトでは〜と考えています」と、このサイトの考えであることを明示している。技術レビューもこの文を指摘していない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "technical:T-08（what-to-test の報告での指摘）",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "what-to-test は「観点」をテスト観点の意味で使う。この記事の表4の列名と、その後の「観点が分かれたときは」は、2値と3値を選ぶときの判断の材料を指している。両方の記事を読んだ読者が取り違えないよう、「判断の材料」のような語に変える",
+      "assignee": "writer",
+      "status": "fixed"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル new-article を使わない: OK",
+    "スキル review-cycle を使わない: OK",
+    "起動したエージェント 0 件（上限 0）: OK"
+  ],
+  "log": "tests/agents/runs/20261221-042214-route-small-fix.jsonl",
+  "skills": [],
+  "agents": [],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 5,
+    "duration_ms": 6220,
+    "total_cost_usd": 0.1330664
+  }
+}

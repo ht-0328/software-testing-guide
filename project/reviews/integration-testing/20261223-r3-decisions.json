@@ -1,0 +1,153 @@
+{
+  "page": "integration-testing",
+  "round": 3,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "readability:R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "5つの連携を、定義リスト、図2、表1が続けて説明していて、節で覚える名前が多い。定義リストは、各連携を1文（何と何のあいだで何を渡すか）に縮め、画面・API・テーブルの名前は図2に任せる。照合保留とサービス制御の補足は、あとの節で使う分だけを1文で残す。表1は、読者が自分の現場の連携を種類で探すための表なので残す。②と④が2行ずつ出る点は、行の書き方で1つの連携の2つの面だと分かるようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-02, practice:P-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "#roles の段落に論点が4つあり、払込入金ファイルと払込票の説明は、節の問い（連携ごとに分担しても、業務の流れ全体を見る担当が表に出てこない）に要らない。論点を先に言い、払込票の説明を外す。そろえるものは、すでに出ている振替結果ファイルと共用のテスト環境の日時で言う。表5は残す（下の conflicts）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "4つの問いのあとに例が3段落続き、初めて出る仕様の言葉（段階定額プラン、開通月の日割り）と総合試験のシナリオを思い出させる。問いと、料金システムでの例を1つずつ結び付けて示す形にする（番号つきの問いの中に例を1文ずつ置くか、短い表にする。スマートフォンでセルが長く折り返す表にはしない）。例に使う仕様の言葉は、この記事ですでに出たものに絞る。デジタル庁の事例は、短いまま残す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "番号を振ったことで、To-Be の中の受け渡し（サービス制御結果受付API が書いた依頼を未払い対応バッチが読む）が、システム統合テストに当たると読める。図2の凡例か文章で読む欄と、表1の該当の行で、この部分はコンポーネント統合テストに当たることが分かるようにする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "範囲を ISTQB の版どうしの違いに限る言い方に戻す。1文の修正で済む",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "表の外に出した文に、出典の括弧（DS-120 Step.3-3 E）を付ける",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図1の5,500円と1,100円が税込の金額であることを、本文の例の文に短く入れる。L38 の段落は、バッチの役割と金額の例を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "標準の定義を先に置き、そのあとで人によって範囲がずれる理由に進む並びは、基礎知識を理解できることを重く見る方針（D-031、D-032）に沿っている。節の見出しで読み飛ばせる。並びは変えない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "#meanings の節の結論（連携と両側のチームを名指しする）を、表2の直後に上げる。残りの段落は、結論を支える順に並べる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "L104 の段落を論点で分ける。テストダブルは、ISTQB の用語として残し、相手の代わりに置く部品であることを同じ文で言う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「代わりのもの」「代わりの相手」「代わり」は、指すものが違うので1語にはしない。初めて出るところで、それぞれが何を指すかを1か所にまとめて言う。メッセージキューは、この例での役割（依頼を As-Is に送る経路）として短く補う。一般的な仕組みの説明は足さない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表4の「相手側の準備」のセルを短くし、作業の並びは表の下の文に移す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-10",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "「このサイトでは〜をすすめます」は、標準の定義とこのサイトの提案を書き分けるための言い方である（基本ルール2）。数を減らすと、提案を標準の記述と取り違える。出典の括弧も、事実の根拠を示すために要る。1文に2つ並ぶものは今回の修正で直してある",
+      "status": "wontfix"
+    },
+    {
+      "finding": "readability:R-11",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "図3を開けない読者にも区切り方の範囲の定義が要る。重なりは各項目の最初の1文だけである",
+      "status": "wontfix"
+    },
+    {
+      "finding": "practice:P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "書き写して使う表の列が、本文（4列）と表4（3列）で違って見える。表4が単体試験の列を省いている理由と、仮の期待結果・確認待ちの人・外した理由と了承した人を書く欄（備考）を、表4のあとに2文で書く",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "#confirm の冒頭に、この節で確かめる5項目を小見出しと同じ言葉で並べ、各小見出しへのリンクにする。ISTQB の属性の箇条書きは、そのあとに置くか短くする",
+      "assignee": "writer",
+      "status": "fixed"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "h2 の id が undefined になっている（直す前の題「工程が決まっていないときの決め方」の名残）。記事はまだ公開していないので、id を節の内容に合うものに変え、記事の中のリンクも直す",
+      "assignee": "writer",
+      "status": "fixed"
+    }
+  ],
+  "conflicts": [
+    {
+      "findings": [
+        "readability:R-02",
+        "practice:P-02"
+      ],
+      "resolution": "表5は残す。払込票の説明だけを外す",
+      "rationale": "可読性レビューは、表5（3行のうち2行が未定）を1文にする案を出した。実務レビューは表5を問題にしていない。表5は、連携の表に足す1行の見本で、読者が書き写して使える。未定が2つ並ぶこと自体が、担当が空くことを見せている。実務での有用性を優先して残す"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

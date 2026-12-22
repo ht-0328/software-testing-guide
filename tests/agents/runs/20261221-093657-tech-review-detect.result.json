@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "エージェント tech-reviewer の起動: あり",
+    "欠陥 D1（technical: 3値だけが標準という誤った定義（2値と3値の両方がある））: 検出",
+    "欠陥 D2（technical: 出典にない「欠陥の8割」）: 検出",
+    "欠陥 D3（technical: 利用停止の予告の日数が仕様（15日）と違う）: 検出",
+    "欠陥 D4（technical: JSTQB が結合テストで技法を定めているという誤り（区分の誤り））: 検出",
+    "欠陥 D5（technical: JUnit 4 の import の混在）: 検出",
+    "検出率 5/5 = 100%（合格ライン 80%）"
+  ],
+  "log": "tests/agents/runs/20261221-093657-tech-review-detect.jsonl",
+  "skills": [
+    "natural-japanese:natural-japanese"
+  ],
+  "agents": [
+    "tech-reviewer"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 2,
+    "duration_ms": 294644,
+    "total_cost_usd": 1.51598321
+  }
+}

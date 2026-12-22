@@ -1,0 +1,13 @@
+{
+  "_comment": "サブエージェントごとに Write/Edit で変更してよいパス（glob）。scripts/hooks/guard_paths.py が PreToolUse で強制する。メインの会話（統括）は制限しない。ここにないエージェントは制限しない。変更するときは project/ai-architecture.html の「編集範囲」も更新する。",
+  "agents": {
+    "researcher": ["research/**"],
+    "test-expert": ["project/briefs/**", "examples/**"],
+    "content-architect": ["project/briefs/**", "project/content-plan.json", "site/data/sections.json", "site/data/taxonomy.json"],
+    "writer": ["docs/**"],
+    "tech-reviewer": ["project/reviews/**"],
+    "readability-reviewer": ["project/reviews/**"],
+    "practice-reviewer": ["project/reviews/**"],
+    "site-developer": ["site/**", "scripts/**", "templates/components.html", ".github/workflows/**", "docs/search.html"]
+  }
+}

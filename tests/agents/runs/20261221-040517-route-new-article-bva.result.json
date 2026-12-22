@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "passed": true,
+  "notes": [
+    "スキル new-article の使用: あり"
+  ],
+  "log": "tests/agents/runs/20261221-040517-route-new-article-bva.jsonl",
+  "skills": [
+    "natural-japanese:natural-japanese",
+    "new-article"
+  ],
+  "agents": [
+    "test-expert"
+  ],
+  "result": {
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 8,
+    "duration_ms": 14287,
+    "total_cost_usd": 1.4776405999999997
+  }
+}

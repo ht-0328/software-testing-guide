@@ -1,0 +1,495 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "integration-testing",
+  "title": "結合試験では何をテストするのか",
+  "description": "結合試験で確かめるのは、部品どうし・システムどうしの連携です。標準と公的資料の定義、人によって範囲がずれる理由、自分のプロジェクトで確かめること、連携ごとに工程を割り当てる表での決め方を、架空の料金システムで説明します。",
+  "section": "levels",
+  "type": "concept",
+  "order": 10,
+  "status": "review",
+  "updated": "2026-12-23",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "audience": "結合試験の計画か実施を任された開発者とテスト担当者。工程の名前は決まっていても、何と何をつなぎ、どこまで確かめればよいかが資料に書かれていないか、関係者の受け取り方がそろっていない人。前の現場の「結合試験」の範囲を今の現場に当てはめようとしている人。担当が決まったときに通して読むほか、計画の途中や、打ち合わせで範囲の受け取り方が食い違ったときに節を引いて読む",
+  "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctfl-syllabus-v4-0-j02", "istqb-ctfl-syllabus-2018-v3-1-1", "jstqb-ctfl-v2018-ja", "istqb-glossary", "digital-ds120-2026", "imitsu-combined-test", "vamp-internal-external"],
+  "research": ["integration-test-levels-and-scope", "istqb-jstqb-foundation", "iso-ipa-public-test-definitions", "practice-terms-and-scope"],
+  "related": [],
+  "problems": ["integration-scope", "level-differences", "define-levels", "gaps-overlaps"],
+  "activities": ["level-definition", "scope-confirmation"],
+  "artifacts": [],
+  "examples": ["isp-billing"]
+}
+</script>
+<p>結合試験では、部品どうし、システムどうしをつなぎ、部品を1つずつテストしただけでは分からないことを確かめます。受け渡すデータの形と意味、呼び出しの順序、相手が失敗したときの扱いなどです。ただ、何を1つの部品とみなすか、外部のシステムとどこまで実際につなぐかはプロジェクトによって異なり、同じ「結合試験」でも思い浮かべる範囲は人によって違います。</p>
+<p>範囲は言葉だけで合意せず、確かめる連携を書き出して、連携ごとに工程・確かめ方・担当を<a href="#decide-per-connection">表で決める</a>と、抜けと重複に気づきやすくなります。</p>
+<p>この記事では、プロジェクトの工程を、単体試験、結合試験、総合試験と呼びます。単体試験は部品を単独で確かめる工程、総合試験は、結合試験のあとに、業務の流れ全体を通して確かめる工程として扱います。</p>
+
+<h2 id="what-it-checks">結合試験が確かめるもの</h2>
+
+<aside class="callout" data-kind="example">
+<p class="callout-title">この記事の具体例</p>
+<p>この記事では、架空のインターネット接続サービスの事業者（ISP）の料金システムを例にします。前提は次の3つです。</p>
+<ul>
+<li>読者のチームは、新しい料金システム（To-Be）を作っている。料金の計算から請求、入金の照合、未払いへの対応までを担う</li>
+<li>契約の管理と回線の制御は、社内の別のチームが保守する現行システム（As-Is）が担い続ける</li>
+<li><span data-spec-id="RULE-16">口座振替</span>は、契約者の口座から毎月決まった日に料金を引き落とす支払い方法で、引き落としは外部の<span data-spec-id="SYS-05">収納代行会社</span>が行う。引き落とせたかどうかなどの結果は、収納代行会社とファイルでやりとりする</li>
+</ul>
+</aside>
+
+<p><span data-spec-id="BT-02">料金計算バッチ</span>は、契約ごと・月ごとの料金明細を書きます。<span data-spec-id="BT-03">請求確定バッチ</span>は、その料金明細を契約ごとに合計し、消費税額と請求額を決めます。</p>
+<p>月額<span data-spec="plan.flat.monthly_fee">5,000</span>円の定額プランに、月額<span data-spec="option.fixed_ip.monthly_fee">1,000</span>円の固定IPアドレスのオプションを付けた契約で考えます。税抜金額の合計は<span data-spec="sc01.amount_ex_tax">6,000</span>円、税率<span data-spec="tax.rate_percent">10</span>%の消費税額は<span data-spec="sc01.tax">600</span>円で、請求額は<span data-spec="sc01.amount">6,600</span>円です。</p>
+<p>仮に、料金計算バッチの担当者は明細の金額を税込と考え、請求確定バッチの担当者は税抜と考えていたとします。料金計算バッチが書く明細は、税込の5,500円と1,100円です。2人ともそれぞれの考えでテストデータと期待結果を作るので、両方の単体試験は合格します。消費税が二重にかかって請求額が7,260円になることは、2つのバッチをつないで初めて分かります（図1）。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 472" width="360" height="472" role="img" aria-labelledby="fig1-svg-title">
+<title id="fig1-svg-title">2つの単体試験は合格し、つなぐと請求額が違ってくる</title>
+<rect x="3" y="3" width="354" height="122" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="14" y="25" font-size="15" font-weight="bold" fill="currentColor">料金計算バッチの単体試験</text>
+<text x="14" y="46" font-size="14" fill="currentColor">担当者の想定: 明細の金額は税込</text>
+<rect x="14" y="56" width="110" height="38" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="69" y="80" font-size="14" text-anchor="middle" fill="currentColor">料金計算バッチ</text>
+<line x1="124" y1="75" x2="139" y2="75" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="146,75 138,70.5 138,79.5" fill="currentColor"/>
+<rect x="146" y="56" width="136" height="38" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="214" y="72" font-size="14" text-anchor="middle" fill="currentColor">書いた明細</text>
+<text x="214" y="89" font-size="14" text-anchor="middle" fill="currentColor">5,500円・1,100円</text>
+<text x="14" y="114" font-size="14" fill="currentColor">期待結果（5,500円と1,100円）と同じ → <tspan font-weight="bold">合格</tspan></text>
+
+<rect x="3" y="133" width="354" height="122" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="14" y="155" font-size="15" font-weight="bold" fill="currentColor">請求確定バッチの単体試験</text>
+<text x="14" y="176" font-size="14" fill="currentColor">担当者の想定: 明細の金額は税抜</text>
+<rect x="14" y="186" width="136" height="38" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="82" y="202" font-size="14" text-anchor="middle" fill="currentColor">テスト用の明細</text>
+<text x="82" y="219" font-size="14" text-anchor="middle" fill="currentColor"><tspan data-spec="plan.flat.monthly_fee">5,000</tspan>円・<tspan data-spec="option.fixed_ip.monthly_fee">1,000</tspan>円</text>
+<line x1="150" y1="205" x2="161" y2="205" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="168,205 160,200.5 160,209.5" fill="currentColor"/>
+<rect x="168" y="186" width="110" height="38" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="223" y="210" font-size="14" text-anchor="middle" fill="currentColor">請求確定バッチ</text>
+<line x1="278" y1="205" x2="287" y2="205" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="294,205 286,200.5 286,209.5" fill="currentColor"/>
+<text x="299" y="202" font-size="14" fill="currentColor">請求額</text>
+<text x="299" y="219" font-size="14" fill="currentColor"><tspan data-spec="sc01.amount">6,600</tspan>円</text>
+<text x="14" y="244" font-size="14" fill="currentColor">期待結果（<tspan data-spec="sc01.amount">6,600</tspan>円）と同じ → <tspan font-weight="bold">合格</tspan></text>
+
+<rect x="3" y="263" width="354" height="206" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="2"/>
+<text x="14" y="285" font-size="15" font-weight="bold" fill="currentColor">2つのバッチをつなぐと</text>
+<rect x="14" y="296" width="110" height="38" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="69" y="320" font-size="14" text-anchor="middle" fill="currentColor">料金計算バッチ</text>
+<line x1="124" y1="315" x2="139" y2="315" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="146,315 138,310.5 138,319.5" fill="currentColor"/>
+<rect x="146" y="296" width="136" height="38" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="214" y="312" font-size="14" text-anchor="middle" fill="currentColor">本物の明細</text>
+<text x="214" y="329" font-size="14" text-anchor="middle" fill="currentColor">5,500円・1,100円</text>
+<text x="288" y="320" font-size="14" fill="currentColor">（税込）</text>
+<line x1="214" y1="334" x2="214" y2="349" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="214,356 209.5,348 218.5,348" fill="currentColor"/>
+<text x="151" y="372" font-size="14" text-anchor="end" fill="currentColor">税抜として</text>
+<text x="151" y="389" font-size="14" text-anchor="end" fill="currentColor">合計する</text>
+<rect x="159" y="356" width="110" height="38" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="214" y="380" font-size="14" text-anchor="middle" fill="currentColor">請求確定バッチ</text>
+<line x1="269" y1="375" x2="278" y2="375" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="285,375 277,370.5 277,379.5" fill="currentColor"/>
+<text x="290" y="372" font-size="14" fill="currentColor">請求額</text>
+<text x="290" y="389" font-size="14" font-weight="bold" fill="currentColor">7,260円</text>
+<text x="14" y="418" font-size="14" fill="currentColor">明細の合計6,600円に、</text>
+<text x="14" y="437" font-size="14" fill="currentColor">消費税660円がもう一度かかる</text>
+<text x="14" y="458" font-size="14" fill="currentColor">正しい請求額は<tspan data-spec="sc01.amount">6,600</tspan>円</text>
+</svg>
+<figcaption>図1 税抜と税込の思い込みは、単体試験では見つからず、2つのバッチをつなぐと現れる（架空の料金システムの例）</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary>
+<p>料金計算バッチの担当者は、明細の金額を税込と考えています。単体試験では、バッチが書いた明細の5,500円と1,100円が期待結果と同じなので、合格します。請求確定バッチの担当者は、明細の金額を税抜と考えています。単体試験では、仮に<span data-spec="plan.flat.monthly_fee">5,000</span>円と<span data-spec="option.fixed_ip.monthly_fee">1,000</span>円のテスト用の明細を読ませたとすると、請求額は期待結果の<span data-spec="sc01.amount">6,600</span>円と同じになり、合格します。</p>
+<p>2つのバッチをつなぐと、請求確定バッチは、料金計算バッチが書いた本物の明細の5,500円と1,100円を、税抜として合計します。合計の6,600円に消費税660円がもう一度かかり、請求額は7,260円になります。正しい請求額は<span data-spec="sc01.amount">6,600</span>円です。</p>
+</details>
+</figure>
+
+<p>この記事では、部品どうし、システムどうしがデータや指示を受け渡す関係を、連携と呼びます。連携には、データの形と意味、呼び出しの順序とタイミング、相手が失敗したときの扱いといった取り決めがあり、明細の金額が税抜か税込かもその1つです。</p>
+<p>単体試験は、部品を単独で、その担当者が理解した取り決めに照らして確かめます。ISTQB のシラバスも、コンポーネントテストを、コンポーネント（システムの部品）を単独でテストするものとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a>。</p>
+<p>相手が書くはずのデータも、相手の代わりに置く部品（テストダブル）も、試験する人の想定で作るので、想定が実物と違っていても合格します。担当者どうしで取り決めの受け取り方がずれていても、実物どうしをつなぐまでは見えません。</p>
+
+<h3 id="definitions">ISTQB とデジタル庁の資料の定義</h3>
+<p>ISTQB のシラバスは、次の5つのテストレベルを説明しています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a><a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 2.2.1）</a>。</p>
+<ul>
+<li>コンポーネントテスト</li>
+<li>コンポーネント統合テスト</li>
+<li>システムテスト</li>
+<li>システム統合テスト</li>
+<li>受け入れテスト</li>
+</ul>
+
+<aside class="callout" data-kind="standard">
+<p class="callout-title">ISTQB の定義</p>
+<p>用語集（英語版）は、統合テストを、コンポーネントまたはシステムのあいだの相互作用に焦点を当てるテストレベルとしています<a href="#ref-istqb-glossary">（ISTQB 用語集 integration testing）</a>。</p>
+<p>シラバス v4.0.1 は、統合テストを2つのテストレベルに分けています。コンポーネント統合テストは、コンポーネント間のインターフェースと相互作用に焦点を当てます。システム統合テストは、テスト対象のシステムと、他のシステムや外部サービスとのインターフェースに焦点を当てます<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a><a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 2.2.1）</a>。</p>
+</aside>
+
+<p>デジタル庁の実践ガイドブック（DS-120）は、「結合テスト」を「複数の機能を連携させて動作を確認するテスト」としています。主にユースケース単位で、設計どおりに動くかをテスト担当者が確かめるものです<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 表7-11）</a>。</p>
+<p>2つの資料は呼び方も範囲の書き方も違いますが、つないだときの動きを確かめる点は同じです。ただ、どちらを読んでも、自分のプロジェクトでどの連携をどの工程で確かめるかまでは決まりません。</p>
+<p>この記事では、ISTQB のテストレベルを指すときは統合テスト、プロジェクトの工程を指すときは結合試験と書きます。資料の記述を紹介するときは、その資料の呼び方をそのまま使います。</p>
+
+<h3 id="typical-defects">つなぐと見つかる欠陥</h3>
+<p>ISTQB のシラバスで、つなぐと見つかる欠陥を一覧にしていたのは、旧版（2018年版）です。現行の v4.0.1 には、テストレベルごとの典型的な欠陥の一覧はありません<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a>。旧版は、統合テストを4つのテストレベルの1つに数え、その中にコンポーネント統合テストとシステム統合テストの2つのレベルを置いていました<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2、2.2.2）</a>。</p>
+<p>旧版がコンポーネント統合テストで見つかる典型的な欠陥と故障として挙げていたのは、次の6つです<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a><a href="#ref-jstqb-ctfl-v2018-ja">（JSTQB 2018.J03 2.2.2）</a>。</p>
+<ul>
+<li>正しくないデータ、データの不足、正しくないエンコーディング</li>
+<li>インターフェースを呼び出す順序やタイミングの誤り</li>
+<li>インターフェースの不整合</li>
+<li>コンポーネント間の通信の失敗</li>
+<li>通信の失敗を処理していない、または処理が適切でない</li>
+<li>コンポーネント間で渡されるデータの意味、単位、境界の正しくない思い込み</li>
+</ul>
+<p>税抜と税込の食い違いは、一覧の最後の、データの意味や単位の思い込みに当たります。</p>
+<p>旧版がコンポーネントテストに挙げていたのは、正しくない機能、データフローの問題、正しくないコードとロジックでした<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.1）</a>。これに対して統合テストの一覧に並んでいたのは、データの受け渡しや呼び出しの順序のような、部品のあいだで起きるものでした。</p>
+<p>旧版は、システム統合テストでも、この6つのうち、呼び出しの順序とタイミングを除く5つを挙げていました。これに加えて挙げていたのは、システム間で一貫性のないメッセージ構造と、必須のセキュリティ規制への非準拠です<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a>。</p>
+
+<h2 id="connections">何と何を結合するのか</h2>
+<p>結合試験でつなぐものは、プログラムの部品どうしから、会社をまたぐシステムどうしまでさまざまです。この記事で例に使う料金システムの連携は、次の5つです。それぞれがどこにあるかは、図2に示します。</p>
+<dl>
+<dt>① 料金明細の受け渡し</dt>
+<dd><span data-spec-id="BT-02">料金計算バッチ</span>が書いた料金明細を、<span data-spec-id="BT-03">請求確定バッチ</span>が読みます。</dd>
+<dt>② 照合保留の処理</dt>
+<dd>自動では支払済みにできなかった入金（<span data-spec-id="RULE-18">照合保留</span>）を、オペレーターが<span data-spec-id="SCR-02">画面</span>で処理し、画面が呼ぶ <span data-spec-id="API-04">API</span> が結果をテーブルに記録します。</dd>
+<dt>③ 入金の反映の順序</dt>
+<dd><span data-spec-id="BT-06">収納結果取込</span>、<span data-spec-id="BT-07">入金照合</span>、<span data-spec-id="BT-08">未払い対応</span>の3つのバッチを毎日この順に実行し、入金照合では、届いた入金の金額が請求額と同じなら、請求を支払済みにします。</dd>
+<dt>④ As-Is とのサービス制御</dt>
+<dd>未払い対応バッチが、回線の利用停止や利用再開を<span data-spec-id="IF-09">サービス制御依頼</span>として As-Is にメッセージで送り、As-Is は<span data-spec-id="IF-10">サービス制御結果</span>を To-Be の <span data-spec-id="API-02">API</span> に返します。</dd>
+<dt>⑤ 振替結果ファイル</dt>
+<dd>収納代行会社が送る<span data-spec-id="IF-05">振替結果ファイル</span>を、収納結果取込バッチが取り込みます。</dd>
+</dl>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 650" width="360" height="650" role="img" aria-labelledby="fig2-svg-title">
+<title id="fig2-svg-title">料金システムの5つの連携と、To-Be の境界</title>
+<rect x="194" y="4" width="150" height="46" fill="currentColor" fill-opacity="0.05" stroke="currentColor"/>
+<text x="269" y="23" font-size="14" text-anchor="middle" fill="currentColor">収納代行会社</text>
+<text x="269" y="42" font-size="14" text-anchor="middle" fill="currentColor">（外部の事業者）</text>
+<rect x="6" y="92" width="348" height="356" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-width="2.5"/>
+<text x="16" y="114" font-size="15" font-weight="bold" fill="currentColor">To-Be（読者のチーム）</text>
+<line x1="269" y1="50" x2="269" y2="120" stroke="currentColor" stroke-width="3"/>
+<polygon points="269,128 263,118 275,118" fill="currentColor"/>
+<text x="259" y="77" font-size="14" text-anchor="end" fill="currentColor">⑤ 振替結果ファイル</text>
+
+<rect x="16" y="128" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="91" y="151" font-size="14" text-anchor="middle" fill="currentColor">料金計算バッチ</text>
+<line x1="34" y1="164" x2="34" y2="191" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="34,198 29.5,190 38.5,190" fill="currentColor"/>
+<text x="44" y="186" font-size="14" fill="currentColor">① 料金明細のテーブル</text>
+<rect x="16" y="198" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="91" y="221" font-size="14" text-anchor="middle" fill="currentColor">請求確定バッチ</text>
+
+<rect x="16" y="256" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="91" y="279" font-size="14" text-anchor="middle" fill="currentColor">照合保留処理画面</text>
+<line x1="34" y1="292" x2="34" y2="319" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="34,326 29.5,318 38.5,318" fill="currentColor"/>
+<text x="44" y="314" font-size="14" fill="currentColor">② 呼び出し</text>
+<rect x="16" y="326" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="91" y="349" font-size="14" text-anchor="middle" fill="currentColor">照合保留処理API</text>
+<line x1="34" y1="362" x2="34" y2="387" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="34,394 29.5,386 38.5,386" fill="currentColor"/>
+<text x="44" y="383" font-size="14" fill="currentColor">記録</text>
+<rect x="16" y="394" width="150" height="44" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="91" y="412" font-size="14" text-anchor="middle" fill="currentColor">照合保留と請求の</text>
+<text x="91" y="430" font-size="14" text-anchor="middle" fill="currentColor">テーブル</text>
+
+<rect x="194" y="128" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="269" y="151" font-size="14" text-anchor="middle" fill="currentColor">収納結果取込バッチ</text>
+<line x1="204" y1="164" x2="204" y2="191" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="204,198 199.5,190 208.5,190" fill="currentColor"/>
+<text x="213" y="186" font-size="14" fill="currentColor">③ 毎日この順に実行</text>
+<rect x="194" y="198" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="269" y="221" font-size="14" text-anchor="middle" fill="currentColor">入金照合バッチ</text>
+<line x1="204" y1="234" x2="204" y2="261" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="204,268 199.5,260 208.5,260" fill="currentColor"/>
+<rect x="194" y="268" width="150" height="36" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="269" y="291" font-size="14" text-anchor="middle" fill="currentColor">未払い対応バッチ</text>
+
+<rect x="218" y="376" width="126" height="46" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="281" y="395" font-size="14" text-anchor="middle" fill="currentColor">サービス制御結果</text>
+<text x="281" y="414" font-size="14" text-anchor="middle" fill="currentColor">受付API</text>
+<line x1="314" y1="376" x2="314" y2="311" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="314,304 309.5,312 318.5,312" fill="currentColor"/>
+<text x="306" y="345" font-size="14" text-anchor="end" fill="currentColor">依頼の状態</text>
+
+<line x1="206" y1="304" x2="206" y2="488" stroke="currentColor" stroke-width="3"/>
+<polygon points="206,496 200,486 212,486" fill="currentColor"/>
+<line x1="252" y1="496" x2="252" y2="430" stroke="currentColor" stroke-width="3"/>
+<polygon points="252,422 246,432 258,432" fill="currentColor"/>
+<text x="196" y="468" font-size="14" text-anchor="end" fill="currentColor">④ サービス制御の依頼</text>
+<text x="196" y="486" font-size="14" text-anchor="end" fill="currentColor">（メッセージ）</text>
+<text x="262" y="468" font-size="14" fill="currentColor">④ 結果</text>
+<text x="262" y="486" font-size="14" fill="currentColor">（API）</text>
+<rect x="120" y="496" width="224" height="46" fill="currentColor" fill-opacity="0.05" stroke="currentColor"/>
+<text x="232" y="515" font-size="14" text-anchor="middle" fill="currentColor">As-Is 基幹システム</text>
+<text x="232" y="534" font-size="14" text-anchor="middle" fill="currentColor">（社内の別のチーム）</text>
+
+<line x1="10" y1="568" x2="32" y2="568" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="39,568 31,563.5 31,572.5" fill="currentColor"/>
+<text x="48" y="573" font-size="14" fill="currentColor">To-Be の中の連携 ①②③と、④の依頼の状態</text>
+<text x="48" y="592" font-size="14" fill="currentColor">ISTQB のコンポーネント統合テストに当たる</text>
+<line x1="10" y1="616" x2="30" y2="616" stroke="currentColor" stroke-width="3"/>
+<polygon points="39,616 29,610 29,622" fill="currentColor"/>
+<text x="48" y="621" font-size="14" fill="currentColor">To-Be の境界をまたぐ連携 ④⑤</text>
+<text x="48" y="640" font-size="14" fill="currentColor">ISTQB のシステム統合テストに当たる</text>
+</svg>
+<figcaption>図2 料金システムの5つの連携と、To-Be の境界（架空の仕様の一部）</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary>
+<p>To-Be の中にあるのは、①料金明細の受け渡し、②照合保留の処理、③入金の反映の順序です。ISTQB の定義に当てはめると、コンポーネント統合テストに当たります。To-Be の境界をまたぐのは、④As-Is とのサービス制御と、⑤振替結果ファイルです。④の相手は社内の別のチームが保守する As-Is 基幹システム、⑤の相手は外部の事業者である収納代行会社で、システム統合テストに当たります。④のうち、サービス制御結果受付API が書いた依頼の状態を未払い対応バッチが読むところは、To-Be の中にあり、コンポーネント統合テストに当たります。</p>
+</details>
+</figure>
+
+<p>図2には、ISTQB の定義に当てはめたときのテストレベルも書きました。当てはめているのは工程ではなく、1つ1つの連携です。</p>
+<p>結合するものを種類で分けると、表1のようになります。2列目の①〜⑤は、図2の連携の番号です。</p>
+<table>
+<caption>表1 結合するものと、料金システムの例</caption>
+<thead><tr><th>結合するもの</th><th>料金システムの例</th><th>つないで初めて分かること</th></tr></thead>
+<tbody>
+<tr><td>プログラムの部品どうし</td><td>作り方によっては、料金計算バッチの中のクラスどうし</td><td>渡す値の意味や単位の思い込み</td></tr>
+<tr><td>バッチとバッチ</td><td>① 料金明細の受け渡し</td><td>金額が税抜か税込かの思い込み</td></tr>
+<tr><td>画面と API</td><td>②のうち、画面が API を呼ぶところ</td><td>選んだ請求と処理の種類が正しく渡るか</td></tr>
+<tr><td>API とデータベース</td><td>②のうち、API が2つのテーブルに記録するところ</td><td>2つのテーブルに食い違いなく記録されるか</td></tr>
+<tr><td>API とバッチ</td><td>④のうち、To-Be の中で、API が書いた依頼の状態を未払い対応バッチが読むところ</td><td>依頼の状態を同じ意味で読むか</td></tr>
+<tr><td>機能と機能</td><td>③ 3つのバッチを毎日この順に実行する</td><td>その日に届いた入金が、同じ日の未払い対応の判定に入るか</td></tr>
+<tr><td>システムとシステム</td><td>④のうち、依頼をメッセージで送り、結果を API で受け取るところ</td><td>メッセージ構造の食い違い、結果が返らないときの扱い</td></tr>
+<tr><td>システムと外部の事業者</td><td>⑤ 振替結果ファイルを取り込む</td><td>ファイルの形式やエンコーディングの食い違い</td></tr>
+</tbody>
+</table>
+<p>表1のいちばん上の行は、何をコンポーネントとみなすかによって、コンポーネントテストに入ることもあります。自分のシステムの連携も、表1の1列目のような種類ごとに探せます。</p>
+
+<h3 id="where-it-starts">結合が始まる位置は部品の決め方で変わる</h3>
+<p>ISTQB の用語集（英語版）は、コンポーネントを、単独でテストできるシステムの一部としています。どの大きさをコンポーネントとするかは、シラバスにも用語集にも定められていません<a href="#ref-istqb-glossary">（ISTQB 用語集 component）</a><a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a>。</p>
+<p>デジタル庁の実践ガイドブックは、「単体テスト」を、アプリケーションを構成する最小の単位で、主に機能単位に行うテストとしています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 表7-11）</a>。「結合テスト」は、画面単位やジョブ単位で機能ごとに結合させるとしています。粒度は、5〜20個ぐらいの単体モジュールの結合になるとしています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.4-3 B）</a>。実践ガイドブックはこの粒度を「一般論として」示しており、決まりではありません。</p>
+<p>料金計算バッチを1つの部品として単体試験するチームでは、結合試験は料金計算バッチと請求確定バッチをつなぐところから始まります。バッチの中のクラスを1つずつ単体試験するチームでは、クラスどうしをつなぐところから始まります。</p>
+<p>単体試験で、相手のデータや部品を代わりのものに置き換えたところも、結合試験で確かめる連携の候補です。請求確定バッチの単体試験でテスト用の料金明細を使っていたなら、料金計算バッチが書く本物の料金明細を読むところは、まだ確かめていません。連携を書き出すときは、こうしたところから探すことをすすめます。</p>
+
+<h2 id="meanings">思い浮かべる範囲は人によって違う</h2>
+<p>前の現場が違う2人が、結合試験と総合試験の計画をそれぞれ担当し、どちらも「<span data-spec-id="IF-05">振替結果ファイル</span>は結合試験で確かめる」と聞いたとします。結合試験の担当者はサンプルファイルの取り込みを確かめることだと受け取り、それだけを計画に入れました。総合試験の担当者は、収納代行会社と実際にファイルをやりとりするところまで結合試験で済むと受け取りました。収納代行会社とは本番の前に1回だけテスト用のファイルを送受信できますが、このままでは、その1回がどちらの計画にも入りません。</p>
+<p>受け取り方が分かれるのは、次の3つが現場や資料によって違うからです。</p>
+<ul>
+<li>部品の決め方。<a href="#where-it-starts">前の節</a>で見たとおりです</li>
+<li>外部のシステムとの連携を置く工程</li>
+<li>結合試験を細かく分ける呼び方</li>
+</ul>
+<p>2つ目の、外部のシステムとの連携を置く工程は、資料ごとに表2のように違います。</p>
+<table>
+<caption>表2 資料ごとの「結合」の範囲</caption>
+<thead><tr><th>資料</th><th>結合の範囲の書き方</th><th>外部のシステムとの連携</th></tr></thead>
+<tbody>
+<tr><td>ISTQB のシラバス v4.0.1<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（2.2.1）</a></td><td>コンポーネント統合テストとシステム統合テストの2つのテストレベルに分ける</td><td>システム統合テストで扱う</td></tr>
+<tr><td>デジタル庁の DS-120<a href="#ref-digital-ds120-2026">（2026年版 表7-11、Step.3-3 E）</a></td><td>「結合テスト」は、複数の機能を連携させて動作を確かめるテスト</td><td>主に「総合テスト」で確かめる。段階的な方法も紹介している</td></tr>
+<tr><td>解説記事の例<a href="#ref-imitsu-combined-test">（PRONIアイミツ）</a></td><td>「結合テスト」を「内部結合テスト」と「外部結合テスト」に分ける</td><td>「外部結合テスト」で、サブシステム間や外部システムとの連携を確かめる</td></tr>
+</tbody>
+</table>
+<p>デジタル庁の資料が紹介している段階的な方法は、「結合テスト」の段階でサンプルデータをやりとりして、インターフェースを確かめるものです<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.3-3 E）</a>。</p>
+<p>どこからを外部と呼ぶかも、境界の引き方で変わります。図2の As-Is は社内のシステムですが、To-Be から見れば、別のチームが保守する別のシステムです。境界をシステムで引けば As-Is との連携は外部との連携に、会社で引けば社内の連携になるので、「外部との連携は総合試験で確かめる」と決めただけでは、範囲が定まりません。</p>
+<p>3つ目は、結合試験を細かく分ける呼び方です。「内部結合テスト」「外部結合テスト」は一部の解説記事で使われている呼び方ですが、境界の引き方は記事によって違います。表2の解説記事は、同じサブシステムの中の結合を内部結合としています<a href="#ref-imitsu-combined-test">（PRONIアイミツ）</a>。別の解説記事は、密接に関連する2〜3個のモジュールどうしの結合を内部結合としています<a href="#ref-vamp-internal-external">（ヴァンプ）</a>。</p>
+<p>デジタル庁の実践ガイドブックには、この呼び方は見当たりません<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版）</a>。実践ガイドブック自身も、工程の名前は事業者によって異なり、同じ名前でも捉え方が違うことがあると注意しています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.2-2 C）</a>。</p>
+<p>このサイトでは、ISTQB のテストレベルと現場の工程は一対一には対応せず、どれに当たるかはプロジェクトが工程をどう決めたかで変わると考えています。</p>
+
+<h3 id="name-the-connection">連携と両側のチームを名指しする</h3>
+<p>範囲を決めるときは、外部・内部と呼び分ける代わりに、連携とその両側のチームを名指しすることを、このサイトではすすめます。「To-Be 開発チームと As-Is 保守チームのあいだの、サービス制御依頼とサービス制御結果」と言えば、境界をどこで引いても範囲は変わりません。</p>
+<p>そのため、範囲は工程の名前に頼らず、次のことを言葉にして合わせます。</p>
+<ul>
+<li>何と何の連携を確かめるか</li>
+<li>何を拠り所にするか</li>
+<li>相手の実物につなぐか、代わりのもので確かめるか</li>
+<li>両側のチームが何を受け持つか</li>
+</ul>
+
+<h2 id="confirm">自分のプロジェクトで確かめておくこと</h2>
+<p>確かめておくのは、次の5つです。</p>
+<ul>
+<li><a href="#purpose">結合試験の目的</a></li>
+<li><a href="#targets">対象にする連携と、正しさの拠り所</a></li>
+<li><a href="#neighbors">単体試験と総合試験で確かめる範囲</a></li>
+<li><a href="#real-or-substitute">外部のシステムに実際につなぐか</a></li>
+<li><a href="#exit">完了条件</a></li>
+</ul>
+<p>このサイトでは、ISTQB のシラバスがテストレベルを区別する属性で、工程の受け取り方をそろえることをすすめます。前の現場の定義を持ち込むときも、属性ごとに比べると、ずれに気づけます。シラバスが挙げているのは、次のような属性です。</p>
+<ul>
+<li>何をテストするか</li>
+<li>何のためにテストするか</li>
+<li>何を拠り所にするか</li>
+<li>どんな欠陥や故障を見つけるか</li>
+<li>どう進めて、だれが受け持つか</li>
+</ul>
+<p>シラバスは、区別する理由をテスト活動の重複を避けるためとし、属性の一覧は網羅的ではないとも断っています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a><a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 2.2.1）</a>。</p>
+<p>属性のうち、だれが受け持つかは、<a href="#decide-per-connection">次の節</a>で表を作るときに決めます。連携が少ない現場や少人数の現場なら、その表に、目的、拠り所、完了条件を連携ごとに添えるだけでも足りると考えています。</p>
+
+<h3 id="purpose">結合試験の目的</h3>
+<p>このサイトでは、工程の範囲をそろえるために、結合試験の目的を、どの種類の欠陥を、いつまでに見つけたいかで書くことをすすめます。料金システムなら、「As-Is とつなぐ前に、To-Be の中で連携の食い違いを見つける」のように書けます。</p>
+<p>欠陥の種類は、データの受け渡し、呼び出しの順序、通信の失敗の扱い、意味や単位の思い込みといった、<a href="#typical-defects">旧版の欠陥の一覧</a>にある項目が手がかりになります。部品ごとの業務ルールを確かめ直すことや、業務の流れ全体を通した確認を目的に入れないなら、それも書きます。目的が計画書になければ、計画を立てる人に確かめます。</p>
+<p>旧版（2018年版）のシラバスは、統合テストの目的として、欠陥の検出のほかに、インターフェースが設計と仕様どおりに振る舞うことの検証や、信頼の構築などを挙げていました<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a>。</p>
+
+<h3 id="targets">対象にする連携と、正しさの拠り所</h3>
+<p>対象にする連携の一覧を作り、連携ごとに、正しいと判断する拠り所になる資料を確かめます。テーブルの定義、ファイルの仕様書、API の仕様、業務ルールなどです。ISTQB では、テストの分析と設計の根拠にする情報を、テストベースと呼びます<a href="#ref-istqb-glossary">（ISTQB 用語集 test basis）</a>。連携の探し方は、<a href="#connection-table">連携ごとに工程を割り当てる表</a>の節で示します。</p>
+<p>拠り所に書かれていないことがあると、期待結果を決められません。料金明細の金額が税抜か税込かがテーブルの定義になければ、最初の例の食い違いを結合試験で見つけても、どちらのバッチが誤りかを判断できません。設計の担当者に先に確かめ、拠り所に書き足してもらいます。</p>
+<p>拠り所になる資料がなく、聞ける相手もいないときは、いまの動きを仮の期待結果として、<a href="#connection-table">連携ごとの表</a>に書いて進めることを、このサイトではすすめます。表には、仮であることと、だれの確認を待っているかも残します。</p>
+
+<h3 id="neighbors">単体試験と総合試験で確かめる範囲</h3>
+<p>単体試験の担当者には、何を確かめたかと、何を代わりのものにしていたかを聞きます。旧版（2018年版）のシラバスは、統合テストはモジュール間の通信に集中し、個々のモジュールの機能はコンポーネントテストで確かめておくべきだと述べていました<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a>。現行版も、重複を避けるためにテストレベルを区別しています。</p>
+<p>料金システムなら、消費税額の1円未満の切り捨ては<span data-spec-id="BT-03">請求確定バッチ</span>の単体試験で確かめ、結合試験では料金明細から請求への受け渡しを確かめます。この料金システムの仕様では、消費税額は請求ごとに1回、税抜金額の合計に税率<span data-spec="tax.rate_percent">10</span>%をかけて計算し、1円未満を<span data-spec="tax.rounding">切り捨て</span>ます。</p>
+<p>総合試験の担当者とは、業務の流れ全体を通した確認と、外部のシステムに実際につないだ確認を、どちらの工程で行うかを決めます。料金システムの<span data-spec-id="SC-01">業務の流れ全体</span>は、たとえば、口座振替ができなかった請求が、回線の利用停止のあとに支払われ、利用を再開するまでです。デジタル庁の実践ガイドブックは、「総合テスト」を、ユースケースを組み合わせた一連の業務が行えることを確かめるテストとしています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 表7-11）</a>。</p>
+
+<h3 id="real-or-substitute">外部のシステムに実際につなぐか</h3>
+<p>ISTQB のシラバスは、システム統合テストには適切なテスト環境が要り、できれば運用環境に近いものがよいとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.1）</a>。相手のテスト環境が使えなければ、相手の代わりを使います。</p>
+<p>ISTQB の用語集（英語版）は、スタブを、決めておいた応答を返すテストダブルとしています。ドライバーは、別の部品を一時的に置き換え、テスト対象を呼び出して動かす部品やツールです<a href="#ref-istqb-glossary">（ISTQB 用語集 stub、driver）</a>。</p>
+<p>この記事では、スタブとドライバーを合わせて、代わりの相手と呼びます。サンプルのデータなども含めるときは、代わりのもの、または単に代わりと書きます。代わりの相手は決めておいた応答や呼び出しをするだけなので、自分たちの側の処理は確かめられますが、相手の実際の処理と接続の設定は確かめられません。</p>
+<p>実物でつなぐか代わりで確かめるかの選び方を定めた記述は、シラバスには見当たりません。このサイトでは、相手の環境を使えるか、試したい応答を相手に返させられるか、費用はどうかを見て、連携ごとに決めることをすすめます。</p>
+<p>料金システムでは、相手のテスト環境を使えるかどうかが、相手によって違います（表3）。メッセージキューは、この例では、サービス制御依頼を As-Is に送る経路です。</p>
+<table>
+<caption>表3 相手ごとのテスト環境の条件（料金システムの例）</caption>
+<thead><tr><th>条件</th><th>As-Is（社内の別のチーム）</th><th>収納代行会社（外部の事業者）</th></tr></thead>
+<tbody>
+<tr><td>相手のテスト環境</td><td>As-Is 保守チームが管理する共用のテスト環境を、日時を調整して使える</td><td>接続できるテスト環境はない</td></tr>
+<tr><td>代わりにするもの</td><td>テスト用のメッセージキューとドライバー</td><td>サンプルファイル。ファイルの仕様書もある</td></tr>
+<tr><td>実物でつなぐ機会</td><td>調整した日時に、共用のテスト環境で</td><td>本番の前に1回だけ、テスト用のファイルを送受信できる</td></tr>
+</tbody>
+</table>
+<p>As-Is の代わりは、To-Be 開発チームが用意できます。<span data-spec-id="IF-09">サービス制御依頼</span>を受け取るテスト用のメッセージキューと、<span data-spec-id="API-02">サービス制御結果受付API</span> を呼ぶテスト用のドライバーです。<span data-spec-id="SC-08">結果が返らない場合</span>は、ドライバーから結果を送らないだけで作れるので、代わりの相手のほうが試しやすくなります。</p>
+<p>代わりで確かめた連携を、実物で確かめた連携と分けて書いておくと、後の工程で実物での確認が抜けにくくなります。</p>
+
+<h3 id="exit">完了条件</h3>
+<p>完了条件（ISTQB の終了基準に当たるもの）は、工程ごとに決めます。シラバスも、終了基準をテストレベルごとに定義するとしています。工程を順に進める開発では、あるテストレベルの終了基準が、次のテストレベルの開始基準の一部になることが多いとも述べています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2、5.1.3）</a>。</p>
+<p>結合試験なら、たとえば、<a href="#connection-table">連携ごとの表</a>にあるすべての連携を、決めた方法で確かめたことを完了条件にできます。代わりで確かめた連携の一覧を総合試験の担当者に渡すことも加えておくと、実物での確認が次の工程に引き継がれます。</p>
+
+<h2 id="decide-per-connection">連携ごとの表で工程と分担を決める</h2>
+<p>ここまでの項目が、計画書などで決まっていないこともあります。そのときは、確かめる連携を書き出し、連携ごとに工程を割り当てる表を作って、関係者と合意することを、このサイトではすすめます。工程が決まっている現場でも、抜けと重複の確認から先は使えます。</p>
+
+<h3 id="connection-table">連携ごとに工程を割り当てる表</h3>
+<p>表の行は確かめる連携、列は工程（単体試験、結合試験、総合試験）、相手側の準備、備考にします。工程の列には、確かめることと、実物と代わりのどちらで確かめるかを書きます。連携は、次の4つから探します。</p>
+<ul>
+<li>システム構成の図</li>
+<li>インターフェースの一覧</li>
+<li>テーブルの定義とバッチの実行順</li>
+<li>単体試験で代わりにしたもの</li>
+</ul>
+<p>時間がなければ、チームの境界をまたぐ連携と、前後の工程で扱いがあいまいな連携を先に書き出します。</p>
+
+<h3 id="where-to-split">外部との連携をどこで区切るか</h3>
+<p>表を作るときに迷いやすいのは、外部との連携をどの工程で確かめるかです。ここでは3つの区切り方を比べます。違いは、結合試験の範囲をどこまで伸ばすかです（図3）。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 332" width="360" height="332" role="img" aria-labelledby="fig3-svg-title">
+<title id="fig3-svg-title">3つの区切り方と、結合試験の範囲</title>
+<text x="238" y="16" font-size="14" text-anchor="middle" fill="currentColor">外部との連携</text>
+<polyline points="126,30 126,24 350,24 350,30" fill="none" stroke="currentColor" stroke-opacity="0.6"/>
+<text x="64" y="46" font-size="14" text-anchor="middle" fill="currentColor">システムの</text>
+<text x="64" y="64" font-size="14" text-anchor="middle" fill="currentColor">中の連携</text>
+<text x="180" y="46" font-size="14" text-anchor="middle" fill="currentColor">代わりやサンプル</text>
+<text x="180" y="64" font-size="14" text-anchor="middle" fill="currentColor">で、自分たちの</text>
+<text x="180" y="82" font-size="14" text-anchor="middle" fill="currentColor">側を確かめる</text>
+<text x="296" y="46" font-size="14" text-anchor="middle" fill="currentColor">実物とつなぐ</text>
+<line x1="122" y1="116" x2="122" y2="158" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<line x1="238" y1="116" x2="238" y2="158" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<line x1="122" y1="190" x2="122" y2="232" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<line x1="238" y1="190" x2="238" y2="232" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<line x1="122" y1="286" x2="122" y2="328" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+<line x1="238" y1="286" x2="238" y2="328" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3"/>
+
+<text x="8" y="112" font-size="14" font-weight="bold" fill="currentColor">区切り方1: 外部は総合試験で</text>
+<rect x="8" y="120" width="112" height="34" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/>
+<text x="64" y="142" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">結合試験</text>
+<rect x="124" y="120" width="228" height="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor"/>
+<text x="180" y="142" font-size="14" text-anchor="middle" fill="currentColor">総合試験</text>
+
+<text x="8" y="186" font-size="14" font-weight="bold" fill="currentColor">区切り方2: 外部は代わりまで</text>
+<rect x="8" y="194" width="228" height="34" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/>
+<text x="64" y="216" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">結合試験</text>
+<rect x="240" y="194" width="112" height="34" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+<text x="296" y="216" font-size="14" text-anchor="middle" fill="currentColor">別に決める</text>
+<text x="352" y="250" font-size="14" text-anchor="end" fill="currentColor">決めないと、実物での確認が抜ける</text>
+
+<text x="8" y="282" font-size="14" font-weight="bold" fill="currentColor">区切り方3: 外部も実物まで</text>
+<rect x="8" y="290" width="344" height="34" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/>
+<text x="64" y="312" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">結合試験</text>
+</svg>
+<figcaption>図3 区切り方ごとの、結合試験の範囲</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary>
+<p>横には、確かめることを3つ並べています。左から、システムの中の連携、代わりの相手やサンプルのデータで自分たちの側を確かめる外部との連携、実物とつなぐ外部との連携です。区切り方1では、結合試験はシステムの中の連携までで、外部との連携は総合試験で確かめます。区切り方2では、結合試験は代わりの相手やサンプルのデータで確かめるところまでで、実物とつなぐ工程は別に決めます。決めないと、実物での確認が抜けます。区切り方3では、結合試験が実物とつなぐところまでを含みます。</p>
+</details>
+</figure>
+
+<ol>
+<li>システムの中の連携だけを結合試験で確かめ、外部との連携は総合試験で確かめます。相手のテスト環境が早くは使えないときに向きますが、外部とのデータの形の食い違いが総合試験まで見つかりません。表2のデジタル庁の資料の書き方に近い区切り方です。</li>
+<li>外部との連携も、代わりの相手やサンプルのデータで自分たちの側を確かめるところまでを結合試験にします。相手のテスト環境を使える時期が遅く、先に自分たちの側を確かめたいときに向きます。早く確かめられますが、実物で確かめる工程を別に決めないと、実物での確認が抜けます。表2のデジタル庁の資料が紹介している、段階的な方法に近い区切り方です。</li>
+<li>外部との連携も、実物とつなぐところまでを結合試験にします。相手のテスト環境が早くから使えるときに向きますが、相手の日程に結合試験の進み方が左右され、相手にテスト環境がなければ選べません。表2の解説記事の分け方に近い区切り方です。</li>
+</ol>
+<p>このサイトでは、どれか1つを正解とはしません。連携先ごとに違う区切り方を選んでかまいません。</p>
+
+<h3 id="example-table">料金システムで表を作ると</h3>
+<p>表4は、図2の5つの連携を、区切り方2で埋めたものです。外部との連携は、代わりの相手やサンプルのデータで確かめるところまでを結合試験にしています。セルの「実物」は相手の実物につないで確かめること、「代わり」は代わりの相手やサンプルのデータで確かめることです。</p>
+<table>
+<caption>表4 連携ごとに工程を割り当てた表（料金システムの例）</caption>
+<thead><tr><th>結合試験</th><th>総合試験</th><th>相手側の準備</th></tr></thead>
+<tbody>
+<tr><th colspan="3" scope="rowgroup" data-spec-id="BT-02 BT-03">① 料金明細の受け渡し</th></tr>
+<tr><td>実物。税抜の金額が請求に合計されるか</td><td data-spec-id="SC-01">業務の流れ全体の中で通す</td><td>なし</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup" data-spec-id="SCR-02 API-04">② 照合保留の処理</th></tr>
+<tr><td>実物。照合保留と請求に食い違いなく記録されるか</td><td>—</td><td>なし</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup" data-spec-id="BT-06 BT-07 BT-08">③ 入金の反映の順序</th></tr>
+<tr><td>実物。その日に届いた入金で、同じ日に利用再開を依頼するか</td><td>業務の流れ全体の中で通す</td><td>なし</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup" data-spec-id="IF-09 IF-10">④ As-Is とのサービス制御</th></tr>
+<tr><td data-spec-id="SC-08">代わり。結果が返らない場合も確かめる</td><td>実物。As-Is の共用のテスト環境で</td><td>As-Is 保守チームが行う</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="3" scope="rowgroup" data-spec-id="IF-05">⑤ 振替結果ファイル</th></tr>
+<tr><td>代わり。サンプルファイルが収納結果に記録されるか</td><td><strong>未定</strong></td><td><strong>未定</strong>。本番の前に1回だけの送受信を、どの工程に置き、だれが調整するか</td></tr>
+</tbody>
+</table>
+<p>④で As-Is 保守チームが行う準備は、日時の調整、契約の登録、メッセージキューの用意、依頼の処理の確認です。</p>
+<p>結合試験では、①は2つのバッチを続けて動かし、②は画面から API を呼んで確かめます。④はテスト用のメッセージキューとドライバーで、⑤はサンプルファイルを取り込んで確かめます。</p>
+<p>表4では、表が横に長くなるので、単体試験と備考の列を省き、連携の名前を行の上に置きました。備考には、仮の期待結果と確認待ちの人、確かめないと決めた理由と了承した人を書きます。</p>
+<p>行は、確かめる中身と、実物と代わりのどちらで確かめるかが同じものを1行にまとめ、相手や環境が違えば分けました。このサイトでは、行の分け方をこの目安で決めることをすすめます。</p>
+<p>区切り方3にすると、As-Is と実物でやりとりする確認と、As-Is 保守チームとの日時の調整が結合試験に移ります。一方、収納代行会社にはテスト環境がないので、区切り方3を選んでも、本番の前に1回送受信できるだけです。外部との連携すべてに1つの決まりを当てはめにくいのは、連携先ごとにこうした条件が違うためです。</p>
+
+<h3 id="gaps-and-overlaps">抜けと重複を確かめる</h3>
+<p>表の「—」は、その工程ではその連携を確かめないという意味で、連携を使わないという意味ではありません。そのうえで、表を見て次の3つを確かめます。</p>
+<ul>
+<li>どの連携にも、確かめる工程があるか。どの工程にも書かれていない行は抜けです</li>
+<li>代わりで確かめた連携に、実物で確かめる工程があるか。確かめないと決めたなら、その理由と了承した人が書いてあるか</li>
+<li>同じ連携を、同じ確かめ方で2つの工程が確かめていないか。そうした行は重複の候補で、重ねるなら理由を書きます。代わりと実物のように確かめ方が違えば、重複ではありません</li>
+</ul>
+<p>表4の⑤の振替結果ファイルは、代わりで確かめた連携に実物で確かめる工程があるか、という2つ目の確認に当たります。代わりで確かめたあと、実物で確かめる工程が決まっていません。①の料金明細と③の入金の順序は、結合試験では受け渡しを、総合試験では業務の流れ全体を確かめるので、重複ではありません。</p>
+<p>実物で確かめる工程が決まっていない連携が見つかったときは、本番に近い形でなければできない確認を総合試験の側に置くことを、このサイトではすすめます。振替結果ファイルの送受信のように機会が1回しかなければ、その1回で確かめる項目を先に決めて、担当する工程に渡します。担当が決まらなければ、決まっていないことをテスト計画書の課題に残します。</p>
+
+<h3 id="leave-to-one-level">重なった確認を片方の工程に任せてよいか</h3>
+<p>①の料金明細は重複ではないとしましたが、税抜と税込の食い違いは、総合試験でも請求額の違いとして現れます。それなら結合試験から外せないか、という疑問が出ます。このサイトでは、外す前に次の4つを確かめ、答えられない問いが残るあいだは外さないことをすすめます。</p>
+<ol>
+<li>残す側の工程で確かめる中身は、外す側の中身を含んでいるか。拠り所の資料、使うデータ、確かめる観点で比べます。含んでいない部分は、外すとどの工程でも確かめられません。<br>
+①の料金明細なら、総合試験で通す<span data-spec-id="SC-01">業務の流れ全体</span>は、定額プランに固定IPアドレスを付けた1契約だけを扱います。結合試験で、<span data-spec-id="RULE-03">定額プランとは別の料金プラン</span>や、開通した月の<span data-spec-id="RULE-04">日割り</span>の明細も受け渡すなら、結合試験の確認を残します</li>
+<li>残す側の工程で、環境と相手の準備がそろい、試したい状況を作れるか。作れない状況は、外すとどの工程でも試されません。<br>
+④のサービス制御で、実物とつなぐ総合試験があるなら代わりの相手は要らない、と言われたら、<span data-spec-id="SC-08">結果が返らない状況</span>を As-Is の共用のテスト環境で作れるかを、As-Is 保守チームに確かめます</li>
+<li>残す側の工程で見つかる時期は、外す側の工程の<a href="#purpose">目的</a>に書いた時期より遅くならないか。遅くなるのに外すと、その目的を果たせません</li>
+<li>残す側の担当者が引き受けたことが、表とテスト計画書に書いてあるか。書かずに外すと、外した側は相手が確かめると思い、残した側はそれを知らないままになります</li>
+</ol>
+<p>単体試験で確認済みだから省く、と言われたときは、何を<a href="#where-it-starts">代わりのものに置き換えていたか</a>を聞き、データは1つ目、環境は2つ目の問いで比べます。</p>
+<p>答えられない問いは、答えを知っている担当者か相手のチームに聞きます。それでも外すと決めたときは、確かめられなくなる中身と了承した人を表に残します。</p>
+<p>確かめる中身を比べないまま外すと、重複を減らしたつもりで漏れを作りかねないと、このサイトでは考えています。デジタル庁の実践ガイドブックは、「結合テスト」を細かい工程に分けながら、各工程で確かめる内容が抽象的で、確かめる設計書も決まっていなかった事例を紹介しています。テストには重複と漏れが多く出て、設計工程の同じ成果物ばかりからテストを作ったためと疑われました。「総合テスト」の工程では、「結合テスト」をすり抜けた不具合が相次ぎ、進捗が遅れたといいます<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 事例7-4）</a>。</p>
+
+<h3 id="roles">連携の両側で分担を決める</h3>
+<p>分担は、連携ごとに両側のチームで決め、相手側の準備の列に書きます。料金システムの例では、As-Is の共用のテスト環境を使う日時は As-Is 保守チームとの調整で、収納代行会社が協力する範囲は契約で決まります。</p>
+<p>ISTQB のシラバスには、開発者がコンポーネント統合テストを、テストチームがシステム統合テストを行うという分担が出てきます。これはテストの独立性を説明するための例で、決まりではありません<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.5.3）</a>。デジタル庁の実践ガイドブックは、他のシステムと連携するテストについて、次のことを計画の段階で関係者と合意するよう勧めています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.3-3 E）</a>。</p>
+<ul>
+<li>実施の主体、窓口、計画を作る人をだれにするか</li>
+<li>どの段階で何を確かめるか</li>
+<li>テストデータをだれがどの範囲で作るか</li>
+<li>どの環境で行うか</li>
+</ul>
+<p>ただ、連携ごとに分担を決めるだけだと、どのチームも自分の連携は確かめたと言える一方で、全体はだれかが見ると思われやすいと、このサイトでは考えています。表4でも、<span data-spec-id="SC-01">業務の流れ全体</span>は、①と③の総合試験の列に出てくるだけです。</p>
+<p>業務の流れ全体を通すには、As-Is の共用のテスト環境を使う日時と、振替結果ファイルなどの用意を、シナリオの順にそろえます。計画を立てる担当も、日時と用意をそろえる担当も、結果をまとめる担当も、表4には書かれていません。</p>
+<p>そこで、連携の行とは別に、業務の流れ全体を確かめる行を表に足し、この3つの担当を書くことをすすめます（表5）。</p>
+<table>
+<caption>表5 業務の流れ全体を確かめる行に書く担当（料金システムの例）</caption>
+<thead><tr><th>担当</th><th>書くこと</th></tr></thead>
+<tbody>
+<tr><td>計画を立てる</td><td>To-Be 開発チーム</td></tr>
+<tr><td>日時と用意をそろえる</td><td>未定</td></tr>
+<tr><td>結果をまとめる</td><td>未定</td></tr>
+</tbody>
+</table>
+<p>この架空の仕様では、連携のテストを計画するのは To-Be 開発チームなので、計画を立てる担当にはこのチームを書きます。残りの2つは仕様で決まっていないので、未定と書いて、テスト計画書の課題に残します。</p>
+<p>合意した表は、テスト計画書の、工程どうしの関係を書く箇所に入れられます。実践ガイドブックが示す全体テスト計画書の目次例にも、テストの相互関係という項目があります<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 表7-16）</a>。</p>
