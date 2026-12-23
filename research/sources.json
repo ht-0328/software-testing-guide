@@ -1,6 +1,62 @@
 {
   "sources": [
     {
+      "id": "ppc-guideline-tsusoku",
+      "title": "個人情報の保護に関する法律についてのガイドライン（通則編）",
+      "publisher": "個人情報保護委員会",
+      "version": "平成28年11月（令和8年6月一部改正）。取得時の公開ページの表示",
+      "published": "2026-06",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+      "type": "public-guideline",
+      "reliability": "A",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "Web ページの前半（約10万字）の要約を読んだ。3-1-3 利用目的による制限、3-4-2 安全管理措置、3-4-4 委託先の監督の要旨のみ。別添10（講ずべき安全管理措置）と後半は未読。利用条件は未確認。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ppc-guideline-anonymous",
+      "title": "個人情報の保護に関する法律についてのガイドライン（仮名加工情報・匿名加工情報編）",
+      "publisher": "個人情報保護委員会",
+      "version": "平成28年11月作成（令和8年4月一部改正）。取得時の公開ページの表示",
+      "published": "2026-04",
+      "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_anonymous/",
+      "type": "public-guideline",
+      "reliability": "A",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "Web ページから、仮名加工情報の利用目的の制限と変更の要旨だけを読んだ。他の節は未読。利用条件は未確認。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ipa-failure-case-classification-000069025",
+      "title": "「注意すべき観点」を中心とした障害事例の分類（IPA アーカイブの Excel 由来の PDF。正式な表題と発行年は未確認）",
+      "publisher": "IPA（発行元は URL とファイルの体裁からの推定。未確認）",
+      "version": "不明（PDF の作成日は2018-09-07）",
+      "published": "2018-09",
+      "url": "https://www.ipa.go.jp/archive/files/000069025.pdf",
+      "type": "official-doc",
+      "reliability": "B",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "2ページの分類表。テストデータ・日付・設定の本番残存に関する分類行だけを読んだ。表題・発行年・利用条件は未確認。published は PDF 作成日であり発行日ではない。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ipa-sec-2015-b-10-01",
+      "title": "先進的な設計・検証技術の適用事例報告書 2015年度版 15-B-10 Webシステムにおける単体テストの品質向上の取組み",
+      "publisher": "IPA SEC（事例提供: 民間企業1社）",
+      "version": "SEC-2015-B-10-01",
+      "published": "2015",
+      "url": "https://www.ipa.go.jp/archive/files/000049408.pdf",
+      "type": "official-doc",
+      "reliability": "B",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "11ページのうち、p.1-2（概要・背景）と p.5（テストデータ自動生成の工夫）を読んだ。1社の事例報告であり、一般的な標準ではない。利用条件は未確認。",
+      "accessed": "2026-12-23"
+    },
+    {
       "id": "aist-genai-quality-guideline",
       "title": "生成AI品質マネジメントガイドライン 第1版",
       "publisher": "産業技術総合研究所(AIST)",
@@ -336,7 +392,7 @@
       "reliability": "A",
       "access": "partial",
       "language": "ja",
-      "license_note": "460ページ。テスト工程の章(第3編第7章)のうち、表7-1、表7-11、Step.3-3 E、表7-15・7-16、Step.4-3 B を2026-12-22に原文で照合した。他章は未読。利用条件は、デジタル庁のサイトの規定（公共データ利用規約 第1.0版。調査記録 reference-material-terms の F12）による。PDF 本体には、表紙と全文の検索で確かめた範囲に、文書そのものの権利表記がない（F13）。出典を記載し、編集・加工したときはその旨を示す。2026-12-23 に第3編第5章 Step.4 の4(PDF p.201)、第7章 Step.3-3 3 A(事例7-4。PDF p.335-337)、第3章 Step.4 B(PDF p.110)も原文で確認した。",
+      "license_note": "460ページ。テスト工程の章(第3編第7章)のうち、表7-1、表7-11、Step.3-3 E、表7-15・7-16、Step.4-3 B を2026-12-22に原文で照合した。他章は未読。利用条件は、デジタル庁のサイトの規定（公共データ利用規約 第1.0版。調査記録 reference-material-terms の F12）による。PDF 本体には、表紙と全文の検索で確かめた範囲に、文書そのものの権利表記がない（F13）。出典を記載し、編集・加工したときはその旨を示す。2026-12-23 に第3編第5章 Step.4 の4(PDF p.201)、第7章 Step.3-3 3 A(事例7-4。PDF p.335-337)、第3章 Step.4 B(PDF p.110)も原文で確認した。記録の locator に出る次の箇所も原文を読んでいる。第3編第2章 Step.3 2 D 工程開始条件（PDF p.73）、第3章 Step.2 2 B 他システム連携の予算（PDF p.95）、第6章 調達 WBS（PDF p.290-292）、第7章 Step.3-2 D（PDF p.328）、Step.3-3 C・D（PDF p.339-340）、Step.4 1 B 他の情報システムとのデータ連携（PDF p.348-349）、機能テストのデータのバリエーション（PDF p.357）、Step.4-3 B 結合テストの留意点（PDF p.353-354）、表7-5（PDF p.323-324付近）。",
       "accessed": "2026-12-23"
     },
     {
@@ -1179,7 +1235,7 @@
       "reliability": "A",
       "access": "partial",
       "language": "ja",
-      "license_note": "CTFLと同様、出典明記が条件。原版 v4.0 の公開日は2025-05-02（改訂履歴）。目次、§3.1（p.27-28）、§3.1.1（pp.28-29）、§3.1.2、§3.2.3、改訂履歴・変更点（p.64）を精読し、『境界』を含むページを検索した。他の節は未読。原版（英語）は未読。",
+      "license_note": "CTFLと同様、出典明記が条件。原版 v4.0 の公開日は2025-05-02（改訂履歴）。目次、§3.1（p.27-28）、§3.1.1（pp.28-29）、§3.1.2、§3.2.3、改訂履歴・変更点（p.64）を精読し、『境界』を含むページを検索した。テストデータ関連の §1.2.2・§1.2.3・§1.3.1・§1.3.2・§1.3.4・§1.3.5（p.15-20）も読んだ（test-data-planning-and-design）。ほかの節は未読。原版（英語）は未読。",
       "accessed": "2026-12-21"
     },
     {
@@ -1516,7 +1572,7 @@
       "reliability": "A",
       "access": "partial",
       "language": "en",
-      "license_note": "出典明記が条件（p.2 の Copyright Notice。条文の細部は未確認）。§3.2.2 境界値分析（p.27）と目次、境界値分析を含むページの検索結果だけを読んだ。現行は v4.0 で、この版は旧版。",
+      "license_note": "出典明記が条件（p.2 の Copyright Notice。条文の細部は未確認）。記録の locator にある範囲として、§3.2.2 境界値分析（p.27）、§1.4 Test Design（p.14）、§1.4.1（p.15-16）、§1.4.2（p.16）、§1.5 Test Implementation（p.17-18）、§6.3.2 Test Data Preparation Tools（p.53）を読み、目次と、語の検索結果も見た。現行は v4.0 で、この版は旧版。",
       "accessed": "2026-12-23"
     },
     {
@@ -1615,6 +1671,104 @@
       "access": "partial",
       "language": "en",
       "license_note": "利用条件は未確認。解答 #21（p.22）だけを読んだ。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "digital-ds110-2026",
+      "title": "デジタル・ガバメント推進標準ガイドライン解説書 (DS-110) 2026年6月12日版",
+      "publisher": "デジタル庁",
+      "version": "2026-06-12(PDF更新2026-07-15)",
+      "published": "2026-06",
+      "url": "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/50952dae/20260715_resources_standard_guidelines_guideline_03.pdf",
+      "type": "public-guideline",
+      "reliability": "A",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "Informative(参考)文書。322ページ(約8.4MB)。第7章のテスト関係の節(PDF p.219-222、226-227、234)を2026-12-23に原文で読んだ。他の章は語の検索で該当箇所を拾っただけ。利用条件は、デジタル庁のサイトの規定(公共データ利用規約 第1.0版。調査記録 reference-material-terms の F12)による。出典を記載し、編集・加工したときはその旨を示す。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "nasa-swehb-5-14-test-procedures",
+      "title": "NASA Software Engineering Handbook 5.14 - Test - Software Test Procedures",
+      "publisher": "NASA",
+      "version": "Ver D",
+      "published": "unknown",
+      "url": "https://swehb.nasa.gov/x/ZwFiC",
+      "type": "official-doc",
+      "reliability": "A",
+      "access": "partial",
+      "language": "en",
+      "license_note": "WebFetch の要約経由で内容を確認した。利用条件は未確認。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "openup-use-case-concept",
+      "title": "OpenUP: Concept: Use Case(大学の授業サイトに置かれた複製)",
+      "publisher": "OpenUP(Eclipse Foundation の開発プロセス。複製は Clemson 大学の授業サイト)",
+      "version": "unknown",
+      "published": "unknown",
+      "url": "https://people.computing.clemson.edu/~johnmc/courses/Publish/openup/guidances/concepts/use_case_BB199D1B.html",
+      "type": "official-doc",
+      "reliability": "B",
+      "access": "partial",
+      "language": "en",
+      "license_note": "ページに『履歴のために残しており、保守されていない』旨の注記がある。利用条件は OpenUP Copyright へのリンクのみで未確認。WebFetch の要約経由。同じ複製の Guideline: Detail Use Cases and Scenarios(detail_ucs_and_scenarios_6BC56BB7.html)も読んだ。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ipa-requirements-seminar-2019-case3",
+      "title": "IPAセミナー 事例3: 要件定義ドキュメントの漏れや曖昧性の低減(ユーザのための要件定義ガイドの講演資料)",
+      "publisher": "IPA(講演者は NTTデータ)",
+      "version": "2019-02-26",
+      "published": "2019-02",
+      "url": "https://www.ipa.go.jp/files/000072725.pdf",
+      "type": "public-guideline",
+      "reliability": "B",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "84ページのスライド。p.9、36、38、58-59、75-76 を読み、語の検索をした。講演者個人の事例紹介を含む。利用条件は未確認。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "ipa-lessons-it-service-t26",
+      "title": "情報処理システム高信頼化教訓集(ITサービス編) 3.26 既存システムの流用開発に関する教訓(T26)",
+      "publisher": "IPA",
+      "version": "unknown",
+      "published": "unknown",
+      "url": "https://www.ipa.go.jp/archive/files/000057457.pdf",
+      "type": "public-guideline",
+      "reliability": "A",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "4ページ。文字化けのある PDF で、図中の語(システム日付変更、業務日付変更のバッチ処理)だけ読めた。本文は読めていない。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "jasst12-amagasaki-concept-sheet",
+      "title": "テスト設計コンテスト コンセプトシート(チーム あまがさきてすとくらぶ)",
+      "publisher": "JaSST'12 Tokyo のコンテスト参加チーム",
+      "version": "unknown",
+      "published": "2012",
+      "url": "https://jasst.jp/symposium/jasst12tokyo/pdf/A5-2-1.pdf",
+      "type": "article",
+      "reliability": "C",
+      "access": "partial",
+      "language": "ja",
+      "license_note": "8ページ。p.3、5、8 を読んだ。コンテスト参加チーム1組の資料で、1チームの整理を示す。",
+      "accessed": "2026-12-23"
+    },
+    {
+      "id": "wikipedia-software-test-documentation",
+      "title": "Software test documentation(Wikipedia。IEEE 829-2008 の説明)",
+      "publisher": "Wikipedia",
+      "version": "unknown",
+      "published": "unknown",
+      "url": "https://en.wikipedia.org/wiki/Software_test_documentation",
+      "type": "article",
+      "reliability": "C",
+      "access": "partial",
+      "language": "en",
+      "license_note": "WebFetch の要約経由。補足にとどめる。",
       "accessed": "2026-12-23"
     }
   ]

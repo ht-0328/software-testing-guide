@@ -288,13 +288,13 @@
       "evidence": [
         {
           "source": "istqb-ctfl-syllabus-v4-0-1",
-          "locator": "§2.2 p.28-29（属性の箇条書きは p.29）, §2.2.1 p.29, §2.1.2 p.25",
+          "locator": "§2.2.1 p.28-29（属性の箇条書きは p.29）, §2.1.2 p.25",
           "access": "direct",
           "quote": "Defects and failures / Approach and responsibilities"
         },
         {
           "source": "jstqb-ctfl-syllabus-v4-0-j02",
-          "locator": "§2.2 p.29-30（属性の箇条書きは p.30）, §2.2.1 p.30",
+          "locator": "§2.2.1 p.30（属性の箇条書きは p.30。JSTQB 版の PDF は今回読めず、ページはレビューの指摘による）",
           "access": "direct",
           "quote": "テストレベルは、テスト活動の重複を避けるため、以下の代表的な属性のリストで区別する：テスト対象、テスト目的、テストベース、欠陥、および故障、アプローチと責務"
         }
