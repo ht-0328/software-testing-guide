@@ -1,0 +1,89 @@
+{
+  "page": "sc01-end-to-end-example",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-16",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "代わりにする相手を As-Is と収納代行会社に絞り、印刷・発送会社の見本とメール配信サービスの検証用の環境をどう扱うと決めたかを1文で書く。図4の説明もそろえる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-17",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "CTFL 1.4.4 の対象を、原文のとおり例として書く",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-18",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "毎日届く通信量ファイルがあるので、「届くファイルはなく」を、この契約の判定に関わるファイルは届かない、という言い方にする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-19",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "scenario-organization #skip-days の冒頭の文を、前日は「起きてはいけないことを確かめる日」として選んだときに飛ばさない、という意味に直す。この記事は変えない",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-20",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "照合保留の説明を仕様の TBL-07 に合わせる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-21",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "リンク先の条件（連携が少ない試験）と合う言い方にし、2つの「4つ」を取り違えないようにする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "手順書の末尾の、列を広く取れるという説明を、画面の見え方に合う言い方にするか削る。列の幅は共通の部品の課題（B-053）に任せる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "#premise の囲みの長い項目を分けるか、分担と表4の段落を囲みの外へ出す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-02",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "表1 は3つの見方を横に比べる表で、2列にすると比べにくくなる。狭い画面の表の扱いは共通の部品の課題（B-053）で検討する",
+      "status": "wontfix"
+    },
+    {
+      "finding": "N-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "折りたたみの外で TD-07 が初めて出る箇所に、中身を一言添える",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

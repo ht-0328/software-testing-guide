@@ -1,0 +1,225 @@
+{
+  "page": "sc01-end-to-end-example",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "結合試験で通しで実行することが integration-testing の区切り方と食い違って読める。前提の節に、この結合試験は代わりの相手で通しで流して時点をまたぐ受け渡しを確かめること、総合試験では同じ流れを As-Is の実物とつないでもう一度通すこと、どちらの工程で通すかは総合試験の担当者と決めること（integration-testing #neighbors）を書く。integration-testing の側にも、代わりの相手と実物の違いを1文足す（仕上げで統括が依頼する）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "間の日を飛ばす理由を scenario-organization #skip-days の基準（間の日に何も記録せず、後の判定が見るデータも変えないことを設計書で確かめる）に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様にないのは同じ業務日付でやり直してよいかである、と書き分ける。取り込み直したときの結果は RULE-18 の(2) のとおりに書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図3に、未払い対応バッチがサービス制御依頼と通知履歴を読む矢印を足し、入出力の一覧とそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "通しで実行する方法を選んだときの話だと分かる順に直し、最初に作るデータ（TD-01、TD-02、TD-09）と食い違わない言い方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "手順書に通信量取込バッチを動かさない行を足し、135行目を RULE-27 の範囲に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "この記事の流し方（3月1日の次は3月2日）を正とし、manual-test-procedure の記入例の「次に手順がある日」を仕上げで直す。この記事は変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "経路⑥⑦は scenario-organization が選んだ経路なので、「選んだ経路で、試験シナリオはまだ作っていない」という書き方にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "保存の手順とリセットの手順を書き分け、引用は実行後のリセットの文につなぐ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "完了日はテストの側で選んだ値であることを一言足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "リンク先の3つの方法に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "入出力の一覧に業務日付を、前提のデータに通知履歴を足す。分量を増やさない形にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-13",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "表4にない連携（払込入金ファイル、印刷データ、メール送信）はこの記事で決めた、と一言足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-14",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "環境の行に、対象の版を見ることを足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-15",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "data-spec-id を3つの要素に付ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図2の各行から記入例の節へリンクする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "業務日付を変えられない環境への道筋を1〜2文足し、scenario-organization の該当の節にリンクする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "人手が少ないときに最小で残すものと、削ると切り分けで困るものを2〜3文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "追う1行の選び方（前の日の出力、外から入るデータ、他チームの見本が絡む行）を1〜2文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R-03 とあわせて、追う1行に関係しない記入例を折りたたむか削る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "幅390で3列の表の右列が細い。短い語しか入らない左の列を細くするか、列を減らして、期待結果の列を広く取る。共通の CSS で足りないときは統括に報告する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "図3の幅390の表示を、いまの HTML で撮り直して確かめる。拡大されて切れるなら図を直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "通読の負担が大きい。依頼書、依頼の一覧の RQ-02〜04、入出力の一覧のうち図3と重なる行を折りたたむか短くし、目安の11,000字に近づける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い文を分け、引用の段落を、記入例を追う流れを切らない数と位置にする。引用の意味と確かさは変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "照合保留を一言で説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図2の前に、⑤⑥と TC-15 が何かを一言で示す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "図の部品を替えるのは共通の部品の変更になる。注意書きで読み違いは防げているので、この記事では替えない",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "fix",
+  "unresolved": []
+}
