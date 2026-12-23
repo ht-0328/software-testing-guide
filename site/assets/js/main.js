@@ -48,7 +48,11 @@
       box.addEventListener("change", () => {
         try { localStorage.setItem(key, box.checked ? "1" : "0"); } catch { /* 無視 */ }
       });
-      item.prepend(box);
+      // li は flex なので、本文を1つの要素にまとめる（まとめないと、リンクや強調ごとに別の列になり、細く折り返す）
+      const body = document.createElement("span");
+      body.className = "checklist-body";
+      while (item.firstChild) body.appendChild(item.firstChild);
+      item.append(box, body);
     });
   });
 
