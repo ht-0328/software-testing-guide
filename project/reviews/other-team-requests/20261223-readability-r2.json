@@ -1,0 +1,56 @@
+{
+  "page": "other-team-requests",
+  "file": "docs/practice/other-team-requests.html",
+  "lens": "readability",
+  "reviewer": "readability-reviewer",
+  "round": 2,
+  "date": "2026-12-23",
+  "target_version": "2946136163c8",
+  "scope": "diff",
+  "verdict": "pass-with-minor",
+  "score": { "machine": 100, "adjusted": 94, "band": "自然", "mode": "full" },
+  "coverage": [
+    { "item": "R1", "result": "ok", "note": "lint は info 1件（語彙の使い回し）のまま。機械ベース約100。差分で足した文に新しい指摘はない" },
+    { "item": "R2", "result": "ok", "note": "「決め手は」の段落が「迷うのは2つ目です」の直後に来て、節の結論が埋もれなくなった（R-02 解消）" },
+    { "item": "R3", "result": "ok", "note": "L39 の長い文を分け、先送りの文も中身を先に出した（R-07 解消）。差分で足した文に長すぎるものはない。図1の設計の箇所の1文だけやや重いが、列挙の形で追える" },
+    { "item": "R4", "result": "issue", "note": "メッセージキューは前提で説明され、「出し元」は「送る側」になった（R-03 解消）。差分で足した記入例の「API」は説明がない（N-01 に含める）" },
+    { "item": "R5", "result": "ok", "note": "表1の直前に3列目の説明と表2への案内が入り、記入例の前に項目の違いを説明する段落が入った（R-05 解消）。返事がないときの案内も入った（R-08 解消）" },
+    { "item": "R6", "result": "issue", "note": "記入例の「確かめたいこと」(2) の理由が、表のあとの説明にない（N-01）。前回の疑問は、期限を過ぎたあとの動きも含めて解消" },
+    { "item": "R7", "result": "ok", "note": "完了日の決まりが表の前の前提2つ目に入り、「確かめたいこと」(1) の行は、決まりを知らなくても読める（R-01 解消）。図1の印刷・発送会社などは、相手の都合で日が決まる例として書かれた（R-04 解消）" },
+    { "item": "R8", "result": "ok", "note": "幅390の画像で、表1〜3と記入例は横スクロールなしで収まり読める。記入例は1画面分より長く、1列目が3〜4行に折り返す行（依頼元と問い合わせ先）があるが、読むのに支障はない。R-09 は reject のとおり扱う" },
+    { "item": "R9", "result": "ok", "note": "「このサイト」は8回から3回に減り、残りは標準がない箇所に絞られた（R-06 解消）" },
+    { "item": "R10", "result": "ok", "note": "修正案は、(2) の理由を足すか、書かないかを writer が決める形にした。意味を変える案は書いていない" }
+  ],
+  "findings": [
+    { "id": "R2-01", "previous": "R-01", "resolved": true, "severity": "major", "item": "R7", "location": "#how-to-write 記入例の前提と「確かめたいこと」(1)", "problem": "解消。完了日の決まりが表の前の前提2つ目にあり、(1) の行で止まらずに読めた。覚える事実は前回の7つ前後から、読む前に示された前提を含めて整理され、追いやすくなった", "rationale": "R7", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-02", "previous": "R-02", "resolved": true, "severity": "minor", "item": "R2", "location": "#own-or-ask", "problem": "解消。決め手の段落が2つ目の問いの直後に来た", "rationale": "R2", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-03", "previous": "R-03", "resolved": true, "severity": "minor", "item": "R4", "location": "冒頭の前提、#from-agreement", "problem": "解消。メッセージキューは前提で依頼の経路と説明され、「送る側」の言い換えも入った", "rationale": "R4", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-04", "previous": "R-04", "resolved": true, "severity": "minor", "item": "R7", "location": "図1の「テストを設計するとき」、#when", "problem": "解消。相手の都合で日が決まる例だと分かる書き方になり、経理チームの位置づけも示された", "rationale": "R7", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-05", "previous": "R-05", "resolved": true, "severity": "minor", "item": "R5", "location": "表1の前、記入例の前", "problem": "解消。表1の3列目が表2に足すものだと分かり、記入例の項目の違いも一文で説明された", "rationale": "R5", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-06", "previous": "R-06", "resolved": true, "severity": "minor", "item": "R9", "location": "記事全体", "problem": "解消。「このサイトでは考えています」は3回、「このサイトの整理」は1回になり、標準がない箇所に限られた。「すすめます」は8回あるが、助言の文として分散し、気にならない", "rationale": "R9", "suggestion": "対応は要らない", "confidence": "medium" },
+    { "id": "R2-07", "previous": "R-07", "resolved": true, "severity": "minor", "item": "R3", "location": "#from-agreement の冒頭、#reserve の冒頭", "problem": "解消。出典の紹介と中身が分かれ、読み返さずに追える", "rationale": "R3", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-08", "previous": "R-08", "resolved": true, "severity": "minor", "item": "R6", "location": "#after の1つ目、#refused の末尾", "problem": "解消。期限を過ぎたときの行き先が示され、図1の最初の時期とのつながりも書かれた", "rationale": "R6", "suggestion": "対応は要らない", "confidence": "high" },
+    { "id": "R2-09", "previous": "R-09", "resolved": true, "severity": "nit", "item": "R8", "location": "表1の幅390での表示", "problem": "判断記録のとおり reject。画像で再確認し、読めることは変わらない", "rationale": "R8", "suggestion": "対応は要らない", "confidence": "high" },
+    {
+      "id": "N-01",
+      "severity": "minor",
+      "item": "R6",
+      "location": "#how-to-write 記入例の「確かめたいこと」(2)、「頼みたいこと」(2) の API、表のあとの段落",
+      "problem": "(2)「契約を登録したときに、契約の情報が To-Be のテスト環境に送られるか」は、なぜ確かめるのかが、記入例の前の前提にも表のあとの説明にもない。表のあとの段落は (1) の完了日だけを説明する。読者は、(2) が何を心配した質問なのかが分からず止まる。「頼みたいこと」(2) の「To-Be のテスト環境の API」も、どの API かが前提から分からない。また、As-Is の共用のテスト環境と To-Be のテスト環境が、同じ行に両方出る",
+      "rationale": "R6（生まれた疑問に、その場か近くで答えているか）、R7",
+      "suggestion": "表のあとの段落に、(2) も仕様に書かれていないので聞いていることを1文で足すか、(2) の理由は書かない方針なら、「確かめたいこと」の説明を (1) だけを指す書き方にする。理由の中身は仕様の正本にあるものだけで書く。API の説明を足す場合も、正本の記述の範囲にとどめる。意味が変わりうるため、書き換えの案は出さない",
+      "confidence": "medium"
+    },
+    {
+      "id": "N-02",
+      "severity": "nit",
+      "item": "R8",
+      "location": "記入例の表（幅390）",
+      "problem": "記入例が表の中で1画面分を超える。「頼みたいこと」と「確かめたいこと」の行が特に長く、その行だけで画面の半分近くを占める。読めるが、表2の項目との対応を目で追うには、行が長い",
+      "rationale": "R8",
+      "suggestion": "対応は任せる。長い2行の (1)〜(4) を、行を分けずに今のまま残してもよい",
+      "confidence": "low"
+    }
+  ],
+  "summary": "再レビューで、前回の指摘 R-01〜R-08 がすべて解消したことを確かめた。R-09 は判断記録のとおり reject とし、幅390の画像でも表1〜3と記入例が横スクロールなしで読めることを再確認した。major の R-01 は、完了日の決まりが表の前の前提に入り、記入例の「確かめたいこと」(1) を、決まりを知らなくても読める。修正で足した文を読んで止まった箇所は1つ。記入例の「確かめたいこと」(2) の理由が書かれていない（N-01、minor）。そのほかの足した文（前提の4つ目、小さな体制の案、外部の事業者、返事がないときの行き先）は、疑問に答える位置にあり、新しい読みにくさはない。答えのないまま残った疑問は、N-01 の1つだけ。natural-japanese の診断は full。lint は info 1件のみで、機械ベース約100、調整後94（自然）。調整は、「すすめます」の反復が残る点を小さく減点した。判定は、major が0件で、minor が1件、nit が1件のため pass-with-minor。"
+}
