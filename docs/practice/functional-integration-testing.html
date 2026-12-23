@@ -1,0 +1,302 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "functional-integration-testing",
+  "title": "機能結合試験を任されたら何から始めるか",
+  "description": "機能結合試験の作業を、何が決まると何が始められるかでつなげて示します。最初の数日にすること、他チームに頼む時期、前提が変わったときに戻る先を、架空の料金システムで説明します。",
+  "section": "practice",
+  "type": "howto",
+  "order": 10,
+  "status": "published",
+  "updated": "2026-12-23",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "audience": "結合試験の担当に初めてなった、または初めて主担当になった開発者とテスト担当者。範囲はおおよそ決まっていて、最初の1週間に何をすればよいかが分からない人。担当が決まった直後に通して読み、作業の途中では、各作業の始められる条件と終わりの状態の表、戻る先の表を引いて読む",
+  "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctfl-syllabus-v4-0-j02", "jstqb-ctal-ta-v4-0-j01", "digital-ds120-2026"],
+  "research": ["integration-work-inputs-and-coordination", "integration-test-levels-and-scope", "iso-ipa-public-test-definitions", "istqb-jstqb-foundation", "test-data-planning-and-design", "test-procedure-and-scenario-structure", "test-idea-heuristics"],
+  "related": ["integration-testing", "define-test-levels", "scenario-organization", "io-and-interfaces", "test-data-stages", "other-team-requests", "manual-test-procedure", "sc01-end-to-end-example"],
+  "problems": ["first-time", "integration-scope"],
+  "activities": ["scope-confirmation", "processing-investigation", "test-case-design"],
+  "artifacts": [],
+  "examples": ["isp-billing"]
+}
+</script>
+<p>機能結合試験を任されて、設計書と環境の予定表を受け取ると、まずテストケースを書き始めたくなります。けれども、最初の数日にすることは別にあります。この工程で確かめる連携をはっきりさせ、相手の都合で時間がかかるものを洗い出し、相手に最初の連絡を出すことです。</p>
+<p>連携は、部品どうしやシステムどうしがデータや指示を受け渡す関係です。相手は、連携の向こう側のシステムを持つチームや事業者を指します。</p>
+<p>実物の代わりに使うテスト用の部品には、決めておいた応答を返すスタブと、テスト対象を呼び出して動かすドライバーがあります。この記事では、<a href="page:integration-testing#real-or-substitute">結合試験の範囲の記事</a>と同じく、2つを合わせて代わりの相手と呼びます。人やチームのことではありません。</p>
+<p>機能結合試験の作業は、何が決まると何が始められるかでつながっています。相手の環境と日程、相手が作るデータ、仕様への回答は、確かめる連携と大まかな時期が決まった時点で頼み始められます。テストケースを書き上げてから頼むと、相手を待つ時間と、回答を受けての書き直しが、実行の直前に残ります。</p>
+<p>この記事では、機能どうしやシステムどうしをつないで確かめる試験を、機能結合試験と呼びます。標準の用語ではなく、プロジェクトが決める工程の呼び方です。工程の名前が結合試験でも、それを分けた工程の1つでも、進め方の考え方は同じです。</p>
+<p>何と何をつなぐかの決め方は<a href="page:integration-testing">結合試験では何をテストするのか</a>に、工程の違いと責任範囲は<a href="page:define-test-levels">試験工程は何が違い、責任範囲はどう決めるのか</a>に書いています。この記事は、範囲がおおよそ決まったところから始めます。すぐに<a href="#first-days">最初の数日でやること</a>へ進んでもかまいません。</p>
+
+<h2 id="map">作業は、決まったことでつながっている</h2>
+<p>作業を、業務シナリオと試験シナリオ、テストケース、データ、依頼、手順書と、書類の順に片づけていくと、相手への依頼は終わり近くになります。けれども、それぞれの作業が使うのは、前の書類の中で決まった一部です。相手への最初の連絡に要るのは、どの連携を、どの相手と、いつごろ確かめたいかだけです。</p>
+<p>ISTQB のシラバスも、テストの活動は順に並んで見えても、実際には繰り返したり並行したりすることが多いとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.4.1）</a>。このサイトでは、機能結合試験の作業のつながりを図1のように整理します。</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 524" width="360" height="524" role="img" aria-labelledby="fig1-title">
+<title id="fig1-title">機能結合試験の作業のつながり</title>
+<text x="101" y="24" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">自分たちで進める作業</text>
+<text x="288" y="15" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">相手の都合で</text>
+<text x="288" y="32" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">時間がかかるもの</text>
+
+<rect x="4" y="42" width="194" height="36" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="101" y="65" font-size="13" text-anchor="middle" fill="currentColor">① 範囲を確かめる</text>
+<rect x="220" y="42" width="136" height="36" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+<text x="288" y="65" font-size="13" text-anchor="middle" fill="currentColor">⑥ 最初の連絡</text>
+<line x1="198" y1="60" x2="213" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="220,60 212,55.5 212,64.5" fill="currentColor"/>
+
+<line x1="101" y1="78" x2="101" y2="83" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="101,90 96.5,82 105.5,82" fill="currentColor"/>
+<rect x="4" y="90" width="194" height="138" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="2 3"/>
+<text x="12" y="107" font-size="13" fill="currentColor">同時に始められる</text>
+<rect x="12" y="114" width="178" height="50" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="101" y="135" font-size="13" text-anchor="middle" fill="currentColor">② 業務シナリオを切り出し、</text>
+<text x="101" y="153" font-size="13" text-anchor="middle" fill="currentColor">試験シナリオに区切る</text>
+<rect x="12" y="170" width="178" height="50" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="101" y="191" font-size="13" text-anchor="middle" fill="currentColor">③ 処理の順序と</text>
+<text x="101" y="209" font-size="13" text-anchor="middle" fill="currentColor">入出力を調べる</text>
+
+<line x1="288" y1="78" x2="288" y2="107" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="288,114 283.5,106 292.5,106" fill="currentColor"/>
+<rect x="220" y="114" width="136" height="36" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+<text x="288" y="137" font-size="13" text-anchor="middle" fill="currentColor">⑥ 日時と環境の相談</text>
+<line x1="190" y1="132" x2="213" y2="132" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="220,132 212,127.5 212,136.5" fill="currentColor"/>
+
+<line x1="101" y1="228" x2="101" y2="233" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="101,240 96.5,232 105.5,232" fill="currentColor"/>
+<rect x="4" y="240" width="194" height="36" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="101" y="263" font-size="13" text-anchor="middle" fill="currentColor">④ ケースと期待結果を決める</text>
+<line x1="101" y1="276" x2="101" y2="281" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="101,288 96.5,280 105.5,280" fill="currentColor"/>
+<rect x="4" y="288" width="194" height="36" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="101" y="311" font-size="13" text-anchor="middle" fill="currentColor">⑤ データを設計する</text>
+
+<line x1="288" y1="150" x2="288" y2="233" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="288,240 283.5,232 292.5,232" fill="currentColor"/>
+<rect x="220" y="240" width="136" height="84" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+<text x="288" y="278" font-size="13" text-anchor="middle" fill="currentColor">⑥ 確認と</text>
+<text x="288" y="296" font-size="13" text-anchor="middle" fill="currentColor">データの依頼</text>
+<polyline points="190,195 209,195 209,254 213,254" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="220,254 212,249.5 212,258.5" fill="currentColor"/>
+<line x1="198" y1="310" x2="213" y2="310" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="220,310 212,305.5 212,314.5" fill="currentColor"/>
+
+<line x1="77" y1="324" x2="77" y2="341" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="77,348 72.5,340 81.5,340" fill="currentColor"/>
+<line x1="180" y1="324" x2="180" y2="341" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="180,348 175.5,340 184.5,340" fill="currentColor"/>
+<line x1="288" y1="324" x2="288" y2="341" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="288,348 283.5,340 292.5,340" fill="currentColor"/>
+<rect x="4" y="348" width="146" height="50" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="77" y="378" font-size="13" text-anchor="middle" fill="currentColor">⑦ 手順書を作る</text>
+<rect x="162" y="348" width="194" height="50" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="259" y="369" font-size="13" text-anchor="middle" fill="currentColor">⑧ 環境とデータを用意する</text>
+<text x="259" y="387" font-size="13" text-anchor="middle" fill="currentColor">（自分たちと相手）</text>
+
+<line x1="77" y1="398" x2="77" y2="415" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="77,422 72.5,414 81.5,414" fill="currentColor"/>
+<line x1="259" y1="398" x2="259" y2="415" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="259,422 254.5,414 263.5,414" fill="currentColor"/>
+<rect x="4" y="422" width="352" height="36" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="180" y="445" font-size="13" text-anchor="middle" fill="currentColor">⑨ 実行し、結果を記録する</text>
+<line x1="180" y1="458" x2="180" y2="475" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="180,482 175.5,474 184.5,474" fill="currentColor"/>
+<rect x="4" y="482" width="352" height="36" fill="currentColor" fill-opacity="0.08" stroke="currentColor"/>
+<text x="180" y="505" font-size="13" text-anchor="middle" fill="currentColor">⑩ 完了を判定し、引き継ぐ</text>
+</svg>
+<figcaption>図1 作業のつながり。矢印は、前の作業で決まったことを使う関係。破線の枠は、相手に相談し、頼むこと。⑥は3回に分けて出す</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>①範囲を確かめると、②業務シナリオを切り出して試験シナリオに区切る作業と、③処理の順序と入出力の調査を同時に始められ、相手への最初の連絡も出せる。②が進むと、日時と環境を相手に相談できる。②と③から④ケースと期待結果を決め、④から⑤データを設計する。③と⑤が進むと、仕様の確認とデータを相手に頼める。⑤から⑦手順書を作り、並行して、⑤と相手への依頼から⑧環境とデータの用意に進む。⑦と⑧がそろうと⑨実行し、⑩完了を判定して引き継ぐ。</p></details>
+</figure>
+<p>右の列は①の直後から始まり、実行の前に左の列と合流します。前提が変わったときの戻りは図に入れず、<a href="#rework">表3</a>にまとめました。</p>
+<p>表1は、それぞれの作業を、何がそろえば始められ、どうなれば次に進めるかで並べたものです。業務シナリオは、業務の始まりから終わりまでを、起きる順に並べた流れです。試験シナリオは、選んだ経路を日付ごとの時点で区切った、実行の単位です。証跡は、画面やログなど、結果を示す記録です。</p>
+<table>
+<caption>表1 各作業の始められる条件、作るもの、終わりの状態（このサイトの整理）</caption>
+<thead><tr><th>作るもの</th><th>終わりの状態</th></tr></thead>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">① <a href="page:integration-testing#decide-per-connection">範囲を確かめる</a></th></tr>
+<tr><td colspan="2">条件: 工程の定義か計画書の案と、インターフェースの一覧</td></tr>
+<tr><td>連携ごとの表（確かめる工程、実物か代わりか、相手）</td><td>連携ごとの確かめ方を、前後の工程の担当と合意した</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">② <a href="page:scenario-organization">業務シナリオを切り出す</a></th></tr>
+<tr><td colspan="2">条件: ①範囲の連携の一覧と、業務フローか要件の資料</td></tr>
+<tr><td>業務シナリオの一覧（業務の流れと経路）と、試験シナリオの一覧（通る連携、日ごとに動く処理）</td><td>相手の環境を使う日と回数を相談できる</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">③ <a href="page:io-and-interfaces">処理の順序と、入力と出力を調べる</a></th></tr>
+<tr><td colspan="2">条件: ①範囲の連携の一覧と、設計書。②と同時に始めてよい</td></tr>
+<tr><td>処理ごとの入力と出力の一覧</td><td>期待結果を確かめる場所と、不明点の問い合わせ先が決まった</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">④ テストケースと期待結果を決める（<a href="page:what-to-test">観点の出し方</a>）</th></tr>
+<tr><td colspan="2">条件: ②試験シナリオ、③入力と出力、期待結果の根拠にする資料</td></tr>
+<tr><td>テストケースの一覧</td><td>ケースごとに事前の状態、入力、期待結果がある。根拠にする資料に答えがないものは、確かめることとして分けた</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑤ テストデータを<a href="page:test-data-stages">計画</a>し、<a href="page:test-data-design">設計</a>する</th></tr>
+<tr><td colspan="2">条件: 作り手の見込みは、①範囲のあとすぐ。中身は、③入力と出力、④ケースのあと</td></tr>
+<tr><td>要るデータの一覧（作り手、環境、時期）</td><td>ケースごとのデータと作り手が決まり、相手が作る分を依頼した</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑥ <a href="page:other-team-requests">相手に相談し、頼む</a></th></tr>
+<tr><td colspan="2">条件: 図1の3つの時点。①範囲、②試験シナリオ、③入力と出力と⑤データのあと</td></tr>
+<tr><td>依頼と回答の記録</td><td>相手が引き受けた内容と期日が残り、実行の日にそろう見込みがある</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑦ <a href="page:manual-test-procedure">手順書を作る</a></th></tr>
+<tr><td colspan="2">条件: ④ケース、⑤データ、⑧環境とデータの用意の日程の見込み</td></tr>
+<tr><td>手順書</td><td>書いた人以外が同じ順に実行し、同じ結果を確かめられる</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑧ 環境とデータを用意する</th></tr>
+<tr><td colspan="2">条件: ⑤データの設計と、⑥で相手が引き受けた準備</td></tr>
+<tr><td>環境、データ、代わりの相手</td><td>実行を始める時点の状態がそろい、つながることを確かめた（疎通の確認）</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑨ 実行し、結果を記録する</th></tr>
+<tr><td colspan="2">条件: 開始条件を満たした連携から始める（部品、環境、データ、手順書）</td></tr>
+<tr><td>実行の記録、証跡、期待結果と違った点の記録</td><td>予定のケースを実行したか、できない理由を書いた</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">⑩ <a href="page:integration-testing#exit">完了を判定し、引き継ぐ</a></th></tr>
+<tr><td colspan="2">条件: 実行の記録と、違った点への対応の状況</td></tr>
+<tr><td>完了の報告</td><td>完了条件ごとに判定し、代わりの相手で確かめた連携と未確認のことを次の工程に渡した</td></tr>
+</tbody>
+</table>
+<p>終わりの状態は、書類の完成ではなく、次の作業や依頼に要るものがそろったことで書いています。終えた作業にも、あとの作業で分かったことを書き足します。作るものは、別々の書類にしなくてかまいません。書類のまとめ方は<a href="#small">最後の節</a>で扱います。</p>
+<p>表1の作るものを、1つの試験シナリオについて順に書いた記入例は、<a href="page:sc01-end-to-end-example">料金システムの1つのシナリオを、業務の把握から試験結果まで追う</a>にあります。</p>
+
+<h2 id="first-days">最初の数日でやること</h2>
+<p>このサイトでは、最初の数日の目標を、相手の都合で時間がかかるものを洗い出し、相手に最初の連絡を出すことに置くことをすすめます。テストケースと手順書は、まだ書きません。最初の週の終わりの目安は、次の状態です。</p>
+<ul class="checklist">
+<li><a href="page:integration-testing#decide-per-connection">連携ごとの表</a>で、この工程で確かめる連携と、実物とつなぐか代わりの相手で確かめるかが決まり、前後の工程の担当と合意できている</li>
+<li>連携ごとに、相手と、相手の都合で時間がかかることを書き出してある</li>
+<li>前の工程の部品がそろう予定と、自分たちと相手の環境が使える予定を、同じ日付の上に並べてある</li>
+<li>相手に最初の連絡を出し、窓口と、次に何をいつ伝えるかが決まっている</li>
+<li>テストデータをだれがどの環境に作るかの見込みが立っている</li>
+</ul>
+<p>相手の都合は、連携ごとに次のことを問うと書き出せます。</p>
+<ul>
+<li>実物とつなげる環境はあるか。予約が要るか</li>
+<li>データをだれが入れるか</li>
+<li>仕様に分からない点はあるか。聞く相手は決まっているか</li>
+</ul>
+<p>合意や窓口が週の終わりまでに決まらなければ、自分の案を添えて最初の連絡を出し、合意待ちの項目として残すことをすすめます。窓口が分からなければ、計画書や進行管理の担当に尋ねます。返事が来ないときは、<a href="page:other-team-requests#after">頼んだ後に確かめること</a>を見てください。</p>
+<p>相手の都合を先に見るのは、実行の開始日が、いちばん遅くそろうものに左右されるからです。ISTQB のシラバスは、活動を始める条件の例に、環境やテストデータがそろっていることを挙げています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 5.1.3）</a>。実行の順は、環境や担当者が使える時間枠に左右されうるとも述べています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 5.1.5）</a>。</p>
+<p>デジタル庁の実践ガイドブックは、他システムとの連携テストでは実施主体と窓口を決めるよう勧めています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.3-3 E）</a>。予算の検討で漏れやすい項目の説明でも、事前の調整に触れています。環境、データ、テストの種類、実施方法を事前に十分調整しないと、実施の時期に問題になることがある、という注意です<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 第3編第3章 Step.2 2 B）</a>。</p>
+
+<aside class="callout" data-kind="example">
+<p class="callout-title">この記事の具体例</p>
+<p>架空のインターネット接続サービスの事業者の料金システムを例にします。</p>
+<ul>
+<li>読者のチームは、<span data-spec-id="SYS-01">新しい料金システム（To-Be）</span>を作っている</li>
+<li>契約の管理と回線の制御は、社内の別のチームが保守する<span data-spec-id="SYS-02">現行システム（As-Is）</span>が担う。To-Be は、未払いが続くと As-Is に利用停止を依頼し、支払われると利用再開を依頼する</li>
+<li>扱うのは、<span data-spec-id="SC-01">口座振替ができなかった請求が、利用停止のあとに払込票で支払われ、利用を再開するまでの流れ</span>。口座振替は、契約者の口座から決まった日に料金を引き落とす支払い方法。払込票は、コンビニなどで代金を支払うための用紙</li>
+<li>この例のプロジェクトでは、結合試験で、To-Be の中の連携を実物どうしで確かめる。As-Is との連携は、結合試験では代わりの相手で確かめ、As-Is の共用のテスト環境で実物とつなぐのは総合試験で行う。収納代行会社との連携は、仕様書とサンプルのファイルで確かめる</li>
+</ul>
+</aside>
+<p>工程の区切り方は、結合試験の範囲を説明した記事の<a href="page:integration-testing#example-table">表4</a>と同じです。</p>
+<p>この流れに関わる相手を、相手の都合で時間がかかることと並べると、表2になります。</p>
+<table>
+<caption>表2 相手ごとの確かめ方と、時間がかかること（料金システムの例）</caption>
+<thead><tr><th>相手</th><th>この工程での確かめ方</th><th>時間がかかること</th></tr></thead>
+<tbody>
+<tr><td data-spec-id="SYS-02">As-Is 保守チーム（社内の別のチーム）</td><td>代わりの相手で確かめる。実物とつなぐのは総合試験</td><td>代わりの相手の形を実物に合わせるための、仕様への質問と回答。総合試験で使う共用のテスト環境は、日時を事前に調整する</td></tr>
+<tr><td data-spec-id="SYS-05">収納代行会社（外部の事業者）</td><td>接続できるテスト環境がない。仕様書とサンプルファイルをもとに、届くファイルを自分たちで作る</td><td>仕様書とサンプルファイルを手元にそろえる。ファイルを作る作業が自分たちに増える</td></tr>
+<tr><td data-spec-id="SYS-07">メール配信サービス（外部の事業者）</td><td>検証用の環境に実際に送る</td><td>登録したテスト用のアドレスにだけ送れる。テストで使う契約のメールアドレスを、そのアドレスにそろえる</td></tr>
+</tbody>
+</table>
+<p>仕様への回答と環境の日時の調整が要る相手もいれば、環境がないので自分たちがデータを作ることになる相手、送り先の制約がデータの作り方を左右する相手もいます。</p>
+
+<h2 id="requests">他チームには、何が決まった時点で頼むか</h2>
+<p>依頼は一度にまとめず、決まったことに応じて出すことをすすめます。図1の右の列にある、次の3つの時点です。</p>
+<ul>
+<li>範囲と相手が決まったら、最初の連絡を出す。どの連携を、いつごろ確かめたいかを伝え、窓口を決める</li>
+<li>試験シナリオで、日ごとの処理の並びが見えたら、環境を使う日時と回数を相談する</li>
+<li>入力と出力、ケースとデータが決まったら、仕様の確認と、相手が作るデータや相手の環境への登録を頼む</li>
+</ul>
+<p>料金システムの例では、As-Is 保守チームへの最初の連絡で伝えることは2つです。利用停止や利用再開を依頼する連携を、結合試験では代わりの相手で確かめることと、総合試験で実物とつなぐ時期の見込みです。仕様を確かめる窓口も、ここで決めます。</p>
+<p>業務の流れを日ごとに並べると、As-Is に<span data-spec-id="IF-09">依頼を送る</span>のは、利用停止を依頼する日と利用再開を依頼する日の2回だと分かります。総合試験で共用のテスト環境を何回、どの順で使いたいかは、ここで相談できます。</p>
+<p>入力と出力を調べ、ケースが決まると、この2つの場面で代わりの相手に返させる<span data-spec-id="IF-10">結果</span>が決まります。完了とエラーです。結果が返らない場合は、代わりの相手から結果を送らないことで作れます。完了とエラーの形が実物と合っているかは、As-Is 保守チームに確かめます。</p>
+<p>ケースがそろってから頼むと、相手の準備を待つ時間が実行の直前に来ます。相手の回答や、使える日、登録できるデータといった環境の制約でケースの前提が変わると、書いたケースを直すことにもなります。</p>
+<p>実践ガイドブックは、他システムとのテストを早いうちから段階を踏んで行うよう勧めています。テスト環境の準備と調整も、早くから行うことを勧めています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.4-1 B）</a>。</p>
+<p>早く頼むときの注意が2つあります。</p>
+<ul>
+<li>最初の連絡では、細部はこれから決まると伝え、確定した依頼と区別する</li>
+<li>具体的なデータの値は、早く固めない。早く決めるのは、だれがどの環境に作るかである</li>
+</ul>
+<p>ISTQB には、テストアナリスト向けのシラバス（以下、上級のシラバス）があります。このシラバスも、具体的なテストデータの値は、テスト設計よりあとのテスト実装で決めることが多いとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.3.1）</a>。</p>
+<p>依頼に書く項目、回答期限、記録の残し方は<a href="page:other-team-requests">他チームに何を依頼するか</a>に、連携の両側の分担は<a href="page:integration-testing#roles">連携の両側で分担を決める</a>にあります。</p>
+
+<h2 id="parallel">待っているあいだに進める作業と、実行を始める順</h2>
+<h3 id="while-waiting">待っているあいだに進める作業</h3>
+<p>相手の返事や環境を待つあいだは、図1で横に並ぶ作業を進めます。自分たちで作るデータの設計、代わりの相手の用意、手順書がそうです。</p>
+<p>相手の環境を使える時期が遅いときは、相手のシステムとの連携を、代わりの相手で先に確かめておきます。自分たちの側の欠陥を先に見つけられます。相手の環境がすぐ使えるなら、実物で確かめてもかまいません。</p>
+<p>例では、As-Is の代わりを To-Be 開発チームが用意できます。<span data-spec-id="IF-09">依頼</span>を受け取るテスト用のメッセージキューと、<span data-spec-id="API-02">結果を受け付ける API</span> を呼ぶテスト用のドライバーです。メッセージキューは、この例で依頼を As-Is に送る経路です。</p>
+<p>As-Is 保守チームの回答を待つあいだも、依頼の送り方と結果の受け取り方を確かめられます。</p>
+<p>自分たちで作るデータには、このサイトから1つ提案があります。確かめたい受け渡しで送る側が出すデータは、本物の処理に作らせます。それより前の状態は、直接入れてかまいません。送る側のデータを直接入れると、入れた人の想定で受け取る側を確かめることになり、受け渡しの食い違いが見つからないためです。</p>
+<p>例で、入金が届いた日に利用再開を依頼することを確かめるとします。確かめたい受け渡しは、<span data-spec-id="BT-06">収納結果取込バッチ</span>が記録した入金を、あとに動くバッチが使うところです。</p>
+<p>送る側はこのバッチなので、入金は、<span data-spec-id="IF-06">払込入金ファイル</span>を取り込ませて作ります。払込入金ファイルは、コンビニなどでの払込を知らせるファイルです。利用停止中の契約と期限を過ぎた請求は、それより前の状態なので、直接入れます。</p>
+<p>本物の処理に作らせると時間がかかるときの選び方は、<a href="page:test-data-stages#methods">テストデータの作り方を選ぶ</a>の比較を見てください。</p>
+<p>環境が使えるようになったら、ケースがそろう前でも、つながるかどうかだけを先に確かめます。疎通の確認と呼ばれる、データが行き来するかだけを見る確認です。環境の問題が、実行の初日に見つかるのを防げます。実践ガイドブックも、前もって疎通を確認するよう述べています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.3-3 E）</a>。</p>
+
+<h3 id="start-order">実行は、そろった連携から始める</h3>
+<p>その連携が使う部品がすべて前の工程を終えたら、前の工程全体が終わるのを待たずに、その連携から実行を始めてかまいません。最初の数日で同じ日付の上に並べた予定が、ここで使えます。</p>
+<p>ISTQB のシラバスは、テストレベルが時間的に重なりうるとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2）</a>。順に進める開発では、前のレベルの終了基準が次のレベルの開始基準の一部になることが多い、とも述べています。開始基準を連携ごとに当てはめれば、2つの記述は両立します。</p>
+<p>実践ガイドブックは、結合テストを機能ごとに、その「配下の全てのモジュールの単体テストが完了次第、逐次」実施すると書いています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 第3編第6章）</a>。多くの場合は「五月雨に」始まる、という説明です。ケースを消化する順も、疎通、部品のあいだの受け渡し、正常系、異常系、特殊なパターンの順と示しています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.4-3 B）</a>。1つの連携の中の順にも、参考になります。</p>
+<p>ケースどうしに依存があれば、依存される側を先に実行します。相手の環境を使える日時にも合わせて、順を組みます。</p>
+
+<h2 id="rework">前提が変わったら、どこまで戻るか</h2>
+<p>このサイトでは、戻る先を、変わった情報を最初に使った作業と考えます。やり直すのは、その情報を使った部分だけです。</p>
+<table>
+<caption>表3 起きたことと、戻る先、やり直す範囲（このサイトの整理）</caption>
+<thead><tr><th>戻る先</th><th>やり直す範囲</th></tr></thead>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">入力と出力を調べていて、試験シナリオにない処理や連携が見つかった</th></tr>
+<tr><td>②業務シナリオ。範囲の表にない連携なら、①範囲</td><td>その連携を通るシナリオとケース。表にない連携は、確かめる工程を前後の担当と決め直す</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">相手の回答で、受け渡すデータの形や意味が想定と違った</th></tr>
+<tr><td>③入力と出力、④ケース</td><td>その連携のケースと、代わりの相手の応答。シナリオは変わらないことが多い</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">相手の環境が予定の時期に使えない</th></tr>
+<tr><td>①範囲、⑥相談</td><td>その連携だけ。代わりの相手で先に確かめるか、時期をずらすかを決める</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">前の工程を終えていない部品がある</th></tr>
+<tr><td>⑨実行の順序</td><td>その部品を使う連携だけ、開始を待つか、扱いを決め直す</td></tr>
+</tbody>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">実行して、期待結果と違う結果が出た（原因ごと）</th></tr>
+<tr><td colspan="2">テスト対象の欠陥: 戻らない。修正を待って確かめ直す</td></tr>
+<tr><td colspan="2">期待結果の根拠にした資料の誤りや、読み違い: ④ケースと期待結果</td></tr>
+<tr><td colspan="2">データや環境の誤り: ⑤データの設計と、⑧環境とデータの用意</td></tr>
+<tr><td colspan="2">手順の誤り: ⑦手順書</td></tr>
+<tr><td colspan="2">相手の側の欠陥: 戻らない。相手に伝える</td></tr>
+</tbody>
+</table>
+<p>期待結果と違う結果が出ても、テスト対象の欠陥とは限りません。上級のシラバスは、原因として、事前条件の欠如、テストデータの誤り、テストスクリプトや環境の欠陥、仕様の誤解も挙げています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.2.4）</a>。</p>
+<p>表3の1つ目は、日ごとの処理の順序や、ある日にだけ動く処理のように、試験シナリオに並べていなかった処理が見つかる場合です。</p>
+<p>料金システムの例で、利用を再開する日の入力と出力を調べたとします。毎日のバッチは、<span data-spec-id="BT-07">入金照合バッチ</span>のあとに<span data-spec-id="BT-08">未払い対応バッチ</span>が動きます。その日に届いた入金で、同じ日に利用再開を依頼することも、ここで分かります。これは<span data-spec-id="RULE-27">この架空のシステムの決まり</span>です。</p>
+<p>試験シナリオに「支払われたら再開する」としか並べていなかったなら、その日のバッチの順序を確かめるケースを足します。その日に届く払込入金ファイルも、用意するデータに足します。戻るのはその日の部分だけで、ほかの日のケースは変わりません。</p>
+<p>2つ目の例として、仮に、As-Is 保守チームの回答で、エラーの結果の中身が想定と違ったとします。直すのは、代わりの相手の応答と、その連携のケースの期待結果だけです。ほかの連携の作業は止めません。</p>
+<p>戻りを小さくするには、どのケースがどの連携、回答、データを使っているかを、ケースの一覧の列で追えるようにしておきます。ISTQB のシラバスは、テストベースとテストケース、結果、欠陥の対応を保つと、変更の影響の判断に役立つとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.4.4）</a>。</p>
+
+<h2 id="small">小さな試験では、何を省けるか</h2>
+<p>連携が少ない試験でも、表1の作業は省かず、書類をまとめることをすすめます。書類を別に作るかは、その書類を待っている人や作業があるかで決めます。まとめてよい例は次のとおりです。</p>
+<ul>
+<li>連携が数個で、調べる人と書く人が同じなら、範囲の表、2つのシナリオの一覧、入力と出力を1つの表にする</li>
+<li>データは、ケースの一覧に列を足して書く</li>
+<li>実行する人がケースを書いた人で、手順が短いなら、ケースの一覧に手順の列を足す</li>
+<li>相手と合意した内容と期日がメールや課題管理の記録に残るなら、別の依頼書を作らない</li>
+</ul>
+<p>書類をまとめても、次の4つは省きません。</p>
+<ul>
+<li>前後の工程の担当との、範囲の合意</li>
+<li>代わりの相手で確かめた連携の記録と、次の工程への引き継ぎ</li>
+<li>他チームと合意した内容の記録</li>
+<li>実行の結果と、期待結果と違った点の記録</li>
+</ul>
+<p>時間が足りないときは、相手の都合で時間がかかるものから動かし、そろった連携から実行することをすすめます。確かめられなかった連携は、未確認として次の工程に渡します。</p>
+<p>ISTQB のシラバスは、テストの成果物の名前と形式は組織によって大きく違うとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.4.3）</a>。上級のシラバスは、テストケースの形式と詳細さは状況で決まり、チームで合意するものとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.3.2）</a>。手順書をどこまで細かく書くかは、<a href="page:manual-test-procedure#detail-level">手順書の詳しさの決め方</a>を見てください。</p>
+<p>担当になったら、まず範囲の表を開き、連携ごとに相手の都合を書き出してみてください。最初の連絡に要ることは、そこでそろいます。</p>

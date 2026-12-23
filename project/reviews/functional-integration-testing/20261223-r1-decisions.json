@@ -1,0 +1,185 @@
+{
+  "page": "functional-integration-testing",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "相手の都合を洗い出す問いを、最初の週の節から読めるようにし、仕様への回答の問いを足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "合意や窓口が得られないときの進め方を1〜2文で足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "時間が足りないときの優先を1〜2文で足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の1行目の例の前に、一般化した1文を置く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "代わりの相手で先に確かめることと、送る側のデータを本物の処理に作らせる提案の、向かない場面を1文ずつ書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R-10 とあわせて、図1の番号の付け方を整える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "「代わりの相手」を、初めて出るところでスタブやドライバーと結びつけて説明する。呼び方は integration-testing とそろえているので変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "表1と表3で、番号に作業名を添える。表1の条件の列は、図1と重なる分を短くする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "データの作り方の提案と入金の例の対応を、読み取れるように書く。意味は変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "説明なしで出る語を、その場で説明するか言い換える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の「期待結果と違う結果が出た」の行を、原因ごとに分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "同じ型の引用の段落を減らし、直前の文の言い直しになっているものを削る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い文と、論点の多い段落を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "記事の役割は作業全体の地図で、図1と表1を先に置く構成は構成案の判断（統括の判断の1項目目）による。冒頭から「最初の数日でやること」へ直接進めるリンクを置いて補う",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "現行版の画面で再現するかを確かめ、再現するならリンクの文言を短くするなどで直す。CSS の側は site-developer が確かめている",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "図1の番号と左右の並びを整える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "出典を、内容のある箇所（CTFL 5.1.5、DS-120 第3編第3章 Step.2 2 B）に付ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "引用に「全ての」を戻し、開始の条件を連携ごとに書く。integration-testing の #exit と食い違わないようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "最初の数日の目標と最初の週の項目が、このサイトの提案だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "出典の節を付ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "原文は結合テスト全体の消化の順であることが分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "代わりの相手に返させる結果に、結果が返らない場合を足す",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

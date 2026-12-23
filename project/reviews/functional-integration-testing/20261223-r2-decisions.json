@@ -1,0 +1,58 @@
+{
+  "page": "functional-integration-testing",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "引用に原文の単位（機能ごとに）を残す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「利用停止や利用再開を依頼する連携」とし、仕様より狭く読めないようにする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "足した長い2文を、それぞれ2文に分ける",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の上の4行の作業名を短くするか、欄を組み替えて、幅390で読みやすくする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「そろった連携から始める」の節で、出典の段落をまとめる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "図1の箱と冒頭の言い方を、表1の②（業務シナリオと試験シナリオ）とそろえる。図の文章と矢印の対応（④と⑤から⑦）もそろえる。ひらがなが続く箇所を直す",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}
