@@ -1,0 +1,136 @@
+{
+  "page": "what-is-testing",
+  "file": "docs/basics/what-is-testing.html",
+  "lens": "technical",
+  "reviewer": "tech-reviewer",
+  "round": 1,
+  "date": "2026-12-23",
+  "target_version": "ffcb9d0611fd",
+  "scope": "full",
+  "verdict": "pass-with-minor",
+  "coverage": [
+    {
+      "item": "T1",
+      "result": "ok",
+      "note": "標準の定義と用語の説明は、原文と一致する。ISTQB CTFL v4.0.1 の原本で、1.1 の定義文（p.15、引用は原文どおり）、検証と妥当性確認（p.15）、静的テストと動的テスト（p.15）、1.1.1 の9つの目的（p.15。表1の訳は9項目とも原文の意味どおり）、1.1.2 のテストとデバッグ（p.16）、1.2.2 の品質保証（p.17）、1.2.3 の欠陥と故障（p.17）、1.3 の原則1（p.17）を確かめた。動的テストが欠陥を探すと読める1文は、T-03（nit）にした"
+    },
+    {
+      "item": "T2",
+      "result": "issue",
+      "note": "出典つきの主張は、すべて page-meta の調査記録で支えられている（istqb-jstqb-foundation の F01〜F07・F09・F15・F22・F33・F35、integration-work-inputs-and-coordination の F19、integration-test-levels-and-scope の F29）。2つの出典の access はどちらも full である。英語版の原本で 1.2.1（p.16）、1.4.1（p.18）、1.4.4（pp.20-21）、2.2（p.29）、3.1・3.1.3（pp.33-34）、5.1.1・5.1.3（pp.48-49）、5.2.3（p.53）を読み、記事の要約と食い違わないことを確かめた。JSTQB 日本語版 2.2 は原本を開かず、F15 の直接引用で確かめた。出典の付け方の細かい点を T-05、原文により直接の記述がある点を T-06（どちらも nit）にした"
+    },
+    {
+      "item": "T3",
+      "result": "ok",
+      "note": "シラバスの記述は「としています」「述べています」、読み取りは「と読めます」、このサイトの提案は「このサイトでは〜すすめます」「と考えます」、推測は「おそれがあります」と書き分けている。出典のない断定は、架空の例の説明か、このサイトの提案の節にとどまる"
+    },
+    {
+      "item": "T4",
+      "result": "issue",
+      "note": "シラバスの限定（often、can also、non-exhaustive）が落ちた箇所が3つある（T-01、minor）。試していない条件で故障が出ない理由の説明が、例の欠陥の性質と少しずれる点を T-04（nit）にした"
+    },
+    {
+      "item": "T5",
+      "result": "ok",
+      "note": "図1は「ISTQB のシラバスをもとに、このサイトで整理」、表1は列見出しと直後の段落でシラバスの分類ではないと断り、目的を書く3つの要素と合格の伝え方は「このサイトでは」で提案と分かる。架空の仕様の決まりも「この架空の仕様には」と書き、一般の慣行のようには書いていない。関係する参考資料は cleared の CTFL v4.0.1 第1章だけで、記事の説明と食い違う箇所はない。転載は、出典つきの定義の英文1文だけで、ほかに文章・例・図表の転載はない"
+    },
+    {
+      "item": "T6",
+      "result": "ok",
+      "note": "check.py terms はエラー・警告とも0件。プロジェクトの工程は結合試験、ISTQB のテストレベルは統合テスト・システムテストと書き分け、執筆基準（D-027）に合う。確認テスト、リグレッションテスト、妥当性確認、作業成果物、終了基準は JSTQB の訳語どおり。テストレベルとテストタイプ、テストとデバッグ、テストと品質保証の軸の混同はない"
+    },
+    {
+      "item": "T7",
+      "result": "issue",
+      "note": "what-to-test の #unanswered（確認事項として書き出す）、define-test-levels の #attributes（工程をテストレベルの属性で区別する読み方）、boundary-value-analysis（月末日のように月で変わる日付）と矛盾しない。同じ JSTQB 2.2 の属性の表記が define-test-levels と違う点を T-07（nit）にした"
+    },
+    {
+      "item": "T8",
+      "result": "issue",
+      "note": "check.py content はエラー0件。spec.py で BT-02、BT-03、TBL-04、RULE-02〜RULE-05、SYS-03、IF-02 を確かめ、決まりの言い換えはどれも statement と一致した。「ファイルが届かなかった日の扱いが書かれていない」は、仕様の open_points にある「通信量ファイル（IF-02）が届かなかった日がある月の、料金計算の扱い」と一致する。日付の計算はない。記入例の対象と報告の一文が RULE-04 のオプションの文を扱っていない点を T-02（minor）にした"
+    },
+    {
+      "item": "T9",
+      "result": "n/a",
+      "note": "コード例がない"
+    },
+    {
+      "item": "T10",
+      "result": "ok",
+      "note": "記事が使う RULE-03、RULE-04、RULE-05 の basis はすべて fictional で、記事も架空の仕様の決まりとして書いている。法令や業務慣行に基づくとは書いていない"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T-01",
+      "severity": "minor",
+      "item": "T4",
+      "location": "3か所。(1) #what-it-does「図1の活動は、順に並んでいるように見えても、実際には繰り返したり並行したりして進みます」。(2) #not-debugging「直したあとは、確認テストで直ったことを、リグレッションテストでほかに影響が出ていないことを確かめます」。(3) #write-purpose「シラバスは、テストレベルを次の属性で区別するとしていて、テスト目的はその1つです」",
+      "problem": "どれもシラバスを出典にしているが、原文にある限定が落ちていて、シラバスより強い主張になっている。(1) 原文は「多くの場合」繰り返しや並行で行う、と書く。(2) 原文は、リグレッションテストを「行うこともできる」と書き、必ず行うとはしていない。(3) 原文は、属性の一覧を網羅的でない代表的なものとしている",
+      "rationale": "ISTQB CTFL v4.0.1 の原文。(1) 1.4.1 p.18「they are often implemented iteratively or in parallel」。(2) 1.1.2 p.16「Subsequent regression testing can also be performed」。(3) 2.2 p.29「the following non-exhaustive list of attributes」、JSTQB 日本語版 2.2 は「代表的な属性のリスト」（istqb-jstqb-foundation F15 の直接引用）。define-test-levels の #attributes は「属性の一覧は代表的なものだと断っています」と書いている。基準 T4（条件付きの主張から条件が落ちている）",
+      "suggestion": "(1)「実際には、多くの場合、繰り返したり並行したりして進みます」。(2)「直ったことは確認テストで確かめ、必要に応じて、ほかに影響が出ていないこともリグレッションテストで確かめます」のように、リグレッションテストを任意の扱いにする。(3)「シラバスは、テストレベルを区別する代表的な属性として次を挙げていて」",
+      "confidence": "high"
+    },
+    {
+      "id": "T-02",
+      "severity": "minor",
+      "item": "T8",
+      "location": "#write-purpose の記入例。「対象: 料金計算バッチのうち、開通した月の日割り」「確かめること: 日割りの決まりの各文が、仕様どおりに作られているか」「報告の一文: 日割りの決まりの3つの文と、間違えやすい3つの条件で確かめ、故障は起きなかった。開通した月に解約した契約は確かめていない」",
+      "problem": "仕様の RULE-04 には4つ目の文「オプションは日割りせず、月に1日でも契約していれば1か月分を請求する」がある。#same-pass は「日割りの決まりのうち次の3つを使います」と断っているが、記入例の対象は開通した月の日割り全体で、確かめることは「日割りの決まりの各文」と書いている。仕様と照らすと、オプションの扱いは試しておらず、報告の一文の「確かめていない」にも入っていない。記入例は、確かめていないことを報告に書く手本として示しているので、例そのものに書かれていない未確認の範囲があると、記事の主張と合わない",
+      "rationale": "examples/isp-billing/spec.json の RULE-04 の statement（spec.py show RULE-04 で確認）。基準 T8（架空の仕様と一致しているか）",
+      "suggestion": "次のどちらかにする。(a) 対象を「料金計算バッチのうち、開通した月の、料金プランの月額の日割り」に絞る。(b) 報告の一文の確かめていないことに「オプションの扱い」を加える。変更が小さいのは (a)",
+      "confidence": "medium"
+    },
+    {
+      "id": "T-03",
+      "severity": "nit",
+      "item": "T1",
+      "location": "#static「動的テストは故障を起こし、そこから欠陥を探します。」",
+      "problem": "記事は #not-debugging で「デバッグで故障を再現し、欠陥を特定して直します」と書き、欠陥の特定をデバッグに置いている。この文は、欠陥を探すのも動的テストだと読めて、記事の中で分担がずれて見える。シラバスも、欠陥の特定（Diagnosis）をデバッグの手順に挙げている",
+      "rationale": "ISTQB CTFL v4.0.1 の 1.1.2 p.16（debugging の手順に「Diagnosis (finding the defect)」）と、3.1.3 p.34「dynamic testing causes failures from which the associated defects are determined through subsequent analysis」",
+      "suggestion": "「動的テストは故障を起こし、そのあとの分析で欠陥を特定します」のように、3.1.3 の書き方に寄せる",
+      "confidence": "medium"
+    },
+    {
+      "id": "T-04",
+      "severity": "nit",
+      "item": "T4",
+      "location": "#same-pass「欠陥があっても、その部分が実行されなければ故障は起きません。試していない条件でだけ故障になる欠陥は、このテストでは見つかりません。」",
+      "problem": "例で試していない条件（月の末日、2月、通信量の多い開通月）は、日割りの処理そのものは3つのテストでも実行されていて、値によってだけ故障が出る欠陥に当たる。1文目は「実行されない」ことを理由に挙げていて、例に当てはまる理由（特定の条件でだけ故障になる）は2文目にしかない。誤りではないが、1文目は例と合わない",
+      "rationale": "ISTQB CTFL v4.0.1 1.2.3 p.17「others will only result in a failure in specific circumstances」（istqb-jstqb-foundation F05）。記事の #what-it-does の最終段落も、この区別を説明している",
+      "suggestion": "1文目を「欠陥のある部分が実行されても、特定の条件でしか故障にならない欠陥があります」のようにして、2文目につなぐ",
+      "confidence": "medium"
+    },
+    {
+      "id": "T-05",
+      "severity": "nit",
+      "item": "T2",
+      "location": "#objectives「シラバスは、テストの目的が次のものによって変わるともしています。」、#choose-tests と #write-purpose の「（ISTQB CTFL v4.0.1 5.2）」",
+      "problem": "前者には出典が付いていない。後者は、テストの範囲・技法・優先順位を決める記述がある項より広い節を指している",
+      "rationale": "目的が状況で変わる記述は 1.1.1 p.16（istqb-jstqb-foundation F02）。プロダクトリスク分析の結果で範囲・技法とカバレッジ・優先順位を決める記述は 5.2.3 p.53",
+      "suggestion": "前者に「（ISTQB CTFL v4.0.1 1.1.1）」を付ける。後者を「5.2.3」に絞る",
+      "confidence": "high"
+    },
+    {
+      "id": "T-06",
+      "severity": "nit",
+      "item": "T2",
+      "location": "#not-debugging の最終段落「この2つの説明から、テストをしただけでは品質は上がらない、と読めます。」、#write-purpose「この考えは、シラバスの3つの記述を合わせて読んだものです。」",
+      "problem": "どちらも、シラバスにより直接の記述がある。1.2.1 は、欠陥はテストでない活動のデバッグで取り除くので、テストは品質の向上に間接的に貢献する、と書く。1.4.1 は、テスト計画を、テストの目的を決め、その目的を最もよく達成するアプローチを選ぶこと、と書く。今の書き方は誤りではないが、シラバスが直接述べていることを、読み取りやこのサイトの考えとして弱く書いている",
+      "rationale": "ISTQB CTFL v4.0.1 1.2.1 p.16「so testing indirectly contributes to higher quality test objects」、1.4.1 p.18「Test planning consists of defining the test objectives and then selecting an approach」。どちらの文も、page-meta の調査記録（istqb-jstqb-foundation F07、integration-work-inputs-and-coordination F19）には入っていない",
+      "suggestion": "使うなら、先に researcher がこの2文を調査記録に足し、記事では「シラバスも〜と述べています」と出典を付けて書く。使わないなら今のままでよい",
+      "confidence": "high"
+    },
+    {
+      "id": "T-07",
+      "severity": "nit",
+      "item": "T7",
+      "location": "#write-purpose の属性の箇条書き「欠陥と故障」",
+      "problem": "同じ JSTQB 日本語版 2.2 を出典にした define-test-levels の表2は、日本語版の表記どおり「欠陥、および故障」と書いている。記事どうしで表記がそろっていない",
+      "rationale": "istqb-jstqb-foundation F15 の直接引用（JSTQB 日本語版 2.2 p.30「欠陥、および故障」）。docs/levels/define-test-levels.html の表2",
+      "suggestion": "「欠陥、および故障」にそろえる",
+      "confidence": "high"
+    }
+  ],
+  "summary": "判定は pass-with-minor（blocker 0、major 0、minor 2、nit 5）。標準の定義、9つの目的、テストとデバッグ・品質保証の区別、トレーサビリティ、終了基準、リスク分析の記述は、ISTQB CTFL v4.0.1 の原本と一致した。架空の仕様との照合でも、ID と決まりの言い換え、仕様に書かれていない点（通信量ファイルが届かない日）の扱いは正本どおりだった。直すことが望ましいのは、シラバスの限定（often、can also、非網羅）が落ちた3か所（T-01）と、記入例が RULE-04 のオプションの文を扱わないまま「各文」と書いている点（T-02）である。調査記録について researcher への連絡が2つある。(1) integration-test-levels-and-scope の要約と F18 は、属性を「アプローチと責任」と書いているが、同じ記録の F02 と istqb-jstqb-foundation の F15 は、日本語版の表記を「アプローチと責務」と確かめている。(2) T-06 の2文（1.2.1 の間接的な貢献、1.4.1 のテスト計画の説明）を記事で使う場合は、先に調査記録へ足す必要がある。"
+}
