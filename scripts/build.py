@@ -99,8 +99,7 @@ def build_sidebar(pages, sections, current):
         for p in items:
             href = relurl(p["url"], current["url"])
             aria = ' aria-current="page"' if p is current else ""
-            draft = ' <span class="nav-badge">作成中</span>' if p["meta"]["status"] != "published" else ""
-            parts.append(f'<li><a href="{esc(href)}"{aria}>{esc(p["meta"]["title"])}</a>{draft}</li>')
+            parts.append(f'<li><a href="{esc(href)}"{aria}>{esc(p["meta"]["title"])}</a></li>')
         parts.append("</ul></li>")
     parts.append("</ul>")
     return "".join(parts)
@@ -201,17 +200,6 @@ def build_pager(page, pages, sections):
     return f'<nav class="pager" aria-label="前後のページ">{"".join(links)}</nav>' if links else ""
 
 
-def status_banner(meta):
-    st = meta["status"]
-    if st == "published":
-        return ""
-    msg = {
-        "draft": "この記事は下書きです。レビューが終わっていないため、誤りを含む可能性があります。",
-        "review": "この記事はレビュー中です。内容が変わる可能性があります。",
-    }[st]
-    return f'<p class="status-banner" data-status="{esc(st)}">{esc(msg)}</p>'
-
-
 def resolve_links(body, page, by_id, errors):
     def repl(m):
         pid, anchor = m.group(1), m.group(2) or ""
@@ -303,7 +291,6 @@ def build(out_dir: Path) -> int:
             "head_extra": head_extra,
             "sidebar": build_sidebar(pages, sections, p),
             "breadcrumbs": crumbs,
-            "status_banner": status_banner(m),
             "toc": build_toc(body) if m.get("toc", True) else "",
             "content": body,
             "related": build_related(m, by_id, p["url"]),

@@ -116,7 +116,7 @@
             const start = Math.max(0, pos - 40);
             const snippet = pos >= 0 ? (start > 0 ? "…" : "") + text.slice(start, start + 120) + "…" : doc.description;
             return `<li><a href="${root}${doc.url}">${escapeHtml(doc.title)}</a>` +
-              `<p class="meta">${escapeHtml(doc.section)}${doc.status !== "published" ? "（作成中）" : ""}</p>` +
+              `<p class="meta">${escapeHtml(doc.section)}</p>` +
               `<p>${escapeHtml(snippet)}</p></li>`;
           }).join("");
         })
