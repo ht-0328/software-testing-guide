@@ -1,0 +1,50 @@
+{
+  "page": "io-and-interfaces",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "限界の文を「処理が何を読んだかと、その実行で通らなかった分岐の更新や出力は見えません」に差し替える。P-06 とあわせて、動かす前の内容を控えておくことも数語で入れる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "冒頭の止めてよい条件に「届かないときにどうなるか」を戻す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-11",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「As-Is の代わりに、テスト用のメッセージキューとドライバーを使う」と書き、代わりの相手が何を指すかをこの記事の中で分かるようにする（技術レビューの提案と同じ）",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "追いにくい文を分け、図の文章版の言い方を本文とそろえる。定義の文は意味を変えない",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "P-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "T-08 と同じ",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

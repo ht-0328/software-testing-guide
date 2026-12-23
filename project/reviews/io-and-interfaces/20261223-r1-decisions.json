@@ -1,0 +1,184 @@
+{
+  "page": "io-and-interfaces",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "実装を読めない担当者が、設計書にない入出力を見つける方法がない。テスト環境で1回動かし、前後のテーブル、出力ファイル、ログを比べる方法を2〜3文で足す。字数は旧版のテストベースの一覧を縮めて補う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の分岐の説明を短くする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "止めたあとに記録にない入出力が見つかったときの扱いを1文足す。字数は旧版シラバスの引用の重なりをまとめて補う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "R-08 で記録の4項目と記入例の行をそろえるので、問い合わせ先はその中で扱う",
+      "status": "wontfix"
+    },
+    {
+      "finding": "P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "旧版シラバスへの言及に出典を付ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "例の前提と図1に名前が多く、関係が分からない。図の前に流れを1〜2文で言葉にし、例の前提を入金照合の処理の動きに絞る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "4つの層と表1の分類の対応を示し、営業日カレンダーの扱いをそろえる（T-07 とあわせて直す）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "冒頭の「境目」「約束」「共通の決まり」を、その場で分かる言い方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表2の括弧と基準の名前を対応させる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「入出力の一覧」を説明より前に使わない。「テストオラクル」は使わないなら定義を削る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "出典の紹介を含む長い文を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "提案の断りの繰り返しを減らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "記録の4項目と記入例の行をそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "画面と API の処理での止め方を、読み替えの2文で足りる形に整える。分量は増やさない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-10",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "幅390で読めており、列を減らすと情報が落ちる",
+      "status": "wontfix"
+    },
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "As-Is のテスト環境への契約の登録は、総合試験で実物とつなぐときの話だと工程を入れる。integration-testing の表4 と、ほかの記事の前提にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "振替結果ファイルに不能の理由の項目があることと合う書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様が決めていない表示項目を、記事が決めた形にしない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "調査記録が支える強さ（限らない）に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "請求を読む後の処理に、会計連携の処理を足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "事前条件と事後条件を、用語集の言い方に沿って書き分ける。訳語は調査記録で確かめられた範囲にとどめる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R-02 と同じ",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

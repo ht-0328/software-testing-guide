@@ -6,13 +6,13 @@
   "section": "design",
   "type": "problem",
   "order": 10,
-  "status": "review",
+  "status": "published",
   "updated": "2026-12-23",
   "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
   "audience": "テスト観点やテストケースを作る担当になった開発エンジニア。仕様書を渡されて観点を書き始めたが、正常系と異常系くらいしか思いつかずに手が止まっている人。境界値分析などの技法の名前と定義は知っていても、目の前の処理にどう使えばよいかが分からない人",
   "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctfl-syllabus-v4-0-j02", "htsm-v6-0-developsense", "jasst12-akiyama-tad", "jasst26-yamasaki", "iseri-test-analysis-tutorial", "digital-ds120-2026", "spring-batch-use-case-restart-2-2"],
   "research": ["test-idea-heuristics", "istqb-jstqb-foundation", "practice-terms-and-scope", "iso-ipa-public-test-definitions"],
-  "related": ["boundary-value-analysis"],
+  "related": ["boundary-value-analysis", "scenario-organization", "test-data-design"],
   "problems": ["what-to-test", "cannot-think-of-cases", "which-technique"],
   "activities": ["viewpoint-extraction", "test-case-design"],
   "artifacts": ["test-viewpoints"],
@@ -197,6 +197,7 @@
 <p>出力と分岐の切り口からも、観点は出ます。出力なら「予告の記録に停止予定日が入っているか」がその例です。ただ、ここまでに説明していない仕様の要素が要るので、表には入れていません。</p>
 <p>観点が多くて全部を同じ手間では確かめられないときは、リスクの切り口で重みを付けます。見るのは、間違えたときの影響の大きさと、間違いの起きやすさの2つです。起きやすさは、条件が込み入っている、変更したばかりである、過去に不具合があった、といった点を手掛かりにすることをすすめます。</p>
 <p>この例では、支払われた請求に予告や利用停止をしてしまう誤りは、契約者に直接影響します。そこで、状態と順序の観点を重点的に確かめることにします。実際のプロジェクトでは、どの観点を重く見るかを、仕様や運用の担当者と合意して決めます。</p>
+<p>観点を業務の流れに沿って確かめるときに、流れのどこからどこまでを1本のシナリオにするかは、「<a href="page:scenario-organization">業務シナリオ、経路、イベントなどをどう整理するか</a>」で説明しています。観点を確かめるのに要るデータの割り出し方は、「<a href="page:test-data-design">必要なテストデータをどう導き出すか</a>」にあります。</p>
 
 <h3 id="apply">ほかの処理に当てはめるには</h3>
 <p>未払い対応バッチは、日付と状態を見て対象を選び、通知や依頼を出す処理です。ポイントの失効、期限を過ぎた申請への催促、予約の自動取消のような処理にも、同じ切り口がそのまま当てはまります。例に出てきたものは、次のように読み替えます。</p>

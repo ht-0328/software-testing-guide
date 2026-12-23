@@ -1,0 +1,185 @@
+{
+  "page": "other-team-requests",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "計画の担当や調整役がいない小さな体制の読者が動けない。自分で相手と分担を決めて記録に残す動き方を、短く足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "小さな依頼で最低限残す項目を1〜2文で示す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "R-01 とあわせて、記入例の「確かめたいこと」を、仕様の細部を知らなくても読める書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "外部の事業者への依頼で足す項目を1〜2文で示す。費用や契約の細かい話は書かない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R-08 とあわせて、期限を過ぎたあとの動きを表3につなぐ。待つ日数の数値は根拠がないので書かない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "記入例の中心の行が読めない。表の前に決まりを説明するか、行の書き方を変える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "節の結論が埋もれないように、段落の順を整える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "初めて出るところで語を説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "例の前提にないものは、前提に足すか、一般の例だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表1の列見出しと、表2と記入例の項目の対応をそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "提案の断りの繰り返しを減らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い文を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "P-05 と同じ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-09",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "幅390で読めており、列を減らすと情報が落ちる",
+      "status": "wontfix"
+    },
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "出典と食い違う。定期的な会議は、設計・開発の遅れへの対策として書く。調査記録 F09 は researcher が直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の4つがこのサイトの整理だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「欠陥レポート」にそろえ、括弧の言い換えを原文の範囲に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "記入例に、結果を返す先の設定を確かめる項目を足す。契約イベントが届くかは仕様にないので、確かめることとして書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "DS-120 の該当箇所に章を書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「も」が支える範囲を、シラバスの記述に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「代わりの相手」の説明を integration-testing とそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "契約番号を指定して登録できるかは、依頼の中で確かめることとして書く",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

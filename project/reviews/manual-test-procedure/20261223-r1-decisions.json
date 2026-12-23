@@ -1,0 +1,242 @@
+{
+  "page": "manual-test-procedure",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "バッチがない現場への置き換えを1文足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "期待結果の値の出どころ（仕様の記述、計算で導いた値、設計の担当への確認）と、未確認の値の印を書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "証跡を残すステップの選び方を1〜2文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "データベースを直接照会できないときの確かめ方を1〜2文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "材料が別の方向を指したときの優先を1文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "続けてよいかを実行する人が判断できる材料を、手順書に書いておくことを足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「日付はすべて営業日とします」が支払期限日の数え方と混ざらない書き方にする。技術レビューは日付が仕様と合うことを確かめた",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "記入例のステップ3の期待結果を、幅390で読める形に分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表1・表2の処理の名前を、初めて出るところで説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "定義と規格の紹介を短くし、何を書けばよいかに早く進む",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い文と段落を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "T-01 と同じ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "提案の断りの繰り返しを減らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "置き換えの文を具体的にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "その日に動くバッチの記述が欠けている。「この確認に関係するのは表3の4つ」と書き、記入例に通信量の取り込みを動かさないことを1行入れる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "手順の改善の提案に 1.2.4 の注記を付け、1文目を原文の確かさに合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "スモークテストの説明を、調査記録（test-procedure-and-scenario-structure F03）の範囲で、テスト対象がテストを始められる状態かを確かめるものとして書く。用語集の定義は調査記録にないので出典にしない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "期待結果の定義に「特定の条件のもとでの」を戻す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確認する場所を仕様に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図1の3月30日の終わりの書き方と、戻す時点の書き方を直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "再請求で変わるものを RULE-17 のとおりに書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "仕様に書かれていない範囲を、異常終了したあとのやり直しに限る。test-data-stages と食い違わないようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「リグレッションテスト」にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "原文の枠（ローレベルのテストケース）を書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "シラバスの言い方に合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "根拠にする節を合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-13",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "このサイトの提案だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-14",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "テストケースについての記述だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-15",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "日付の書き方を直す",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

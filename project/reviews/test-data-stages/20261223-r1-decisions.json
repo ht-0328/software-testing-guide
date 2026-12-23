@@ -1,0 +1,225 @@
+{
+  "page": "test-data-stages",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "頼めない、間に合わないときの動き方がないと、頼む前提が崩れた読者が動けない。other-teams の節に短く足し、詳しい選択肢は other-team-requests に案内する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "設計の成果物の形が分からないと、2回目の依頼で何を渡すかを読者が作れない。表2の設計の行を、ケースと条件の対応が分かる形にする（T-03 とあわせて直す）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "保存と復元の方法の選択肢を1〜2文で足す。詳しい比較は書かない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "希望が合わないときにだれが決めるかを、計画で決めることとして1文足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "表1の作成の行の「いつ」を、実行前の投入と実行後の戻しが分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "指す先が読み取れないので、何を指すかを書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表1の列を減らすか並びを変え、幅390で結論の列が見えるようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "シラバスの説明を短くし、3語の範囲が先に読めるようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "情報の性質の断りは、表の題か本文のどちらか1か所にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "冒頭の数の食い違いを直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "小節の見出しか置き場所を、節の主題と合うようにする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "だれに確かめるかを書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い段落を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "説明なしで出る語に短い説明を添える。「試験」と「テスト」は、工程の名前は試験、活動はテストというサイトの使い分けのとおりかを確かめる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-10",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "図の内容は details の文章で読める。Mermaid の文字の大きさは共通の仕組みの課題として backlog に残す",
+      "status": "wontfix"
+    },
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "出典と食い違う。データに関わる活動として2つを取り上げた、と数を限る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "担当を決めるのは計画、実際に行うのは使い終わったあと、とそろえる。ISTQB ではテスト完了の活動であることも書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "結果を左右する条件（下限の金額、メールアドレスの登録）を設計の行に入れる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "取り込み直す時点を書き、仕様の決まりと合う理由にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図1で、他チームの登録の作業を作成の区切りに入れる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "業務日付は、この例のシステムのように処理の日付を持つシステムでの話だと断る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "事例は本番に残ったものだと条件を付ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "統括の判断: 計画で合意するのは、どの環境を使うか、相手、おおよその時期まで。共用のテスト環境の日時は、データの条件が決まった設計のあとに依頼する。other-team-requests の図1に合わせて、この記事を直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "統括の判断: だれが作るかは仕様にないので計画で決める、という書き方を保ち、「この例では、接続できるテスト環境がないので自分のチームが仕様書とサンプルファイルから作ると決めた」と続ける。test-data-design の表7と両立する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "原文の限定（多くの場合、典型的な内容、特に総合テスト以降）を戻す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "シラバスを紹介する文では JSTQB の訳語を添える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "4つの条件がこのサイトの整理であることを、その場で分かるようにする",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

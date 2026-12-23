@@ -309,8 +309,7 @@
         "level-name-mapping",
         "levels-vs-types",
         "prior-level-coverage",
-        "sdlc-and-testing",
-        "test-levels-differences"
+        "sdlc-and-testing"
       ],
       "useful_when": "テストレベル（2.2.1）とテストタイプ（2.2.2）の違い、各レベルの対象・目的、確認テストとリグレッションテスト（2.2.3）を確かめるとき。",
       "sections": [

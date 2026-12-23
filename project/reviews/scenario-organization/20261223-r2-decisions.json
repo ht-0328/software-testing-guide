@@ -1,0 +1,74 @@
+{
+  "page": "scenario-organization",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-12",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "8本を4本にまとめた基準を、終わり方ではなく「合流のあとの進み方が同じもの」と書く",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-13",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確かめられないときは間の日を飛ばさずに動かす、という意図が1通りに読めるように書く。sc01-end-to-end-example の「日ごとに積み上がる処理があれば飛ばせない」とそろえる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-14",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "出典を DS-120 2026年版 表7-17 に替え、page-meta から2024年版を外す。調査記録への場所の追記は researcher に依頼する",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "P-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "#skip-days の第2段落は前後と重なるので削る",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "重なる3段落を2段落にまとめ、分量を戻す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3直後の補足と、⑦を足した後の候補の数を整える",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "指摘のとおり直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「結合試験の記事の表4」の指す先を取り違えないように直す",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

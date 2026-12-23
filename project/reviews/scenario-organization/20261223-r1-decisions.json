@@ -1,0 +1,217 @@
+{
+  "page": "scenario-organization",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "業務日付を変えられない環境の読者が、時点の使い方で止まる。最初に日付を変えられるかを確かめること、変えられないときは日付をずらしたデータで途中の時点から始めることを、2〜3文で足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "置き換えの1文を、追いかける対象の見つけ方（後の処理が見て動く、名前の付いた状態を探す）に替える",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "「1つ決める」と例が食い違う。冒頭を「中心になるものを1つ」に直し、終わりの判定に別の状態が要るならその状態も追う、という基準を1〜2文で足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "間の日を飛ばしてよいかの確かめ方を1文足す（R-06 とあわせて直す）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "図1が幅390で読めない。箱の文字を短くするか図を分けて、幅390で読める大きさにする。Mermaid の図を横にスクロールできるようにする共通の対処は site-developer が確かめている",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "11本が6本になる過程が追えない。どの経路がどれに寄せられたかを、小さな表か箇条書きで示す。経路の対応は変えず、仕様の事実は足さない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "冒頭の詰め込みを分け、「試験シナリオ」を出る前に説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "例の前提で、新しいシステムと現行システムの関係、業務日付を先に説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "選んだ7本を一覧で示し、始まりの数の食い違いをなくす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "間の日を飛ばす説明を、図2の日付を使った例にする。日付は仕様と照らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "ぼけた言い回しを具体的にする。意味は変えない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "提案の断りの繰り返しを減らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-09",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "幅390で読めている。表の語中の折り返しは site-developer が共通の CSS で確かめている",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-10",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "繰り返しを通すかを決める材料として、リスクの考え方につなぐ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-11",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図2で、振替日を先に示す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "仕様・図1・表1と食い違う。終わりを表1と同じ書き方にそろえ、契約解除の終わりはサービスの状態で決まることを1文で示す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "振替日の翌日の確認を、1つの時点として図2に置く。通しの記入例（TC-04）とそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "期限内の払込の変化を表3か除外の文に入れ、行の分け方をそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "例外の定義とシンプルループカバレッジの説明に、原文の条件を戻す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "予稿が定義しているのは「シナリオテスト」であることに合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "総合テストの行の記述であることを書き、出典を2026年版にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図1にループがないことと合う書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "統括の判断: この記事の呼び方（業務シナリオの一覧と、試験シナリオの一覧）を正とし、functional-integration-testing の側を直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "通しの記入例が結合試験で通しで流すことと向きが合う例にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "指摘のとおり直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "指摘のとおり直す",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

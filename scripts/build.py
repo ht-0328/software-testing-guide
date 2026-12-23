@@ -271,7 +271,14 @@ def build(out_dir: Path) -> int:
             head_extra = (
                 '<script type="module">'
                 f'import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@{ver}/dist/mermaid.esm.min.mjs";'
-                'mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });'
+                'mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict" });'
+                # 描画後、元の幅が画面より広い図だけに最小幅（元の幅。上限 45rem）を付ける。狭い画面では枠の中で横にスクロールする。
+                # 元の幅が狭い（縦長の）図は、そのままの大きさにする
+                'await mermaid.run();'
+                'document.querySelectorAll("pre.mermaid svg").forEach((svg) => {'
+                "const w = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal.width : 0;"
+                'if (w > 0) svg.style.setProperty("--mermaid-natural", Math.round(w) + "px");'
+                "});"
                 "</script>"
             )
         sec = section_ids[m["section"]]

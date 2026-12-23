@@ -1,6 +1,6 @@
 {
   "_comment": "記事の一覧（予定を含む）。2026-12-22 に、講座風の区分とシラバスの章立てをやめ、読者の問いを1テーマにする構成へ作り直した（旧102本）。priority: P1=代表記事3本（integration-testing、what-to-test、boundary-value-analysis）とトップページ・labels の見直し、P2=読者が真っ先に引く問いの記事、P3=既存の計画から残したテーマ。replaces は、その記事が引き継いだ旧記事の id（統合・改題・分割したもの。id を引き継ぐ記事には付けない）。note は、その記事が答える読者の問いと、近い記事との分担。type は内部の分類で、記事の構成を固定しない。区分・分類の id は site/data/ の JSON。判断: project/decisions.html#d025（区分の切り直し）、#d008（導線の分類）",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "sources": [
     "project/decisions.html#d008"
   ],
@@ -38,6 +38,7 @@
       "title": "テストとは何か、何のために実施するのか",
       "type": "concept",
       "section": "basics",
+      "order": 10,
       "priority": "P2",
       "requirements": [
         "8.1"
@@ -49,8 +50,17 @@
         "test-planning"
       ],
       "artifacts": [],
-      "status": "planned",
-      "note": "答える問い: テストは何をする活動で、なぜ必要か。品質保証との違いは quality-and-qa、できないことは testing-limits に譲り、ここでは目的（欠陥の発見、情報の提供、リスクの低減など）に絞る"
+      "status": "published",
+      "note": "答える問い: テストとは何をする活動か、何のために行うのか。目的（欠陥の発見、品質に関する情報の提供、リスクの低減、要件の確認）と、テストが成り立つ範囲を、ISTQB・JSTQB の定義で示す。分担: 品質保証との違いは quality-and-qa、保証できないことは testing-limits、全数テストができない理由は exhaustive-testing、レベルとタイプは levels-vs-types、活動の流れは test-process に譲り、ここでは1節ずつ触れてリンクする。この区分の入口の記事。実務の記事（機能結合試験の進め方など）へ進む導線を結びに置く。具体例は架空の料金システムの1場面にとどめる",
+      "related": [
+        "quality-and-qa",
+        "testing-limits",
+        "exhaustive-testing",
+        "levels-vs-types",
+        "test-process",
+        "what-to-test",
+        "integration-testing"
+      ]
     },
     {
       "id": "quality-and-qa",
@@ -184,7 +194,7 @@
       "activities": [],
       "artifacts": [],
       "status": "planned",
-      "note": "答える問い: ウォーターフォール型とアジャイル型で、テストの時期と担当はどう違うか。test-levels-differences と重ならないよう、ここは開発モデルの違いだけを扱う。根拠は公開されている一次情報（ISTQB・JSTQB の開発モデルとテストの関係）で確かめる。"
+      "note": "答える問い: ウォーターフォール型とアジャイル型で、テストの時期と担当はどう違うか。define-test-levels と重ならないよう、ここは開発モデルの違いだけを扱う。根拠は公開されている一次情報（ISTQB・JSTQB の開発モデルとテストの関係）で確かめる。"
     },
     {
       "id": "non-functional-testing",
@@ -221,27 +231,6 @@
       "artifacts": [],
       "status": "planned",
       "note": "答える問い: 何を自動化し、何を手で確かめるか。テストピラミッドは取り上げるが、自動化の技術は扱わない"
-    },
-    {
-      "id": "test-levels-differences",
-      "title": "プロジェクトによって試験工程が異なるのはなぜか",
-      "type": "concept",
-      "section": "levels",
-      "priority": "P2",
-      "requirements": [
-        "8.3",
-        "10.1"
-      ],
-      "problems": [
-        "level-differences",
-        "define-levels"
-      ],
-      "activities": [
-        "level-definition"
-      ],
-      "artifacts": [],
-      "status": "planned",
-      "note": "答える問い: 同じ「結合試験」が現場ごとに違う理由。標準のテストレベルと現場の工程名がずれる原因を示す。名前の対応表は reference の level-name-mapping、定義の決め方は define-test-levels。定義は ISTQB で書く。"
     },
     {
       "id": "component-testing",
@@ -288,7 +277,7 @@
         "scope-confirmation"
       ],
       "artifacts": [],
-      "status": "review",
+      "status": "published",
       "note": "代表記事。答える問い: 結合試験は何を確かめる工程か、何と何を結合するかをどう決めるか。目的、単体との違い、結合の粒度（メソッドからシステム間まで）、認識合わせ、自プロジェクトでの確認項目、定義がないときの責任範囲表を扱う。作業の進め方（何から始めるか）は functional-integration-testing が担当し、ここでは範囲の決め方で止める。旧記事の結合テストの分け方、アプリ内とシステム間の範囲をここに統合",
       "replaces": [
         "integration-test-subdivisions",
@@ -323,15 +312,17 @@
     },
     {
       "id": "define-test-levels",
-      "title": "試験工程ごとの責任範囲をどう決めるか",
+      "title": "試験工程は何が違い、責任範囲はどう決めるのか",
       "type": "howto",
       "section": "levels",
+      "order": 5,
       "priority": "P2",
       "requirements": [
         "8.4",
         "8.3"
       ],
       "problems": [
+        "level-differences",
         "define-levels",
         "gaps-overlaps"
       ],
@@ -339,8 +330,21 @@
         "level-definition"
       ],
       "artifacts": [],
-      "status": "planned",
-      "note": "答える問い: 工程の定義が決まっていないとき、目的・範囲・分担をどう決めるか。確認対象と工程の表で整理する方法を示す。integration-testing の表の考え方を、工程全体に広げる。重複を避けるためにレベルを区別するという ISTQB の説明を根拠にし、削ってよい条件は前提つきで書く。"
+      "status": "published",
+      "note": "答える問い: 試験工程（単体・結合・総合など）は何が違い、プロジェクトの責任範囲をどう決めるか。1本で2つを順に扱う。前半は工程の違い: 工程ごとに目的・対象・確認の拠り所・担当・環境がどう変わるか、標準のテストレベルと現場の工程名がずれる原因（旧 test-levels-differences を統合。名前の対応表は reference の level-name-mapping）。後半は責任範囲の決め方: 確認対象と工程の表で、どの工程が何を確かめるかを決め、抜けと重複を防ぐ。重複を避けるためにレベルを区別するという ISTQB の説明を根拠にし、削ってよい条件は前提つきで書く。分担: integration-testing は結合試験の中で、連携ごとに工程と担当を割り当てる表を扱う。ここはその考え方を工程全体（確認対象を軸にした表）に広げるにとどめ、連携ごとの表や結合の粒度はあちらにリンクする。単体の範囲は component-testing、総合との線引きは integration-vs-system-testing、前工程の把握は prior-level-coverage、開始条件・完了条件は entry-exit-criteria。作業の進め方は functional-integration-testing。「工程ごとの違い」の一覧表で終わらせず、読者の現場の工程を決める手順に重心を置く",
+      "related": [
+        "integration-testing",
+        "level-name-mapping",
+        "component-testing",
+        "integration-vs-system-testing",
+        "prior-level-coverage",
+        "entry-exit-criteria",
+        "functional-integration-testing",
+        "sdlc-and-testing"
+      ],
+      "replaces": [
+        "test-levels-differences"
+      ]
     },
     {
       "id": "prior-level-coverage",
@@ -452,7 +456,7 @@
       "artifacts": [
         "test-viewpoints"
       ],
-      "status": "review",
+      "status": "published",
       "note": "代表記事。答える問い: テスト対象を前にして手が止まったとき、何を手掛かりに観点を出すか。入力・出力・条件・状態・時間・回数・順序・権限・外部連携・異常・リスクの切り口を、督促処理のような例で観点に変える。技法の選択は techniques に渡す。切り口の細分化の詳細は decomposition-axes"
     },
     {
@@ -641,6 +645,7 @@
       "title": "機能結合試験を任されたら何から始めるか",
       "type": "howto",
       "section": "practice",
+      "order": 10,
       "priority": "P2",
       "requirements": [
         "8.8",
@@ -657,14 +662,28 @@
         "test-case-design"
       ],
       "artifacts": [],
-      "status": "planned",
-      "note": "答える問い: 担当になった直後、どの順で何を確認し、何を作るか。integration-testing が範囲の決め方、ここは作業の進め方（既存の構成案 project/briefs/functional-integration-testing.html が材料）。成果物は作業の中で要否と粒度を示す。統合戦略の置き場所はここにする。"
+      "status": "published",
+      "note": "答える問い: 機能結合試験を任されたとき、どの順で何を確認し、何を作り、いつ他チームに頼むか。全体の地図として、作業の前後関係、並行できる作業、前の作業や前の工程に戻る場面、各作業が終わったと言える状態を示す。個別の作業の中身は書かず、4〜9の記事（scenario-organization、processing-order と io-and-interfaces、test-data-stages と test-data-design、other-team-requests、manual-test-procedure）へ1作業につき数文で案内する。分担: 範囲の決め方（何と何を結合するか、連携ごとの表）は integration-testing、工程の違いと責任範囲は define-test-levels に譲り、ここでは範囲が決まった後の進め方から始める（範囲の確認は最初の作業として短く触れてリンクする）。実接続か置き換えかの選び方は external-integration-stages。成果物は作業の中で要否と粒度に触れ、一覧は test-artifacts。通しの記入例は sc01-end-to-end-example。既存の構成案 project/briefs/functional-integration-testing.html は、統合戦略・内部外部の区別・工程ごとの確認項目の問いが integration-testing と define-test-levels に重なるので、それらを外し、進め方（前後関係・並行・戻り・終わりの状態）に絞って作り直す。「機能結合試験」は標準の工程名ではないことを冒頭で断る（調査 integration-test-levels-and-scope）",
+      "related": [
+        "integration-testing",
+        "define-test-levels",
+        "scenario-organization",
+        "processing-order",
+        "io-and-interfaces",
+        "test-data-stages",
+        "other-team-requests",
+        "manual-test-procedure",
+        "test-artifacts",
+        "external-integration-stages",
+        "sc01-end-to-end-example"
+      ]
     },
     {
       "id": "scenario-organization",
-      "title": "シナリオ、経路、イベントなどをどう整理するか",
+      "title": "業務シナリオ、経路、イベントなどをどう整理するか",
       "type": "howto",
       "section": "practice",
+      "order": 20,
       "priority": "P2",
       "requirements": [
         "8.7",
@@ -685,13 +704,23 @@
         "business-scenario-list",
         "scenario-list"
       ],
-      "status": "planned",
-      "note": "答える問い: 業務の流れからテストの単位をどう切り出すか。業務シナリオから試験シナリオまでの段階と作り方、シナリオに基づく技法の位置づけを統合。「ルート」は公開資料での使用例を確かめていないので、タイトルでは「経路」と書き、使う前に調査で確かめる",
+      "status": "published",
+      "note": "答える問い: 業務の流れから、テストの単位（業務シナリオ、経路、時点、イベント）をどう切り出して整理するか。業務フローから業務シナリオ一覧、試験シナリオ一覧へ進む段階と、それぞれで決めること、シナリオに基づく技法の位置づけを扱う。「ルート」「シーン」は公開資料での使用例を確認していないので、題と本文では「業務シナリオ」「経路」「場面」「イベント」のような一般的な言い方にし、階層の名前を現場の呼称として紹介しない（D-020）。分担: what-to-test は1つの処理から観点を出す考え方、ここは業務の流れ全体を単位に分ける作業で、観点の出し方はあちらにリンクする。処理の順序と連携の調べ方は processing-order、入出力は io-and-interfaces、ケースの粒度は test-case-detail。説明に必要な一部分（SC-01 の流れの一部）だけを例にし、一覧の全体は sc01-end-to-end-example で見せる",
       "replaces": [
         "scenario-hierarchy",
         "scenario-design-steps",
         "scenario-based-testing",
         "scenario-lists"
+      ],
+      "related": [
+        "functional-integration-testing",
+        "what-to-test",
+        "integration-testing",
+        "processing-order",
+        "io-and-interfaces",
+        "test-data-design",
+        "test-case-detail",
+        "sc01-end-to-end-example"
       ]
     },
     {
@@ -727,6 +756,7 @@
       "title": "処理のIN・OUTをどこまで調べるか",
       "type": "howto",
       "section": "practice",
+      "order": 40,
       "priority": "P2",
       "requirements": [
         "8.8",
@@ -745,11 +775,20 @@
       "artifacts": [
         "io-list"
       ],
-      "status": "planned",
-      "note": "答える問い: 入出力の調査を、どの深さで止めるか。システム間の送信と受信の分け方、現行システム（As-Is）との連携で自チームがどこまで調べるかを統合。IN/OUT 一覧の要否もここで扱う",
+      "status": "published",
+      "note": "答える問い: 処理のIN・OUTを、どの深さまで調べて止めるか。調べる対象（画面、ファイル、データベース、他システムとの送受信）、深さを決める基準（自チームが確かめる範囲、相手の責任範囲、確認できる資料の有無）、止めるときに残す記録を扱う。現行システム（As-Is）との連携で自チームがどこまで調べるかを含む。IN/OUT一覧の要否も扱う。分担: 処理の順序や連携方式（API・バッチ・ファイル）の調べ方と図の要否は processing-order、連携先が使えないときの代替は external-integration-stages、調べた結果から必要なデータを導く作業は test-data-design、相手に確認や依頼をする作業は other-team-requests。説明に必要な一部分（1つの連携のIN・OUT）だけを例にし、一覧の記入例は sc01-end-to-end-example",
       "replaces": [
         "as-is-to-be-scope",
         "io-list"
+      ],
+      "related": [
+        "functional-integration-testing",
+        "processing-order",
+        "scenario-organization",
+        "test-data-design",
+        "other-team-requests",
+        "external-integration-stages",
+        "sc01-end-to-end-example"
       ]
     },
     {
@@ -757,6 +796,7 @@
       "title": "必要なテストデータをどう導き出すか",
       "type": "howto",
       "section": "practice",
+      "order": 60,
       "priority": "P2",
       "requirements": [
         "8.9",
@@ -771,14 +811,23 @@
       "artifacts": [
         "test-data-design-doc"
       ],
-      "status": "planned",
-      "note": "答える問い: テストケースから必要なデータをどう割り出すか。データの種類（マスタ、前提データ、入力）の分け方。計画・設計・作成の違いは test-data-stages に譲る"
+      "status": "published",
+      "note": "答える問い: テストケースやシナリオから、必要なテストデータをどう導き出すか。ケース1件ごとに、入力、前提となるデータ（マスタ、状態、業務日付）、期待結果の確認に要るデータを洗い出す手順と、データの種類の分け方、複数のケースでデータを共有してよい条件を扱う。分担: 計画・設計・作成の違いと段階ごとの成果物は test-data-stages に譲り、ここは設計の段階の中身（導き方）だけにする。値の選び方（境界値、同値分割）は boundary-value-analysis と equivalence-partitioning にリンクし、ここでは繰り返さない。説明に必要な一部分（1ケースからデータを割り出す過程）だけを例にし、設計書の全体は sc01-end-to-end-example",
+      "related": [
+        "test-data-stages",
+        "scenario-organization",
+        "io-and-interfaces",
+        "other-team-requests",
+        "functional-integration-testing",
+        "sc01-end-to-end-example"
+      ]
     },
     {
       "id": "test-data-stages",
       "title": "テストデータの計画・設計・作成は何が違うのか",
       "type": "concept",
       "section": "practice",
+      "order": 50,
       "priority": "P2",
       "requirements": [
         "8.9",
@@ -795,12 +844,19 @@
       "artifacts": [
         "test-data-design-doc"
       ],
-      "status": "planned",
-      "note": "答える問い: 3つの段階で決めることの違いと、各段階で作るもの。作成・使い回し・復旧・干渉の防止、業務日付と試験中に変わるデータの扱い、テストデータ設計書の要否を統合",
+      "status": "published",
+      "note": "答える問い: テストデータの計画・設計・作成で、それぞれ何を決め、何を作るか。3段階の違いを、決めること・成果物・担当の組み合わせで示し、作成・使い回し・復旧・干渉の防止、業務日付と試験中に変わるデータの扱い、テストデータ設計書の要否を統合する。分担: 必要なデータをケースから割り出す方法は test-data-design が担当し、ここでは導き方には入らず、段階の違いと作業の置き場所に絞る。環境の準備は test-environment、データ作成を他チームに頼む場合は other-team-requests。説明に必要な一部分だけを例にし、設計書の記入例は sc01-end-to-end-example。「計画・設計・作成」の語は ISTQB のテストプロセスの活動の意味と、現場の使い方が違う可能性があるので、使い方を先に決めて断る",
       "replaces": [
         "test-data-preparation",
         "test-data-design-doc",
         "business-date-and-test-data"
+      ],
+      "related": [
+        "test-data-design",
+        "functional-integration-testing",
+        "other-team-requests",
+        "test-environment",
+        "sc01-end-to-end-example"
       ]
     },
     {
@@ -808,6 +864,7 @@
       "title": "他チームに何を依頼するか",
       "type": "howto",
       "section": "practice",
+      "order": 70,
       "priority": "P2",
       "requirements": [
         "8.8",
@@ -823,10 +880,18 @@
       "artifacts": [
         "work-request"
       ],
-      "status": "planned",
-      "note": "答える問い: 他チームに頼むこと、頼み方、依頼の記録の残し方。作業依頼書の要否と書く項目を統合。契約で成果物が決まっている場合は、プロジェクトで決めることとして書く。",
+      "status": "published",
+      "note": "答える問い: 他チームに何を依頼し、どう依頼し、どう記録するか。依頼するもの（連携先の環境・データ作成・仕様の確認・実行の立ち会い）、依頼の時期、依頼に書く項目、回答期限と記録の残し方を扱う。作業依頼書の要否も扱う。契約や社内の決まりで成果物の形が決まっている場合は、プロジェクトで決めることとして書く。分担: 何を依頼するかを決める材料（調べた IN・OUT、必要なデータ）は io-and-interfaces と test-data-design。ここは依頼の判断と書き方に絞る。連携先ごとの責任の線引きは integration-testing の「連携の両側で分担を決める」にリンクし、繰り返さない。依頼書の記入例は sc01-end-to-end-example",
       "replaces": [
         "work-request-doc"
+      ],
+      "related": [
+        "functional-integration-testing",
+        "io-and-interfaces",
+        "test-data-stages",
+        "external-integration-stages",
+        "test-environment",
+        "sc01-end-to-end-example"
       ]
     },
     {
@@ -834,6 +899,7 @@
       "title": "手動で実行するテストの手順書をどう作るか",
       "type": "howto",
       "section": "practice",
+      "order": 80,
       "priority": "P2",
       "requirements": [
         "8.10",
@@ -848,10 +914,17 @@
       "artifacts": [
         "test-procedure"
       ],
-      "status": "planned",
-      "note": "答える問い: 実行者が迷わず同じ結果を得られる手順書の粒度と書き方。旧計画の「打鍵」は公開資料での使用例を確認できなかった語（調査 practice-terms-and-scope F31、判断 D-020）なので、タイトルに使わない ケース1件の粒度・詳細度の決め方は test-case-detail。ここは実行者が迷わない手順の書き方に絞る。",
+      "status": "published",
+      "note": "答える問い: 手動で実行するテストの手順書を、実行者が迷わず同じ結果を得られるようにどう作るか。手順書に入れる項目（事前条件、データ、手順、期待結果、確認方法）、手順の粒度、実行結果の記録との関係を扱う。題と本文では「打鍵」を使わず、「手動で実行するテスト」と書く（D-020、調査 practice-terms-and-scope F31）。分担: ケース1件の粒度・詳細度の決め方は test-case-detail、成果物をどこまで作るかは test-artifacts。ここは実行者が迷わない手順の書き方に絞る。手順に書くデータはテストデータの記事（test-data-stages）にリンクする。説明に必要な一部分だけを例にし、手順書と結果の記入例は sc01-end-to-end-example",
       "replaces": [
         "test-procedure-doc"
+      ],
+      "related": [
+        "test-case-detail",
+        "functional-integration-testing",
+        "test-data-stages",
+        "test-artifacts",
+        "sc01-end-to-end-example"
       ]
     },
     {
@@ -1249,7 +1322,7 @@
         "test-case-design"
       ],
       "artifacts": [],
-      "status": "review",
+      "status": "published",
       "note": "代表記事。見直し対象（現状は review）。id は変えない。答える問い: 境界はどこにあり、どう見つけ、どう使うか。技法の手順だけでなく、境界が現れる対象の特徴を示す"
     },
     {
@@ -1466,6 +1539,7 @@
       "title": "共通の具体例：架空のISP料金システムの概要",
       "type": "example",
       "section": "examples",
+      "order": 5,
       "priority": "P3",
       "requirements": [
         "9",
@@ -1477,99 +1551,70 @@
       "activities": [],
       "artifacts": [],
       "status": "planned",
-      "note": "答える問い: 記事で使う架空の仕様の全体像。SC-01 の全体像もここに統合し、ほかのシナリオへの広げ方は末尾で触れる",
+      "note": "答える問い: 記事で使う架空の仕様の全体像。SC-01 の全体像もここに統合し、ほかのシナリオへの広げ方は末尾で触れる。sc01-end-to-end-example の冒頭は前提を短く示すにとどめ、全体像はこの記事を作るときに詳しく書く",
       "replaces": [
         "example-sc01-overview",
         "example-more-scenarios"
       ]
     },
     {
-      "id": "example-sc01-scenarios",
-      "title": "SC-01：業務フローからシナリオ一覧まで",
+      "id": "sc01-end-to-end-example",
+      "title": "料金システムの1つのシナリオを、業務の把握から試験結果まで追う",
       "type": "example",
       "section": "examples",
-      "priority": "P3",
+      "order": 10,
+      "priority": "P2",
       "requirements": [
         "10.3",
-        "8.7"
-      ],
-      "problems": [],
-      "activities": [
-        "business-flow",
-        "scenario-design"
-      ],
-      "artifacts": [
-        "scenario-list"
-      ],
-      "status": "planned",
-      "note": "scenario-organization の記入例"
-    },
-    {
-      "id": "example-sc01-flow-io",
-      "title": "SC-01：処理フロー図・シーケンス図・処理一覧・IN/OUT一覧",
-      "type": "example",
-      "section": "examples",
-      "priority": "P3",
-      "requirements": [
-        "10.3",
+        "8.7",
+        "8.8",
+        "8.9",
+        "8.10",
         "10.2"
       ],
-      "problems": [],
+      "problems": [
+        "first-time",
+        "complex-business"
+      ],
       "activities": [
+        "business-flow",
+        "scenario-design",
         "processing-investigation",
-        "io-investigation"
-      ],
-      "artifacts": [
-        "process-flow",
-        "sequence-diagram",
-        "io-list"
-      ],
-      "status": "planned",
-      "note": "processing-order・io-and-interfaces の記入例"
-    },
-    {
-      "id": "example-sc01-data-request",
-      "title": "SC-01：テストデータ設計書と他チームへの作業依頼書",
-      "type": "example",
-      "section": "examples",
-      "priority": "P3",
-      "requirements": [
-        "10.3",
-        "10.2",
-        "8.9"
-      ],
-      "problems": [],
-      "activities": [
+        "io-investigation",
         "test-data-design",
-        "coordination"
-      ],
-      "artifacts": [
-        "test-data-design-doc",
-        "work-request"
-      ],
-      "status": "planned",
-      "note": "test-data-stages・other-team-requests の記入例"
-    },
-    {
-      "id": "example-sc01-procedure-results",
-      "title": "SC-01：テスト手順書と試験結果の記入例",
-      "type": "example",
-      "section": "examples",
-      "priority": "P3",
-      "requirements": [
-        "10.3"
-      ],
-      "problems": [],
-      "activities": [
+        "coordination",
         "test-procedure",
         "test-execution"
       ],
       "artifacts": [
+        "business-flow",
+        "scenario-list",
+        "process-flow",
+        "sequence-diagram",
+        "io-list",
+        "test-data-design-doc",
+        "work-request",
         "test-procedure",
         "test-evidence"
       ],
-      "status": "planned",
-      "note": "manual-test-procedure の記入例"
+      "related": [
+        "functional-integration-testing",
+        "scenario-organization",
+        "io-and-interfaces",
+        "test-data-stages",
+        "test-data-design",
+        "other-team-requests",
+        "manual-test-procedure",
+        "integration-testing"
+      ],
+      "status": "published",
+      "note": "答える問い: 3〜9の記事の作業を1つのシナリオに続けて当てはめると、どんな成果物がどうつながってできるか。共通の具体例のシナリオ SC-01 を、業務フロー、シナリオ一覧、処理フロー図・シーケンス図、IN/OUT一覧、テストデータ設計書、他チームへの作業依頼書、手順書、試験結果の記入の順に追う。旧 example-sc01-scenarios、example-sc01-flow-io、example-sc01-data-request、example-sc01-procedure-results の4本を1本にまとめた。分担: 説明と判断の理由は3〜9の記事が持ち、この記事は成果物の記入例と、成果物どうしのつながり（前の成果物のどの項目が次のどこに入るか）を見せる。判断の理由はリンクで済ませ、繰り返さない。3〜9の記事の例は説明に必要な一部分だけにし、全体はここで見せる。isp-billing-overview は今回作らないので、冒頭で SC-01 を読むのに必要な前提（業務の流れ、登場するシステムとチーム）を数文と小さな図で示す。成果物が多いので、見出しは成果物ごとに分け、記入例の表はスマートフォンの幅で読める列数に抑える。具体例の値は spec.json から取り、実案件の仕様を写さない",
+      "replaces": [
+        "example-sc01-scenarios",
+        "example-sc01-flow-io",
+        "example-sc01-data-request",
+        "example-sc01-procedure-results"
+      ]
     },
     {
       "id": "glossary",
@@ -1602,7 +1647,7 @@
       "activities": [],
       "artifacts": [],
       "status": "planned",
-      "note": "test-levels-differences から参照する対応表"
+      "note": "define-test-levels から参照する対応表"
     },
     {
       "id": "references",
@@ -1653,7 +1698,7 @@
       ],
       "activities": [],
       "artifacts": [],
-      "status": "draft",
+      "status": "published",
       "note": "見直し対象。区分のラベルを本文に頻出させない方針に合わせ、読者向けに情報源の見方と架空の具体例の扱いを説明する。page-meta の section を about に変える（writer）"
     }
   ]

@@ -1,0 +1,90 @@
+{
+  "page": "define-test-levels",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "出典を「DS-120 2026年6月12日版 Step.4-5 A」と「Step.3-3 A」にそろえる（技術レビューが原文で章と Step を確かめた）",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-14",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R2-01 と同じ。冒頭を、シラバスはテストレベルを区別している、という書き方にする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-15",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "設計書がない工程は、要件定義書や現行システムの動きなど、代わりに何を拠り所にするかを決め、決まるまでは未定とする、と直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-16",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "結合試験の記入例の拠り所に、メッセージとファイルの仕様を足す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-17",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "Step.3-3 D の文を、原文の並べ方（事前に関係者で合意し）に戻す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-18",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "統括の判断: integration-testing の表4 の説明のあとに、②の「—」の意味を1文足す（照合保留になる別の業務の流れを総合試験で通すかは、確認対象ごとに工程を決める表で扱う）。integration-testing の仕上げの修正で直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "T-14 と同じ",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-02",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "N-01 と同じ。表3に備考の列がないことと合う書き方にする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R2-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "述語を補って読みやすくする。出典の言い方は T-04 で確かめた範囲を変えない",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-01",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "R2-02 と同じ",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

@@ -1,0 +1,433 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "sc01-end-to-end-example",
+  "title": "料金システムの1つのシナリオを、業務の把握から試験結果まで追う",
+  "description": "結合試験の成果物が、前の成果物の行からどうできていくか。架空の料金システムの試験シナリオ1つで、業務の流れから結果の記録までの記入例を並べ、期待結果と合わなかったときの切り分けまで追います。",
+  "section": "examples",
+  "type": "example",
+  "order": 10,
+  "status": "published",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "updated": "2026-12-23",
+  "audience": "結合試験の進め方や、シナリオの整理・入出力・テストデータ・依頼・手順書の記事を読み、作業ごとの考え方は分かった開発者とテスト担当者。成果物の実物の形と、前の作業の結果が次の作業でどう使われるかを知りたい人。1回目は通して読み、2回目からは、いま作っている成果物の節だけを開いて記入例を確かめる",
+  "sources": ["istqb-ctfl-syllabus-v4-0-1", "jstqb-ctal-ta-v4-0-j01", "istqb-ctal-ta-syllabus-v3-1-2", "digital-ds120-2026"],
+  "research": ["test-procedure-and-scenario-structure", "test-data-planning-and-design", "integration-work-inputs-and-coordination", "istqb-jstqb-foundation", "practice-terms-and-scope"],
+  "related": ["functional-integration-testing", "scenario-organization", "io-and-interfaces", "test-data-stages", "test-data-design", "other-team-requests", "manual-test-procedure", "integration-testing"],
+  "problems": ["first-time", "complex-business"],
+  "activities": ["business-flow", "scenario-design", "processing-investigation", "io-investigation", "test-data-design", "coordination", "test-procedure", "test-execution"],
+  "artifacts": ["business-flow", "scenario-list", "process-flow", "sequence-diagram", "io-list", "test-data-design-doc", "work-request", "test-procedure", "test-evidence"],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<p>結合試験の成果物は、前の成果物の行から次の成果物の行ができる、ひとつながりのものです。この記事では、架空の料金システムの試験シナリオ1つについて、業務の流れから結果の記録までの記入例を並べます。</p>
+<p>記入例の中では、「入金が届いた日のうちに利用再開を依頼するか」という1つの確認が、各成果物のどの行になるかを追います。最後に、この確認が期待結果と合わなかったと想定し、同じつながりを逆にたどって原因を切り分けます。</p>
+<p>ここで示す成果物の形と名前は、このサイトの例で、標準の書式ではありません。ISTQB のシラバスも、テストの成果物の作り方や名前は組織によって大きく違うとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.4.3）</a>。作業ごとの考え方と判断の理由は、各節からリンクする記事にあります。</p>
+
+<h2 id="premise">例にする試験シナリオと、試験の前提</h2>
+<aside class="callout" data-kind="example">
+<p class="callout-title">架空の具体例: 口座振替ができなかった請求が、利用停止のあとに支払われる</p>
+<p>このサイトで使っている架空の ISP（インターネット接続サービスの事業者）の料金システムを例にします。業務の決まりと数値は、どれも説明のために作ったものです。</p>
+<ul>
+<li>チーム: 読者のチームは、<span data-spec-id="SYS-01">新しい料金システム（To-Be）</span>を作る To-Be 開発チームです。契約の管理と回線の制御は、別のチームが保守する<span data-spec-id="SYS-02">現行システム（As-Is）</span>が続けて担います</li>
+<li>契約: 契約番号は <span data-spec="sc01.contract_no">10231</span>。定額プランに固定IPアドレスを付けた契約で、月の請求額は税込 <span data-spec="sc01.amount">6,600</span>円です。支払方法は、契約者の口座から決まった日に引き落とす口座振替です。メールアドレスの登録があります</li>
+<li>相手: <span data-spec-id="SYS-05">収納代行会社</span>は、口座振替と、払込票での払込を扱う外部の会社で、ファイルでやりとりします。払込票は、コンビニエンスストアなどで払い込むための用紙です。As-Is には、To-Be がメッセージで利用停止や利用再開を依頼し、As-Is が API で結果を返します</li>
+<li>業務日付: <span data-spec-id="RULE-13">バッチが判定と記録に使う日付</span>です。テスト環境では、業務日付を変えてバッチを動かせます</li>
+<li>試験の進め方: この結合試験では、To-Be の中の処理どうしを実物でつなぎ、As-Is と収納代行会社を代わりのものにして、この試験シナリオを最初の日から通しで流します。確かめるのは、再請求で変わった支払期限日のように、時点をまたいで受け渡されるものです</li>
+<li>相手の扱い: As-Is の代わりには、依頼を受け取るテスト用のメッセージキューと、結果を受け付ける API を呼ぶテスト用のドライバーを使います。収納代行会社のファイルは、仕様書とサンプルファイルから自分たちで作ります。ほかに関わる<span data-spec-id="SYS-06">印刷・発送会社</span>には To-Be が出力した印刷データから印刷の見本を作ってもらい、メールは<span data-spec-id="SYS-07">メール配信サービス</span>の検証用の環境に送ります</li>
+</ul>
+</aside>
+<p>総合試験では、同じ流れを、As-Is の共用のテスト環境の実物とつないでもう一度通します。業務の流れ全体をどちらの工程で通すかは、<a href="page:integration-testing#neighbors">総合試験の担当者と決める</a>ことです。As-Is とのやりとりと振替結果ファイルを代わりの相手で確かめるのは、「<a href="page:integration-testing#example-table">結合試験の記事の表4</a>」と同じです。払込入金ファイル、印刷データ、メール送信の扱いは表4になく、この記事で決めました。</p>
+<p>図1が、この試験シナリオの業務の流れです。成果物のつながりは、ここから始まります。日付はすべて<span data-spec="sc01.year">2027</span>年で、図の日付はどれも営業日とします。</p>
+<figure class="diagram">
+<ol class="timeline">
+<li><p class="timeline-when"><span data-spec="sc01.confirm_date">2月2日</span></p><p class="timeline-what">1月分の料金を計算し、請求を未払いで確定する。支払期限日は振替日。請求金額のお知らせをメールで送る</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.transfer_request_date">2月10日</span></p><p class="timeline-what">収納代行会社に口座振替を依頼する</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.transfer_date">2月25日</span>（振替日）</p><p class="timeline-what">口座の残高が足りず、振り替えられない。To-Be の処理はない</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.rebill_date">3月1日</span></p><p class="timeline-what">振替不能の結果が届き、払込票で請求し直す（再請求）。請求は再請求中になり、支払期限日は<span data-spec="sc01.rebill_due_date">3月15日</span>に変わる</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.overdue_date">3月16日</span></p><p class="timeline-what">支払期限日を過ぎたので、請求を期限超過にする</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.notice_date">3月30日</span></p><p class="timeline-what">利用停止を予告し、停止予定日の<span data-spec="sc01.suspend_date">4月9日</span>をメールで知らせる</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.suspend_date">4月9日</span></p><p class="timeline-what">As-Is に利用停止を依頼する。完了の結果を受け取り、サービスの状態を利用停止中にする</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.payment_date">4月12日</span></p><p class="timeline-what">契約者が、再請求の払込票で払い込む。To-Be の処理はない</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.resume_date">4月13日</span></p><p class="timeline-what">入金が届き、請求を支払済みにする。同じ日に As-Is に利用再開を依頼する。完了の結果を受け取り、利用中に戻す</p></li>
+</ol>
+<figcaption>図1 業務の流れ。口座振替ができなかった1月分の請求が、利用停止のあとに支払われるまで（架空の料金システムの例）</figcaption>
+</figure>
+
+<h2 id="chain">成果物のつながりと、この記事で追う1行</h2>
+<p>追う確認を細かく言うと、支払期限日が来ていない未払いの請求がほかにあっても利用再開を依頼するか、入金の照合のあとに同じ日のうちに依頼するか、の2点です。あとの節で、この2点に⑤と⑥、テストケースに TC-15 という番号が付きます。</p>
+<p>この確認を選んだのは、前の日の出力を前提にし、外から入るデータがあり、他チームの見本も要るからです。自分の現場でも、この3つが重なる確認を選ぶと、成果物どうしの対応が多く見えます。</p>
+<p>図2は、この確認が成果物から成果物へ渡っていく様子です。上から下へ、成果物を作る順に並べたもので、時間の流れは表していません。成果物の名前から、記入例の節に移れます。</p>
+<figure class="diagram">
+<ol class="timeline">
+<li><p class="timeline-when"><a href="#premise">業務の流れ</a></p><p class="timeline-what"><span data-spec="sc01.payment_date">4月12日</span>に払い込まれ、<span data-spec="sc01.resume_date">4月13日</span>に入金が届いて利用を再開する</p></li>
+<li><p class="timeline-when"><a href="#scenario-list">試験シナリオの一覧</a></p><p class="timeline-what">確かめること⑤と⑥。3月分の未払いは利用再開を妨げない。入金が届いた日のうちに利用再開を依頼する</p></li>
+<li><p class="timeline-when"><a href="#case-list">テストケースの一覧</a></p><p class="timeline-what">TC-15。<span data-spec="sc01.resume_date">4月13日</span>に、同じ日のうちに利用再開を依頼する</p></li>
+<li><p class="timeline-when"><a href="#flow">処理の流れの図</a></p><p class="timeline-what">入金の取り込み、照合、未払いへの対応の順に動く。依頼は As-Is の代わりのメッセージキューに届く</p></li>
+<li><p class="timeline-when"><a href="#io-list">入出力の一覧</a></p><p class="timeline-what">払込入金ファイルは外から入る。請求、契約、依頼の記録は前の処理の出力</p></li>
+<li><p class="timeline-when"><a href="#test-data">テストデータ</a></p><p class="timeline-what">払込入金ファイル（TD-06）を作る。3月分の未払いの請求は、作らずに前提として確かめる</p></li>
+<li><p class="timeline-when"><a href="#requests">他チームへの依頼</a></p><p class="timeline-what">As-Is が受け取る依頼と、返す結果の見本をもらう（RQ-01）</p></li>
+<li><p class="timeline-when"><a href="#procedure">手順書</a></p><p class="timeline-what"><span data-spec="sc01.resume_date">4月13日</span>のステップ4。未払い対応バッチを起動し、利用再開の依頼ができたかを確かめる</p></li>
+<li><p class="timeline-when"><a href="#results">結果の記録</a></p><p class="timeline-what">ステップ4が不合格。この図を下から上へたどって、原因を切り分ける</p></li>
+</ol>
+<figcaption>図2 「入金が届いた日のうちに利用再開を依頼するか」という確認が、成果物を渡っていく順（架空の料金システムの例）</figcaption>
+</figure>
+<p>どの記入例にも、前の成果物のどの行から作ったかを書く列か欄を置きました。〔元〕や「使うケース」がそれで、このサイトの提案です。ISTQB のシラバスは、テストベース、テスト条件やテストケースなどのテストウェア、テスト結果、欠陥の対応を保つと、カバレッジの評価や変更の影響の判定がしやすくなるとしています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.4.4）</a>。</p>
+<p>記入例では、テストケースに TC、テストデータに TD、他チームへの依頼に RQ で始まる番号を付けています。</p>
+
+<h2 id="scenario-list">試験シナリオの一覧で、通る経路を決める</h2>
+<p>最初に作るのは、試験シナリオの一覧です。図1の業務の流れには分かれ道があります。振り替えられたか、期限内に支払われたか、利用停止の前に支払われたか、As-Is から結果が返ったかです。分かれ道の通り方（経路）を並べ、どの経路をどの試験シナリオで通すかを書きます。</p>
+<div class="sample">
+<p class="sample-title">記入例: 未払いへの対応の経路と、試験シナリオの一覧</p>
+<table>
+<thead><tr><th>経路</th><th>試験シナリオ</th><th>扱い</th></tr></thead>
+<tbody>
+<tr><td>口座振替で支払われる</td><td>SC-01 の中の2月分の請求</td><td>追う1月分とは別の請求で通す</td></tr>
+<tr><td>カードの売上が拒否され、再請求の払込票で期限内に支払われる</td><td>SC-04</td><td>—</td></tr>
+<tr><td>口座振替ができず、利用停止のあとに支払われて利用を再開する</td><td>SC-01</td><td>この記事で追う</td></tr>
+<tr><td>利用停止のあとも支払われず、契約解除を依頼する</td><td>SC-06</td><td>—</td></tr>
+<tr><td>予告のあと、停止予定日の前に支払われる</td><td>まだない</td><td>選んだ経路。試験シナリオは、まだ作っていない</td></tr>
+<tr><td>払込票払いの請求が支払期限日を過ぎ、期限超過のあとに支払われる</td><td>まだない</td><td>選んだ経路。試験シナリオは、まだ作っていない</td></tr>
+<tr><td>利用停止の依頼に、As-Is から結果が返らない</td><td>SC-08</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>一覧にすると、選んだ経路のうち、試験シナリオをまだ作っていないものが見えます。経路の出し方と選び方は「<a href="page:scenario-organization#paths">業務シナリオ、経路、イベントなどをどう整理するか</a>」で説明しています。</p>
+<p>追う試験シナリオで確かめることは、次の6つです。日付の順に番号を付けました。</p>
+<ul>
+<li>① <span data-spec-id="RULE-19">振替日の翌日から振替結果を受け取るまで、請求は未払いのままで、期限超過にならない</span></li>
+<li>② <span data-spec-id="RULE-20">予告日の前日には予告しない</span>。予告の条件である経過<span data-spec="notice.days_after_due">15</span>日に、1日足りない</li>
+<li>③ <span data-spec-id="RULE-21">停止予定日の前日には利用停止を依頼しない</span>。条件である予告日から<span data-spec="suspend.days_after_notice">10</span>日に、1日足りない</li>
+<li>④ 利用停止や利用再開を依頼してから完了の結果を受け取るまで、サービスの状態は変わらない</li>
+<li>⑤ <span data-spec-id="RULE-22">利用を再開する日に3月分の請求は未払いだが、期限超過ではないので、利用再開を妨げない</span></li>
+<li>⑥ <span data-spec-id="RULE-27">入金の照合のあとに未払いへの対応が動く</span>ので、入金が届いた日のうちに利用再開を依頼する</li>
+</ul>
+<p>この記事で追う確認は、⑤と⑥です。</p>
+
+<h2 id="case-list">テストケースの一覧: 確かめることを業務日付に並べる</h2>
+<p>次に、図1の出来事と確かめること①〜⑥を、業務日付ごとのテストケースにします。何かが起きる日だけでなく、起きないことを確かめる日もケースになります。振替日の翌日、予告日の前日、停止予定日の前日です。</p>
+<div class="sample">
+<p class="sample-title">記入例: テストケースの一覧（試験シナリオ SC-01）</p>
+<table>
+<thead><tr><th>ケース</th><th>業務日付</th><th>確かめること〔元〕</th></tr></thead>
+<tbody>
+<tr><td>TC-01</td><td><span data-spec="sc01.confirm_date">2月2日</span></td><td>1月分の請求が未払いで確定し、支払期限日が振替日の<span data-spec="sc01.transfer_date">2月25日</span>になる〔流れ〕</td></tr>
+<tr><td>TC-02</td><td><span data-spec="sc01.confirm_date">2月2日</span></td><td>請求金額のお知らせをメールで送る〔流れ〕</td></tr>
+<tr><td>TC-03</td><td><span data-spec="sc01.transfer_request_date">2月10日</span></td><td>口座振替依頼ファイルに1月分の請求が載る〔流れ〕</td></tr>
+<tr><td>TC-04</td><td>振替日の翌日</td><td>振替結果が届く前なので、期限超過にならない〔①〕</td></tr>
+<tr><td>TC-05</td><td><span data-spec="sc01.rebill_date">3月1日</span></td><td>振替不能を受け取り、請求が再請求中に、支払方法が払込票に、支払期限日が<span data-spec="sc01.rebill_due_date">3月15日</span>に変わる〔流れ〕</td></tr>
+<tr><td>TC-06</td><td><span data-spec="sc01.rebill_date">3月1日</span></td><td>再請求の払込票の印刷データを送る〔流れ〕</td></tr>
+<tr><td>TC-07</td><td><span data-spec="sc01.overdue_date">3月16日</span></td><td>1月分が期限超過になる〔流れ〕</td></tr>
+<tr><td>TC-08</td><td><span data-spec="sc01.feb_paid_date">3月29日</span></td><td>2月分が振替済みで支払済みになる〔流れ〕</td></tr>
+<tr><td>TC-09</td><td><span data-spec="sc01.feb_paid_date">3月29日</span>（予告日の前日）</td><td>予告しない〔②〕</td></tr>
+<tr><td>TC-10</td><td><span data-spec="sc01.notice_date">3月30日</span></td><td>利用停止を予告し、停止予定日の<span data-spec="sc01.suspend_date">4月9日</span>をメールで知らせる〔流れ〕</td></tr>
+<tr><td>TC-11</td><td>停止予定日の前日</td><td>利用停止を依頼しない〔③〕</td></tr>
+<tr><td>TC-12</td><td><span data-spec="sc01.suspend_date">4月9日</span></td><td>利用停止を依頼し、結果を受け取るまで利用中のまま〔流れ、④〕</td></tr>
+<tr><td>TC-13</td><td><span data-spec="sc01.suspend_date">4月9日</span></td><td>完了の結果で利用停止中になり、予告が終わる〔流れ〕</td></tr>
+<tr><td>TC-14</td><td><span data-spec="sc01.resume_date">4月13日</span></td><td>払込を照合し、1月分が支払済みになる。入金日は<span data-spec="sc01.payment_date">4月12日</span>〔流れ〕</td></tr>
+<tr><td><strong>TC-15</strong></td><td><span data-spec="sc01.resume_date">4月13日</span></td><td>同じ日のうちに利用再開を依頼する。3月分の未払いがあっても依頼する〔⑤、⑥〕</td></tr>
+<tr><td>TC-16</td><td><span data-spec="sc01.resume_date">4月13日</span></td><td>結果を受け取るまで利用停止中のまま。完了の結果で利用中になる〔流れ、④〕</td></tr>
+</tbody>
+</table>
+</div>
+<p>〔元〕は、図1の出来事（流れ）か、確かめることの番号です。追う1行は、太字にした TC-15 です。</p>
+<p>この一覧には、操作も、作るデータもまだなく、値と操作はあとの手順書で持たせます。ISTQB の上級（テストアナリスト）のシラバスは、具体的な値を持たないものをハイレベルのテストケースと呼んでいます。通常はこちらを先に作るとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.3.1）</a>。この一覧は、それに近いものです。</p>
+
+<h2 id="flow">入金が届く日に動く処理と相手</h2>
+<p>ここからは、TC-14〜TC-16 のある<span data-spec="sc01.resume_date">4月13日</span>だけを詳しく見ます。処理の順序と相手は、2つの図に分けて描きました。図3は To-Be の中の処理とテーブル、図4は To-Be と相手のやりとりです。</p>
+<p>この日に確かめるバッチは、収納結果の取り込み、入金の照合、未払いへの対応、帳票・通知の作成の4つです。この順に動き、前のバッチが正常に終わってから次を実行します。<span data-spec-id="RULE-27">その日に届いた入金は、同じ日の未払い対応の判定に反映されます</span>。</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 374" width="360" height="374" role="img" aria-labelledby="fig3-svg-title">
+<title id="fig3-svg-title">入金が届く日に動く To-Be の処理と、読み書きするテーブル</title>
+<rect x="112" y="6" width="136" height="40" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="180" y="31" font-size="14" text-anchor="middle" fill="currentColor">収納結果取込バッチ</text>
+<rect x="112" y="96" width="136" height="40" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="180" y="121" font-size="14" text-anchor="middle" fill="currentColor">入金照合バッチ</text>
+<rect x="112" y="186" width="136" height="40" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="180" y="211" font-size="14" text-anchor="middle" fill="currentColor">未払い対応バッチ</text>
+<rect x="112" y="286" width="136" height="48" fill="currentColor" fill-opacity="0.14" stroke="currentColor"/>
+<text x="180" y="306.5" font-size="14" text-anchor="middle" fill="currentColor">サービス制御結果</text>
+<text x="180" y="323.5" font-size="14" text-anchor="middle" fill="currentColor">受付API</text>
+<rect x="270" y="52" width="84" height="38" rx="12" fill="none" stroke="currentColor"/>
+<text x="312" y="76" font-size="14" text-anchor="middle" fill="currentColor">収納結果</text>
+<rect x="270" y="142" width="84" height="38" rx="12" fill="none" stroke="currentColor"/>
+<text x="312" y="166" font-size="14" text-anchor="middle" fill="currentColor">請求</text>
+<rect x="270" y="232" width="84" height="48" rx="12" fill="none" stroke="currentColor"/>
+<text x="312" y="252.5" font-size="14" text-anchor="middle" fill="currentColor">サービス</text>
+<text x="312" y="269.5" font-size="14" text-anchor="middle" fill="currentColor">制御依頼</text>
+<rect x="6" y="237" width="84" height="38" rx="12" fill="none" stroke="currentColor"/>
+<text x="48" y="261" font-size="14" text-anchor="middle" fill="currentColor">契約</text>
+<rect x="6" y="146" width="84" height="38" rx="12" fill="none" stroke="currentColor"/>
+<text x="48" y="170" font-size="14" text-anchor="middle" fill="currentColor">通知履歴</text>
+<line x1="90" y1="178" x2="106.6" y2="191.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="112,196 103.3,194.0 108.3,187.8" fill="currentColor"/>
+<line x1="270" y1="256" x2="235.6" y2="230.2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="230,226 238.8,227.6 234.0,234.0" fill="currentColor"/>
+<line x1="248" y1="36" x2="265.5" y2="56.7" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="270,62 262.4,59.2 268.5,54.1" fill="currentColor"/>
+<line x1="270" y1="82" x2="252.7" y2="100.8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="248,106 249.8,98.1 255.7,103.5" fill="currentColor"/>
+<line x1="248" y1="126" x2="265.5" y2="146.7" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="270,152 262.4,149.2 268.5,144.1" fill="currentColor"/>
+<line x1="270" y1="172" x2="252.7" y2="190.8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="248,196 249.8,188.1 255.7,193.5" fill="currentColor"/>
+<line x1="248" y1="212" x2="265.7" y2="234.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="270,240 261.9,236.2 268.2,231.2" fill="currentColor"/>
+<line x1="248" y1="304" x2="266.0" y2="277.8" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="270,272 268.8,280.9 262.2,276.3" fill="currentColor"/>
+<line x1="90" y1="246" x2="107.9" y2="221.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="112,216 111.1,224.0 104.6,219.3" fill="currentColor"/>
+<line x1="112" y1="300" x2="94.0" y2="273.8" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="90,268 97.3,271.5 90.7,276.0" fill="currentColor"/>
+<line x1="20" y1="358" x2="52" y2="358" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="60,358 52,354 52,362" fill="currentColor"/>
+<text x="68" y="363" font-size="14" fill="currentColor">書く</text>
+<line x1="130" y1="358" x2="162" y2="358" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<polygon points="170,358 162,354 162,362" fill="currentColor"/>
+<text x="178" y="363" font-size="14" fill="currentColor">読む</text>
+</svg>
+<figcaption>図3 <span data-spec="sc01.resume_date">4月13日</span>に動く To-Be の処理と、読み書きするテーブル。処理は中央に、上から動く順に並べた。テーブルは主なものだけを描いた。システム間の送受信は図4に描く（架空の料金システムの例）</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>処理を、上から下へ動く順に並べている。収納結果取込バッチが収納結果に書き、入金照合バッチがそれを読んで請求に書く。未払い対応バッチが、請求、契約、通知履歴、サービス制御依頼を読み、サービス制御依頼に書く。サービス制御結果受付API は、結果を受け取ると、サービス制御依頼を完了にし、契約に書く。</p></details>
+</figure>
+<figure class="diagram">
+<ol class="timeline">
+<li><p class="timeline-when">収納代行会社の代わり → To-Be</p><p class="timeline-what">払込入金ファイルを受け取る。相手の代わりは、サンプルファイルから作ったファイル</p><p class="timeline-what">To-Be が、取り込み、照合、未払いへの対応の順に動く</p></li>
+<li><p class="timeline-when">To-Be → As-Is の代わり</p><p class="timeline-what">サービス制御依頼（利用再開）を送る。相手の代わりは、テスト用のメッセージキュー</p><p class="timeline-what">結果を受け取るまで、サービスの状態は利用停止中のまま</p></li>
+<li><p class="timeline-when">As-Is の代わり → To-Be</p><p class="timeline-what">サービス制御結果（完了）を受け取る。相手の代わりは、テスト用のドライバー</p><p class="timeline-what">To-Be が、サービスの状態を利用中にする</p></li>
+</ol>
+<figcaption>図4 <span data-spec="sc01.resume_date">4月13日</span>の To-Be と相手のやりとりの順。この日の相手は、どれも代わりのもの（架空の料金システムの例）</figcaption>
+</figure>
+<p>図3からは、入出力の一覧に書く処理と、どのテーブルを前の処理から受け取るかが決まります。図4からは、相手と、結果が依頼とは別に後から届くことが分かります。依頼から結果までに間があるので、確かめること④をこの日に確かめられます。</p>
+<p>ほかの日も実行の順序は同じで、動く処理が日によって違うだけです。そこで、図は1日分にしました。</p>
+
+<h2 id="io-list">入出力の一覧には、入力の出どころを書く</h2>
+<p>入出力の一覧では、入力ごとに出どころを書き、3つに分けます。前の処理の出力、外から入るもの、最初に作るものです。この例では試験シナリオを通しで実行するので、テストデータとして作るのは、外から入るものと最初に作るものだけです。前の処理の出力は作らずに、前提として確かめます。</p>
+<p>一覧から次の成果物へ渡るのは、次の3種類の行です。</p>
+<ul>
+<li>出どころが「外から」と「最初に作る」の行は、テストデータになります</li>
+<li>相手の見本で形を確かめたい行は、他チームへの依頼になります。依頼と結果のメッセージ、エラーの理由に入る値です</li>
+<li>未確認の行は、答えを持つ人に確かめます</li>
+</ul>
+<div class="sample">
+<p class="sample-title">記入例: 入出力の一覧（<span data-spec="sc01.resume_date">4月13日</span>に動く処理）</p>
+<table>
+<thead><tr><th>入出力、対象と中身</th><th>出どころ・行き先</th></tr></thead>
+<tbody>
+<tr><td data-spec-id="TBL-11">読む（すべてのバッチ）<br>業務日付</td><td>最初に作る。日ごとに設定する（TD-03）</td></tr>
+<tr><th colspan="2" scope="rowgroup" data-spec-id="BT-06">収納結果取込バッチ</th></tr>
+<tr><td data-spec-id="IF-06">受信<br>払込入金ファイル（収納代行会社から。CSV、営業日ごとに1ファイル）: 請求番号、金額、払込日</td><td>外から。サンプルファイルから作る（TD-06）</td></tr>
+<tr><th colspan="2" scope="rowgroup" data-spec-id="BT-07">入金照合バッチ</th></tr>
+<tr><td data-spec-id="TBL-05">読む<br>請求</td><td>前の日までの出力。1月分は<span data-spec="sc01.overdue_date">3月16日</span>に期限超過になった</td></tr>
+<tr><td data-spec-id="TBL-10">読む<br>営業日カレンダー</td><td>最初に作る（TD-02）</td></tr>
+<tr><th colspan="2" scope="rowgroup" data-spec-id="BT-08">未払い対応バッチ</th></tr>
+<tr><td>読む<br>請求</td><td>前の処理の出力（1月分）と、前の日までの出力（2月分、3月分）</td></tr>
+<tr><td data-spec-id="TBL-01 TBL-08 TBL-09">読む<br>契約（サービスの状態）、通知履歴、サービス制御依頼</td><td>前の日までの出力（<span data-spec="sc01.suspend_date">4月9日</span>の結果）</td></tr>
+<tr><td data-spec-id="IF-09">送信<br>サービス制御依頼（As-Is へ。JSON）: 依頼ID、契約番号、種類、依頼日</td><td>As-Is の代わりのメッセージキューへ。見本で形を確かめる（RQ-01）</td></tr>
+<tr><th colspan="2" scope="rowgroup" data-spec-id="API-02">サービス制御結果受付API</th></tr>
+<tr><td data-spec-id="IF-10">受信<br>サービス制御結果（As-Is から。JSON）: 依頼ID、結果、完了日、エラーの理由</td><td>外から。ドライバーで送る（TD-08）。依頼ID は当日の依頼から写す。エラーの理由に入る値は仕様にないので確かめる（RQ-01）</td></tr>
+<tr><td>未確認<br>API が記録する2つの日付（状態を変えた日、結果を受け取った日）は、業務日付か、実際の日付か</td><td>料金システムの設計者に確かめる。答えが出るまで、この2つの日付の期待結果は書かない</td></tr>
+</tbody>
+</table>
+</div>
+<details class="more"><summary>図3と重なる行（処理がテーブルに書く行と、次の処理が読む行）</summary>
+<table>
+<thead><tr><th>入出力、対象と中身</th><th>出どころ・行き先</th></tr></thead>
+<tbody>
+<tr><td data-spec-id="TBL-06">収納結果取込バッチが書く<br>収納結果: 請求番号、金額、結果、入金日、受け取った日</td><td>入金照合バッチが読む</td></tr>
+<tr><td>入金照合バッチが読む<br>収納結果</td><td>前の処理の出力</td></tr>
+<tr><td>入金照合バッチが書く<br>請求: 状態、入金日、支払済みにした日。収納結果: 照合したか</td><td>未払い対応バッチが読む</td></tr>
+<tr><td>未払い対応バッチが書く<br>サービス制御依頼: 依頼ID、契約番号、種類、依頼日、状態（結果待ち）</td><td>サービス制御結果受付API が完了にする</td></tr>
+<tr><td data-spec-id="TBL-01 TBL-09 TBL-02">サービス制御結果受付API が書く<br>契約: サービスの状態、状態を変えた日。サービス制御依頼: 状態（完了）、結果を受け取った日。受信履歴</td><td>—</td></tr>
+</tbody>
+</table>
+</details>
+<p>テーブルへの「読む」「書く」と、システム間の「受信」「送信」は、書き分けています。帳票・通知作成バッチは、この日は送る通知がないので一覧に入れず、手順書で通知が増えないことだけを確かめます。</p>
+<p>未確認の行があるのは、この例の仕様が、バッチが業務日付を使うことは決めていても、API が記録する日付については書いていないからです。テスト環境では業務日付と実際の日付が違うので、期待結果の値が決まりません。どこまで調べて止めるかは「<a href="page:io-and-interfaces#where-to-stop">処理のIN・OUTをどこまで調べるか</a>」で説明しています。</p>
+
+<h2 id="test-data">テストデータは、作るものと、作らずに確かめる前提に分ける</h2>
+<p>この例では、試験シナリオを最初の日から通しで実行し、前の日の出力を次の日の前提にすると決めました。業務日付ごとに、終わった時点のデータベースを保存します。こうすると、作るデータは外から入るものと最初に作るものに絞れ、前の日の結果どうしの食い違いにも気づけます。</p>
+<p>日ごとに前提のデータを直接作る方法もあります。1日だけをやり直しやすい一方で、作った前提が実際の出力と食い違うおそれがあります。方法の比べ方は「<a href="page:test-data-design#preconditions">前提の状態は、作った処理までさかのぼる</a>」にあります。</p>
+<div class="sample">
+<p class="sample-title">記入例: テストデータの条件（<span data-spec="sc01.resume_date">4月13日</span>の分）</p>
+<table>
+<thead><tr><th>データと条件</th><th>用意の仕方〔元〕と、使うケース</th></tr></thead>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">作るもの</th></tr>
+<tr><td>TD-03 業務日付: <span data-spec="sc01.resume_date">4月13日</span></td><td>手順書の「始める前」で設定する〔入出力の一覧の業務日付の行〕<br>使うケース: TC-14〜TC-16</td></tr>
+<tr><td><strong>TD-06</strong> 払込入金ファイル: 請求番号 <span data-spec="sc01.invoice_no">202701-10231</span>、金額 <span data-spec="sc01.amount">6,600</span>円、払込日 <span data-spec="sc01.payment_date">4月12日</span>の1件</td><td>収納代行会社のサンプルファイルから作る〔入出力の一覧の受信の行〕<br>使うケース: TC-14、TC-15</td></tr>
+<tr><td>TD-08 サービス制御結果: 依頼ID、結果は完了、完了日は<span data-spec="sc01.resume_date">4月13日</span></td><td>RQ-01 でもらう見本に合わせて作る。依頼ID は当日の依頼から写す。完了日は、業務日付に合わせてテストの側で選んだ値<br>使うケース: TC-16</td></tr>
+<tr><th colspan="2" scope="rowgroup">作らずに確かめる前提のデータ（前の業務日付の終わりの状態）</th></tr>
+<tr><td>契約: 利用停止中</td><td><span data-spec="sc01.suspend_date">4月9日</span>の出力〔TC-13〕<br>使うケース: TC-15、TC-16</td></tr>
+<tr><td>1月分の請求: 期限超過</td><td><span data-spec="sc01.overdue_date">3月16日</span>の出力〔TC-07〕<br>使うケース: TC-14</td></tr>
+<tr><td>2月分の請求: 支払済み</td><td><span data-spec="sc01.feb_paid_date">3月29日</span>の出力〔TC-08〕<br>使うケース: TC-15</td></tr>
+<tr><td>3月分の請求: 未払い。口座振替で、支払期限日は<span data-spec="sc01.mar_transfer_date">4月26日</span></td><td><span data-spec="sc01.mar_confirm_date">4月2日</span>の出力<br>使うケース: TC-15（確かめること⑤）</td></tr>
+<tr><td>サービス制御依頼: 利用停止の依頼は完了。結果待ちの依頼はない</td><td><span data-spec="sc01.suspend_date">4月9日</span>の出力〔TC-13〕<br>使うケース: TC-15</td></tr>
+<tr><td>通知履歴: 利用停止の予告は終わっている</td><td><span data-spec="sc01.suspend_date">4月9日</span>の出力〔TC-13〕<br>使うケース: TC-15</td></tr>
+</tbody>
+</table>
+</div>
+<p>前提のデータの〔元〕には、その状態を作った前のケースを書きました。前のケースの期待結果が、後のケースの前提になっています。3月分の請求は、確かめること⑤のために、あえて前提に入れた行です。</p>
+<p>入力と前提の両方を書くのは、どちらが欠けても実行できないからです。ISTQB のテストアナリスト向け Advanced Level シラバスの旧版も、テストデータ要件に次の両方を含めるとしています。テストケースの入力データと、実行するときにシステムの中に存在していなければならないデータです<a href="#ref-istqb-ctal-ta-syllabus-v3-1-2">（ISTQB CTAL-TA v3.1.2 1.4.2）</a>。</p>
+<p>TD-08 の依頼ID は、その日の未払い対応バッチが依頼を記録するまで決まらないので、手順書に依頼ID を写す操作を入れます。</p>
+<details class="more"><summary>試験シナリオ全体のテストデータ（TD-01〜TD-09）</summary>
+<ul>
+<li>TD-01 契約: 契約番号 <span data-spec="sc01.contract_no">10231</span>、口座振替、利用中。最初の業務日付の前に作る</li>
+<li>TD-02 営業日カレンダー: <span data-spec="sc01.year">2027</span>年の分。最初の業務日付の前に作る</li>
+<li>TD-03 業務日付: 日ごとに手順書で設定する</li>
+<li>TD-04 振替結果ファイル: 1月分の請求、振替不能。<span data-spec="sc01.rebill_date">3月1日</span>に置く（TC-05、TC-06）</li>
+<li>TD-05 振替結果ファイル: 2月分の請求、振替済み。<span data-spec="sc01.feb_paid_date">3月29日</span>に置く（TC-08）</li>
+<li>TD-06 払込入金ファイル: <span data-spec="sc01.resume_date">4月13日</span>に置く（TC-14、TC-15）</li>
+<li>TD-07 サービス制御結果: 利用停止の完了。<span data-spec="sc01.suspend_date">4月9日</span>に送る（TC-12、TC-13）</li>
+<li>TD-08 サービス制御結果: 利用再開の完了。<span data-spec="sc01.resume_date">4月13日</span>に送る（TC-16）</li>
+<li>TD-09 テスト用のメールアドレス: メール配信サービスの検証用の環境に登録する（RQ-03。TC-02、TC-10）</li>
+</ul>
+<p>業務日付ごとの保存は、作るデータではありませんが、データの扱いとして同じ資料に書いておきます。</p>
+</details>
+<p>必要なデータの割り出し方は「<a href="page:test-data-design">必要なテストデータをどう導き出すか</a>」、保存と戻し方は「<a href="page:test-data-stages#creation">テストデータの計画・設計・作成は何が違うのか</a>」で説明しています。</p>
+
+<h2 id="requests">他チームへの依頼: 頼むことと、自分たちで作るもの</h2>
+<p>入出力の一覧に出てきた相手ごとに、頼むか、自分たちで用意するかを決め、一覧にします。追う1行に関わるのは、次の2行です。</p>
+<div class="sample">
+<p class="sample-title">記入例: 依頼の一覧（追う1行に関わる行）</p>
+<table>
+<thead><tr><th>依頼、相手と頼むこと</th><th>元と期限</th></tr></thead>
+<tbody>
+<tr><td><strong>RQ-01</strong> As-Is 保守チーム<br>To-Be が送る依頼のメッセージの見本を確かめてもらう。As-Is が返す結果の見本と、エラーの理由に入る値の一覧をもらう</td><td>入出力の一覧の送信と受信の行。TD-07（利用停止の完了の結果）を作る前</td></tr>
+<tr><td>依頼なし　収納代行会社<br>接続できるテスト環境がない。仕様書とサンプルファイルから、テスト用のファイルを自分たちで作る</td><td>TD-04〜TD-06</td></tr>
+</tbody>
+</table>
+</div>
+<p>収納代行会社の行は、頼まないと決めたことの記録です。RQ-01 は、情報をもらう依頼として依頼書にしました。回答は、TD-07 と TD-08、<span data-spec="sc01.suspend_date">4月9日</span>と<span data-spec="sc01.resume_date">4月13日</span>の手順書で使います。</p>
+<details class="more"><summary>この試験シナリオの、ほかの依頼（RQ-02〜RQ-04）</summary>
+<table>
+<thead><tr><th>依頼、相手と頼むこと</th><th>元と期限</th></tr></thead>
+<tbody>
+<tr><td data-spec-id="SYS-06">RQ-02 印刷・発送会社<br><span data-spec="sc01.rebill_date">3月1日</span>の分で出力した印刷データから、再請求の払込票の印刷の見本を作ってもらう。日程の予約が要る</td><td>TC-06。<span data-spec="sc01.rebill_date">3月1日</span>の分を実行したあとの、予約した日</td></tr>
+<tr><td data-spec-id="SYS-07">RQ-03 メール配信サービス<br>検証用の環境で、テスト用のアドレス（TD-09）に送れるようにする。登録の手続きは仕様に書かれていないので、先に確かめる</td><td>TD-09。<span data-spec="sc01.confirm_date">2月2日</span>の分を実行する前</td></tr>
+<tr><td>RQ-04 As-Is 保守チーム<br>総合試験で、As-Is の共用のテスト環境とつないで利用停止と利用再開を確かめるための、日時の調整と契約の登録。実物の As-Is が結果に入れる完了日も、このとき確かめる</td><td>結合試験と総合試験の分担。総合試験の計画に合わせて早めに</td></tr>
+</tbody>
+</table>
+<p>RQ-04 は総合試験のための依頼ですが、相手の環境と日時の調整が要るので、この時点で一覧に入れました。その依頼の書き方は「<a href="page:other-team-requests#how-to-write">他チームに何を依頼するか</a>」の記入例にあります。</p>
+</details>
+<details class="more"><summary>依頼書の記入例（RQ-01）</summary>
+<p>項目は、「<a href="page:other-team-requests#how-to-write">他チームに何を依頼するか</a>」の「依頼に書く項目」に合わせました。情報をもらうだけの依頼なので、用意してもらう状態と後片付けの項目はありません。</p>
+<table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>依頼先</td><td>As-Is 保守チーム</td></tr>
+<tr><td>依頼元と問い合わせ先</td><td>To-Be 開発チームのテスト担当（連絡先）</td></tr>
+<tr><td>目的</td><td>結合試験では、As-Is の代わりに、テスト用のメッセージキューとドライバーを使う。代わりが受け取る依頼と返す結果を、As-Is と同じ形にしたい</td></tr>
+<tr><td>頼みたいこと</td><td>(1) To-Be が送る利用停止と利用再開の依頼のメッセージの見本を見て、As-Is が受け取れる形かを確かめる<br>(2) As-Is が返す結果の見本を、完了とエラーで1件ずつ提供する<br>(3) エラーの理由として返す値の一覧を提供する</td></tr>
+<tr><td>日時と回答の期限</td><td>（日付）まで。TD-07 を作り始める前に要る。期限までに回答がなければ、仕様の項目のとおりに作って実行し、回答が届いたら見本と比べる。違いがあれば、該当のケースをやり直す</td></tr>
+<tr><td>完了の条件と知らせ方</td><td>(1) の確認の結果と、(2)(3) の資料を、この依頼への返信で受け取ったら完了とする</td></tr>
+<tr><td>変更の連絡</td><td>依頼のメッセージの形が変わったら、To-Be から見本を送り直す</td></tr>
+<tr><td>回答を使うところ</td><td>TD-07、TD-08。<span data-spec="sc01.suspend_date">4月9日</span>と<span data-spec="sc01.resume_date">4月13日</span>の手順書（TC-12、TC-13、TC-15、TC-16）。回答と日付は、入出力の一覧の該当の行に書く</td></tr>
+</tbody>
+</table>
+<p>回答の期限は、回答を使う作業から決めました。この例では、TD-07 を作る作業です。期限の日付は、読者のプロジェクトの日程で埋めるところなので空けてあります。</p>
+</details>
+<p>代わりの相手を使うときも、相手の本物の見本で形を合わせます。デジタル庁の実践ガイドブックは、他の情報システムとのデータ連携では、項目や内容、定義の食い違いが起きやすいとしています。防ぐ進め方として、連携の仕様を早く作って共有し、互いに確かめて合意することを勧めています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.4-1 B）</a>。</p>
+
+<h2 id="procedure">業務日付ごとの手順書</h2>
+<p>手順書は、業務日付ごとに分けました。ここまでの成果物から、次のものを受け取ります。</p>
+<ul>
+<li>テストケースの一覧から、期待結果</li>
+<li>処理の流れの図から、バッチを起動する順序</li>
+<li>テストデータの条件から、置くもの、送るもの、始める前に確かめる前提</li>
+<li>依頼から、見本と、相手と決めた日時</li>
+</ul>
+<p>流す業務日付は、13日分に絞りました。間の日は、飛ばしてよいことを設計書で確かめたうえで飛ばしています。</p>
+<details class="more"><summary>13日分の内訳と、間の日を飛ばした判断</summary>
+<p>テストケースの一覧にある10日分と、後の日の前提を作る3日分です。前提を作るのは、2月分の請求を確定する日、2月分の口座振替を依頼する日、3月分の請求を確定する<span data-spec="sc01.mar_confirm_date">4月2日</span>です。</p>
+<p>間の日を飛ばしたのは、この例の中の判断です。この例の仕様では、飛ばした日に届くのは毎日の通信量ファイルだけで、定額プランのこの契約の判定には関わりません。ほかの毎日のバッチは、この契約について何も記録せず、後の判定が見るデータも変えません。<span data-spec-id="RULE-19 RULE-20 RULE-21">判定は、経過日数が決めた日数以上になったかで行う</span>ので、判定する日の結果も変わりません。</p>
+<p>ここまでを設計書で確かめました。確かめられなければ、飛ばさずに動かします。基準は「<a href="page:scenario-organization#skip-days">間の日を飛ばしてよいか</a>」にあります。</p>
+</details>
+<div class="sample">
+<p class="sample-title">記入例: 手順書（業務日付 <span data-spec="sc01.resume_date">4月13日</span>）</p>
+<table>
+<thead><tr><th>番号、操作と入力する値</th><th>確かめること（場所、期待結果、証跡）</th></tr></thead>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">始める前</th></tr>
+<tr><td>前1<br>業務日付を<span data-spec="sc01.resume_date">4月13日</span>にして、確かめる（TD-03）</td><td>業務日付が<span data-spec="sc01.resume_date">4月13日</span><br>証跡: 業務日付を表示した写し</td></tr>
+<tr><td data-spec-id="SCR-01">前2<br>契約番号 <span data-spec="sc01.contract_no">10231</span> を、契約別請求照会画面で照会する</td><td>テストデータの条件の「前提のデータ」の6行のとおり。違えば先に進まず、前の業務日付の結果を調べる<br>証跡: 画面の写し</td></tr>
+<tr><td colspan="2" data-spec-id="BT-01">前3　毎日最初に動く通信量取込バッチは、この確認に関係しないので、動かさない</td></tr>
+<tr><th colspan="2" scope="rowgroup">ステップ</th></tr>
+<tr><td>1<br>払込入金ファイル（TD-06）を、取込バッチが読む場所に置く</td><td>置いたファイルの名前と中身を記録する</td></tr>
+<tr><td>2 <small>TC-14</small><br>収納結果取込バッチを起動する</td><td>正常に終わる<br>収納結果に払込の結果が1件あり、請求番号 <span data-spec="sc01.invoice_no">202701-10231</span>、金額 <span data-spec="sc01.amount">6,600</span>円、入金日 <span data-spec="sc01.payment_date">4月12日</span><br>証跡: バッチの終了の記録</td></tr>
+<tr><td>3 <small>TC-14</small><br>2が正常に終わったら、入金照合バッチを起動する</td><td>正常に終わる<br>1月分の請求が支払済み、入金日が<span data-spec="sc01.payment_date">4月12日</span>、支払済みにした日が<span data-spec="sc01.resume_date">4月13日</span><br>照合保留にこの請求番号がない<br>証跡: 照会した結果の写し</td></tr>
+<tr><td><strong>4</strong> <small>TC-15</small><br>3が正常に終わったら、未払い対応バッチを起動する</td><td>正常に終わる<br>サービス制御依頼に、利用再開の依頼が1件増える。状態は結果待ち、依頼日は<span data-spec="sc01.resume_date">4月13日</span><br>代わりのメッセージキューに、契約番号 <span data-spec="sc01.contract_no">10231</span> の利用再開の依頼が1件届く<br>3月分の請求は未払いのまま<br>証跡: 依頼の記録の写し、届いたメッセージ</td></tr>
+<tr><td>5<br>帳票・通知作成バッチを起動する</td><td>正常に終わる<br>この契約の通知履歴が増えていない</td></tr>
+<tr><td>6 <small>TC-16</small><br>契約を照会する</td><td>サービスの状態が利用停止中のまま</td></tr>
+<tr><td>7 <small>TC-16</small><br>4の依頼の依頼ID を写し、サービス制御結果（TD-08）をドライバーで送る</td><td>API が受け付ける<br>サービスの状態が利用中になり、依頼が完了になる。受信履歴に記録がある<br>状態を変えた日と結果を受け取った日は、未確認の答えが出てから書く<br>証跡: 画面の写し</td></tr>
+<tr><th colspan="2" scope="rowgroup">終わったときの状態</th></tr>
+<tr><td>後<br>データベースを、<span data-spec="sc01.resume_date">4月13日</span>の終わりの時点として保存する</td><td>保存した時点の名前を記録する</td></tr>
+</tbody>
+</table>
+</div>
+<p>前2は、テストデータの条件にある前提の確認です。前の日の結果を前提にしているので、前の日の誤りをこの日の誤りと取り違えないように、最初に確かめます。ステップ3の照合保留は、<span data-spec-id="TBL-07">照合できなかった収納結果を、理由と一緒に記録するテーブル</span>です。</p>
+<p>最後の保存は、戻す先を作る手順です。保存しておくと、やり直す前にこの時点へ戻せます。上級のシラバスは、テスト手順に、事前条件の設定と、実行後にデータベースや環境を戻す手順を含めるとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.2.3）</a>。</p>
+<p>列の分け方と、業務日付を変える手順の書き方は「<a href="page:manual-test-procedure#date-and-batch">手動で実行するテストの手順書をどう作るか</a>」に合わせています。</p>
+
+<h2 id="results">結果の記録と、期待結果と合わなかったときの切り分け</h2>
+<p>ここからの実行結果は、切り分けを説明するために想定した架空のものです。ステップ4で、利用再開の依頼ができなかったとします。</p>
+<div class="sample">
+<p class="sample-title">記入例: 業務日付 <span data-spec="sc01.resume_date">4月13日</span>の結果の記録（説明のために想定した結果）</p>
+<table>
+<thead><tr><th>番号と結果</th><th>実際の結果と証跡</th></tr></thead>
+<tbody>
+<tr><td>前1、前2<br>合格</td><td>期待どおり。業務日付の写し、照会画面の写し</td></tr>
+<tr><td>1<br>実施</td><td>置いたファイルの名前と中身の記録</td></tr>
+<tr><td>2、3<br>合格</td><td>期待どおり。バッチの終了の記録、収納結果と請求を照会した写し</td></tr>
+<tr><td><strong>4</strong><br>不合格</td><td>バッチは正常に終わった。サービス制御依頼に利用再開の依頼がない。代わりのメッセージキューにメッセージが届いていない。バッチの終了の記録、依頼の記録の写し</td></tr>
+<tr><td>5<br>合格</td><td>期待どおり</td></tr>
+<tr><td>6<br>合格</td><td>利用停止中のまま。ただし依頼がないので、確かめること④を確かめたことにはならない</td></tr>
+<tr><td>7<br>実施できない</td><td>4の依頼がなく、写す依頼ID がない</td></tr>
+<tr><td>後<br>実施</td><td>不合格の状態を、原因を調べるために、<span data-spec="sc01.resume_date">4月13日</span>の終わりの保存とは別の名前で残した</td></tr>
+</tbody>
+</table>
+</div>
+<p>ケースの単位では、TC-14 は合格、TC-15 は不合格、TC-16 は未完了です。</p>
+<p>不合格の原因は、テスト対象の欠陥とは限りません。上級のシラバスは、事前条件の欠如やテストデータの誤りも原因になり得るとしています。テストスクリプトやテスト環境の欠陥、仕様の誤解も挙げています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.2.4）</a>。</p>
+<p>そこで、図2を下から上へたどり、結果の行を、前の成果物の行と順に比べます。見直す順は、手順書の記事の「<a href="page:manual-test-procedure#causes">欠陥として報告する前に見直すこと</a>」に合わせました。</p>
+<table>
+<caption>表1 ステップ4の不合格の切り分け（説明のために想定した結果）</caption>
+<thead><tr><th>見直すこと（見る先）</th><th>この例では</th><th>違っていたら疑うこと</th></tr></thead>
+<tbody>
+<tr><td>始める前の状態（手順書の前1と前2、テストデータの条件の前提）</td><td>業務日付は<span data-spec="sc01.resume_date">4月13日</span>。契約は利用停止中で、結果待ちの依頼はない。3月分は未払いで、期限超過ではない</td><td>前の業務日付の実行の誤りか、データの誤り</td></tr>
+<tr><td>入力したデータ（TD-06、ステップ1〜3の記録）</td><td>ファイルは条件どおり。収納結果に取り込まれ、1月分は支払済みになった</td><td>請求番号や金額が違う: データの誤り。置いた場所が違う: 手順の誤り</td></tr>
+<tr><td>手順書の順序（ステップ2〜4、処理の流れの図）</td><td>取り込み、照合、未払い対応の順に、前が正常に終わってから起動した</td><td>手順の誤り</td></tr>
+<tr><td>期待結果の根拠（TC-15、確かめること⑤と⑥、利用再開の決まり）</td><td data-spec-id="RULE-22">期限超過の請求が1件もなければ依頼する。支払期限日前の未払いの請求はあってよい</td><td>決まりの読み違い: ケースの誤り。期待結果を直す</td></tr>
+<tr><td>環境（未払い対応バッチの版と設定、代わりのメッセージキュー）</td><td>バッチの版と設定は、テストする対象のとおり。メッセージだけでなく、依頼の記録にも行がない。キューの設定の問題ではない</td><td>版や設定が違う: 環境の誤り。記録はあるのに届かない: キューの設定</td></tr>
+</tbody>
+</table>
+<p>どの行も設計どおりだったので、欠陥の候補として報告しました。不合格は結果で、欠陥は切り分けたあとの判断です。</p>
+<details class="more"><summary>この例の報告に書いたこと</summary>
+<ul>
+<li>実行したケースとステップ: TC-15。業務日付 <span data-spec="sc01.resume_date">4月13日</span>の手順書のステップ4</li>
+<li>使ったデータと前提: TD-06 と、前提のデータの6行。3月分の請求が未払いで、期限超過ではないこと</li>
+<li>期待結果と実際の結果: 利用再開を依頼するはずが、依頼の記録もメッセージもできなかった。入金で、期限超過の請求はなくなっていた</li>
+<li>証跡: バッチの終了の記録、請求と依頼の記録の写し、別の名前で保存したデータベース</li>
+</ul>
+</details>
+<p>たとえば、利用再開の条件が「未払いの請求が1件もなければ」と実装されていれば、この結果になります。前提に入れた3月分の請求が、その違いを見つけるデータです。</p>
+<p>ただし、原因を調べて直すのは開発者の作業で、報告には原因を断定して書きません。ISTQB のシラバスも、テストとデバッグを別の活動としています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 1.1.2）</a>。</p>
+<h3 id="rerun">直したあと、どこからやり直すか</h3>
+<p>修正が届いたら、前の業務日付（<span data-spec="sc01.suspend_date">4月9日</span>）の終わりに保存したデータベースに戻し、<span data-spec="sc01.resume_date">4月13日</span>の手順書を始めからやり直します。直ったことを確かめる確認テストです。</p>
+<p>データベースを戻さずに、同じ業務日付でバッチをもう一度動かすことはしません。戻さずに同じ払込入金ファイルを取り込み直せば、1月分はすでに支払済みなので、<span data-spec-id="RULE-18">同じ払込が二重の入金として照合保留になります</span>。同じ業務日付でやり直してよいかも、この例の仕様には書かれていません。</p>
+<p>未払い対応バッチは、期限超過、予告、利用停止の判定にも使います。変更が悪い影響を起こしていないことを確かめるのが、リグレッションテストです。どの業務日付まで戻ってやり直すかは、直した箇所の影響を調べて決めます<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 2.2.3）</a>。</p>
+
+<h2 id="apply">自分の現場に置き換えるとき</h2>
+<p>例の中の仕組みは、読者の現場では次のものに当たります。</p>
+<table>
+<caption>表2 この例のものと、自分の現場で当たるもの</caption>
+<thead><tr><th>この例</th><th>自分の現場では</th></tr></thead>
+<tbody>
+<tr><td>業務日付を変えてバッチを動かす</td><td>日付を変えられるテスト環境の仕組み。変えられないなら、支払期限日や入金日に当たる日付を過去にずらしたデータを用意して、<a href="page:scenario-organization#start-midway">途中の時点から始める</a></td></tr>
+<tr><td>As-Is の代わりのメッセージキューとドライバー</td><td>相手のシステムの代わりに使うスタブやドライバー</td></tr>
+<tr><td>払込入金ファイル、振替結果ファイル</td><td>外部の会社や他システムから届くファイルやメッセージ</td></tr>
+<tr><td>前の日の出力を前提にする</td><td>前の機能や前の処理が作るデータ</td></tr>
+<tr><td>業務日付ごとのデータベースの保存</td><td>テスト環境のデータを、ある時点に戻す仕組み</td></tr>
+</tbody>
+</table>
+<p>どの成果物をどこまで作るかは、プロジェクトで決めます。作業の全体と成果物の要否は「<a href="page:functional-integration-testing">機能結合試験を任されたら何から始めるか</a>」で扱っています。</p>
+<p>連携が少ない試験では、<a href="page:functional-integration-testing#small">書類をまとめてかまいません</a>。その場合も、リンク先で省かないとしたものに加えて、確かめること、テストケース、手順書の期待結果、結果の記録の、行どうしの対応を残すことをすすめます。この対応がないと、表1のように結果から前の行へたどる切り分けができません。作ると決めた成果物には、前の成果物のどの行から作ったかを書く列を、1つ足してみてください。</p>

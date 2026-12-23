@@ -1,0 +1,145 @@
+{
+  "page": "what-is-testing",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "practice:P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "目的の3つ目の要素（結果をだれが何の判断に使うか）が分からないときの進め方がないと、計画書に目的を書く担当者が最後の作業で止まる。計画を承認する人か依頼した人に聞くこと、答えが返らなければ仮の使い道を明記して計画のレビューで確かめることを、このサイトの提案として2〜3文で足す。唯一の正解のようには書かない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "practice:P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "目的が決まれば終了基準を決められると書いているので、記入例に終了の目安を1行足して流れを見せる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "practice:P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "目的を書く単位（計画書全体、工程、機能）の決め方を1〜2文で示す。長くしない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "practice:P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "確かめていないことをどこまで書くかは、目的に照らして読み手の判断に影響するものに絞る、と1文で示す。様式が決まっているときの書き方までは広げない",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-01, technical:T-07, technical:T-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "末尾の5つの属性の列挙は、この記事の問いに要るのがテスト目的だけなので削り、工程によって目的がどう違うかを例で1〜2文示す。属性の一覧を残さないので、表記のゆれ（T-07）と一覧が代表的なものだという限定（T-01 の3点目）も解消する。T-01 の残り2点（活動は多くの場合繰り返し・並行する、リグレッションテストは行うこともできる）は、シラバスの限定どおりに直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "欠陥と故障の説明を、図1で「欠陥」を使う前（定義の囲みの直後）へ動かす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "動的テストの流れと静的テストの流れを別の段落に分け、確認テストとリグレッションテストに短い説明を付ける。図は足さない（分量を増やさないため）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "品質保証の話が見出しから外れるので、1〜2文に縮めるか、指示語を名前に置き換えて何を指すかを明確にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "目的の書き方の3つの要素を先に示し、シラバスの根拠を後に回す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「開通した月に解約した契約も開通月の計算にします」は前提がないと意味が取れない。仕様（RULE-05）の文面を確かめ、意味を変えずに言い直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「動かす前後の活動と、動かさないやり方も含む」の言い換えの繰り返しを減らし、「シラバスは」で始まる文を一部言い換える。出典が分かることは保つ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "readability:R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「全部合格」と「全件合格」を片方にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "記入例の確かめる対象を「料金プランの月額の日割り」に絞るか、確かめていないことにオプションの扱いを加える。短く済むほうを選ぶ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-03",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「動的テストは…欠陥を探します」を、故障を起こして欠陥があることを明らかにする、という書き方にそろえる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-04",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "例で試していない条件の説明を、処理が実行されても値によってだけ故障が出る、という例に合う書き方に直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-05",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "目的が状況で変わる文に出典（1.1.1）を付け、5.2 を 5.2.3 に絞る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "technical:T-06",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "シラバスの 1.2.1 と 1.4.1 のより直接の記述は調査記録にない。今の読み取りとしての書き方は誤りではないので、そのままにする",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": []
+}

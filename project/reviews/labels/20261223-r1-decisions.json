@@ -1,0 +1,74 @@
+{
+  "page": "labels",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "R-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "公開の意味に、選んだ観点のレビューで重大な指摘が残っていないことを足す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "「新しい料金システム」が何に対して新しいかを一言添える",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "論点の多い段落を分ける",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "reject",
+      "rationale": "版による違いの例は調査記録（integration-test-levels-and-scope の F20〜F24）で支えられており、確信度 low の指摘で修正案もない。「その中の」の指す先だけは R-03 とあわせて読みやすくする",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "囲みがどんな部品かを一言で説明し、箇条書きの粒度をそろえる",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-06",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "表の見出しの語中の折り返しは、サイト共通の CSS の課題として site-developer が対応している",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-07",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "JSTQB を、初めて出るところで説明する",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "R-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "冒頭で、ページが扱う内容を予告する",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": [
+    "囲みの種類の記述が standards/sources.html と standards/writing.html で食い違う。基準の側でそろえる（backlog に残す）"
+  ]
+}

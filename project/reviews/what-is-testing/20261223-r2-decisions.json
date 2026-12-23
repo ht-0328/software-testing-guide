@@ -1,0 +1,17 @@
+{
+  "page": "what-is-testing",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "practice:P-05",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "直さなくても合否に影響しないとレビュー担当が判断している。末尾の文の直前の段落に進め方があり、文を足すと分量が増える",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

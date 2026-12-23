@@ -261,6 +261,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   table.compact :is(th, td) { padding-inline: 0.375rem; }
 }
 
+/* 日本語の折り返し: 対応するブラウザでは、文節の区切りで折り返す（語の途中で割れにくくなる。未対応でも表示は変わらない）。
+   3列以下の表は、先頭の列（行見出し）が「結合テスト」のような短い語を1行で入れられる幅を持つ */
+/* 本文全体に付けると行末がそろわず読みにくいので、幅の狭い表のセルだけに付ける */
+.article :is(td, th) { word-break: auto-phrase; }
+@media (max-width: 40rem) {
+  table:not(:has(tr > :nth-child(4))) tbody tr > :first-child:not([colspan]) { min-width: 8.5em; }
+}
+
 /* ---------- コード ---------- */
 pre { --scroll-bg: var(--c-bg-strong); position: relative; overflow-x: auto; padding: var(--space-3) var(--space-4); border-radius: var(--radius); line-height: 1.55; font-size: 0.875rem; }
 pre code { font-size: inherit; }
@@ -275,6 +283,13 @@ figure.diagram svg { display: block; margin: 0 auto; color: var(--c-text); }
 figure.diagram svg a { color: var(--c-link); }
 figure.diagram svg a text { fill: var(--c-link); text-decoration: underline; }
 pre.mermaid { background-image: none; background-color: transparent; text-align: center; padding: 0; }
+/* Mermaid: 狭い画面で図全体が縮んで文字が読めなくならないよう、図に最小の幅を持たせ、枠の中で横にスクロールさせる */
+@media (max-width: 40rem) {
+  figure.diagram:has(pre.mermaid) { overflow-x: auto; }
+  /* 元の幅（--mermaid-natural。描画後に JS が入れる）が画面より広い図は、その幅（上限 45rem）を最小幅にして、縮めずにスクロールさせる。
+     元の幅が画面に収まる図は、min-width が画面より小さいので、そのままの大きさになる */
+  pre.mermaid svg { min-width: min(var(--mermaid-natural, 0px), 45rem); }
+}
 .diagram-text { font-size: var(--fs-small); }
 
 /* 枝分かれの図: 元（上）から切り口が枝になり、その先に観点が付く。縦に並べ、線で親子を示す（幅360でも同じ形） */
@@ -312,6 +327,7 @@ ol.steps > li { counter-increment: step; position: relative; padding-left: 2.5re
 ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0.1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--c-accent); color: var(--c-bg); font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; line-height: 1; }
 ul.checklist { list-style: none; padding-left: 0; }
 ul.checklist > li { display: flex; gap: var(--space-2); align-items: baseline; }
+ul.checklist > li > .checklist-body { flex: 1 1 0; min-width: 0; }
 ul.checklist input[type="checkbox"] { flex: none; width: 1.1rem; height: 1.1rem; transform: translateY(0.15rem); }
 details.more { border: 1px solid var(--c-border); border-radius: var(--radius); padding: var(--space-2) var(--space-4); }
 details.more > summary { cursor: pointer; font-weight: 700; }

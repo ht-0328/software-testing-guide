@@ -1,0 +1,33 @@
+{
+  "page": "other-team-requests",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "N-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "記入例の「確かめたいこと」(2) に確かめる理由を添え、「頼みたいこと」(2) の API がどれかを書く。仕上げの修正で直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-02",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "幅390で読めており、記入例の行を減らすと依頼の中身が落ちる",
+      "status": "wontfix"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "冒頭と description を「結合試験や総合試験」に広げ、実物とつなぐ依頼がどちらの工程に入るかは区切り方で変わることを1文で書く。DS-120 p.340 の記述は調査記録にないので根拠にしない",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

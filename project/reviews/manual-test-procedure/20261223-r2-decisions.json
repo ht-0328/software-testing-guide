@@ -1,0 +1,50 @@
+{
+  "page": "manual-test-procedure",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-16",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "スモークテストの説明は用語集と合っている（技術レビューが確認）。researcher が用語集の定義を調査記録に足したうえで、文の末尾に出典を付ける。functional-integration-testing に同じ文が残っていれば同じく直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-17",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "値の出どころを3つに限る言い方を、このサイトの整理だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-18",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "P-08 とあわせて、記入例の3月15日に計算のもとを書き添え、未確認の印と計算のもとを書く欄を数語で示す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-19",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「テストプロシジャー（テストの手順）」の訳語を1か所で示す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "P-08",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "T-18 と同じ",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}

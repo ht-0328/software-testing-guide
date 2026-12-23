@@ -1,0 +1,250 @@
+{
+  "page": "test-data-stages",
+  "file": "docs/practice/test-data-stages.html",
+  "lens": "technical",
+  "reviewer": "tech-reviewer",
+  "round": 2,
+  "date": "2026-12-23",
+  "target_version": "6209a5af9b04",
+  "scope": "diff",
+  "verdict": "pass-with-minor",
+  "coverage": [
+    {
+      "item": "T1",
+      "result": "ok",
+      "note": "差分で標準を述べている箇所は、#words の CTFL §1.4.1・§5.1.1 の2段落、#planning の §5.1.1、#creation の §5.1.3、#after-use の §1.4.1、#methods・#production-data・#states の JSTQB CTAL-TA J01 §1.3.5・§1.2.3 である。#after-use は、公開利用できる参考資料で CTFL v4.0.1 p.19 の Test completion を開き直し、5つの活動のうち2つを取り上げる書き方が原文と合うことを確かめた（T-01 解消）。「多くの場合」（p.18 の often）と「典型的な内容として」（p.48 の typical content）は、前回原文で確かめた語に合う。今回は p.18・p.48 を開き直していない。JSTQB の「ほかのデータに従属するデータ」「合成データ」「テストプロシジャー」は、調査記録 test-data-planning-and-design の F03・F04 の記述と合う"
+    },
+    {
+      "item": "T2",
+      "result": "ok",
+      "note": "#after-use の障害事例の文に「本番に残った」が加わった。調査記録 test-data-planning-and-design の F10 は、この事例を分類「テストデータの本番残存」の1行として挙げており、分類の名前と事例の要約を合わせた書き方として原文の範囲に収まる。#shared の「特に総合テスト以降は」は iso-ipa-public-test-definitions の F48 の注記に合う。IPA の PDF と DS-120 は今回開き直していない"
+    },
+    {
+      "item": "T3",
+      "result": "ok",
+      "note": "原文の限定（多くの場合、典型的な内容、特に総合テスト以降は）が戻った（T-10 解消）。#states に足した保存と戻し方の選択肢には出典がないが、「など」で終わる列挙で、中身は推測を断定したものではない。書き分けについては T-16（nit）とした"
+    },
+    {
+      "item": "T4",
+      "result": "ok",
+      "note": "冒頭と #planning の業務日付に「業務日付を使うシステムでは」「処理の日付を持つシステムでは」の条件が付いた（T-06 解消）。障害事例の一般化に「テストのデータや設定が本番に残る場合は」の条件が付いた（T-07 解消）"
+    },
+    {
+      "item": "T5",
+      "result": "issue",
+      "note": "#after-use は、担当を決めるのは計画、行うのは使い終わったあととし、ISTQB では「これに近い作業」がテスト完了の活動に入っていると書き分けた（T-02 解消）。#creation の4つの条件は「この記事で整理したもの」と書かれた（T-12 解消）。収納代行会社のファイルは「この例では、自分のチームが仕様書とサンプルファイルから作ると決めたとします」と、仕様にないことを例の中で決めた結果として書いており、仕様の記述とは読めない。「このサイトでは」を「ここでは」「この記事では」に変えた3か所は、どれも提案の形（すすめます、表3の題の「このサイトの整理」）が残っている。保存して戻す方法の列挙がこのサイトの整理だと読み取れない点を T-16（nit）とした"
+    },
+    {
+      "item": "T6",
+      "result": "ok",
+      "note": "python3 scripts/check.py terms はエラー0件。シラバスを紹介する文に JSTQB の訳語（テストプロシジャー、合成データ）が添えられた（T-11 解消）。リグレッションテストに添えた「回帰テスト」は言い換えとして問題ない"
+    },
+    {
+      "item": "T7",
+      "result": "issue",
+      "note": "例の前提に足した工程の区切り方を、docs/levels/integration-testing.html の表4（④ As-Is とのサービス制御は、結合試験が代わり、総合試験が As-Is の共用のテスト環境での実物。準備は As-Is 保守チーム）と比べ、一致することを確かめた。収納代行会社のファイルは docs/practice/test-data-design.html の表7（だれが作るかは仕様にないので計画で決め、この例では自分のチームが作ると決めた）と揃った（T-09 解消）。代わりの手段の列挙は docs/practice/other-team-requests.html の #refused の表3と食い違わない。計画で日時まで合意する点は直った（T-08 解消）が、共用のテスト環境の日時を頼む時期が other-team-requests の「設計するとき、中身が決まる前に枠を押さえる」と合っていない点を T-13、#design から test-data-design の表3への案内の説明が案内先と合わない点を T-14 とした"
+    },
+    {
+      "item": "T8",
+      "result": "issue",
+      "note": "python3 scripts/check.py content はエラー0件、警告0件。spec.py で RULE-18・RULE-20・RULE-21・RULE-25・SYS-02・SYS-05・IF-01・BT-06・IF-05・RULE-16・SC-01 と、overdue.min_amount・sc01.rebill_date・sc01.feb_paid_date・sc01.notice_date を確かめた。(1) 設計の行のメールアドレスの登録は RULE-25 と SC-01 の sample_data に合い、IF-01 の data に「メールアドレスの登録の有無」と支払方法があるので、契約の条件を As-Is 保守チームに渡すという説明とも合う（T-03 解消）。(2) 下限の1,000円は、2月分が sc01.feb_paid_date（3月29日）に支払済みになり、予告日（3月30日）に期限超過の請求は1月分だけなので、この例の条件としては足りる。言い方の精度を T-15（nit）とした。(3) 3月1日の取り込みのあと業務日付を進める前に取り込み直すと、RULE-18 の (1)〜(5) に当たらず、(6) の「再請求中なら照合保留（結果の重複）」になる。BT-06・RULE-16 に同じファイルを弾く決まりはない（T-04 解消）。(4) 図1で As-Is の登録が作成の区切りに入った（T-05 解消）。(5) 例の総合試験で契約が As-Is と To-Be の両方に要るという #creation の文は、IF-09 が契約番号で契約を指すことと、前提の区切り方に合う"
+    },
+    {
+      "item": "T9",
+      "result": "n/a",
+      "note": "コード例はない"
+    },
+    {
+      "item": "T10",
+      "result": "ok",
+      "note": "差分で足した業務ルールの記述（RULE-20・RULE-21 の下限、RULE-25 の通知の送り方）は、どれも basis が fictional で、記事は表2の「この例」の条件として書いている。法令や業務慣行とは書いていない"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T-01",
+      "previous": "T-01",
+      "resolved": true,
+      "severity": "major",
+      "item": "T1",
+      "location": "#after-use「ISTQB のシラバスでは、これに近い作業はテスト完了の活動に入っています。ここで取り上げるのは、そのうちの2つです」",
+      "problem": "解消した。テスト完了の活動を2つに限る言い方がなくなり、5つの活動のうち2つを取り上げる書き方になった。取り上げた2つ（テストウェアの特定と保管または引き渡し、テスト環境を合意した状態にして終える）は原文と合う",
+      "rationale": "T1。CTFL v4.0.1 §1.4.1 Test completion（p.19）を、公開利用できる参考資料の本文で開き直して確かめた。調査記録 test-data-planning-and-design の F02",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-02",
+      "previous": "T-02",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T5",
+      "location": "#after-use「使い終わったデータの扱いは、計画で担当を決め、使い終わったあとに行います」",
+      "problem": "解消した。決める時期（計画）と行う時期（使い終わったあと）が分かれ、#planning の一覧と表1の計画の行と揃った。ISTQB の位置も「これに近い作業はテスト完了の活動に入っています」と書き、シラバスがデータの後始末を明記しているとは読めない",
+      "rationale": "T5。調査記録 test-data-planning-and-design の F02 の注記",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-03",
+      "previous": "T-03",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T8",
+      "location": "表2の設計の行「契約: 支払方法が口座振替で、メールアドレスの登録がある。1件」「1月分の請求: 請求額が、予告と利用停止の対象になる下限の1,000円以上。振替不能になる」",
+      "problem": "解消した。結果を左右する2つの条件（下限の金額、メールアドレスの登録）が入った。1,000円は data-spec で overdue.min_amount と照合されている。下限の言い方の精度は T-15（nit）に分けた",
+      "rationale": "T8。RULE-20・RULE-21・RULE-25、overdue.min_amount、SC-01 の sample_data",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-04",
+      "previous": "T-04",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T8",
+      "location": "#states「3月1日の取り込みのあと、業務日付を進める前に、同じ振替結果ファイルを戻さずにもう一度取り込んだとします」",
+      "problem": "解消した。取り込み直す時点が書かれ、請求が再請求中のうちの取り込みだと分かる。RULE-18 の判定順では (6) の照合保留（結果の重複）になり、「すでに再請求中なので」という理由と合う",
+      "rationale": "T8。RULE-18 の判定順、SC-01 の sc01.rebill_date の step（請求は再請求中になる）、BT-06・RULE-16（重複を弾く決まりはない）",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-05",
+      "previous": "T-05",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T8",
+      "location": "#other-teams の図1（Note over T,A: 作成 のあとに As-Is の登録）と、図の文章「作成の段階で、As-Is 保守チームが共用環境に契約を登録し」",
+      "problem": "解消した。他チームの登録が作成の区切りに入り、#words の作成の定義と表2の作成の行と揃った",
+      "rationale": "T8。記事 #words の作成の定義、表2の作成の行",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-06",
+      "previous": "T-06",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T4",
+      "location": "冒頭「バッチが処理の日付として業務日付を使うシステムでは、その進め方も先に決めます」、#planning「処理の日付を持つシステムでは、業務日付を進める日程」",
+      "problem": "解消した。業務日付がどのシステムにもあるとは読めなくなった",
+      "rationale": "T4。RULE-13 の basis は fictional",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-07",
+      "previous": "T-07",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T4",
+      "location": "#after-use「テストのデータや設定が本番に残る場合は、後片付けの抜けが本番の障害になることがあります」",
+      "problem": "解消した。本番に残る場合という条件が付き、共用のテスト環境の後片付けを忘れると本番に及ぶ、とは読めなくなった。事例の文の「本番に残った」は、分類の名前「テストデータの本番残存」に合う",
+      "rationale": "T4。調査記録 test-data-planning-and-design の F10（IPA の障害事例の分類 p.1-2。前回 PDF で分類名と事例の行を確かめた）",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-08",
+      "previous": "T-08",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T7",
+      "location": "#other-teams「1回目は計画の段階で、作ってもらう範囲、期限、使う環境とおおよその時期を相談して合意します」、#planning「使う環境と、使うおおよその時期」",
+      "problem": "解消した。計画で合意するのが、使う環境とおおよその時期までになり、other-team-requests の図1の計画の行（どの環境で行うか）と揃った。日時を頼む時期について残った食い違いは T-13 に分けた",
+      "rationale": "T7。docs/practice/other-team-requests.html の #when の図1",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-09",
+      "previous": "T-09",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T7",
+      "location": "#other-teams「だれが作るかは仕様に書かれていないからです。この例では、自分のチームが仕様書とサンプルファイルから作ると決めたとします」、表2の計画の行",
+      "problem": "解消した。仕様にないので計画で決める、という書き方を保ったうえで、例の中で決めた結果を書いている。test-data-design の表7も同じ書き方になり、2つの記事の前提が揃った",
+      "rationale": "T7。SYS-05 の test_support、docs/practice/test-data-design.html の #who-makes の表7",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-10",
+      "previous": "T-10",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T3",
+      "location": "#words「多くの場合、繰り返したり並行したりして行う」「テスト計画書の典型的な内容として」、#planning、#shared「特に総合テスト以降は」",
+      "problem": "解消した。原文の限定が3か所とも戻った",
+      "rationale": "T3。CTFL v4.0.1 p.18・p.48（前回原文で確認）、iso-ipa-public-test-definitions の F48 の注記",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-11",
+      "previous": "T-11",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T6",
+      "location": "#states「テストプロシジャー（テストの手順）」、#production-data「合成データ（作ったデータ）」",
+      "problem": "解消した。JSTQB の訳語が添えられた",
+      "rationale": "T6。調査記録 test-data-planning-and-design の F03・F04",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-12",
+      "previous": "T-12",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T5",
+      "location": "#creation「上の4つは、その用意を確かめる項目として、この記事で整理したものです」",
+      "problem": "解消した。シラバスが挙げるのはテストデータの用意までで、4つの条件はこの記事の整理だと文章で分かる",
+      "rationale": "T5。CTFL v4.0.1 §5.1.3（p.49。前回原文で確認）",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-13",
+      "severity": "minor",
+      "item": "T7",
+      "location": "#other-teams「2回目は設計が終わったあとで、具体的な条件の一覧を渡し、共用のテスト環境を使う日時を頼みます」、図1（Note over T,A: 設計 の中の「契約の条件の一覧を渡し、日時を頼む」）と図の文章「設計が終わったら、…共用環境を使う日時を頼む」",
+      "problem": "共用のテスト環境の日時を頼む時期が、other-team-requests とまだ合っていない。この記事は、日時を条件の一覧と一緒に、設計が終わったあとに頼むとしている。other-team-requests は、図1で「テストを設計するとき」に共用のテスト環境の日時の枠を押さえるとし、#reserve で「中身が決まる前に、枠を押さえる」と書いている。つまり、日時は条件が決まる前に押さえる。両方を読んだ読者は、日時を条件より先に押さえるのか、条件と一緒に頼むのかで迷う。判断記録の T-08 の方針（other-team-requests の図1に合わせる）も、この点では果たされていない。記事の中でも、本文は「設計が終わったあと」、図1は「設計」の区切りの中で頼む形になっていて、わずかにずれている",
+      "rationale": "T7。docs/practice/other-team-requests.html の #when の図1（テストを設計するとき: 準備に時間がかかる依頼の枠を押さえる。共用のテスト環境を使う日時）と #reserve。どちらの記事の時期もこのサイトの提案で、出典で決まることではない。判断記録 20261223-r1-decisions.json の T-08",
+      "suggestion": "依頼を2回に分ける形は保ち、日時の枠だけ早めに押さえられることを足す。たとえば「2回目は設計の段階で、具体的な条件の一覧を渡し、共用のテスト環境を使う日時を頼みます。日時の枠は、条件が決まるのを待たずに先に押さえてもかまいません」とし、other-team-requests の #reserve に案内する。図1の文章もこれに合わせる。other-team-requests の側を直す方法もある。どちらに合わせるかは統括が決める",
+      "confidence": "medium"
+    },
+    {
+      "id": "T-14",
+      "severity": "minor",
+      "item": "T7",
+      "location": "#design「2回目の依頼では、このうち契約の条件を As-Is 保守チームに渡します。条件を一覧にした例は、テストデータを導き出す記事の表3にあります」",
+      "problem": "案内の説明が案内先と合わない。test-data-design の表3は「このケースで処理が読むデータ」で、利用再開の日（4月13日）の1日分のケースについて、請求番号、金額、日付まで入った値の一覧である。As-Is に渡す契約の条件は入っていない。この記事は、設計の行には具体的な値が出てこないと説明した直後に、As-Is に渡す条件の話に続けて表3を「条件を一覧にした例」として案内している。読者は、As-Is に渡す一覧の形の例だと受け取るか、設計の段階で値まで書くのだと受け取るおそれがある",
+      "rationale": "T7。docs/practice/test-data-design.html の #reads の表3（列は「このケースでの値」）と、同じ記事の表8（だれが作るかを添えた一覧。契約と請求は自分のチーム）。この記事の #design・#values の説明（設計で決めるのは多くの場合条件まで）",
+      "suggestion": "案内先が何の例かを書く。たとえば「ケースが読むデータを、値まで決めて一覧にした例（利用再開の日のケース）は、テストデータを導き出す記事の表3にあります」とし、As-Is に渡す話の直後から離す。案内が要らなければ削る",
+      "confidence": "medium"
+    },
+    {
+      "id": "T-15",
+      "severity": "nit",
+      "item": "T8",
+      "location": "表2の設計の行「1月分の請求: 請求額が、予告と利用停止の対象になる下限の1,000円以上」",
+      "problem": "仕様の下限は、請求1件の額ではなく、契約ごとの期限超過の請求の合計額にかかる。この例では、予告日（3月30日）の時点で期限超過の請求は1月分だけなので、条件としては足りており、誤りではない。ただ、書き方からは、請求1件ごとに下限があるように読める。この行を手本に、少額の請求が複数あるケースの条件を作ると、判断を誤るおそれがある。この言い方は、前回の自分の修正案（「請求額が、予告と利用停止の対象になる下限（1,000円）以上」）に由来する",
+      "rationale": "T8。RULE-20・RULE-21（期限超過の請求の合計額が1,000円以上）、overdue.min_amount の説明（期限超過の請求の合計額の下限）、sc01.feb_paid_date（3月29日）と sc01.notice_date（3月30日）",
+      "suggestion": "「請求額が1,000円以上（予告と利用停止は、期限超過の請求の合計額が1,000円以上の契約が対象）」のように、下限が何にかかるかを添える。表を長くしたくなければ直さなくてもよい",
+      "confidence": "high"
+    },
+    {
+      "id": "T-16",
+      "severity": "nit",
+      "item": "T5",
+      "location": "#states「保存して戻す方法には、環境全体を戻す、自分のデータだけを退避して戻す、同じデータを作り直す、などがあります」",
+      "problem": "出典はなく、調査記録にも戻し方の分け方を述べた事実はない。標準の定義のようには読めず、「など」で終わる列挙で、中身も推測を断定したものではないので、誤りとはしない。ただ、このサイトの整理だと示す書き方（「ここでは」など）がなく、一般に決まった分け方のようにも読める。同じ記事の表3（作り方の比較）は「このサイトの整理」と書いており、書き方が揃っていない",
+      "rationale": "T5。standards/writing.html#nature（このサイトの提案は「ここでは〜」のように書く）。research.py search で「復元」「退避」「スナップショット」を探し、該当する事実がないことを確かめた",
+      "suggestion": "「戻し方は、たとえば次の3つが考えられます」「ここでは、戻し方を3つ挙げます」のように、例として挙げていることが分かる書き方にする。今のままでも読者が誤った判断をするおそれは小さい",
+      "confidence": "medium"
+    }
+  ],
+  "summary": "判定は pass-with-minor。前回の指摘 T-01〜T-12 はすべて解消した。major だった T-01 は、テスト完了の活動を「2つ」とする言い方が、5つのうち2つを取り上げる書き方になり、CTFL v4.0.1 p.19 の原文と合った。新しい指摘は4件（minor 2件、nit 2件）で、blocker と major はない。minor の T-13 は、共用のテスト環境の日時を頼む時期である。この記事は「設計が終わったあと、条件の一覧と一緒に」とし、other-team-requests は「設計するとき、中身が決まる前に枠を押さえる」としていて、T-08 の方針（other-team-requests に合わせる）がこの点では果たされていない。minor の T-14 は、#design から test-data-design の表3への案内で、表3は値まで入った別のケースの一覧なのに「条件を一覧にした例」として、As-Is に渡す話の直後に置いている点である。nit は、下限の1,000円が請求1件にかかるように読める点（T-15。前回の自分の修正案に由来する）と、保存して戻す方法の列挙がこのサイトの整理だと読み取れない点（T-16）である。依頼で確かめるよう求められた点の結果は次のとおり。(1) 設計の行の下限の1,000円とメールアドレスの登録は RULE-20・RULE-21・RULE-25 と SC-01 の sample_data に合う。As-Is が支払方法とメールアドレスの登録の有無を持つことも IF-01 の data で確かめた。(2) 例の前提の区切り方は integration-testing の表4（④ As-Is とのサービス制御は、結合試験が代わり、総合試験が共用のテスト環境での実物）と一致し、表2・#creation・#states の総合試験の書き分けもこれに合う。(3) 収納代行会社のファイルは、仕様にないので計画で決め、例では自分のチームが作ると決めたという書き方で、SYS-05 の test_support と test-data-design の表7の両方に合う。(4) 保存して戻す方法の3つの選択肢には出典がなく、このサイトの整理だと示す書き方もない。ただ、標準の定義のようには読めず、中身に誤りもないので nit（T-16）にとどめた。原文を確かめた主張: CTFL v4.0.1 §1.4.1 の Test completion（p.19）は、公開利用できる参考資料の本文で今回開き直した。p.18・p.48・p.49、JSTQB CTAL-TA J01 の §1.2.3・§1.3.5、IPA の障害事例の分類、DS-120 は、前回原文か調査記録の直接引用で確かめた内容と照らし、今回は開き直していない。差分の中身が前回確かめた範囲を出ていないためである。架空の仕様は今回正本（spec.py）で確かめた。差分の外の箇所は見直していない。前回 summary に書いた researcher への連絡事項（test-data-planning-and-design の F08 の注記）は、今回は確かめていない。"
+}
