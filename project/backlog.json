@@ -176,10 +176,10 @@
     {
       "id": "B-020",
       "title": "代表記事3本の表示を確かめて公開にする",
-      "detail": "代表記事の integration-testing、what-to-test、boundary-value-analysis は、2026-12-22 に3観点のレビューに合格した。2026-12-23 に、公開されている情報源を根拠に改善し（判断 D-031）、差分のレビューと、major があった2本の技術の再レビューに合格した（判断の記録は project/reviews/<記事>/20261223-r1-decisions.json）。表示は、Windows の Chrome を画面なしで動かし、幅 1280px・390px・360px で確かめた（project/verification.html#browser）。方向性は、2026-12-23 にユーザーが、いったんこれでよいと判断した（判断 D-032）。残っているのは、実機のスマートフォンと、暗い配色での表示の確認である。済んだら published にし、content-plan.json の status も合わせる。サイトの説明ページ labels は書き直したがレビューしていない（draft）",
+      "detail": "代表記事の integration-testing、what-to-test、boundary-value-analysis は、2026-12-22 に3観点のレビューに合格した。2026-12-23 に、公開されている情報源を根拠に改善し（判断 D-031）、差分のレビューと、major があった2本の技術の再レビューに合格した（判断の記録は project/reviews/<記事>/20261223-r1-decisions.json）。表示は、Windows の Chrome を画面なしで動かし、幅 1280px・390px・360px で確かめた（project/verification.html#browser）。方向性は、2026-12-23 にユーザーが、いったんこれでよいと判断した（判断 D-032）。残っているのは、実機のスマートフォンと、暗い配色での表示の確認である。済んだら published にし、content-plan.json の status も合わせる。サイトの説明ページ labels は書き直したがレビューしていない（draft） 2026-12-23 に完了した（判断 D-035）。",
       "priority": "high",
       "phase": 3,
-      "status": "open",
+      "status": "done",
       "source": "試行（2026-12-21）"
     },
     {
@@ -221,10 +221,10 @@
     {
       "id": "B-025",
       "title": "機能結合試験の進め方（functional-integration-testing）を書く前に、構成案の残りを決める",
-      "detail": "構成案 project/briefs/functional-integration-testing.html の「不足している情報」と「仕様の追加案」。(1) 「機能結合試験」「機能結合テスト」の公開資料での使用例を researcher が調べ、タイトルと使用例に触れるかを決める（D-006、D-020）。(2) JSTQB 日本語版の訳語（B-008）。(3) SYS-01 の test_support（As-Is の代わりの手段）は、integration-testing の判断で 2026-12-22 に仕様へ足した。架空のプロジェクトの試験工程の定義（連携ごとの工程の割り当て）は見送った。この記事と define-test-levels を書くときに、同じ割り当てを複数の記事で使うなら改めて検討する（project/briefs/integration-testing.html#decision-spec）。(4) 導線（activities、problems、artifacts）は content-architect が決める。(5) 本文で記事名だけを書いた P2 の記事が公開されたら、リンクを足す。(6) 構成案は方向性の見直し（D-023）より前に作ったので、新しい方針で作り直す。範囲を連携の一覧で書くこと、内部と外部の分け方、実物か代わりか、工程の定義は integration-testing に移したので繰り返さない",
+      "detail": "構成案 project/briefs/functional-integration-testing.html の「不足している情報」と「仕様の追加案」。(1) 「機能結合試験」「機能結合テスト」の公開資料での使用例を researcher が調べ、タイトルと使用例に触れるかを決める（D-006、D-020）。(2) JSTQB 日本語版の訳語（B-008）。(3) SYS-01 の test_support（As-Is の代わりの手段）は、integration-testing の判断で 2026-12-22 に仕様へ足した。架空のプロジェクトの試験工程の定義（連携ごとの工程の割り当て）は見送った。この記事と define-test-levels を書くときに、同じ割り当てを複数の記事で使うなら改めて検討する（project/briefs/integration-testing.html#decision-spec）。(4) 導線（activities、problems、artifacts）は content-architect が決める。(5) 本文で記事名だけを書いた P2 の記事が公開されたら、リンクを足す。(6) 構成案は方向性の見直し（D-023）より前に作ったので、新しい方針で作り直す。範囲を連携の一覧で書くこと、内部と外部の分け方、実物か代わりか、工程の定義は integration-testing に移したので繰り返さない 2026-12-23 に完了した（判断 D-035）。",
       "priority": "high",
       "phase": 4,
-      "status": "open",
+      "status": "done",
       "source": "機能結合試験の構成案（2026-12-21）"
     },
     {
@@ -442,6 +442,69 @@
       "phase": 4,
       "status": "open",
       "source": "読む負担の見直し（2026-12-23）"
+    },
+    {
+      "id": "B-050",
+      "title": "JSTQB 版シラバス（CTFL V4.0.J02）の節とページを原文で確かめる",
+      "detail": "調査記録 istqb-jstqb-foundation の F15 と integration-test-levels-and-scope の F02 は、ISTQB 版の節番号（2.2.1）で確かめた。JSTQB 版のページは未確認と記録に書いてある。記事は節番号だけを出典にしている。researcher が日本語版を開いて、ページと訳語を足す。",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-051",
+      "title": "DS-120 2026年6月12日版を、公開利用できる参考資料として索引に登録する",
+      "detail": "記事の工程では PDF を取得して該当ページを読んでいるが、参考資料の索引（research/books/）には登録していない。そのため research.py book for で関係する章が出ない。add-book の手順で利用条件を確かめ、区分を決めて登録する。「Step.X-Y」の連結表記は見出しに出ないので、出典は見出しの番号と題で書く（2026-12-23 に researcher が確認）。",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-052",
+      "title": "架空の仕様で決まっていない点を、仕様の未決事項に書く",
+      "detail": "記事を書く中で、仕様に書かれていない点が見つかった。(1) サービス制御の結果を受け取る API が記録する日付は、業務日付か実際の日付か。(2) 払込入金のファイルをテストでだれが作るか（記事は、計画で決めることとして、自分のチームが作る例にした）。(3) 同じ業務日付でバッチをやり直してよいか。(4) 成果物の番号（TC、TD、RQ）の正本は sc01-end-to-end-example である。記事は (1)〜(3) を未確認や計画で決めることとして書いている。test-expert が spec.json の未決事項に足すかを決める。",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-053",
+      "title": "幅390で、3列の記入例の表が細く縦に長くなる",
+      "detail": "manual-test-procedure の記入例の表は、幅390で列が細く、1行が縦に長い。sc01-end-to-end-example は記事の中で列を組み替えて直した。共通の対処（幅が狭いときに行を縦に積む部品など）を site-developer が検討する。Mermaid の図を横にスクロールできることの案内も、あわせて検討する。",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-054",
+      "title": "コンテンツ一覧の related を、書いた記事の関連に合わせて見直す",
+      "detail": "2026-12-23 の仕上げで、page-meta の related をコンテンツ一覧（content-plan.json）に合わせた。その結果、本文からリンクしている記事が関連ページから外れた例がある（test-data-stages から integration-testing、scenario-organization から manual-test-procedure など）。integration-testing、what-to-test、boundary-value-analysis は、一覧に related がない。content-architect が一覧の側を見直す。",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-055",
+      "title": "scenario-organization と sc01-end-to-end-example の分量が、構成案の目安を超えている",
+      "detail": "scenario-organization は、レビューの指摘の反映で、構成案の目安より約12%多い。sc01-end-to-end-example は、記入例を折りたたんで開いた状態の分量を減らしたが、目安を超える。次に直すとき、重なる説明を削れるかを確かめる。",
+      "priority": "low",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
+    },
+    {
+      "id": "B-056",
+      "title": "表示を目で確かめていない箇所を確かめる",
+      "detail": "2026-12-23 の仕上げの後、幅1280と390で横のはみ出しがないことは全ページで機械的に確かめた。画像を目で見たのは一部の節だけである（見ていないもの: io-and-interfaces と what-is-testing の全体、scenario-organization の全節、define-test-levels の本文、既存2記事の本文など）。縦に長い Mermaid の図が拡大されないことも、CSS の条件からの判断である。",
+      "priority": "medium",
+      "phase": 4,
+      "status": "open",
+      "source": "10本の記事の作成（2026-12-23）"
     }
   ]
 }
