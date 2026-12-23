@@ -1,0 +1,42 @@
+{
+  "page": "test-data-stages",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-13",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "統括の判断: other-team-requests に合わせる。共用のテスト環境の日時の枠は、設計の段階で、データの中身が決まる前に押さえる。データの条件の一覧は、設計が終わったら渡す。本文と図1をこの書き方にそろえる。仕上げの修正で直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-14",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "案内文を、案内先の表3の中身（利用再開の日のケースで処理が読むデータの一覧）に合う言い方にし、As-Is に渡す一覧の例と読めないようにする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-15",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "下限は、契約ごとの期限超過の請求の合計額にかかる、という仕様に合う言い方にする",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "T-16",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "保存して戻す方法の3つは、この記事の整理だと分かる書き方にする",
+      "assignee": "writer",
+      "status": "open"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}
