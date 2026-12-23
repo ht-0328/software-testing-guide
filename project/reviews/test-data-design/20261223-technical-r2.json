@@ -1,0 +1,208 @@
+{
+  "page": "test-data-design",
+  "file": "docs/practice/test-data-design.html",
+  "lens": "technical",
+  "reviewer": "tech-reviewer",
+  "round": 2,
+  "date": "2026-12-23",
+  "target_version": "e0a697de4de0",
+  "scope": "diff",
+  "verdict": "pass",
+  "coverage": [
+    {
+      "item": "T1",
+      "result": "ok",
+      "note": "T-08 の解消を確かめた。事前条件は「テスト実行の前に満たすべき状態」という要約になり、定義として原文の語を言い換える形ではなくなった。用語集の precondition（テストアイテムとテスト環境がテスト実行の前に満たすべき状態）の範囲は変わっていない。上級シラバス 1.3.5 の「目的」を「その中身は、…です」と言い切った文は、JSTQB CTAL-TA 日本語版 1.3.5（p.20）の「目的」の項目（事前条件や期待結果の決定、ユーザー権限の指定、データ間の関係の確立）と一致し、ほかに項目はないので、言い切ってよい。旧版 v3.1.2 の段落を消したので、「入力のほかにもデータが要ることは、上級シラバスにも書かれています」を支えるのは v4.0 の「目的」の項目だけになった。システムの状態に影響する事前条件、ユーザー権限、データ間の関係はどれも入力以外のデータで、読み過ぎではない"
+    },
+    {
+      "item": "T2",
+      "result": "ok",
+      "note": "page-meta の sources は4つになり、本文の出典はすべてその中にある。DS-120 は2026年版だけで引いている。キャッシュした2026年版の本文で、第3編第7章 Step.3「３ テストの計画を立てる」の E（PDF p.340-341）と、Step.4「１ 設計内容を確認・調整する」の B（PDF p.348-349）を読み、記事の要約と合うことを確かめた。上級シラバスの 1.2.2・1.2.3・1.3.2・1.3.5 も、JSTQB 日本語版の本文で確かめた。IPA の事例の文は調査記録 test-data-planning-and-design の F11 が支える。同じ記録の F08 は2026年版の原文に合わせて書き直され、iso-ipa-public-test-definitions の F18 も勧めの形に直っている"
+    },
+    {
+      "item": "T3",
+      "result": "ok",
+      "note": "T-04 の解消を確かめた。DS-120 の述語は「勧めています」になり、原文の「合意しましょう」と合う。新しく足した段落（ケースが多いときの割り出し方、前段の処理をさかのぼれないとき）は、「このサイトでは…すすめます」「すすめます」と提案として書いている"
+    },
+    {
+      "item": "T4",
+      "result": "ok",
+      "note": "T-02 の解消を確かめた。技法が決める値を入力に限らず、経過日数のように前提のデータと日付から決まる値もあると書いている。ISTQB CTFL v4.0.1 4.2.1 と合う。IPA の事例は、節を移したあとも「1社の単体試験の事例」と条件を残している"
+    },
+    {
+      "item": "T5",
+      "result": "ok",
+      "note": "T-06 の解消を確かめた。用意の仕方を3つに分けること自体も、このサイトの整理だと書いている。例の囲みに足した「このケースは結合試験で確かめます」以下は、架空の例の前提として囲みの中に書かれていて、一般の決まりとは読めない"
+    },
+    {
+      "item": "T6",
+      "result": "ok",
+      "note": "T-03 の解消を確かめた。処理の日付を入力から外し、表1・表3・#reads の結びと分類がそろった。処理の側の「判定」を「条件の判断」に替えた箇所（冒頭、表1、手順3、言葉の表の業務日付、表4、#how-far の3つの線、共有の2つの問い、表6）は、どれも意味が変わっていない。業務日付の説明は、RULE-13（判定日と記録する日付に業務日付を使う）と合う。表1の日付から営業日カレンダーを外して前提のデータ（マスタ）に入れたので、表3・表6と分類がそろった"
+    },
+    {
+      "item": "T7",
+      "result": "ok",
+      "note": "T-07 の解消を確かめた。払込入金ファイルをだれが作るかは、仕様にないので計画で決め、この例では自分のチームが作ると決めた、という書き方で、test-data-stages（#differences の計画の一覧と #other-teams）と同じになった。結合試験では現行システムを代わりの相手に置き換え、共用のテスト環境につなぐのは総合試験、という区分は、仕様の SYS-01 と SYS-02 の test_support、functional-integration-testing、test-data-stages、other-team-requests、sc01-end-to-end-example と合う。リンク先の test-data-stages#methods と other-team-requests#refused は存在し、test-data-stages の作り方の表には本番のデータを加工する行がある"
+    },
+    {
+      "item": "T8",
+      "result": "issue",
+      "note": "check.py content と check.py file はエラー0件・警告0件。T-01・T-05・T-10・T-11 の解消を確かめた。停止の完了日の4月9日は、sc01.suspend_date（As-Is が停止を完了する日）と RULE-21 に合う。予告日3月30日から10日後が4月9日、4月9日から業務日付4月13日までが4日で、RULE-23 の60日に届かないので、表5の3行目で期限超過の請求を足しても契約解除にはならない。2月分は sc01.feb_paid_date（3月29日）に支払済みになるので、4月13日に支払済みという値は仕様と合う。二重の入金の決まりを説明した1文は RULE-18 の(2)と合う。表8の中身は表6・表7と RULE-12 に合う。表8の前の文の「表3の3行」が表8の行と合わない点を T-12（nit）にした"
+    },
+    {
+      "item": "T9",
+      "result": "n/a",
+      "note": "コード例はない"
+    },
+    {
+      "item": "T10",
+      "result": "ok",
+      "note": "差分で足した業務ルールの記述（二重の入金の照合保留、停止の完了日）は、「この例には…決まりがあります」「この例の仕様にない」のように架空の例の決まりとして書いている。RULE-18・RULE-21・RULE-23 の basis はすべて fictional で、法令や業務慣行と書いた箇所はない"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T-01",
+      "previous": "T-01",
+      "resolved": true,
+      "severity": "major",
+      "item": "T8",
+      "location": "#reads 表3の「2月分の請求」と「予告の記録」の行、#deliberate の第1段落と第4段落、#how-far の3つの線の後の文「例では、2月分の請求が1つ目に、予告の記録が3つ目に当たります。」、表5の3行目",
+      "problem": "解消した。表3は2月分の請求と予告の記録を別の行に分け、2月分は「条件の判断に読まれる。条件を満たす側の値にそろえる」、予告の記録は「条件の判断に使わないが、そろえる」と書き分けている。#deliberate の第1段落は、利用再開の決まりが契約のすべての請求に期限超過がないかを見るので2月分を支払済みにそろえた、と説明し、第4段落のそろえるデータの例は予告の記録だけになった。#how-far は2月分を1つ目の線（条件の判断に読む項目）、予告の記録を3つ目の線（条件の判断に使わなくてもそろえる記録）に当てていて、表5の3行目（別の月の期限超過の請求を足すと依頼しない）とも食い違わない。予告の記録は、利用停止中の契約について未払い対応が見る条件（RULE-22、RULE-23）に入っておらず、「利用再開の条件に入っていません」は正しい。表6の「履歴は、ほかのケースで条件の判断の結果を変える」は別のケース（予告や利用停止の判定）のことで、矛盾しない",
+      "rationale": "examples/isp-billing/spec.json の RULE-22（期限超過の請求が1件もない。すべて支払済みか取消）、RULE-20・RULE-21（利用中の契約が対象）、RULE-23（予告を条件に含まない）、SC-01 の sample_data（2月分は sc01.feb_paid_date に支払済み）。standards/review.html T8",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-02",
+      "previous": "T-02",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T4",
+      "location": "#inputs-are-not-enough「境界値分析や同値分割法が決めるのは、何を試すかの値です。その値は入力とは限らず、経過日数のように、前提のデータと日付から決まるものもあります。」",
+      "problem": "解消した。技法が決める値を表1の入力から切り離し、前提のデータと日付から決まる値もあると書いている",
+      "rationale": "istqb-ctfl-syllabus-v4-0-1 4.2.1（前回 book grep で原文を確認）。standards/review.html T4",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-03",
+      "previous": "T-03",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T6",
+      "location": "#inputs-are-not-enough「毎日動くバッチのような処理では、入力は届くファイルくらいで、結果を決めるのは処理の日付と、システムの中にある前提のデータです。」",
+      "problem": "解消した。処理の日付を入力に数えなくなり、表1・表3・#reads の結びと分類がそろった",
+      "rationale": "記事の表1、表3、#reads の結びの文。standards/review.html T6",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-04",
+      "previous": "T-04",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T3",
+      "location": "#who-makes「計画の時点で合意するよう勧めています。基本は出し元が作り、バリエーションは受け側と調整する、という分け方です（デジタル庁 DS-120 2026年版 第3編第7章 Step.3-3）。同じガイドブックは、…という工夫も挙げています（同 Step.4）。」",
+      "problem": "解消した。述語は「勧めています」になり、出典は2つの文とも2026年版にそろい、「2026年版は」は「同じガイドブックは」になった。2026年版の原文で、Step.3-3 E に「計画時点で明確にして、関係者間で合意しましょう」と「基本的には出し元が作成することになるが、どのようなデータのバリエーションのテストが行いたいかは受け側と調整する必要がある」があり、Step.4 の 1 B に「データのバリエーション試験は、結合テストの段階で他の情報システムからデータを受領して行う等、工夫する」がある。記事の要約はどちらも原文の範囲に収まる。page-meta の sources から2024年版が外れ、本文にも2024年版の参照は残っていない",
+      "rationale": "digital-ds120-2026 第3編第7章 Step.3「３ テストの計画を立てる」の E（PDF p.340-341）と、Step.4「１ 設計内容を確認・調整する」の B（PDF p.348-349）。2026-12-23 にキャッシュした PDF の本文で読んだ。調査記録 test-data-planning-and-design F08、iso-ipa-public-test-definitions F18・F48。standards/review.html T2、T3",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-05",
+      "previous": "T-05",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T8",
+      "location": "#reads 表3の「契約」の行「停止の完了日は4月9日」、#preconditions 図1の4月9日の「残るデータ」",
+      "problem": "解消した。表3と図1に停止の完了日が入った。4月9日は、仕様で As-Is が停止を完了する日で、RULE-21 の停止の完了日に当たる。業務日付まで4日なので、表5の3行目で期限超過の請求を足しても RULE-23 の契約解除（60日以上）にはならず、表5の期待結果と食い違わない",
+      "rationale": "examples/isp-billing/spec.json の RULE-21、RULE-23、parameters の sc01.suspend_date。spec.py days で、3月30日から10日後が4月9日、4月9日から4月13日までが4日であることを確かめた。standards/review.html T8",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-06",
+      "previous": "T-06",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T5",
+      "location": "#preconditions「ここでは、前提の状態を用意する方法を3つに分けます。分け方と、向く場面・向かない場面は、このサイトの整理です。」",
+      "problem": "解消した。3つに分けること自体もこのサイトの整理だと読める。表4の後に test-data-stages の作り方の比較への案内があり、2つの分け方が別のものだと分かる",
+      "rationale": "docs/practice/test-data-stages.html #methods。standards/review.html T5",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-07",
+      "previous": "T-07",
+      "resolved": true,
+      "severity": "minor",
+      "item": "T7",
+      "location": "#who-makes 表7の払込入金ファイルの行「だれが作るかは、この例の仕様にないので、計画で決める。この例のプロジェクトでは、接続できるテスト環境がないので、自分のチームが仕様書とサンプルファイルから作ると決めた」",
+      "problem": "解消した。統括の判断どおりの書き方で、SYS-05 の test_support（接続できるテスト環境がない、仕様書とサンプルファイルがある）の範囲に収まり、test-data-stages の同じ例とも一致する",
+      "rationale": "examples/isp-billing/spec.json の SYS-05、docs/practice/test-data-stages.html の計画の一覧と #other-teams、判断記録 20261223-r1-decisions.json の T-07。standards/review.html T7",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-08",
+      "previous": "T-08",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T1",
+      "location": "#inputs-are-not-enough「事前条件は、テスト実行の前に満たすべき状態のことです（ISTQB 用語集）」",
+      "problem": "解消した。定義の語を言い換えて示すのをやめ、要約にしている。用語集の定義の範囲は変わっていない",
+      "rationale": "istqb-glossary の precondition (v2)（前回 API で日本語版と英語版を取得して確認）。standards/review.html T1",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-09",
+      "previous": "T-09",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T2",
+      "location": "#preconditions 最後の段落の（JSTQB CTAL-TA 日本語版 1.3.2）と（同 1.3.5）、#trace-back の（同 1.2.2）",
+      "problem": "解消した。小さなテストケースの理由は 1.3.2（簡潔性）、テストデータの要件を明らかにするのは 1.2.2（テストデータの要件を識別、作成、明確化する）、依存関係は 1.3.5 と、それぞれ原文の節に合う出典が付いた",
+      "rationale": "jstqb-ctal-ta-v4-0-j01 の 1.2.2（p.15）、1.3.2（p.18）、1.3.5（p.20）を本文で確かめた。standards/review.html T2",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-10",
+      "previous": "T-10",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T8",
+      "location": "#expected「現行システムに届いた依頼は、結合試験では、代わりの相手が受け取ったもので確かめます。実物につなぐ総合試験では、受け取りと処理の確認を、現行システムの保守チームが行います。」",
+      "problem": "解消した。結合試験の代わりの相手は SYS-01 の test_support（To-Be 開発チームが用意するテスト用のメッセージキューとドライバー）に、総合試験での確認は SYS-02 の test_support（依頼の処理の確認は As-Is 保守チームが行う）に合う。仕様より強い書き方はなくなった",
+      "rationale": "examples/isp-billing/spec.json の SYS-01 と SYS-02 の test_support。standards/review.html T8",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-11",
+      "previous": "T-11",
+      "resolved": true,
+      "severity": "nit",
+      "item": "T8",
+      "location": "#preconditions 図1の後「表3にある前提のデータの多くは、各時点で残ったデータです。図1の「残るデータ」には、主なものだけを挙げています。」",
+      "problem": "解消した。図1が漏れのない一覧とは読めなくなった",
+      "rationale": "examples/isp-billing/spec.json の SC-01 の steps。standards/review.html T8",
+      "suggestion": "対応は要らない",
+      "confidence": "high"
+    },
+    {
+      "id": "T-12",
+      "severity": "nit",
+      "item": "T8",
+      "location": "#who-makes 表8の前の文「表8は、表3の3行に、この2つの列を足した例です。」",
+      "problem": "表8の2行目「契約と請求」は、表3の1行ではない。表3では、契約、1月分・2月分・3月分の請求が別の行になっている。表8の中身（だれが作るか、共有）は表6・表7と合っていて誤りはないが、「表3の3行」と書くと、表3にその行があるように読める",
+      "rationale": "記事の表3と表8。standards/review.html T8。可読性の観点に近い指摘である",
+      "suggestion": "「表8は、表3のデータのうち3つに、この2つの列を足した例です」のように、行をまとめたことが分かる書き方にする",
+      "confidence": "medium"
+    }
+  ],
+  "summary": "判定は pass。前回の指摘11件（major 1件、minor 6件、nit 4件）はすべて解消した。新しい指摘は nit 1件（T-12、表8の前の文の「表3の3行」が表8の行と合わない）で、blocker・major・minor はない。T-01 は、表3・#deliberate・#how-far・表5のどれでも、2月分の請求は条件の判断に読まれて支払済みにそろえたデータ、予告の記録は条件の判断に使わないがそろえるデータ、と書き分けられていて、RULE-22 と食い違わない。原文を確かめた主張は、DS-120 2026年版の第3編第7章 Step.3-3 E（PDF p.340-341）と Step.4 の 1 B（PDF p.348-349）、JSTQB CTAL-TA 日本語版の 1.2.2・1.2.3・1.3.2・1.3.5 である。どちらも、キャッシュした原本の本文で読んだ。ISTQB 用語集の precondition と CTFL v4.0.1 4.2.1 は前回の確認によった。確かめられなかった主張はない。差分の外は見直していない。前回 researcher への依頼として挙げた点のうち、test-data-planning-and-design の F08、iso-ipa-public-test-definitions の F18、sources.json の jstqb-ctal-ta-v4-0-j01 と digital-ds120-2026 の license_note は直っていることを確かめた。integration-work-inputs-and-coordination の F04（precondition の『テストアイテム』を『テスト対象』と言い換えている点）は今回見ていない。記事はこの事実の言い換えに頼らなくなったので、記事への影響はない"
+}

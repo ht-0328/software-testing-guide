@@ -1,0 +1,48 @@
+{
+  "page": "test-data-design",
+  "round": 2,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "T-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「表3のデータのうち3つに」と直す。仕上げの修正でまとめて直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-01",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "囲みの中の、結合試験と総合試験の段落を、決まりと用語表のあとへ移す。仕上げの修正でまとめて直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-02",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「処理」が続く言い回しを直す",
+      "assignee": "writer",
+      "status": "open"
+    },
+    {
+      "finding": "N-03",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "確信度 low。「ケースが多いときに」の段落は実務レビューの major（P-02）への答えで、手順の説明の直後に置く意味がある",
+      "status": "wontfix"
+    },
+    {
+      "finding": "P-08",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "読み替えの案内は1文で足りており、記事は分量の上限に近い",
+      "status": "wontfix"
+    }
+  ],
+  "next_action": "done",
+  "unresolved": []
+}
