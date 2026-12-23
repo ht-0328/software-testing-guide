@@ -1,0 +1,325 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "scenario-organization",
+  "title": "業務シナリオ、経路、イベントなどをどう整理するか",
+  "description": "業務の流れからテストの単位を切り出すには、追いかける対象で始まりと終わりを決め、状態の変化がどれも1回は出てくるように経路を選び、業務日付で区切ります。架空の料金システムで料金が支払われないときの対応を例に、決め方と残し方を示します。",
+  "section": "practice",
+  "type": "howto",
+  "order": 20,
+  "status": "published",
+  "updated": "2026-12-23",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "audience": "結合試験か総合試験で、業務の流れに沿ったテストを設計する開発者・テスト担当者。業務フロー図はあるが、どこからどこまでを1本にするか、分かれ道を何通り確かめるか、日をまたぐ流れをどう区切るかが決められずにいる。打ち合わせで「シナリオ」の意味が人によって違い、話がかみ合わない",
+  "sources": ["jstqb-ctal-ta-v4-0-j01", "jstqb-ctfl-syllabus-v4-0-j02", "istqb-ctfl-syllabus-v4-0-1", "istqb-glossary", "ipa-requirements-seminar-2019-case3", "digital-ds100-2026", "digital-ds110-2026", "digital-ds120-2026", "ipsj-ntt-scenario-test", "jasst25-shift-scenario"],
+  "research": ["test-procedure-and-scenario-structure", "practice-terms-and-scope", "istqb-jstqb-foundation", "iso-ipa-public-test-definitions", "integration-work-inputs-and-coordination"],
+  "related": ["functional-integration-testing", "what-to-test", "integration-testing", "io-and-interfaces", "test-data-design", "sc01-end-to-end-example"],
+  "problems": ["complex-business", "cannot-think-of-cases"],
+  "activities": ["business-flow", "scenario-design"],
+  "artifacts": ["business-flow", "business-scenario-list", "scenario-list"],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<p>業務フロー図を前にして、どこからどこまでを1本の流れとしてテストするか、分かれ道を何通り確かめるか、何日もかかる流れをどこで区切るかが決まらないことがあります。</p>
+<p>決めるときは、呼び方をそろえることから始めず、次の順に進めます。中心になる対象を1つ決めて、始まりと終わりを決めます。分かれ道から経路を出し、状態の変化がどれも1回は出てくるように選びます。選んだ経路は、バッチが判定に使う日付（業務日付）で区切り、日付ごとに、テストで起こすことと確かめることを分けます。</p>
+<p>この記事では、この4つの単位を業務シナリオ、経路、時点、イベントと呼び、4つを決めた結果を書いたものを試験シナリオと呼びます。これはこの記事での呼び方で、標準で決まった階層ではありません。関係者と言葉をそろえる方法は、<a href="#align-words">後半の節</a>で扱います。</p>
+
+<h2 id="decide-four">業務の流れから決める4つのこと</h2>
+<aside class="callout" data-kind="example">
+<p class="callout-title">例の前提</p>
+<p>架空のインターネット接続サービスの事業者（ISP）の料金システムで、料金が支払われないときの対応を例にします。実在のシステムの仕様ではありません。</p>
+<ul>
+<li>テストの対象は、<span data-spec-id="SYS-01">新しく作る料金システム（新システム）</span>です。回線を止める・戻す作業は、別のチームが保守する<span data-spec-id="SYS-02">現行システム（As-Is）</span>が行い、新システムは依頼を送って結果を受け取ります</li>
+<li>口座振替は、契約者の銀行口座から料金を引き落とす支払方法です。引き落とせたかどうかは、後日届く結果のファイルで分かります</li>
+<li>払込票は、コンビニエンスストアなどで料金を支払うための用紙です</li>
+<li>再請求は、口座振替ができなかった請求や、カードの売上が拒否された請求を、払込票で請求し直すことです</li>
+<li>支払われないときは、利用停止の予告、利用停止、契約解除の順に対応し、支払われれば利用を再開します</li>
+<li><span data-spec-id="RULE-13">業務日付</span>は、新システムのバッチが判定と記録に使う日付です。この例では、テスト環境で業務日付を変えてバッチを動かせます</li>
+<li>結合試験では、新システムの中の処理どうしは実物でつなぎ、現行システムは代わりの相手にします。現行システムの実物とつなぐのは総合試験です。この分け方は、「<a href="page:integration-testing#example-table">結合試験では何をテストするのか</a>」の料金システムの例と同じです</li>
+</ul>
+</aside>
+<table>
+<caption>表1 業務の流れから決める4つのこと</caption>
+<thead><tr><th>決めること</th><th>この記事での呼び方</th><th data-spec-id="BIZ-07">未払いへの対応での例</th></tr></thead>
+<tbody>
+<tr><td>1本の流れを、どこからどこまでにするか</td><th>業務シナリオ</th><td>1件の請求が確定してから、支払われるか契約が解除されるまで</td></tr>
+<tr><td>分かれ道をどう通るか</td><th>経路</th><td data-spec-id="SC-01">口座振替ができず、利用停止のあとに支払われて利用を再開する</td></tr>
+<tr><td>日をまたぐ経路を、どこで区切るか</td><th>時点</th><td>利用停止を予告する日（<span data-spec="sc01.notice_date">3月30日</span>）</td></tr>
+<tr><td>何が流れを先へ進めるか</td><th>イベント</th><td>支払期限日を過ぎる、払込票の入金のファイルが届く</td></tr>
+</tbody>
+</table>
+<p>前の行で決めたことが次の行の材料になるので、上から順に決めます。選んだ経路に時点とイベントを書き込んだものが試験シナリオで、<a href="#record">一覧にして残します</a>。</p>
+
+<h2 id="start-end">1本の業務シナリオをどこからどこまでにするか</h2>
+<p>ここでは、中心になる対象を1つ決め、それが生まれてから終わるまでで区切ることをすすめます。対象が生まれるところで始め、それ以上変わらない状態に着くか、元の状態に戻るか、その業務の扱いから外れたところで終えます。終わりの判定に別のものの状態が要るなら、その状態も追いかけます。</p>
+<p>例では、1件の請求を中心にします。始まりは<span data-spec-id="EV-05">請求の確定</span>で、終わりは表1のとおり、請求が支払済みになるか、契約が解除されてサービスの状態が解約済みになったときです。この例の仕様では、支払済みと解約済みは、ほかの状態に変わりません。終わりの判定に要るので、その契約のサービスの状態も追いかけ、利用停止のあとに支払われた経路は、利用中に戻るところまで見ます。契約解除は、業務の扱いから外れて終わる例です。<span data-spec-id="RULE-23">請求は期限超過のまま残り、その後の扱いはこの例の仕様の範囲外</span>なので、終わりはサービスの状態で決まります。</p>
+<p>システムや処理の境目では区切りません。新システムが利用停止の依頼を送ったところで終えると、サービスの状態が変わるところを確かめ損ないます。この例では、<span data-spec-id="RULE-21">サービスの状態は依頼では変わらず、現行システムから完了の結果が届いたときに変わる</span>からです。</p>
+<p>バッチ1つで区切ると、確かめるものが、業務の流れから、その処理の観点に変わります。処理ごとの観点は「<a href="page:what-to-test">何をテストすればよいか分からないとき</a>」で扱っています。</p>
+<p>対象で区切った範囲は、業務の区分と一致しなくてかまいません。この業務シナリオは、仕様の業務の区分では<span data-spec-id="BIZ-05 BIZ-06 BIZ-07">支払方法ごとの請求、入金の照合、未払いへの対応</span>の3つにまたがります。</p>
+<p>前後の業務と、同じ契約のほかの請求は、次のように扱います。</p>
+<ul>
+<li>前の業務シナリオ（<span data-spec-id="BIZ-04">料金計算と請求の確定</span>）の終わりが、この業務シナリオの始まりです。請求額は前提として受け取り、計算の正しさは前の業務シナリオで確かめます</li>
+<li>同じ契約の別の月の請求は、対象に入れません。判定にかかわるものだけを、時点の前提として書きます（<a href="#time-points">図2</a>に例があります）</li>
+</ul>
+<p>自分の現場では、「受付済み」「処理中」「完了」のように状態に名前が付いていて、後の処理がその状態を見て動くものを探します。申込、注文、保険金の請求などが候補です。</p>
+<p>図1が、こうして区切った業務シナリオです。口座振替とカードの請求から描いた図で、終わり方が3つあります。</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 604" width="360" height="604" role="img" aria-labelledby="fig1-title">
+<title id="fig1-title">未払いへの対応の業務シナリオと分かれ道</title>
+<rect x="6" y="4" width="140" height="50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="76" y="25" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">請求が確定</text>
+<text x="76" y="43" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">（口座振替）</text>
+<line x1="76" y1="54" x2="76" y2="73" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,80 71.5,72 80.5,72" fill="currentColor"/>
+<rect x="6" y="80" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="103" font-size="13" text-anchor="middle" fill="currentColor">口座振替の結果</text>
+<line x1="146" y1="98" x2="241" y2="98" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="248,98 240,93.5 240,102.5" fill="currentColor"/>
+<text x="197" y="92" font-size="13" text-anchor="middle" fill="currentColor">振替済み</text>
+<rect x="248" y="80" width="106" height="36" rx="18" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="301" y="103" font-size="13" text-anchor="middle" fill="currentColor">支払済み</text>
+<rect x="248" y="128" width="106" height="50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="301" y="149" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">カードの売上が</text>
+<text x="301" y="167" font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">拒否される</text>
+<line x1="76" y1="116" x2="76" y2="183" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,190 71.5,182 80.5,182" fill="currentColor"/>
+<text x="84" y="157" font-size="13" text-anchor="start" fill="currentColor">振替不能</text>
+<polyline points="248,153 138,153 138,183" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="138,190 133.5,182 142.5,182" fill="currentColor"/>
+<rect x="6" y="190" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="213" font-size="13" text-anchor="middle" fill="currentColor">払込票で再請求</text>
+<line x1="146" y1="208" x2="241" y2="208" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="248,208 240,203.5 240,212.5" fill="currentColor"/>
+<text x="197" y="202" font-size="13" text-anchor="middle" fill="currentColor">期限内に支払い</text>
+<rect x="248" y="190" width="106" height="36" rx="18" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="301" y="213" font-size="13" text-anchor="middle" fill="currentColor">支払済み</text>
+<line x1="76" y1="226" x2="76" y2="257" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,264 71.5,256 80.5,256" fill="currentColor"/>
+<text x="84" y="249" font-size="13" text-anchor="start" fill="currentColor">期限を過ぎる</text>
+<rect x="6" y="264" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="287" font-size="13" text-anchor="middle" fill="currentColor">期限超過</text>
+<line x1="146" y1="282" x2="241" y2="282" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="248,282 240,277.5 240,286.5" fill="currentColor"/>
+<text x="197" y="276" font-size="13" text-anchor="middle" fill="currentColor">支払い</text>
+<rect x="248" y="264" width="106" height="36" rx="18" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="301" y="287" font-size="13" text-anchor="middle" fill="currentColor">支払済み</text>
+<line x1="76" y1="300" x2="76" y2="331" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,338 71.5,330 80.5,330" fill="currentColor"/>
+<text x="84" y="323" font-size="13" text-anchor="start" fill="currentColor">予告の条件を満たす</text>
+<rect x="6" y="338" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="361" font-size="13" text-anchor="middle" fill="currentColor">利用停止を予告</text>
+<line x1="146" y1="356" x2="241" y2="356" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="248,356 240,351.5 240,360.5" fill="currentColor"/>
+<text x="197" y="350" font-size="13" text-anchor="middle" fill="currentColor">支払い</text>
+<rect x="248" y="338" width="106" height="36" rx="18" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="301" y="361" font-size="13" text-anchor="middle" fill="currentColor">支払済み</text>
+<line x1="76" y1="374" x2="76" y2="405" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,412 71.5,404 80.5,404" fill="currentColor"/>
+<text x="84" y="397" font-size="13" text-anchor="start" fill="currentColor">停止予定日になる</text>
+<rect x="6" y="412" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="435" font-size="13" text-anchor="middle" fill="currentColor">利用停止を依頼</text>
+<line x1="76" y1="448" x2="76" y2="479" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,486 71.5,478 80.5,478" fill="currentColor"/>
+<text x="84" y="471" font-size="13" text-anchor="start" fill="currentColor">完了の結果が届く</text>
+<rect x="6" y="486" width="140" height="36" fill="none" stroke="currentColor"/>
+<text x="76" y="509" font-size="13" text-anchor="middle" fill="currentColor">利用停止中</text>
+<line x1="146" y1="504" x2="241" y2="504" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="248,504 240,499.5 240,508.5" fill="currentColor"/>
+<text x="197" y="498" font-size="13" text-anchor="middle" fill="currentColor">支払い</text>
+<rect x="248" y="479" width="106" height="50" rx="25" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="301" y="500" font-size="13" text-anchor="middle" fill="currentColor">支払済みにして</text>
+<text x="301" y="518" font-size="13" text-anchor="middle" fill="currentColor">利用再開</text>
+<line x1="76" y1="522" x2="76" y2="557" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="76,564 71.5,556 80.5,556" fill="currentColor"/>
+<text x="84" y="547" font-size="13" text-anchor="start" fill="currentColor">解除の条件を満たす</text>
+<rect x="6" y="564" width="140" height="36" rx="18" fill="currentColor" fill-opacity="0.12" stroke="currentColor"/>
+<text x="76" y="587" font-size="13" text-anchor="middle" fill="currentColor">契約解除</text>
+</svg>
+<figcaption>図1 未払いへの対応の業務シナリオと分かれ道。太い枠が始まり、角の丸い箱が終わりです。架空の仕様の一部で、日数などの条件は本文に書きます</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>口座振替の請求は、振替済みなら支払済みで終わります。振替不能のときと、カードの売上が拒否されたときは、払込票で再請求します。その後は、支払期限日を過ぎると期限超過、予告の条件を満たすと利用停止の予告、停止予定日になると利用停止の依頼、完了の結果が届くと利用停止中へ進みます。再請求、期限超過、予告の段階で支払われれば支払済みで終わり、利用停止中に支払われれば支払済みにして利用を再開します。利用停止中のまま解除の条件を満たすと、契約解除で終わります。</p></details>
+</figure>
+
+<h2 id="paths">分かれ道から経路を出し、テストするものを選ぶ</h2>
+<p>経路は全部はテストしません。このサイトでは、状態の変化がどれも1回は出てくるように選び、そこに、ほかのシステムと連携する箇所のように、リスクの大きい分かれ道を加える方法をすすめます。</p>
+
+<h3 id="find-branches">分かれ道を洗い出して経路を数える</h3>
+<p>分かれ道の材料は、業務フロー図、決まりの中の「〜なら」、状態の一覧です。業務フロー図がなければ、図1くらいのものを自分で描きます。デジタル庁の標準ガイドライン解説書（DS-110）は、「受入テスト」のテストシナリオの材料に、課題管理表と、現行システムの運用報告書・保守報告書も挙げています<a href="#ref-digital-ds110-2026">（DS-110 2026年6月12日版 第7章 7.）</a>。</p>
+<p>いつ起きてもよい出来事は、どの段階にも分かれ道を作ります。図1で「支払われる」が段階ごとに出てくるのは、契約者がいつ支払ってもよいからです。図1の経路を数えると、口座振替の請求から始まるものが6本、カードの拒否から始まるものが5本で、合わせて11本あります。</p>
+<p>ただし、合流があるときは、始まり方の数と、合流のあとに続く経路の数を掛け算しなくて済むことがあります。条件は、後ろの処理が前の違いを見ていないことです。この例では、<span data-spec-id="RULE-17">再請求のときに請求の支払方法を払込票に変え、支払期限日を発行日から<span data-spec="rebill.days_after_issue">14</span>日後に数え直します</span>。</p>
+<p>仕様を見る限り、再請求より後ろの判定は、元がカードか口座振替かを見ません。前の違いが決まりやデータに残るかを確かめ、残らなければ、合流の後ろは、片方の始まり方の経路だけをテストすれば足ります。</p>
+<p>こう考えると、11本は次のように、表2の6本にまとまります。</p>
+<ul>
+<li>口座振替で支払われる1本は、そのまま残します（①）</li>
+<li>再請求の払込票で期限内に支払われる2本は、カードの拒否から始まる1本にします（②）</li>
+<li>期限超過より先へ進む8本は、合流のあとの進み方が同じ2本ずつを、口座振替から始まる1本にまとめて、4本にします（③④⑤⑥）</li>
+</ul>
+<table>
+<caption>表2 経路の候補</caption>
+<thead><tr><th>経路</th><th>分かれ道の行き先</th></tr></thead>
+<tbody>
+<tr><td data-spec-id="RULE-16">①口座振替で支払われる</td><td>振替済み</td></tr>
+<tr><td data-spec-id="SC-04">②カードの売上が拒否され、再請求の払込票で期限内に支払われる</td><td>カードの拒否 → 再請求 → 支払い</td></tr>
+<tr><td data-spec-id="SC-01">③口座振替ができず、利用停止のあとに支払われて利用を再開する</td><td>振替不能 → 再請求 → 期限超過 → 予告 → 利用停止 → 支払い → 利用再開</td></tr>
+<tr><td data-spec-id="SC-06">④利用停止のあとも支払われず、契約解除を依頼する</td><td>振替不能 → 再請求 → 期限超過 → 予告 → 利用停止 → 契約解除</td></tr>
+<tr><td>⑤期限超過のあと、予告の前に支払われる</td><td>振替不能 → 再請求 → 期限超過 → 支払い</td></tr>
+<tr><td>⑥予告のあと、停止予定日の前に支払われる</td><td>振替不能 → 再請求 → 期限超過 → 予告 → 支払い</td></tr>
+</tbody>
+</table>
+<p>候補が正常に支払われる経路に偏っていないかは、ISTQB の上級（テストアナリスト）のシラバスの分け方で見直せます。このシラバスは、ユースケースのシナリオを3つに分けています。1つだけのメインシナリオ、最後はメインのゴールに着く拡張、予期しないアクションのためにゴールに着けない例外です<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 3.2.3）</a>。ゴールに着くかどうかで当てはめると、①がメイン、②③⑤⑥が拡張で、④はゴールに着かない経路です。</p>
+
+<h3 id="cover-states">状態の変化を全部1回は通るように選ぶ</h3>
+<p>経路を全部通さないのは、数が増え続けるからです。分かれ道ごとに経路は増え、繰り返しがあれば数に限りがなくなります。Foundation Level シラバスの原則も、全数テストはできないとし、テスト技法、優先順位、リスクで労力を集中するとしています<a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 1.3）</a>。</p>
+<p>選ぶ基準は、状態の変化です。状態を持つものと、その変化を一覧にし、どの変化もどれかの経路で1回は通るように選びます。状態遷移テストには、有効な遷移をすべて通ったかで測るカバレッジ基準（有効遷移カバレッジ）があります<a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 4.2.4）</a>。その考え方を、業務の流れに借りたものです。</p>
+<p>例で状態を持つものは、請求、サービス、利用停止の予告の3つです。予告は画面に状態名が出ませんが、有効か終わったかの違いが後の判定を変えるので、一覧に入れます。</p>
+<table>
+<caption>表3 状態の変化と、それを通る経路</caption>
+<thead><tr><th>状態の変化</th><th>通る経路</th></tr></thead>
+<tbody>
+<tr><th colspan="2">請求</th></tr>
+<tr><td>未払い → 支払済み</td><td>①</td></tr>
+<tr><td>未払い → 再請求中</td><td>②③④⑤⑥</td></tr>
+<tr><td data-spec-id="RULE-19">未払い → 期限超過（払込票払いの請求）</td><td>なし</td></tr>
+<tr><td>再請求中 → 支払済み</td><td>②</td></tr>
+<tr><td>再請求中 → 期限超過</td><td>③④⑤⑥</td></tr>
+<tr><td>期限超過 → 支払済み</td><td>③⑤⑥</td></tr>
+<tr><th colspan="2">サービス</th></tr>
+<tr><td data-spec-id="RULE-21">利用中 → 利用停止中</td><td>③④</td></tr>
+<tr><td data-spec-id="RULE-22">利用停止中 → 利用中</td><td>③</td></tr>
+<tr><td data-spec-id="RULE-23">利用停止中 → 解約済み</td><td>④</td></tr>
+<tr><th colspan="2">利用停止の予告</th></tr>
+<tr><td data-spec-id="RULE-20">有効 → 支払われて終わる</td><td>⑥</td></tr>
+<tr><td>有効 → 利用停止の完了で終わる</td><td>③④</td></tr>
+</tbody>
+</table>
+<p>表3から、2つのことが分かります。</p>
+<ul>
+<li>払込票払いの請求が期限超過になる変化を通る経路がありません。図1は口座振替とカードの請求から描いたので、最初から払込票で支払う請求の流れが抜けていました。そこで「⑦払込票払いの請求が支払期限日を過ぎ、期限超過のあとに支払われる」を加えます。候補は、表2の6本に⑦を足して7本になります。払込票払いの請求が期限内に支払われる経路は、前と後の状態の組が①と同じなので足していません。支払方法ごとに数えるなら、もう1本要ります</li>
+<li>⑤が通る変化は、どれも③にも出てきます。⑤は選びません</li>
+</ul>
+<p>選ぶのは①②③④⑥⑦の6本です。状態の一覧という別の見方と照らしたので、図になかった始まり方に気づけました。</p>
+<p>カードの承認、オペレーターによる取消、契約者の申し出による解約などの変化は、表3に入れていません。別の業務シナリオで確かめます。</p>
+<p>候補の数と選んだ数は残しておきます。上級のシラバスは、シナリオのカバレッジを、実行した数を識別した全シナリオの数で割って測るとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 3.2.3）</a>。</p>
+
+<h3 id="add-risky">表に出ない分かれ道と繰り返しを加える</h3>
+<p>状態の表だけでは選ばれない経路は、起こりやすさと、起きたときの影響で加えます。Foundation Level シラバスは、リスクの大きさがこの2つで決まるとし、リスクに基づいてテストを選ぶ進め方を説明しています<a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 5.2）</a>。</p>
+<p>例では「<span data-spec-id="SC-08">⑧利用停止の依頼に、現行システムから結果が返らない</span>」を加えます。状態が変わらないので表3には出ませんが、別のチームのシステムと連携するところで起きる分かれ道です。この例の仕様では、<span data-spec-id="RULE-24">依頼日から<span data-spec="service_request.result_wait_days">2</span>日たっても結果がない依頼を、画面に要確認と表示します</span>。</p>
+<p>こうした分かれ道は、公開資料でも漏れやすいとされています。IPA が公開している講演資料は、例外処理や特殊処理は漏れやすいとして、事前に洗い出すよう勧めています<a href="#ref-ipa-requirements-seminar-2019-case3">（IPA 講演資料 p.58-59）</a>。デジタル庁の実践ガイドブック（DS-120）の「結合テスト」の観点の例にも、エラー、異常系、例外のパターンが入っています<a href="#ref-digital-ds120-2026">（DS-120 2026年版 第3編第7章 事例7-4）</a>。</p>
+<p>繰り返しも候補になります。図1は利用再開で終わるので繰り返しがありませんが、利用再開のあともサービスの状態を追い続けると、同じ契約で利用停止と利用再開が2回起きる経路が出てきます。</p>
+<p>上級のシラバスは、繰り返しのあるモデルに、シンプルループカバレッジという基準を使えるとしています。繰り返しを0回、1回、2回以上通し、できれば最大の回数も通す基準です<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 3.2.3）</a>。</p>
+<p>2回目で確かめたいのは、1回目の予告や依頼の記録が2回目の判定を妨げないかです。通すかどうかは、⑧と同じく起こりやすさと影響で考え、どの工程で通すかと合わせて、プロジェクトで決めます。</p>
+<p>ここまでで選んだ経路は、表4の7本です。</p>
+<table>
+<caption>表4 選んだ経路</caption>
+<thead><tr><th>経路</th><th>選んだ理由</th></tr></thead>
+<tbody>
+<tr><td>表2の①②③④⑥</td><td>状態の変化を1回は通す（表3）</td></tr>
+<tr><td>⑦払込票払いの請求が支払期限日を過ぎ、期限超過のあとに支払われる</td><td>表3で、通る経路がなかった変化を通す</td></tr>
+<tr><td>⑧利用停止の依頼に、現行システムから結果が返らない</td><td>リスクで加える</td></tr>
+</tbody>
+</table>
+
+<h3 id="dates-are-not-paths">日付の違いは経路にしない</h3>
+<p>支払期限日の当日に払う、翌日に払う、といった日付の違いでは、経路を増やしません。経路の中の時点で、テストケースの値として選びます。上級のシラバスも、1つのシナリオに、境界値分析などのために複数のテストケースが要ることがあるとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 3.2.3）</a>。値の選び方は「<a href="page:boundary-value-analysis">境界値分析</a>」にあります。</p>
+
+<h2 id="time-points">日をまたぐ経路を日付で区切る</h2>
+<p>選んだ経路は業務日付で区切り、1つの日付を1つの時点にします。時点にする日は、次のように決めます。</p>
+<ul>
+<li>時点にする: イベントが起きる日</li>
+<li>時点にする: その前日のように、起きてはいけないことを確かめる日</li>
+<li>時点にしない: 業務の出来事はあるが、新システムの処理がない日。図か一覧に、処理がない理由を書いておきます</li>
+</ul>
+<p>日付を進める前に、テスト環境で業務日付を変えられるか、変えられる範囲と、だれに頼むかを確かめます。変えられないときは、支払期限日や入金日を過去にずらしたデータを用意して、<a href="#start-midway">途中の時点から始める</a>ことをすすめます。時点の分け方は変わりません。</p>
+<p>日付を追うテストは、IPA の講演資料と DS-120 では、総合試験に当たる工程に出てきます。IPA の講演資料は、「総合テスト」の計画の例に、サイクルテスト（日回しのテスト）と、日・月・年次の締め処理を並べています<a href="#ref-ipa-requirements-seminar-2019-case3">（IPA 講演資料 p.75-76）</a>。DS-120 も、「総合テスト」で確かめる機能に月次・年次を挙げています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 「総合テストの品質を評価する」A 表7-17）</a>。</p>
+<p>図2は、経路③を日付で区切ったものです。</p>
+<figure class="diagram">
+<ol class="timeline">
+<li><p class="timeline-when"><span data-spec="sc01.confirm_date">2月2日</span></p><p class="timeline-what">1月分の請求が未払いで確定する。支払期限日は、振替日の<span data-spec="sc01.transfer_date">2月25日</span></p></li>
+<li><p class="timeline-when"><span data-spec="sc01.transfer_request_date">2月10日</span></p><p class="timeline-what">口座振替を依頼する</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.transfer_date">2月25日</span>（振替日）</p><p class="timeline-what">口座の残高が足りず、振り替えられない。新システムの処理はない</p></li>
+<li><p class="timeline-when">振替日の翌日</p><p class="timeline-what"><span data-spec-id="RULE-19">結果が届く前なので、毎日のバッチを動かしても、請求を期限超過にしないことを確かめる</span></p></li>
+<li><p class="timeline-gap">振替日の<span data-spec="transfer.result_business_days">2</span>営業日後</p><p class="timeline-when"><span data-spec="sc01.rebill_date">3月1日</span></p><p class="timeline-what">振替不能の結果が届き、払込票で再請求する。支払期限日が<span data-spec="sc01.rebill_due_date">3月15日</span>に変わる</p></li>
+<li><p class="timeline-gap">支払期限日の翌日</p><p class="timeline-when"><span data-spec="sc01.overdue_date">3月16日</span></p><p class="timeline-what">請求を期限超過にする</p></li>
+<li><p class="timeline-gap">支払期限日から<span data-spec="notice.days_after_due">15</span>日</p><p class="timeline-when"><span data-spec="sc01.notice_date">3月30日</span></p><p class="timeline-what">利用停止を予告する</p><p class="timeline-what">前日には予告しないことも確かめる</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.mar_confirm_date">4月2日</span></p><p class="timeline-what">3月分の請求が確定する。追いかけている1月分とは別の請求</p></li>
+<li><p class="timeline-gap">予告日から<span data-spec="suspend.days_after_notice">10</span>日</p><p class="timeline-when"><span data-spec="sc01.suspend_date">4月9日</span></p><p class="timeline-what">利用停止を依頼し、完了の結果が届いて利用停止中になる</p><p class="timeline-what">前日には依頼しないことも確かめる</p></li>
+<li><p class="timeline-when"><span data-spec="sc01.payment_date">4月12日</span></p><p class="timeline-what">契約者が払込票で払い込む。新システムの処理はない</p></li>
+<li><p class="timeline-gap">払い込みの翌営業日</p><p class="timeline-when"><span data-spec="sc01.resume_date">4月13日</span></p><p class="timeline-what">入金のファイルが届き、請求を支払済みにする。利用再開を依頼し、完了の結果が届いて利用中になる</p><p class="timeline-what">3月分の請求は未払いだが、期限超過ではない</p></li>
+</ol>
+<figcaption>図2 経路③を業務日付で区切る。架空の仕様で、日付はどれも営業日とします。2月分の請求は期限どおりに振り替えられるので省いています</figcaption>
+</figure>
+<p>図2から読み取ってほしいのは、次の4点です。</p>
+<ul>
+<li>2か月あまりの経路が、新システムの処理がある日と、その前日や翌日の確認に区切られます。前日を選ぶのは<a href="page:boundary-value-analysis">境界値分析</a>の考え方です</li>
+<li>振替日と払い込んだ日は、新システムの処理がありません。結果や入金が届く日が時点になります</li>
+<li>月をまたぐと、別の請求の確定が途中に入ります。<span data-spec-id="RULE-22">3月分の請求は未払いでも、期限超過でなければ利用再開を妨げません</span>。これが、時点の前提として書く別の請求の例です</li>
+<li>同じ日の中にも順序があります。<span data-spec-id="RULE-27">入金の照合のあとに未払いへの対応が動く</span>ので、入金が届いた日のうちに利用再開を依頼します（<a href="page:what-to-test#order">処理の順序の観点</a>）</li>
+</ul>
+
+<h3 id="skip-days">間の日を飛ばしてよいか</h3>
+<p>イベントの日と、起きてはいけないことを確かめる前日は飛ばしません。間の日は、毎日のバッチが何も記録せず、後の判定が見るデータも変えないと、設計書で確かめられたときだけ飛ばします。確かめられなければ、間の日を飛ばさずに毎日動かします。日ごとに積み上がる処理があると、飛ばせないからです。これは、このサイトの提案です。</p>
+<p>イベントの日を飛ばすと、後の日付がずれます。この例で、予告日の<span data-spec="sc01.notice_date">3月30日</span>を飛ばして、図2で次に出てくる<span data-spec="sc01.mar_confirm_date">4月2日</span>まで業務日付を進めたとします。<span data-spec-id="RULE-20">予告の条件は「<span data-spec="notice.days_after_due">15</span>日以上」</span>なので、予告は<span data-spec="sc01.mar_confirm_date">4月2日</span>に起きます。停止予定日もそこから<span data-spec="suspend.days_after_notice">10</span>日後に数えるので、図2の<span data-spec="sc01.suspend_date">4月9日</span>より後ろにずれ、後の時点が期待結果と合わなくなります。</p>
+<p>業務日付を変えて実行する手順の書き方は「<a href="page:manual-test-procedure#date-and-batch">テスト手順書の記事</a>」にあります。</p>
+
+<h3 id="start-midway">途中の時点から始めてよいか</h3>
+<p>始めてかまいません。途中から始めるとは、前の時点の結果をデータとして入れることです。たとえば、期限超過の請求と有効な予告がある契約を用意して、利用停止の時点から始めます。上級のシラバスも、テスト手順に、テストデータの投入のような事前条件の設定を含めるとしています<a href="#ref-jstqb-ctal-ta-v4-0-j01">（JSTQB CTAL-TA 日本語版 1.2.3）</a>。</p>
+<table>
+<caption>表5 通しで流すか、途中の時点から始めるか</caption>
+<thead><tr><th>やり方</th><th>向く場面</th><th>見落としやすいこと</th></tr></thead>
+<tbody>
+<tr><th>通しで流す</th><td>時点をまたいで受け渡されるものを確かめたいとき。再請求で変わった支払期限日など</td><td>時間がかかる。前の時点で止まると、後ろが待たされる</td></tr>
+<tr><th>途中の時点から始める</th><td>1つの時点の連携を確かめたいとき</td><td>前の処理がそのデータを作るかは確かめられない。入れたデータが実際と違うと、ありえない状態で試すことになる</td></tr>
+</tbody>
+</table>
+<p>たとえば結合試験では、現行システムを代わりの相手にして経路の1本を通しで流し、ほかは途中から始めます。実物とつなぐ総合試験で、選んだ経路のいくつかを通しで流します。経路③を結合試験で通しで流した例が「<a href="page:sc01-end-to-end-example">通しの記入例の記事</a>」にあります。</p>
+<p>どの工程で何を確かめるかの決め方は「<a href="page:define-test-levels">試験工程の違いと責任範囲の決め方</a>」と「<a href="page:functional-integration-testing">機能結合試験を任されたら何から始めるか</a>」で扱っています。</p>
+
+<h2 id="events">時点ごとに、起こすことと確かめることを分ける</h2>
+<p>時点に書くイベントは、テストで起こすものと、新システムが起こすので確かめるものに分けます。起こすものの種類で、用意するものが決まります。</p>
+<p>この記事のイベントは、流れを先へ進めるきっかけです。状態遷移テストでは遷移を引き起こすものをイベントと呼び<a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 4.2.4）</a>、ここでも同じ向きで使います。ここでは4つに分けます。</p>
+<table>
+<caption>表6 イベントの種類と、テストでの扱い</caption>
+<thead><tr><th>種類</th><th>未払いへの対応での例</th><th>テストでの扱い</th></tr></thead>
+<tbody>
+<tr><th>外部から届く</th><td data-spec-id="EV-08 EV-09 EV-16">口座振替の結果のファイル、払込票の入金のファイル、現行システムからの結果</td><td>起こす。ファイルや結果を用意する。相手のチームに頼むか、代わりを作る</td></tr>
+<tr><th>日付が進む</th><td data-spec-id="EV-11">支払期限日を過ぎる、予告から日数がたつ</td><td>起こす。業務日付を進めて、毎日のバッチを動かす</td></tr>
+<tr><th>人が操作する</th><td data-spec-id="EV-17">オペレーターが請求を取り消す</td><td>起こす。画面で操作する</td></tr>
+<tr><th>新システムが判定して起こす</th><td data-spec-id="EV-10 EV-12 EV-13 EV-14">再請求、予告、利用停止と利用再開の依頼</td><td>確かめる。起きるべき日に起き、前の日には起きない</td></tr>
+</tbody>
+</table>
+<p>イベントは、業務の出来事ではなく、新システムがそれを知る手段と日で書きます。契約者が払い込んだ日には、新システムは何もしません。入金のファイルが翌営業日に届いて、流れが進みます。</p>
+<p>口座振替も同じで、流れを進めるのは振替日ではなく、<span data-spec="transfer.result_business_days">2</span>営業日後に届く結果のファイルです。知る手段と日が、時点の日付と、<a href="page:other-team-requests">相手のチームに頼むもの</a>を決めます。</p>
+<p>利用を再開する日（<span data-spec="sc01.resume_date">4月13日</span>）を分けると、次のようになります。1つの時点の中でも、起こすことと確かめることが交互に続きます。</p>
+<ol>
+<li>起こす: 入金日が<span data-spec="sc01.payment_date">4月12日</span>の<span data-spec-id="IF-06">払込入金ファイル</span>を置き、業務日付をこの日にして毎日のバッチを動かす</li>
+<li>確かめる: 請求が支払済みになる。利用再開の依頼が送られる。サービスの状態は利用停止中のまま</li>
+<li>起こす: 現行システムからの完了の<span data-spec-id="IF-10">結果</span>を返す</li>
+<li>確かめる: サービスの状態が利用中になる</li>
+</ol>
+<p>起こすものはテストデータと手順になり、確かめるものは期待結果になります。データの割り出し方は「<a href="page:test-data-design">必要なテストデータをどう導き出すか</a>」に、入出力の調べ方は「<a href="page:io-and-interfaces">処理のIN・OUTをどこまで調べるか</a>」にあります。自分の現場では、外部の事業者や別のシステムから、業務の出来事より遅れて届くデータがどれかを、先に洗い出してください。</p>
+
+<h2 id="align-words">「シナリオ」の意味を関係者とそろえる</h2>
+<p>呼び方の正しさは議論しません。表1の「決めること」の行ごとに、プロジェクトでの呼び方を書き込んで合意します。書く場所は、テスト計画か、シナリオの作成基準です。デジタル庁の標準ガイドライン（DS-100）は、テスト計画書にテストシナリオ作成基準を書くよう求めています<a href="#ref-digital-ds100-2026">（DS-100 第3編第7章）</a>。</p>
+<p>合意が要るのは、「シナリオ」の指すものが資料ごとに違うからです。</p>
+<table>
+<caption>表7 資料ごとの「シナリオ」</caption>
+<thead><tr><th>資料</th><th>「シナリオ」が指すもの</th></tr></thead>
+<tbody>
+<tr><td>ISTQB の上級（テストアナリスト）のシラバス<a href="#ref-jstqb-ctal-ta-v4-0-j01">（3.2.3）</a></td><td>ユースケースなどのモデルを通る1本の道筋。この記事の経路に近い</td></tr>
+<tr><td>ISTQB の Foundation Level シラバスの受け入れ基準<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（4.5.2）</a></td><td>Given/When/Then で書く、シナリオ指向の書式</td></tr>
+<tr><td>NTT の研究者による予稿<a href="#ref-ipsj-ntt-scenario-test">（1章）</a></td><td>「シナリオテスト」を、複数の画面遷移を伴うテストの呼び名にしている（予稿の中での呼び方）</td></tr>
+</tbody>
+</table>
+<p>ISTQB の用語集にも、test scenario という見出し語はありません<a href="#ref-istqb-glossary">（ISTQB 用語集）</a>。業務シナリオを細かい単位に分ける階層を定めた公開資料も、調べた範囲では見つかりませんでした。JaSST'25 の発表では、どの部分がシナリオなのか分からない、という利用者の声が紹介されています<a href="#ref-jasst25-shift-scenario">（JaSST'25 発表資料 スライド5）</a>。</p>
+<p>話がかみ合わないときは、「そのシナリオに分かれ道は入っていますか」「日付は入っていますか」と聞いてみてください。相手の「シナリオ」が表1のどの行に当たるかが分かります。</p>
+
+<h2 id="record">整理の結果を2つの一覧に残す</h2>
+<p>結果は、業務シナリオ一覧と試験シナリオ一覧に残し、表3を、経路を選んだ理由として添えます。列は、たとえば次のように置きます。</p>
+<ul>
+<li>業務シナリオ一覧: 名前、追いかける対象、始まりと終わり、経路の候補の数と選んだ数、前後の業務シナリオ</li>
+<li>試験シナリオ一覧: 名前、もとの業務シナリオと経路、目的、時点ごとの日付、起こすイベント、確かめること</li>
+</ul>
+<p>業務シナリオ一覧は、要件定義の業務フローがあれば早めに作れます。IPA の講演資料も、「総合テスト」のシナリオを要件定義の業務フローや「業務シナリオ」から作るとしています<a href="#ref-ipa-requirements-seminar-2019-case3">（IPA 講演資料 p.75-76）</a>。</p>
+<p>表3を添えるのは、レビューする人が、経路の数が妥当かを確かめられるようにするためです。DS-120 は、「総合テスト」で、発注者がテストシナリオの妥当性を確かめ、過不足を指摘するとしています<a href="#ref-digital-ds120-2026">（DS-120 2026年版 表7-11）</a>。</p>
+<p>業務シナリオが1つなら、業務シナリオ一覧は作らず、試験シナリオ一覧の列にまとめてかまいません。表3も、一覧の備考に書けば足ります。</p>
+<p>時点ごとの確かめることがテスト条件になり、値とデータを決めるとテストケースになります。こうした対応づけをトレーサビリティと呼びます。Foundation Level シラバスは、これがカバレッジの評価と、変更の影響の判定を助けるとしています<a href="#ref-jstqb-ctfl-syllabus-v4-0-j02">（JSTQB CTFL 日本語版 1.4.4）</a>。</p>
+<p>まずは、自分の業務フローで、中心になる対象を1つ決めてみてください。</p>
