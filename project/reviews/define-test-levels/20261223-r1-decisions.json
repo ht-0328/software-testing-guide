@@ -1,0 +1,250 @@
+{
+  "page": "define-test-levels",
+  "round": 1,
+  "date": "2026-12-23",
+  "decided_by": "統括",
+  "items": [
+    {
+      "finding": "P-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "工程が2〜3個の現場や設計書が薄い現場の読者が、表の列を作れない。列は自分の現場の工程の数で作ること、拠り所になる文書がないときに何を拠り所にするかを短く足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "手順1の記入した例を、料金システムの例で1工程ぶんだけ示す。分量が増えすぎるなら、目的・拠り所・担当を1文ずつ書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "R-04 と同じ。①②の受け入れテストを確かめないとした理由を示す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "項目が多い現場でのまとめ方を1〜2文で足す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "P-05",
+      "severity": "nit",
+      "decision": "reject",
+      "rationale": "手順の一覧からリンクでたどれる。節の構成は変えない",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-01",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "「問い」が指すものを区別できる呼び方にし、離れた箇所では中身を言う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-02",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "冒頭で使う語を、その場で短く説明する",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "シラバスのテストレベルと、この記事の工程の関係を1文で書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "P-03 と同じ",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "例の前提を、表3を読むのに要るものに絞る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "図1を、本文より多くを伝える図に直すか、やめて文章にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "見出しの問いに答えない段落を、別の場所に移すか削る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "提案の断りの繰り返しを減らす",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-09",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "長い文を分ける",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-10",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "最後の文を読みやすくする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "R-11",
+      "severity": "minor",
+      "decision": "defer",
+      "rationale": "表の見出しの語中の折り返しは、サイト共通の CSS の課題。site-developer に依頼する",
+      "status": "wontfix"
+    },
+    {
+      "finding": "R-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "「上の2つ」が指すものを書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-01",
+      "severity": "blocker",
+      "decision": "accept",
+      "rationale": "出典と食い違う。インプット（機能・画面・帳票一覧、システム方式設計書）と観点（シナリオ・データのバリエーション）を、技術レビューが原文で確かめたとおりに書き分ける。調査記録 F12 は researcher が直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-02",
+      "severity": "major",
+      "decision": "accept",
+      "rationale": "テストベースの定義を用語集どおりにし、integration-testing の定義とそろえる。この記事の「拠り所」はテストベースの意味で使う",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-03",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "実践ガイドブックについては、読み取りだと分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-04",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "拠り所の違いを原文どおりにし、環境と人は勧めとして書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-05",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "3条件は計画の段階でそろえる前提で、行ごとの判断は integration-testing の問いを使う、と関係を書く",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-06",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "表3の③の拠り所を、記事の決め方と合わせる",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-07",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "抜けの例を、成り立つ形に直す",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-08",
+      "severity": "minor",
+      "decision": "accept",
+      "rationale": "可能性として書き、範囲を連携の役割分担に限る",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-09",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "節番号を 2.2.1 にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-10",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "2026年版にそろえる（技術レビューが同じ内容を2026年版で確かめた箇所に限る）",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-11",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "予告の条件を省いたことが分かる書き方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-12",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "1件の事例であることに合う言い方にする",
+      "assignee": "writer",
+      "status": "verified"
+    },
+    {
+      "finding": "T-13",
+      "severity": "nit",
+      "decision": "accept",
+      "rationale": "全体のテスト計画書を作らない場合の置き場所を足す",
+      "assignee": "writer",
+      "status": "verified"
+    }
+  ],
+  "next_action": "re-review",
+  "unresolved": [
+    "R-11（幅390で表の工程名が語の途中で折り返す）は、サイト共通の CSS の課題として site-developer に依頼する"
+  ]
+}

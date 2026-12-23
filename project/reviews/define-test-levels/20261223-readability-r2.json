@@ -1,0 +1,246 @@
+{
+  "page": "define-test-levels",
+  "file": "docs/levels/define-test-levels.html",
+  "lens": "readability",
+  "reviewer": "readability-reviewer",
+  "round": 2,
+  "date": "2026-12-23",
+  "target_version": "c901575f6cea",
+  "scope": "diff",
+  "verdict": "pass-with-minor",
+  "score": {
+    "machine": 99.8,
+    "adjusted": 92,
+    "band": "軽微",
+    "mode": "diff（lint、reading-load、段落ごとの確認を再実行。差分の箇所を目視。score full は再算出せず、前回の機械ベース 99.8 を維持し、lint が3件のままであることを確認した）"
+  },
+  "coverage": [
+    {
+      "item": "R1",
+      "result": "ok",
+      "note": "差分の外。想定読者の入り方は変わらない。"
+    },
+    {
+      "item": "R2",
+      "result": "ok",
+      "note": "冒頭が2段落に整理され、拠り所の定義が入った。問いと答えの方向は冒頭で分かる。"
+    },
+    {
+      "item": "R3",
+      "result": "issue",
+      "note": "長文は分けられた。L39 の述語の省略が読みにくい（nit）。"
+    },
+    {
+      "item": "R4",
+      "result": "issue",
+      "note": "拠り所、確認対象、テストレベルは説明された。冒頭の「工程」とL44の関係に食い違いに見える箇所がある（R2-01、技術レビューでの確認が要る）。"
+    },
+    {
+      "item": "R5",
+      "result": "ok",
+      "note": "「問い」の混同は解消。見出しの問いに答えない段落も整理された。"
+    },
+    {
+      "item": "R6",
+      "result": "ok",
+      "note": "①②の受け入れテストを「—」にした理由が書かれた。"
+    },
+    {
+      "item": "R7",
+      "result": "issue",
+      "note": "結合試験の例が箇条で足され、前提がつながった。備考の列が表にないのに備考に書くとある（nit）。"
+    },
+    {
+      "item": "R8",
+      "result": "issue",
+      "note": "図1は幅390、1280のどちらでも読める。行ごとの工程を載せて情報が増えたが、3行が同じ内容で、入金の照合と③の対応の理由は折りたたみの中。表の工程名の折り返し（R-11）は別対応。"
+    },
+    {
+      "item": "R9",
+      "result": "ok",
+      "note": "「このサイト」は10回に減り、単独の文も減った。"
+    },
+    {
+      "item": "R10",
+      "result": "ok",
+      "note": "修正案は意味を変えない範囲。R2-01、R2-03 は修正案を書かず確認を依頼した。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R2-R01",
+      "severity": "major",
+      "item": "R5",
+      "location": "L113〜118、L158付近",
+      "problem": "解消。手順3は「次の4つを順に確かめます」になり、「問い」は表2の問いだけを指す。例の「外れたときの影響が大きいからです」はその場で中身を言っている。",
+      "rationale": "「4つ目の問い」の読み返しが要らなくなった。",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-01",
+      "resolved": true
+    },
+    {
+      "id": "R2-R02",
+      "severity": "minor",
+      "item": "R4",
+      "location": "L21",
+      "problem": "解消。冒頭に拠り所の定義が入り、確認対象も「業務ルールや処理、連携といった確かめる対象」と中身が書かれた。",
+      "rationale": "冒頭で止まらなくなった。",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-02",
+      "resolved": true
+    },
+    {
+      "id": "R2-R03",
+      "severity": "minor",
+      "item": "R4",
+      "location": "L43〜44",
+      "problem": "概ね解消。テストレベルと工程が同じものではないと1文で書かれた。ただし新しい指摘 R2-01 を参照。",
+      "rationale": "関係の疑問には答えた。",
+      "suggestion": "なし",
+      "confidence": "medium",
+      "previous": "R-03",
+      "resolved": true
+    },
+    {
+      "id": "R2-R04",
+      "severity": "minor",
+      "item": "R6",
+      "location": "L167",
+      "problem": "解消。①②の受け入れテストを「—」にした理由が書かれた。",
+      "rationale": "疑問に答えている。",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-04",
+      "resolved": true
+    },
+    {
+      "id": "R2-R05",
+      "severity": "minor",
+      "item": "R7",
+      "location": "L127付近、L170付近",
+      "problem": "解消。As-Is の担当が結合試験の例の箇条で使われ、業務日付と照合保留の説明も補われた。",
+      "rationale": "例の前提が本文の中でつながった。",
+      "suggestion": "なし",
+      "confidence": "medium",
+      "previous": "R-05",
+      "resolved": true
+    },
+    {
+      "id": "R2-R06",
+      "severity": "minor",
+      "item": "R8",
+      "location": "図1（L172付近）",
+      "problem": "一部解消。拠り所と表の行の名前を「業務ルールの項目」「叩き台の表の行と工程」に改め、行ごとの工程を載せたので、1文以上の情報はある（抜けた項目と、既存の行が使う工程）。ただし3行とも「単体・結合・総合」で同じ内容が並び、「入金の照合」と③の対応の理由は折りたたみの文章にしかない。",
+      "rationale": "図の情報量は上がったが、見えるところだけでは対応の根拠が分からない。",
+      "suggestion": "本文の「入金の照合」を含む文か図の下に、③に対応する理由を1文で添える。重大ではない。",
+      "confidence": "medium",
+      "previous": "R-06",
+      "resolved": false
+    },
+    {
+      "id": "R2-R07",
+      "severity": "minor",
+      "item": "R5",
+      "location": "L66",
+      "problem": "解消。「どの種類の確認をどの工程で行うかも、標準は決めていません」で始まり、見出しの問いとのつながりが示された。",
+      "rationale": "",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-07",
+      "resolved": true
+    },
+    {
+      "id": "R2-R08",
+      "severity": "minor",
+      "item": "R9",
+      "location": "全体",
+      "problem": "概ね解消。「このサイト」が14回から10回に減り、手順の節は冒頭で1回断る形になった。残りは情報の性質の書き分けとして要る。",
+      "rationale": "流れを切る単独の文は減った。",
+      "suggestion": "なし",
+      "confidence": "medium",
+      "previous": "R-08",
+      "resolved": true
+    },
+    {
+      "id": "R2-R09",
+      "severity": "minor",
+      "item": "R3",
+      "location": "L58、L232",
+      "problem": "解消。長文が分けられた。L58 の5項目は「5つです。」で切って示されている。",
+      "rationale": "",
+      "suggestion": "なし",
+      "confidence": "medium",
+      "previous": "R-09",
+      "resolved": true
+    },
+    {
+      "id": "R2-R10",
+      "severity": "minor",
+      "item": "R3",
+      "location": "L297",
+      "problem": "解消。条件が1つになった。",
+      "rationale": "",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-10",
+      "resolved": true
+    },
+    {
+      "id": "R2-R11",
+      "severity": "minor",
+      "item": "R8",
+      "location": "表1、表3",
+      "problem": "判断記録のとおり、記事では直さず site-developer の課題として別に扱う。今回は評価しない。",
+      "rationale": "",
+      "suggestion": "なし",
+      "confidence": "medium",
+      "previous": "R-11",
+      "resolved": false
+    },
+    {
+      "id": "R2-R12",
+      "severity": "nit",
+      "item": "R3",
+      "location": "L270付近",
+      "problem": "解消。「上の2つ」が、拠り所がない場合と状況を作れる工程がない場合と書かれた。",
+      "rationale": "",
+      "suggestion": "なし",
+      "confidence": "high",
+      "previous": "R-12",
+      "resolved": true
+    },
+    {
+      "id": "R2-01",
+      "severity": "minor",
+      "item": "R4",
+      "location": "L21とL43〜44",
+      "problem": "冒頭は「ISTQB のシラバスは、工程を、何を対象に…区別しています」と書くが、L43〜44 はシラバスの区別の対象をテストレベルとし、「テストレベルと工程が同じものという意味ではありません」と書く。冒頭では、シラバスが工程を区別すると読める。",
+      "rationale": "初見では、冒頭の「工程」とL44の「テストレベルと工程は同じではない」が両立するか迷った。",
+      "suggestion": "言い換えると技術的な意味が変わりうるため、修正案は書かない。冒頭を「テストレベル」に合わせるか、工程との関係を冒頭で一言添えるかは、技術レビューで確かめてほしい。",
+      "confidence": "low"
+    },
+    {
+      "id": "R2-02",
+      "severity": "nit",
+      "item": "R7",
+      "location": "L167",
+      "problem": "「叩き台では、この理由を備考に書きます」とあるが、表3は工程・確かめること・拠り所の3列で、備考の列がない。理由が表のどこにあるのかを探して止まる。",
+      "rationale": "",
+      "suggestion": "「3行を抜き出したもの」の表で備考を省いたことを一言添えるか、理由を本文のここで言い切る。",
+      "confidence": "medium"
+    },
+    {
+      "id": "R2-03",
+      "severity": "nit",
+      "item": "R3",
+      "location": "L39",
+      "problem": "「『総合テスト』は基本設計で定めた要件を、『受入テスト』は要件定義を満たすかを確かめるテストとされ」は、前半の述語が省かれて読める。『要件を満たすか』が両方にかかるのか、基本設計と要件定義の関係が何なのか、1回で取りにくい。",
+      "rationale": "",
+      "suggestion": "意味を変えるおそれがあるため修正案は書かない。出典の言い方を確かめたうえで、2つの述語をそろえて書く。",
+      "confidence": "low"
+    }
+  ],
+  "summary": "再レビュー（差分）。前回12件のうち、major の R-01 を含む10件が解消、R-06 は一部解消、R-11 は別対応で評価しない。R-01 は、手順3を「次の4つを順に確かめます」にし、例ではその場で「外れたときの影響が大きいから」と書いたため、読み返さずに追えるようになった。図1は、拠り所の項目と、叩き台の行および使う工程を並べる形になり、本文の1文以上を伝える。ただし3行の工程が同じで、入金の照合と③の対応の理由は折りたたみの文章にある（一部解消）。足した文の新しい引っかかりは3件で、冒頭の「工程」とテストレベルの関係（minor、技術確認）、備考の列が表にないこと（nit）、L39 の述語の省略（nit）。画面の画像（390、1280。節 07 を中心に見た）は見た。図1とそのまわりは、どちらの幅でも読める。新しい major はない。"
+}
