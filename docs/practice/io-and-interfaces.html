@@ -1,0 +1,274 @@
+<script type="application/json" id="page-meta">
+{
+  "id": "io-and-interfaces",
+  "title": "処理のIN・OUTをどこまで調べるか",
+  "description": "結合試験の準備で、処理の入力と出力をどこまで調べたら止めてよいかを説明します。設計書の入出力欄にないものの見つけ方、止める3つの基準、相手のシステムとの境目で調べること、止めた位置の記録を、架空の料金システムの例で示します。",
+  "section": "practice",
+  "type": "howto",
+  "order": 40,
+  "status": "published",
+  "updated": "2026-12-23",
+  "reviewed": {"technical": "2026-12-23", "readability": "2026-12-23", "practice": "2026-12-23"},
+  "audience": "結合試験の準備で、処理が読むもの・書くもの・外に送るものを調べている開発者とテスト担当者。設計書の入出力欄を写しただけでは結果が合わなかった、または連携先の中まで追って調べる作業が終わらなくなった経験がある",
+  "sources": ["istqb-glossary", "istqb-ctfl-syllabus-v4-0-1", "istqb-ctfl-syllabus-2018-v3-1-1", "digital-ds120-2026"],
+  "research": ["integration-work-inputs-and-coordination", "integration-test-levels-and-scope", "test-idea-heuristics", "iso-ipa-public-test-definitions"],
+  "related": ["functional-integration-testing", "scenario-organization", "test-data-design", "other-team-requests", "sc01-end-to-end-example"],
+  "problems": ["other-system-depth", "integration-scope", "spec-differs-from-implementation"],
+  "activities": ["io-investigation", "processing-investigation"],
+  "artifacts": ["io-list"],
+  "examples": ["isp-billing"]
+}
+</script>
+
+<p>題の「IN・OUT」は、処理の入力と出力のことです。結合試験の準備では、バッチや API、画面の処理が何を読み、何を書き、何を外に送るかを調べます。設計書の入出力欄を写すだけだと、結果を変える入力や、出力を確かめる場所を見落とします。連携先のシステムの中まで追うと、今度は調べる作業が終わりません。</p>
+<p>止めてよいのは、動かす前にそろえるものと、動かした後に見るものが決まったところです。相手のシステムとの境目では、受け渡すものに加えて、相手が何を、いつ、どんな形で渡し、届かないときにどうなるかの取り決めまで分かっている必要があります。止めた位置は、記録に残します。</p>
+<p>例はバッチで、画面と API の処理への読み替えは途中で添えます。この調べる作業が結合試験の準備のどこに入るかは、<a href="page:functional-integration-testing">機能結合試験を任されたら何から始めるか</a>で説明しています。</p>
+
+<h2 id="not-in-design">設計書の入出力欄に出てこないもの</h2>
+<p>設計書の入出力欄に、結果を変えるものと、結果が現れる場所のすべてが載っているとは限りません。欄にあるのが、処理が直接読み書きするデータだけのこともあります。ここでは、調べる対象を4つの層に分けて考えます。①設計書の欄にあるもの、②欄にない入力と出力、③前後の処理、④相手のシステムです。</p>
+<aside class="callout" data-kind="example"><p class="callout-title">例の前提（架空の ISP 料金システム）</p>
+<ul>
+<li>架空のインターネット接続事業者の料金システムを例にします。読者のチームは、新しい料金システム（To-Be）を作っています</li>
+<li><span data-spec-id="BT-07">入金照合バッチ</span>は毎日動き、口座振替と払込の結果を、請求番号で請求に突き合わせます。支払われた請求は支払済みにし、口座振替ができなかった請求は払込票で再請求します</li>
+<li>口座振替は、契約者の口座から料金を引き落とす支払い方です。払込票は、コンビニエンスストアなどで料金を払うための用紙です。<span data-spec-id="SYS-05">収納代行会社</span>は、口座振替や払込の受け付けを代わりに行う外部の会社です</li>
+</ul>
+</aside>
+<p>図1は、上から下への流れです。収納代行会社から届く振替結果ファイルと払込入金ファイルを、前の<span data-spec-id="BT-06">収納結果取込バッチ</span>が、<span data-spec-id="TBL-06">収納結果</span>というテーブルに記録します。入金照合バッチはこの収納結果を読んで請求を更新し、後の2つのバッチが請求を読みます。</p>
+<figure class="diagram">
+<svg viewBox="0 0 360 636" width="360" height="636" role="img" aria-labelledby="fig1-svg-title">
+<title id="fig1-svg-title">入金照合バッチを中心にした、調べる対象の広がりと、調べるのを止める位置</title>
+<rect x="8" y="6" width="344" height="56" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-dasharray="5 3"/>
+<text x="18" y="28" font-size="14" font-weight="bold" fill="currentColor">④ 相手の中: 収納代行会社</text>
+<text x="18" y="50" font-size="13" fill="currentColor">口座振替の判定、口座の情報</text>
+<line x1="8" y1="76" x2="352" y2="76" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4"/>
+<line x1="44" y1="62" x2="44" y2="118" stroke="currentColor" stroke-width="4"/>
+<polygon points="44,128 36,116 52,116" fill="currentColor"/>
+<text x="64" y="98" font-size="13" fill="currentColor">振替結果ファイル、払込入金ファイル</text>
+<text x="64" y="117" font-size="13" fill="currentColor">（調べるのはここまで）</text>
+<rect x="8" y="128" width="344" height="36" fill="none" stroke="currentColor"/>
+<text x="18" y="151" font-size="14" fill="currentColor">③ 前の処理: 収納結果取込バッチ</text>
+<line x1="44" y1="164" x2="44" y2="193" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="44,200 39.5,192 48.5,192" fill="currentColor"/>
+<text x="64" y="187" font-size="13" fill="currentColor">収納結果</text>
+<rect x="8" y="200" width="236" height="132" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2.5"/>
+<text x="18" y="223" font-size="14" font-weight="bold" fill="currentColor">① 入金照合バッチ</text>
+<text x="18" y="245" font-size="13" fill="currentColor">設計書の入出力欄にあるもの</text>
+<text x="18" y="267" font-size="13" fill="currentColor">読む: 収納結果、請求、</text>
+<text x="57" y="285" font-size="13" fill="currentColor">営業日カレンダー</text>
+<text x="18" y="305" font-size="13" fill="currentColor">書く: 請求、収納結果、</text>
+<text x="57" y="323" font-size="13" fill="currentColor">照合保留</text>
+<rect x="262" y="222" width="90" height="88" fill="none" stroke="currentColor"/>
+<text x="307" y="243" font-size="13" text-anchor="middle" fill="currentColor">② 欄にない</text>
+<text x="307" y="264" font-size="14" font-weight="bold" text-anchor="middle" fill="currentColor">業務日付</text>
+<text x="307" y="285" font-size="13" text-anchor="middle" fill="currentColor">共通の決まり</text>
+<text x="307" y="302" font-size="13" text-anchor="middle" fill="currentColor">にある</text>
+<line x1="262" y1="266" x2="252" y2="266" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="244,266 252,261.5 252,270.5" fill="currentColor"/>
+<line x1="44" y1="332" x2="44" y2="367" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="44,374 39.5,366 48.5,366" fill="currentColor"/>
+<line x1="216" y1="332" x2="216" y2="367" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="216,374 211.5,366 220.5,366" fill="currentColor"/>
+<text x="64" y="358" font-size="13" fill="currentColor">請求</text>
+<text x="236" y="358" font-size="13" fill="currentColor">請求</text>
+<rect x="8" y="374" width="168" height="52" fill="none" stroke="currentColor"/>
+<text x="18" y="394" font-size="13" fill="currentColor">③ 後の処理</text>
+<text x="18" y="415" font-size="14" fill="currentColor">帳票・通知作成バッチ</text>
+<rect x="188" y="374" width="164" height="52" fill="none" stroke="currentColor"/>
+<text x="198" y="394" font-size="13" fill="currentColor">③ 後の処理</text>
+<text x="198" y="415" font-size="14" fill="currentColor">未払い対応バッチ</text>
+<line x1="44" y1="426" x2="44" y2="482" stroke="currentColor" stroke-width="4"/>
+<polygon points="44,492 36,480 52,480" fill="currentColor"/>
+<text x="64" y="447" font-size="13" fill="currentColor">印刷データ</text>
+<text x="64" y="466" font-size="13" fill="currentColor">（調べるのはここまで）</text>
+<line x1="8" y1="476" x2="352" y2="476" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4"/>
+<rect x="8" y="492" width="344" height="56" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-dasharray="5 3"/>
+<text x="18" y="514" font-size="14" font-weight="bold" fill="currentColor">④ 相手の中: 印刷・発送会社</text>
+<text x="18" y="536" font-size="13" fill="currentColor">印刷と郵送</text>
+<line x1="12" y1="572" x2="48" y2="572" stroke="currentColor" stroke-width="1.5"/>
+<text x="60" y="577" font-size="13" fill="currentColor">テーブルの読み書き</text>
+<line x1="12" y1="596" x2="48" y2="596" stroke="currentColor" stroke-width="4"/>
+<text x="60" y="601" font-size="13" fill="currentColor">会社とのファイルの受け渡し</text>
+<line x1="12" y1="620" x2="48" y2="620" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4"/>
+<text x="60" y="625" font-size="13" fill="currentColor">調べるのを止める位置</text>
+</svg>
+<figcaption>図1 入金照合バッチを中心にした、調べる対象の広がり（架空の仕様の一部）</figcaption>
+<details class="diagram-text"><summary>図の内容を文章で読む</summary><p>①は入金照合バッチです。設計書の入出力欄では、収納結果、請求、営業日カレンダーを読み、請求、収納結果、照合保留に書きます。②は欄にない入力の業務日付で、すべてのバッチに共通の決まりとして、別に定められています。③は前後の処理です。前の収納結果取込バッチが収納結果を書き、後の帳票・通知作成バッチと未払い対応バッチが請求を読みます。④は相手の中です。収納代行会社からは振替結果ファイルと払込入金ファイルを受け取り、印刷・発送会社には印刷データを渡します。調べるのは受け渡すファイルまでです。収納代行会社が行う口座振替の判定と口座の情報、印刷・発送会社が行う印刷と郵送は調べません。</p></details>
+</figure>
+<p>図の②の<span data-spec-id="RULE-13">業務日付</span>は、バッチが処理の基準にする日付です。入金照合バッチの設計の入力欄にはなく、すべてのバッチに共通の決まりとして、別に定められています。この例では、テスト環境で業務日付を変えてバッチを動かせます。③の前後の処理は、<span data-spec-id="RULE-27">バッチを毎日どの順に実行するか</span>の決まりを見ると分かります。</p>
+<p>自分の処理で探すときは、表1を手がかりにします。欄に出てこないことがあるものの一覧です。例は料金システム全体から取ったもので、入金照合バッチが読み書きするものだけではありません。</p>
+<p>表1の行の多くは、図1の②に当たります。前の処理が残した状態と後の処理が読むものは③、外への送信は④との受け渡しです。営業日カレンダーは例では欄にありますが、テスト環境の登録を見落としやすいので入れています。</p>
+<table>
+<caption>表1 見落としやすい入力と出力</caption>
+<thead><tr><th scope="col">もの</th><th scope="col">例</th><th scope="col">見落とすと</th></tr></thead>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">入力</th></tr>
+<tr><td>処理が基準にする日付</td><td>業務日付、システムの日付</td><td>期限や締めの計算が合わない</td></tr>
+<tr><td>参照する表</td><td><span data-spec-id="TBL-10">営業日カレンダー</span>、区分の一覧</td><td>テスト環境に登録がなく、結果が変わる</td></tr>
+<tr><td>設定値</td><td>件数の上限、機能を有効にするかの設定</td><td>環境ごとに値が違い、結果がそろわない</td></tr>
+<tr><td>前の処理や前回の実行が残した状態</td><td>請求の状態、処理済みの印</td><td>状態ごとの動きや、2回目の動きを確かめ損ねる</td></tr>
+<tr><th colspan="3" scope="rowgroup">出力</th></tr>
+<tr><td>項目ごとの変化</td><td>請求の状態、支払方法、支払期限日</td><td>どの項目を確かめるかが決まらない</td></tr>
+<tr><td>ログやエラーの記録</td><td>処理した件数、エラーの内容</td><td>異常のときに何を見ればよいか分からない</td></tr>
+<tr><td>外への送信や通知</td><td><span data-spec-id="IF-07">印刷データ</span>、メール</td><td>相手に届く内容を確かめずに終わる</td></tr>
+<tr><td>後の処理が読むもの</td><td>請求を、毎日動く後の2つのバッチが読む</td><td>後の処理で初めて食い違いが見つかる</td></tr>
+</tbody>
+</table>
+<p>表1は、このサイトでまとめた一覧です。ISTQB の Foundation Level シラバスも、同値分割法で扱えるデータの要素を、入力と出力に限っていません。設定項目、内部の値、時間に関する値、インターフェースのパラメーターも挙げています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 4.2.1）</a>。</p>
+<p>デジタル庁の実践ガイドブックは、結合テストでチェックリストにする観点の例に、データベースやファイルの入出力と、ログの出力を挙げています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.4-3 B）</a>。</p>
+<p>画面の処理では、ログインした利用者の権限と、画面を開いた時点のデータの状態も入力になります。API では、呼び出し元の情報と、前の呼び出しが残した状態です。</p>
+
+<h2 id="how-to-find">設計書の欄にない入出力を、何を読んで見つけるか</h2>
+<p>処理の設計書以外の資料も、表1の行を手がかりに読みます。資料ごとに分かることは、次のとおりです。</p>
+<ul>
+<li>処理の設計書: 直接の入出力と、処理の条件</li>
+<li>業務日付、カレンダー、実行順のように、すべての処理に共通の決まりを書いた資料: すべての処理が使う入力</li>
+<li>テーブル定義、ファイルの仕様書、API の仕様: 項目の意味、値の範囲、だれが書いてだれが読むか</li>
+<li>ジョブの定義と運用の手順: 前後の処理と、実行の前提</li>
+<li>SQL や設定ファイルなどの実装: 実際に読み書きしているもの</li>
+</ul>
+<p>入金照合バッチの業務日付も、処理の設計書ではなく、共通の決まりで見つかりました。</p>
+<p>実装を読めないときや追いきれないときは、テスト環境で処理を1回動かし、動かす前後のテーブルの内容、出力ファイル、ログを比べることを、このサイトではすすめます。比べるために、動かす前の内容を控えておきます。設計書にない更新や出力が見つかります。ただし、処理が何を読んだかと、その実行で通らなかった分岐の更新や出力は見えません。</p>
+<p>最初に読むのは、結合試験のインプットに決めた成果物です。デジタル庁の実践ガイドブックは、テスト工程ごとに、どの成果物をインプットにしてどの観点で確かめるかを一覧にするよう勧めています<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 Step.3-3 事例7-4）</a>。</p>
+
+<h3 id="spec-vs-code">設計書と実装が食い違ったとき</h3>
+<p>実装は、実際に何を読み書きしているかを知るために読みます。設計書と食い違っていたら、どちらが正しいかを自分で決めず、設計の担当者に確かめます。答えが出るまで、その部分の期待結果は空けておきます。</p>
+<p>食い違いには、設計書にないテーブルを読んでいる、設計書にある項目を使っていない、読む条件が違う、といったものがあります。</p>
+<p>テストデータと期待結果では、扱いを分けるとよいです。テストデータは、そろえないと処理が動かないので、実装が読むものまでそろえます。期待結果は、合意された仕様から決めます。実装の動きで期待結果を埋めると、実装の誤りを正しいものとして扱ってしまいます。</p>
+<p>ISTQB の用語集の英語版では、期待結果は、特定の条件下で観測できる振る舞いをテストベースに基づいて予測したものです。テストベースは、テストの分析と設計のもとにする情報です。日本語版は「仕様や他の情報から期待できる」という言い回しで、この記事は英語版に拠ります<a href="#ref-istqb-glossary">（ISTQB 用語集 expected result）</a>。</p>
+<p>確認事項の書き方と答えの残し方は「<a href="page:what-to-test#unanswered">仕様に答えがない問いが出てきたら</a>」にあります。聞ける相手がいないときに、いまの動きを仮の期待結果として進める方法は「<a href="page:integration-testing#targets">対象にする連携と、正しさの拠り所</a>」にあります。</p>
+
+<h2 id="where-to-stop">どこまで調べたら止めてよいか</h2>
+<p>このサイトでは、次の3つを基準にすることをすすめます。調べている対象が、どれかに要るかを問います。</p>
+<ol>
+<li>範囲: 自分たちが確かめる範囲か。結合試験で確かめると決めた連携と、その端で相手と受け渡すものまで</li>
+<li>期待結果: 期待結果を決めるのに要るか。動かした後に、どこの何がどうなっていれば正しいかが決まるまで</li>
+<li>データ: テストデータと状態をそろえるのに要るか。動かす前に、何をどの値で用意すればよいかが決まるまで</li>
+</ol>
+<p>どれにも要らないものは、調べずに止めます。どれかに要るなら、他チームの持ち物でも、聞いて確かめます。</p>
+<p>期待結果とデータの基準は、テストケースに書く期待結果と事前条件に当たります。用語集でいう事前条件はテスト実行の前に必要な状態、事後条件はテスト実行の終了時に期待される状態です<a href="#ref-istqb-glossary">（ISTQB 用語集 precondition、postcondition）</a>。調べる深さは、テストケースのこれらの欄を埋められるかで決まります。</p>
+<p>範囲の基準に出てくる、どの連携を結合試験で確かめるかは、プロジェクトで決めます。決め方は「<a href="page:integration-testing#decide-per-connection">連携ごとの表で工程と分担を決める</a>」にあります。</p>
+
+<h3 id="breadth">前後の処理や相手のシステムまで広げるか</h3>
+<p>図1の対象を3つの基準で見ると、次のようになります。理由の列の括弧は、当てはまる基準の名前です。</p>
+<table>
+<caption>表2 入金照合バッチの例で、どこまで広げるか</caption>
+<thead><tr><th scope="col">対象</th><th scope="col">どこまで調べるか</th><th scope="col">理由（基準）</th></tr></thead>
+<tbody>
+<tr><td><span data-spec-id="TBL-11">業務日付</span>と営業日カレンダー</td><td>値と、テスト環境での変え方まで</td><td>再請求の支払期限日を決める（期待結果）。テスト環境でそろえる（データ）</td></tr>
+<tr><td><span data-spec-id="BT-06">収納結果取込バッチ</span></td><td>収納結果に何を書くかまで</td><td>収納結果を、このバッチを動かして作るか、直接入れるかを決める（データ）</td></tr>
+<tr><td><span data-spec-id="BT-09">帳票・通知作成バッチ</span>、<span data-spec-id="BT-08">未払い対応バッチ</span></td><td>請求のどの項目を読むかまで</td><td>結合試験の範囲に入れるなら、出力を確かめる場所になる（範囲、期待結果）</td></tr>
+<tr><td><span data-spec-id="IF-05">振替結果ファイル</span>、<span data-spec-id="IF-06">払込入金ファイル</span>、印刷データ</td><td>形、項目、値、届く時期まで</td><td>境目で受け渡すもので、読む側と作る側は自分たち（範囲、期待結果、データ）</td></tr>
+<tr><td>収納代行会社と<span data-spec-id="SYS-06">印刷・発送会社</span>の中</td><td>調べない</td><td>どの基準にも要らない。要るのは相手の約束まで</td></tr>
+</tbody>
+</table>
+<p>前の処理を調べるかは、データの作り方で決まります。後の処理を調べるかは、出力をどこで確かめるかと、結合試験の範囲で決まります。</p>
+<p>自分の現場では、業務日付と営業日カレンダーを、処理が基準にする日付、休日や締め日の表、設定値に読み替えます。振替結果ファイルや印刷データは、外部とやり取りするファイル、API のリクエストとレスポンス、メッセージに当たります。</p>
+
+<h3 id="depth">1つの入力と出力をどこまで細かく調べるか</h3>
+<p>調べることは、動かす前と動かした後に分けると、表3のようになります。この例では、<span data-spec="sc01.rebill_due_date">3月15日</span>は営業日です。</p>
+<table>
+<caption>表3 1つの入力と出力で調べること</caption>
+<thead><tr><th scope="col">調べること</th><th scope="col">入金照合バッチの例</th></tr></thead>
+<tbody>
+<tr><th colspan="2" scope="rowgroup">動かす前（入力と事前の状態）</th></tr>
+<tr><td>何を、どこから読むか</td><td><span data-spec-id="TBL-06">収納結果</span>、<span data-spec-id="TBL-05">請求</span>、営業日カレンダー、業務日付</td></tr>
+<tr><td>どう結びつけて読むか</td><td>収納結果の請求番号で、請求を探す</td></tr>
+<tr><td>どの項目のどの値で結果が分かれるか</td><td>収納結果の結果と金額、請求の状態。<span data-spec-id="RULE-18">同じ振替不能でも</span>、請求の状態によって再請求と照合保留に分かれる</td></tr>
+<tr><td>動かす前にそろっている状態</td><td>収納結果取込バッチが正常に終わっている。テスト環境の業務日付を<span data-spec="sc01.rebill_date">3月1日</span>にしてある</td></tr>
+<tr><th colspan="2" scope="rowgroup">動かした後（出力と事後の状態）</th></tr>
+<tr><td>何を、どこに書くか</td><td>請求、収納結果、<span data-spec-id="TBL-07">照合保留</span></td></tr>
+<tr><td>どの項目がどう変わるか</td><td><span data-spec-id="RULE-17">再請求なら</span>、請求の状態が再請求中、支払方法が払込票、支払期限日が発行日の<span data-spec="rebill.days_after_issue">14</span>日後の<span data-spec="sc01.rebill_due_date">3月15日</span></td></tr>
+<tr><td>どこで確かめられるか</td><td>請求のデータ。外に出るのは、帳票・通知作成バッチが作る印刷データ</td></tr>
+<tr><td>次にだれが読むか</td><td>帳票・通知作成バッチ、未払い対応バッチ</td></tr>
+</tbody>
+</table>
+<p>同じテーブルの中でも、調べる深さは項目ごとに変わります。請求の状態と請求額は照合の結果を変えるので、状態にどんな値があり、値ごとに結果がどう分かれるかまで調べます。対象年月のように照合の決まりに出てこない項目は、テストデータとして入っていればよく、値の種類までは調べません。結果を変える項目は値と意味まで調べ、変えない項目は入っていればよい、ということです。</p>
+<p>相手から受け取った値を自分たちの値と比べる項目は、意味まで調べます。例では、収納結果の金額を請求額と比べるので、金額が消費税を含むかが分からないと期待結果を書けません。この金額の意味は、<a href="#record">記録</a>の記入例で前提として扱います。</p>
+
+<h2 id="boundary">相手のシステムとの境目で調べること</h2>
+<p>境目では、受け渡すものの形、項目、値と意味と、相手の約束まで調べます。ここでいう約束は、相手が、何を、いつ、どんな形で渡し、届かないときにどうなると決めているかです。インターフェースの仕様書やファイルの仕様書に書かれていることが多いですが、書かれていないこともあります。相手の中でどう判定し、何を保存しているかは調べません。</p>
+<p>境目で起きやすい誤りは、2つの資料に書かれています。旧版（2018年版）のシラバスは、統合テストの典型的な欠陥に、次のものなどを挙げていました<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a>。</p>
+<ul>
+<li>渡されるデータの意味、単位、境界の正しくない思い込み</li>
+<li>インターフェース呼び出しの正しくない順序やタイミング</li>
+<li>通信の失敗を処理しない、または不適切に処理する</li>
+<li>システム間で一貫性のないメッセージ構造</li>
+</ul>
+<p>デジタル庁の実践ガイドブックは、設計と開発の注意として、データ連携で起きやすい問題を挙げています。処理のタイミングのずれ、項目・内容・定義のずれ、過去データの扱いの差などです<a href="#ref-digital-ds120-2026">（DS-120 2026年6月12日版 第3編第7章 Step.4）</a>。ここに引いたものは、受け渡すものや時期についての食い違いです。</p>
+<p>相手の中を調べないのは、そこが相手の確かめる範囲で、相手の都合で変わるからです。これはこのサイトの考えです。旧版のシラバスも、システム統合テストでは、外部の組織が提供するインターフェースを開発組織が制御できないことがあると述べていました<a href="#ref-istqb-ctfl-syllabus-2018-v3-1-1">（ISTQB CTFL 2018 v3.1.1 2.2.2）</a>。</p>
+
+<h3 id="external">外部の会社との境目</h3>
+<p>収納結果取込バッチが収納代行会社から受け取る振替結果ファイルを例にすると、境目で調べることは次のようになります。</p>
+<table>
+<caption>表4 境目で調べることと、振替結果ファイルの例</caption>
+<thead><tr><th scope="col">調べること</th><th scope="col">振替結果ファイルの例</th></tr></thead>
+<tbody>
+<tr><td>形と項目</td><td>固定長のテキスト。契約番号、請求番号、金額、結果、不能の理由</td></tr>
+<tr><td>値の種類と意味</td><td>結果は、振替済みか振替不能。金額は請求額と比べるので、消費税を含むかが要る</td></tr>
+<tr><td>届く時期</td><td>振替日の<span data-spec="transfer.result_business_days">2</span>営業日後</td></tr>
+<tr><td>届かないとき、遅れるとき</td><td>この例の仕様には書かれていない</td></tr>
+</tbody>
+</table>
+<p>口座の情報は収納代行会社が管理しています。振替不能の理由はファイルの項目で届きますが、その理由が正しいかを新しい料金システムの側から確かめる手段はなく、その必要もありません。こちらの期待結果は、振替不能という結果を受け取ったときの動きで決まります。</p>
+<p>収納代行会社には接続できるテスト環境がないので、ファイルの仕様書とサンプルファイルが調べる材料になります。テスト環境がないときの確かめ方は「<a href="page:integration-testing#real-or-substitute">外部のシステムに実際につなぐか</a>」にあります。</p>
+
+<h3 id="other-team">社内の別のチームのシステムとの境目</h3>
+<p>相手が社内のシステムでも、調べる範囲は変わりません。例では、<span data-spec-id="SYS-02">現行システム（As-Is）</span>を別のチームが保守しています。未払い対応バッチが利用停止などの<span data-spec-id="IF-09">依頼</span>をメッセージキューで送り、As-Is は依頼を受け取った日のうちに処理して、<span data-spec-id="IF-10">結果</span>を <span data-spec-id="API-02">API</span> で返す決まりです。</p>
+<p>調べるのは次の4つで、As-Is の中で回線をどう止めるかは調べません。</p>
+<ul>
+<li>送る依頼の項目</li>
+<li>依頼が結果待ちになるという、自分たちの側の記録</li>
+<li>返る結果の種類（完了、エラー）</li>
+<li><span data-spec-id="RULE-24">結果が返らないとき</span>に、自分たちがどうするかの決まり</li>
+</ul>
+<p>社内のシステムだと、相手の設計書やソースを読めることがあります。それでも、約束が分からなければ、相手の中を読み解くより、相手のチームに聞くほうがよいです。読み解いた内容は相手が変えれば古くなり、答えに責任を持つのは相手のチームだからです。</p>
+<p>例外は、相手の中の状態が自分たちのテストの事前条件になるときです。例の結合試験では、As-Is の代わりに、テスト用のメッセージキューとドライバーを使うので、As-Is の中の状態は要りません。ドライバーは、テスト対象を呼び出して動かすテスト用の部品です。総合試験で As-Is の実物とつなぐときには、As-Is のテスト環境にテストで使う契約が登録されている必要があり、登録は As-Is の保守チームが行います。</p>
+<p>このとき知る必要があるのは、中の仕組みではなく、そろえてもらう状態です。頼み方は「<a href="page:other-team-requests">他チームに何を依頼するか</a>」にあります。</p>
+
+<h2 id="where-to-check">出力が正しいかをどこで確かめるか</h2>
+<p>期待結果は、見える場所で書きます。確かめる場所は、入出力を調べるときに決めておきます。用語集の定義でも、期待結果は観測できる振る舞いについてのものです。そこから、見る手段のない出力には期待結果を書けない、と考えます。</p>
+<p>確かめる場所には、次の4つがあります。どれが正解ということはなく、確かめたいことで選びます。</p>
+<table>
+<caption>表5 出力を確かめる場所</caption>
+<thead><tr><th scope="col">確かめる場所</th><th scope="col">向く場面</th><th scope="col">気をつけること</th></tr></thead>
+<tbody>
+<tr><td>処理が書いたテーブルやファイルを直接見る</td><td>項目の値を正確に確かめたい。外に出ない項目</td><td>テスト環境のデータを見る権限と手段が要る</td></tr>
+<tr><td>画面や照会の API で見る</td><td>利用者やオペレーターが見る内容を確かめたい</td><td>画面に出ない項目は確かめられない</td></tr>
+<tr><td>後の処理の結果で見る</td><td>受け渡しを含めて確かめたい</td><td>食い違いが出たら、どちらの処理の誤りかを切り分ける</td></tr>
+<tr><td>相手に確かめてもらう</td><td>印刷の仕上がりや回線の停止など、相手の中で起きること</td><td>相手の日程の予約が要る。何を見てほしいかを伝える</td></tr>
+</tbody>
+</table>
+<p>1つの出力が、複数の場所で見えることもあります。例の再請求で変わる支払期限日は、請求のデータ、帳票・通知作成バッチが作る印刷データ、印刷・発送会社が作る印刷の見本などで見えます。印刷の見本を作ってもらうには、日程の予約が要ります。どこまで見るかは、結合試験で確かめると決めた範囲で決まります。</p>
+
+<h2 id="record">止めたところに残す記録</h2>
+<p>調べるのを止めたところには、次の4つを残すことをすすめます。調べなかった範囲を、ほかの人にも見える形にしておくためです。範囲を絞ったことも、記録に残します。</p>
+<dl>
+<dt>止めた位置</dt><dd>どこまで調べ、何を調べなかったか</dd>
+<dt>前提</dt><dd>確かめずに置いた仮定と、その根拠</dd>
+<dt>未確認</dt><dd>分からないことと、答えで何が変わるか</dd>
+<dt>問い合わせ先</dt><dd>だれに、いつまでに聞くか</dd>
+</dl>
+<p>例の仕様は、ファイルの項目を「金額」とだけ書いています。請求額と比べるので消費税を含む金額と読めますが、そうは書かれていないので、前提として残します。振替結果ファイルが予定の日に届かないときの扱いは、未確認として残します。記入例では、問い合わせ先を「根拠・確かめる相手」の列に書き、聞く期限は省いています。</p>
+<div class="sample">
+<p class="sample-title">記入例: 入金照合バッチの調べた範囲の記録（架空の ISP 料金システム）</p>
+<table>
+<thead><tr><th scope="col">種類</th><th scope="col">内容</th><th scope="col">根拠・確かめる相手</th></tr></thead>
+<tbody>
+<tr><td>止めた位置</td><td>収納代行会社の中（口座振替の判定、口座の情報）は調べない。振替結果ファイルと払込入金ファイルの形、項目、値、届く日までを調べた</td><td>ファイルの仕様書、サンプルファイル</td></tr>
+<tr><td>前提</td><td>ファイルの金額は、請求額と同じく消費税を含む金額として照合する</td><td>ファイルの仕様書に書かれていなければ、収納代行会社との窓口の担当者に確かめる</td></tr>
+<tr><td>未確認</td><td>振替結果ファイルが予定の日に届かないとき、入金照合バッチと請求をどう扱うか。答えが出るまで、届かない日の期待結果は書かない</td><td>料金システムの設計者</td></tr>
+</tbody>
+</table>
+</div>
+<p>残す場所は、確認事項の一覧か、<a href="#io-list">入出力の一覧</a>を作る場合はその備考の列です。止めたあとで、記録にない入力や出力が見つかったら、3つの基準に当てはめて調べに戻るかを決め、止めた位置の記録を直します。未確認のことの書き方は「<a href="page:what-to-test#unanswered">仕様に答えがない問いが出てきたら</a>」にあります。</p>
+<p>相手にテスト環境がないことのように、テスト全体に関わる前提は、テスト計画の前提と制約に書きます。ISTQB のシラバスも、テスト計画書の典型的な内容に前提と制約を挙げています<a href="#ref-istqb-ctfl-syllabus-v4-0-1">（ISTQB CTFL v4.0.1 5.1.1）</a>。</p>
+
+<h2 id="io-list">入出力の一覧は作るべきか</h2>
+<p>入出力の一覧は、使い道があるときに作ることをすすめます。役に立つのは、次のような場面です。</p>
+<ul>
+<li>同じテーブルを複数の処理が読み書きする。例では、請求を、入金照合バッチ、未払い対応バッチ、帳票・通知作成バッチのほか、月に1回動く<span data-spec-id="BT-10">会計連携バッチ</span>も読む</li>
+<li>何人かで分けて調べる</li>
+<li>一覧を、テストデータの設計や他チームへの依頼の材料にする</li>
+</ul>
+<p>1つの処理の小さな変更で、入出力が数個なら、テストケースの事前条件と期待結果の欄に書けば足ります。一覧にするなら、列は、表3の「調べること」と記録の4つで足ります。1つの業務日付に動く処理を並べた一覧の記入例は、「<a href="page:sc01-end-to-end-example#io-list">入出力の一覧には、入力の出どころを書く</a>」にあります。</p>
+<p>調べた入力と事前の状態からテストデータを導く作業は「<a href="page:test-data-design">必要なテストデータをどう導き出すか</a>」で説明しています。未確認のことを相手に聞き、相手の環境をそろえてもらう作業は「<a href="page:other-team-requests">他チームに何を依頼するか</a>」で説明しています。</p>

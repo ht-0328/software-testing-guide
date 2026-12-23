@@ -1,0 +1,214 @@
+{
+  "page": "io-and-interfaces",
+  "file": "docs/practice/io-and-interfaces.html",
+  "lens": "readability",
+  "reviewer": "readability-reviewer",
+  "round": 2,
+  "date": "2026-12-23",
+  "target_version": "db3c9e1e7c68",
+  "scope": "diff",
+  "verdict": "pass-with-minor",
+  "score": {
+    "machine": 100,
+    "adjusted": 95,
+    "band": "自然",
+    "mode": "quick"
+  },
+  "coverage": [
+    {
+      "item": "R1",
+      "result": "ok",
+      "note": "lint は info 1件（語彙の使い回し）のまま。--reading-load は9件から6件に減った。「このサイトでは」の反復も減った"
+    },
+    {
+      "item": "R2",
+      "result": "ok",
+      "note": "冒頭に、例がバッチであることと画面・API の扱いを足した。問いと答えの方向は前回のまま分かる"
+    },
+    {
+      "item": "R3",
+      "result": "issue",
+      "note": "出典紹介の長い文は分けられた。冒頭2段落目の1文は、と・と・が の連なりで追いにくい（R-12）。残る長い文は98字2つ、94字1つで info 止まり"
+    },
+    {
+      "item": "R4",
+      "result": "issue",
+      "note": "冒頭の「約束」は取り決めの中身が付いた。「共通の決まり」は L122 で資料と分かるが、図の文章版に旧い言い方が残る。「代わりの相手」が未説明（R-11）"
+    },
+    {
+      "item": "R5",
+      "result": "ok",
+      "note": "表1と①〜④の対応、基準の名前（範囲・期待結果・データ）と表2の括弧、「入出力の一覧」の条件付き、がそろった"
+    },
+    {
+      "item": "R6",
+      "result": "ok",
+      "note": "画面・API の扱いが冒頭で示された。残る疑問はなし"
+    },
+    {
+      "item": "R7",
+      "result": "ok",
+      "note": "図1の前に流れの説明が入り、初見でも関係が追える。記入例と4項目も対応した"
+    },
+    {
+      "item": "R8",
+      "result": "ok",
+      "note": "修正後の幅390の画像（第1節）を見た。流れの説明、図1、表1が横スクロールなしで読める。図の線と文字も判別できる。文章の塊が長く続く箇所はない"
+    },
+    {
+      "item": "R9",
+      "result": "ok",
+      "note": "「このサイトでは」は出典のない判断の箇所に絞られた。形だけの節はない"
+    },
+    {
+      "item": "R10",
+      "result": "ok",
+      "note": "修正案は言い回しの整理にとどめ、条件や数値は変えていない。L135 の期待結果の定義は意味に関わるため、案は書かず技術レビューでの確認に回す"
+    }
+  ],
+  "findings": [
+    {
+      "id": "CR-01",
+      "severity": "major",
+      "item": "R7",
+      "location": "前回の指摘 R-01 の確認",
+      "problem": "解消した。図1の前に流れの説明が入り、収納結果がテーブルで、ファイルから取込バッチが作ると分かる。例の前提も入金照合バッチの動きに絞られた。初見で関係を追えた",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-01"
+    },
+    {
+      "id": "CR-02",
+      "severity": "minor",
+      "item": "R5",
+      "location": "前回の指摘 R-02 の確認",
+      "problem": "解消した。表1の直後に、行と①〜④の対応と、営業日カレンダーを入れた理由が入った",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-02"
+    },
+    {
+      "id": "CR-03",
+      "severity": "minor",
+      "item": "R4",
+      "location": "前回の指摘 R-03 の確認",
+      "problem": "解消した。冒頭の約束は定義が付いた。共通の決まりは L122 で資料と分かる。L93 に旧い言い方が残るが nit（R-12）",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-03"
+    },
+    {
+      "id": "CR-04",
+      "severity": "minor",
+      "item": "R5",
+      "location": "前回の指摘 R-04 の確認",
+      "problem": "解消した。基準に名前が付き、表2の前に括弧の説明が入った",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-04"
+    },
+    {
+      "id": "CR-05",
+      "severity": "minor",
+      "item": "R5",
+      "location": "前回の指摘 R-05 の確認",
+      "problem": "解消した。入出力の一覧は条件付きになり、テストオラクルの語は消えた",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-05"
+    },
+    {
+      "id": "CR-06",
+      "severity": "minor",
+      "item": "R3",
+      "location": "前回の指摘 R-06 の確認",
+      "problem": "解消した。L112 と L127 は分けられ、L133 は短くなった。L135 に を の重なりが残る（R-12）",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-06"
+    },
+    {
+      "id": "CR-07",
+      "severity": "minor",
+      "item": "R9",
+      "location": "前回の指摘 R-07 の確認",
+      "problem": "解消した。「このサイトでは」が出典のない判断の箇所に絞られた",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-07"
+    },
+    {
+      "id": "CR-08",
+      "severity": "minor",
+      "item": "R7",
+      "location": "前回の指摘 R-08 の確認",
+      "problem": "解消した。問い合わせ先を根拠の列に書くことと、期限を省くことが、例の前の段落で説明された",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-08"
+    },
+    {
+      "id": "CR-09",
+      "severity": "minor",
+      "item": "R6",
+      "location": "前回の指摘 R-09 の確認",
+      "problem": "解消した。冒頭で、例がバッチで、画面と API は途中で読み替えると示した",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-09"
+    },
+    {
+      "id": "CR-10",
+      "severity": "nit",
+      "item": "R8",
+      "location": "前回の指摘 R-10 の確認",
+      "problem": "解消した。判断記録のとおり reject（直さない）。画像でも読めた",
+      "rationale": "前回の指摘の解消の確認",
+      "suggestion": "対応は不要",
+      "confidence": "high",
+      "resolved": true,
+      "previous": "R-10"
+    },
+    {
+      "id": "R-11",
+      "severity": "minor",
+      "item": "R4",
+      "location": "#other-team の例外の段落（L223「As-Is は代わりの相手を使う」）",
+      "problem": "「代わりの相手」は、この記事のそれまでの箇所で説明されていない。実物の代わりに何を使うのか（模擬、スタブなど）が分からず、As-Is の中の状態が要らない理由も読み取れない。直前の L214 は、As-Is とメッセージキュー、API の説明だけである。",
+      "rationale": "R4（説明のない言葉）。呼び名を変えると技術的な意味が変わりうるため、案は言葉の足し方にとどめる",
+      "suggestion": "この段落の初出で、代わりの相手が何を指すかを、元の仕様か関連記事の言葉で短く添える。関連記事（integration-testing の外部システムの扱い）へのリンクで済ませてもよい。言葉の選び方は、技術レビューでの確認が要る",
+      "confidence": "medium",
+      "previous": "新規"
+    },
+    {
+      "id": "R-12",
+      "severity": "nit",
+      "item": "R3",
+      "location": "冒頭2段落目（L23）と L135",
+      "problem": "L23 は、「〜決まり、相手のシステムと受け渡すものと、相手が何を、いつ、どんな形で渡すかの取り決めが分かったところ」と、「と」と読点が重なり、受け渡すものと取り決めの並びが一度で取れなかった。L135 は「期待結果を、〜振る舞いを、〜予測したものとしています」と「を」が続き、定義の主語と述語が離れる。共通の決まりは、図の文章版（L93）に「共通の決まりに書かれています」が残る",
+      "rationale": "R3（係り受け）。L135 の定義は意味に関わるため、案は書かず確認にとどめる",
+      "suggestion": "L23 は、止めてよい条件を、前半（動かす前と後）と後半（相手との境目）の2文に分けられる。L135 は技術レビューで定義の訳を確かめたうえで、主語と述語を近づけられるか見る。L93 の「共通の決まり」は L122 の言い方にそろえるとよい",
+      "confidence": "low",
+      "previous": "R-03、R-06 の残り"
+    }
+  ],
+  "summary": "再レビュー（差分のみ）。前回の R-01〜R-09 はすべて解消した。重点の R-01 は、図1の前に流れの説明が入ったことで、初見でも収納代行会社から収納結果取込バッチ、収納結果、入金照合バッチ、後のバッチの順に読め、図を見て止まらなかった。修正で足した文に新しい読みにくさが出たのは2点で、As-Is の例外の段落の「代わりの相手」が未説明（R-11、minor）と、冒頭の1文と L135 の係り受け（R-12、nit）。止まった箇所は1つ（R-11）。修正後の幅390の画像は第1節を見て、流れの説明、図1、表1が読めることを確かめた。natural-japanese は quick で診断し、機械ベース約100、調整後95（自然）。答えのないまま残った疑問はない。判定は pass-with-minor。"
+}
